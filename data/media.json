@@ -5296,5 +5296,2037 @@
    }
   ],
   "themes": []
+ },
+ {
+  "id": "book:tantraloka",
+  "type": "book",
+  "title": "Tantraloka",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL395763W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "abhinavagupta",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:tantrasara",
+  "type": "book",
+  "title": "Tantrasara",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL10723304W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "abhinavagupta",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:paramarthasara",
+  "type": "book",
+  "title": "Paramarthasara",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL12704681W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "abhinavagupta",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:paratrisika-vivarana",
+  "type": "book",
+  "title": "Paratrisika Vivarana",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL19205073W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "abhinavagupta",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-way-of-zen",
+  "type": "book",
+  "title": "The Way of Zen",
+  "date": "1957",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL266160W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "alan-watts",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-wisdom-of-insecurity",
+  "type": "book",
+  "title": "The Wisdom of Insecurity",
+  "date": "1951",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL266158W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "alan-watts",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-book-on-the-taboo-against-knowing-who-you-are",
+  "type": "book",
+  "title": "The Book: On the Taboo Against Knowing Who You Are",
+  "date": "1966",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL1877201W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "alan-watts",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:psychotherapy-east-and-west",
+  "type": "book",
+  "title": "Psychotherapy East and West",
+  "date": "1961",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL1877170W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "alan-watts",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:become-what-you-are",
+  "type": "book",
+  "title": "Become What You Are",
+  "date": "1995",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL1877183W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "alan-watts",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:matri-vani",
+  "type": "book",
+  "title": "Matri Vani",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL2603674W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "anandamayi-ma",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:as-the-flower-sheds-its-fragrance",
+  "type": "book",
+  "title": "As the Flower Sheds Its Fragrance",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL42324367W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "anandamayi-ma",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:words-of-sri-anandamayi-ma",
+  "type": "book",
+  "title": "Words of Sri Anandamayi Ma",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL2603678W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "anandamayi-ma",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:atma-nirvriti",
+  "type": "book",
+  "title": "Atma Nirvriti",
+  "date": "1952",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL42683522W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "atmananda-krishna-menon",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:atma-darshan",
+  "type": "book",
+  "title": "Atma Darshan",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL311765W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "atmananda-krishna-menon",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:atmananda-tattwa-samhita",
+  "type": "book",
+  "title": "Atmananda Tattwa Samhita",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL8675887W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "atmananda-krishna-menon",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-experience-of-no-self",
+  "type": "book",
+  "title": "The Experience of No-Self",
+  "date": "1982",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL4106709W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "bernadette-roberts",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-path-to-no-self",
+  "type": "book",
+  "title": "The Path to No-Self",
+  "date": "1985",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL15838997W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "bernadette-roberts",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:what-is-self",
+  "type": "book",
+  "title": "What is Self",
+  "date": "1996",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL4106708W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "bernadette-roberts",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:sudden-awakening",
+  "type": "book",
+  "title": "Sudden Awakening",
+  "date": "2004",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL8882728W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "eli-jaxon-bear",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:from-fixation-to-freedom-the-enneagram-of-liberation",
+  "type": "book",
+  "title": "From Fixation to Freedom: The Enneagram of Liberation",
+  "date": "2001",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL8882727W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "eli-jaxon-bear",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:eternity-now",
+  "type": "book",
+  "title": "Eternity Now",
+  "date": "2008",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL24345365W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "francis-lucille",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-perfume-of-silence",
+  "type": "book",
+  "title": "The Perfume of Silence",
+  "date": "2006",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL29249672W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "francis-lucille",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:truth-love-beauty",
+  "type": "book",
+  "title": "Truth Love Beauty",
+  "date": "2006",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL34567555W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "francis-lucille",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-diamond-in-your-pocket",
+  "type": "book",
+  "title": "The Diamond in Your Pocket",
+  "date": "2005",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL24398739W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "gangaji",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:you-are-that",
+  "type": "book",
+  "title": "You Are That",
+  "date": "1995",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL2998681W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "gangaji",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:freedom-and-resolve",
+  "type": "book",
+  "title": "Freedom and Resolve",
+  "date": "2014",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL19992349W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "gangaji",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:hidden-treasure",
+  "type": "book",
+  "title": "Hidden Treasure",
+  "date": "2011",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL15933243W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "gangaji",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:mandukya-karika",
+  "type": "book",
+  "title": "Mandukya Karika",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL63484W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "gaudapada",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:standing-as-awareness",
+  "type": "book",
+  "title": "Standing as Awareness",
+  "date": "2009",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL17381546W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "greg-goode",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:after-awareness",
+  "type": "book",
+  "title": "After Awareness",
+  "date": "2016",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL20040672W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "greg-goode",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:poems-from-the-divan-of-hafiz",
+  "type": "book",
+  "title": "Poems from the Divan of Hafiz",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL24455448W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "hafez",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-bezels-of-wisdom",
+  "type": "book",
+  "title": "The Bezels of Wisdom",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL1611389W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ibn-arabi",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-meccan-revelations",
+  "type": "book",
+  "title": "The Meccan Revelations",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL32362658W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ibn-arabi",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-tarjuman-al-ashwaq",
+  "type": "book",
+  "title": "The Tarjuman al-Ashwaq",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL6256397W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ibn-arabi",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:who-am-i-jean-klein",
+  "type": "book",
+  "title": "Who Am I",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL3531829W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "jean-klein",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-ease-of-being",
+  "type": "book",
+  "title": "The Ease of Being",
+  "date": "1984",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL3942906W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "jean-klein",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:be-who-you-are",
+  "type": "book",
+  "title": "Be Who You Are",
+  "date": "1989",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL3531828W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "jean-klein",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:transmission-of-the-flame",
+  "type": "book",
+  "title": "Transmission of the Flame",
+  "date": "1994",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL3531826W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "jean-klein",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-deepest-acceptance",
+  "type": "book",
+  "title": "The Deepest Acceptance",
+  "date": "2012",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL16654170W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "jeff-foster",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:life-without-a-centre",
+  "type": "book",
+  "title": "Life Without a Centre",
+  "date": "2006",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL1728680W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "jeff-foster",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:falling-in-love-with-where-you-are",
+  "type": "book",
+  "title": "Falling in Love with Where You Are",
+  "date": "2013",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL17484674W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "jeff-foster",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-way-of-rest",
+  "type": "book",
+  "title": "The Way of Rest",
+  "date": "2016",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL20037795W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "jeff-foster",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:freedom-from-the-known",
+  "type": "book",
+  "title": "Freedom from the Known",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL587969W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "jiddu-krishnamurti",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-first-and-last-freedom",
+  "type": "book",
+  "title": "The First and Last Freedom",
+  "date": "1954",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL587968W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "jiddu-krishnamurti",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-awakening-of-intelligence",
+  "type": "book",
+  "title": "The Awakening of Intelligence",
+  "date": "1973",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL587961W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "jiddu-krishnamurti",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:commentaries-on-living",
+  "type": "book",
+  "title": "Commentaries on Living",
+  "date": "1956",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL15825727W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "jiddu-krishnamurti",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:ascent-of-mount-carmel",
+  "type": "book",
+  "title": "Ascent of Mount Carmel",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL665546W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "john-of-the-cross",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:dark-night-of-the-soul",
+  "type": "book",
+  "title": "Dark Night of the Soul",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL665547W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "john-of-the-cross",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:spiritual-canticle",
+  "type": "book",
+  "title": "Spiritual Canticle",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL665544W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "john-of-the-cross",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:living-flame-of-love",
+  "type": "book",
+  "title": "Living Flame of Love",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL665543W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "john-of-the-cross",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:revelations-of-divine-love",
+  "type": "book",
+  "title": "Revelations of Divine Love",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL742115W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "julian-of-norwich",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:songs-of-kabir",
+  "type": "book",
+  "title": "Songs of Kabir",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL34779903W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "kabir",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-bijak-of-kabir",
+  "type": "book",
+  "title": "The Bijak of Kabir",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL316214W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "kabir",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-myth-of-enlightenment",
+  "type": "book",
+  "title": "The Myth of Enlightenment",
+  "date": "2005",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL8882137W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "karl-renz",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:if-you-wake-up-dont-take-it-personally",
+  "type": "book",
+  "title": "If You Wake Up, Don't Take It Personally",
+  "date": "2011",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL26778584W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "karl-renz",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:worry-and-be-happy",
+  "type": "book",
+  "title": "Worry and Be Happy",
+  "date": "2013",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL21283179W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "karl-renz",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:heaven-and-hell",
+  "type": "book",
+  "title": "Heaven and Hell",
+  "date": "2012",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL21309355W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "karl-renz",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:may-it-be-as-it-is",
+  "type": "book",
+  "title": "May It Be As It Is",
+  "date": "2012",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL21335095W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "karl-renz",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:tao-te-ching",
+  "type": "book",
+  "title": "Tao Te Ching",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL45499W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "laozi",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:meister-eckharts-sermons",
+  "type": "book",
+  "title": "Meister Eckhart's Sermons",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL488978W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "meister-eckhart",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-complete-mystical-works-of-meister-eckhart",
+  "type": "book",
+  "title": "The Complete Mystical Works of Meister Eckhart",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL488918W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "meister-eckhart",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:vaster-than-sky-greater-than-space",
+  "type": "book",
+  "title": "Vaster Than Sky, Greater Than Space",
+  "date": "2016",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL21680184W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "mooji",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:white-fire",
+  "type": "book",
+  "title": "White Fire",
+  "date": "2014",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL22173357W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "mooji",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:an-invitation-to-freedom",
+  "type": "book",
+  "title": "An Invitation to Freedom",
+  "date": "2018",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL20570245W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "mooji",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:before-i-am",
+  "type": "book",
+  "title": "Before I Am",
+  "date": "2008",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL15604715W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "mooji",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:i-am-that",
+  "type": "book",
+  "title": "I Am That",
+  "date": "1973",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL2971595W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "nisargadatta-maharaj",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:seeds-of-consciousness",
+  "type": "book",
+  "title": "Seeds of Consciousness",
+  "date": "1982",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL2971589W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "nisargadatta-maharaj",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:prior-to-consciousness",
+  "type": "book",
+  "title": "Prior to Consciousness",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL9265786W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "nisargadatta-maharaj",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-ultimate-medicine",
+  "type": "book",
+  "title": "The Ultimate Medicine",
+  "date": "1994",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL2971590W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "nisargadatta-maharaj",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:consciousness-and-the-absolute",
+  "type": "book",
+  "title": "Consciousness and the Absolute",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL2971586W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "nisargadatta-maharaj",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-book-of-secrets",
+  "type": "book",
+  "title": "The Book of Secrets",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL11704W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "osho",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-mustard-seed",
+  "type": "book",
+  "title": "The Mustard Seed",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL11753W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "osho",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:tantra-the-supreme-understanding",
+  "type": "book",
+  "title": "Tantra: The Supreme Understanding",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL17803351W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "osho",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:meditation-the-first-and-last-freedom",
+  "type": "book",
+  "title": "Meditation: The First and Last Freedom",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL11752W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "osho",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:wake-up-and-roar",
+  "type": "book",
+  "title": "Wake Up and Roar",
+  "date": "1992",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL497335W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "papaji",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-truth-is",
+  "type": "book",
+  "title": "The Truth Is",
+  "date": "1995",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL497334W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "papaji",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:this-prose-and-poetry-of-dancing-emptiness",
+  "type": "book",
+  "title": "This: Prose and Poetry of Dancing Emptiness",
+  "date": "2000",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL497333W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "papaji",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:be-here-now",
+  "type": "book",
+  "title": "Be Here Now",
+  "date": "1971",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL17344224W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ram-dass",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:grist-for-the-mill",
+  "type": "book",
+  "title": "Grist for the Mill",
+  "date": "1977",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL4094202W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ram-dass",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:how-can-i-help",
+  "type": "book",
+  "title": "How Can I Help",
+  "date": "1985",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL4094210W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ram-dass",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:still-here",
+  "type": "book",
+  "title": "Still Here",
+  "date": "2000",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL4094209W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ram-dass",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:polishing-the-mirror",
+  "type": "book",
+  "title": "Polishing the Mirror",
+  "date": "2013",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL19972473W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ram-dass",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-gospel-of-sri-ramakrishna",
+  "type": "book",
+  "title": "The Gospel of Sri Ramakrishna",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL294249W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ramakrishna",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:sayings-of-sri-ramakrishna",
+  "type": "book",
+  "title": "Sayings of Sri Ramakrishna",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL294258W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ramakrishna",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:who-am-i-ramana-maharshi",
+  "type": "book",
+  "title": "Who Am I",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL328627W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ramana-maharshi",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:talks-with-sri-ramana-maharshi",
+  "type": "book",
+  "title": "Talks with Sri Ramana Maharshi",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL328634W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ramana-maharshi",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-collected-works-of-ramana-maharshi",
+  "type": "book",
+  "title": "The Collected Works of Ramana Maharshi",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL1630661W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ramana-maharshi",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:consciousness-speaks",
+  "type": "book",
+  "title": "Consciousness Speaks",
+  "date": "1992",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL3372411W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ramesh-balsekar",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:a-net-of-jewels",
+  "type": "book",
+  "title": "A Net of Jewels",
+  "date": "1996",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL3372402W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ramesh-balsekar",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:pointers-from-nisargadatta-maharaj",
+  "type": "book",
+  "title": "Pointers from Nisargadatta Maharaj",
+  "date": "1982",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL3372414W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ramesh-balsekar",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:who-cares",
+  "type": "book",
+  "title": "Who Cares",
+  "date": "1999",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL3372408W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ramesh-balsekar",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-final-truth",
+  "type": "book",
+  "title": "The Final Truth",
+  "date": "1989",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL3372397W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ramesh-balsekar",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:silence-of-the-heart",
+  "type": "book",
+  "title": "Silence of the Heart",
+  "date": "1999",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL504371W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "robert-adams",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-masnavi",
+  "type": "book",
+  "title": "The Masnavi",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL18993W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "rumi",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:selected-poems-from-the-divani-shamsi-tabriz",
+  "type": "book",
+  "title": "Selected Poems from the Divani Shamsi Tabriz",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL26322460W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "rumi",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:discourses-of-rumi",
+  "type": "book",
+  "title": "Discourses of Rumi",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL18981W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "rumi",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-transparency-of-things",
+  "type": "book",
+  "title": "The Transparency of Things",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL20046383W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "rupert-spira",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:presence",
+  "type": "book",
+  "title": "Presence",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL20775142W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "rupert-spira",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:being-aware-of-being-aware",
+  "type": "book",
+  "title": "Being Aware of Being Aware",
+  "date": "2017",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL19733531W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "rupert-spira",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-nature-of-consciousness",
+  "type": "book",
+  "title": "The Nature of Consciousness",
+  "date": "2017",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL21140688W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "rupert-spira",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:being-myself",
+  "type": "book",
+  "title": "Being Myself",
+  "date": "2021",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL25471944W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "rupert-spira",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:whats-wrong-with-right-now",
+  "type": "book",
+  "title": "What's Wrong with Right Now",
+  "date": "2005",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL8774908W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "sailor-bob-adamson",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:presence-awareness",
+  "type": "book",
+  "title": "Presence-Awareness",
+  "date": "2004",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL8774907W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "sailor-bob-adamson",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:me-and-rumi",
+  "type": "book",
+  "title": "Me and Rumi",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL8905870W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "shams-tabrizi",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:vivekachudamani",
+  "type": "book",
+  "title": "Vivekachudamani",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL319025W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "shankara",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:upadesasahasri",
+  "type": "book",
+  "title": "Upadesasahasri",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL319022W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "shankara",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:atma-bodha",
+  "type": "book",
+  "title": "Atma Bodha",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL11321082W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "shankara",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:brahma-sutra-bhasya",
+  "type": "book",
+  "title": "Brahma Sutra Bhasya",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL318930W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "shankara",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:master-key-to-self-realization",
+  "type": "book",
+  "title": "Master Key to Self-Realization",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL28991921W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "siddharameshwar-maharaj",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:amrut-laya",
+  "type": "book",
+  "title": "Amrut Laya",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL25126058W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "siddharameshwar-maharaj",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:master-of-self-realization",
+  "type": "book",
+  "title": "Master of Self-Realization",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL27072772W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "siddharameshwar-maharaj",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-interior-castle",
+  "type": "book",
+  "title": "The Interior Castle",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL313299W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "teresa-of-avila",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-life-of-saint-teresa",
+  "type": "book",
+  "title": "The Life of Saint Teresa",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL313292W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "teresa-of-avila",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-way-of-perfection",
+  "type": "book",
+  "title": "The Way of Perfection",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL313297W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "teresa-of-avila",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-mystique-of-enlightenment",
+  "type": "book",
+  "title": "The Mystique of Enlightenment",
+  "date": "1982",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL4258677W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ug-krishnamurti",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:mind-is-a-myth",
+  "type": "book",
+  "title": "Mind is a Myth",
+  "date": "1987",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL4258676W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ug-krishnamurti",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:thought-is-your-enemy",
+  "type": "book",
+  "title": "Thought is Your Enemy",
+  "date": "1990",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL4258675W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ug-krishnamurti",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-courage-to-stand-alone",
+  "type": "book",
+  "title": "The Courage to Stand Alone",
+  "date": "1997",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL4258671W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ug-krishnamurti",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:raja-yoga",
+  "type": "book",
+  "title": "Raja Yoga",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL311924W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "vivekananda",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:jnana-yoga",
+  "type": "book",
+  "title": "Jnana Yoga",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL8399095W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "vivekananda",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:karma-yoga",
+  "type": "book",
+  "title": "Karma Yoga",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL311923W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "vivekananda",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:bhakti-yoga",
+  "type": "book",
+  "title": "Bhakti Yoga",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL311927W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "vivekananda",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-complete-works-of-swami-vivekananda",
+  "type": "book",
+  "title": "The Complete Works of Swami Vivekananda",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL311928W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "vivekananda",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:acceptance-of-what-is",
+  "type": "book",
+  "title": "Acceptance of What Is",
+  "date": "2000",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL8694648W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "wayne-liquorman",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:never-mind",
+  "type": "book",
+  "title": "Never Mind",
+  "date": "2004",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL8694650W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "wayne-liquorman",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:enlightenment-is-not-what-you-think",
+  "type": "book",
+  "title": "Enlightenment Is Not What You Think",
+  "date": "2009",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL24532699W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "wayne-liquorman",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-way-of-powerlessness",
+  "type": "book",
+  "title": "The Way of Powerlessness",
+  "date": "2012",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL20388045W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "wayne-liquorman",
+    "role": "author"
+   }
+  ],
+  "themes": []
  }
 ]
