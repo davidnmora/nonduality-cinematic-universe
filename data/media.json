@@ -7472,5 +7472,869 @@
    }
   ],
   "themes": []
+ },
+ {
+  "id": "book:awake-it-s-your-turn",
+  "type": "book",
+  "title": "Awake: It's Your Turn",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://simplyalwaysawake.com/book/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-power-of-focusing",
+  "type": "book",
+  "title": "The Power of Focusing",
+  "date": "1996",
+  "length_seconds": null,
+  "url": "https://www.newharbinger.com/9781572240445/the-power-of-focusing/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ann-weiser-cornell",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-radical-acceptance-of-everything",
+  "type": "book",
+  "title": "The Radical Acceptance of Everything: Living a Focusing Life",
+  "date": "2005",
+  "length_seconds": null,
+  "url": "https://focusingresources.com/learning/the-radical-acceptance-of-everything-living-a-focusing-life",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ann-weiser-cornell",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:focusing-in-clinical-practice",
+  "type": "book",
+  "title": "Focusing in Clinical Practice: The Essence of Change",
+  "date": "2013",
+  "length_seconds": null,
+  "url": "https://wwnorton.co.uk/books/9780393707601-focusing-in-clinical-practice",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ann-weiser-cornell",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:presence-a-guide-to-transforming-your-most-challenging-emotions",
+  "type": "book",
+  "title": "Presence: A Guide to Transforming Your Most Challenging Emotions",
+  "date": "2015",
+  "length_seconds": null,
+  "url": "https://focusingresources.com/team/ann-weiser-cornell/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ann-weiser-cornell",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:no-nonsense-spirituality",
+  "type": "book",
+  "title": "No Nonsense Spirituality: All the Tools, No Faith Required",
+  "date": "2024",
+  "length_seconds": null,
+  "url": "https://nononsensespirituality.com/book",
+  "publisher": null,
+  "people": [
+   {
+    "person": "britt-hartley",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:loving-what-is",
+  "type": "book",
+  "title": "Loving What Is",
+  "date": "2002",
+  "length_seconds": null,
+  "url": "https://thework.com/books/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "byron-katie",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:i-need-your-love-is-that-true",
+  "type": "book",
+  "title": "I Need Your Love—Is That True?",
+  "date": "2005",
+  "length_seconds": null,
+  "url": "https://thework.com/books/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "byron-katie",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:a-thousand-names-for-joy",
+  "type": "book",
+  "title": "A Thousand Names for Joy",
+  "date": "2007",
+  "length_seconds": null,
+  "url": "https://thework.com/books/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "byron-katie",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:who-would-you-be-without-your-story",
+  "type": "book",
+  "title": "Who Would You Be Without Your Story?",
+  "date": "2008",
+  "length_seconds": null,
+  "url": "https://thework.com/books/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "byron-katie",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:a-mind-at-home-with-itself",
+  "type": "book",
+  "title": "A Mind at Home with Itself",
+  "date": "2017",
+  "length_seconds": null,
+  "url": "https://thework.com/books/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "byron-katie",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:trauma-releasing-exercises",
+  "type": "book",
+  "title": "Trauma Releasing Exercises",
+  "date": "2005",
+  "length_seconds": null,
+  "url": "https://treglobal.org/recommended-reading/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "david-berceli",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-revolutionary-trauma-release-process",
+  "type": "book",
+  "title": "The Revolutionary Trauma Release Process",
+  "date": "2008",
+  "length_seconds": null,
+  "url": "https://treglobal.org/recommended-reading/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "david-berceli",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:shake-it-off-naturally",
+  "type": "book",
+  "title": "Shake It Off Naturally",
+  "date": "2015",
+  "length_seconds": null,
+  "url": "https://treglobal.org/recommended-reading/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "david-berceli",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:visual-intelligence",
+  "type": "book",
+  "title": "Visual Intelligence: How We Create What We See",
+  "date": "1998",
+  "length_seconds": null,
+  "url": "https://sites.socsci.uci.edu/~ddhoff/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "donald-hoffman",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-case-against-reality",
+  "type": "book",
+  "title": "The Case Against Reality",
+  "date": "2019",
+  "length_seconds": null,
+  "url": "https://sites.socsci.uci.edu/~ddhoff/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "donald-hoffman",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-hierarchy-of-heaven-and-earth",
+  "type": "book",
+  "title": "The Hierarchy of Heaven and Earth",
+  "date": "1952",
+  "length_seconds": null,
+  "url": "https://headless.org/bibliography.htm",
+  "publisher": null,
+  "people": [
+   {
+    "person": "douglas-harding",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:on-having-no-head",
+  "type": "book",
+  "title": "On Having No Head",
+  "date": "1961",
+  "length_seconds": null,
+  "url": "https://headless.org/on-having-no-head.htm",
+  "publisher": null,
+  "people": [
+   {
+    "person": "douglas-harding",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-little-book-of-life-and-death",
+  "type": "book",
+  "title": "The Little Book of Life and Death",
+  "date": "1988",
+  "length_seconds": null,
+  "url": "https://headless.org/bibliography.htm",
+  "publisher": null,
+  "people": [
+   {
+    "person": "douglas-harding",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:head-off-stress",
+  "type": "book",
+  "title": "Head Off Stress",
+  "date": "1990",
+  "length_seconds": null,
+  "url": "https://headless.org/bibliography.htm",
+  "publisher": null,
+  "people": [
+   {
+    "person": "douglas-harding",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-power-of-now",
+  "type": "book",
+  "title": "The Power of Now",
+  "date": "1997",
+  "length_seconds": null,
+  "url": "https://newworldlibrary.com/product/the-power-of-now/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "eckhart-tolle",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:practicing-the-power-of-now",
+  "type": "book",
+  "title": "Practicing the Power of Now",
+  "date": "2001",
+  "length_seconds": null,
+  "url": "https://eckharttolle.com/books/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "eckhart-tolle",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:stillness-speaks",
+  "type": "book",
+  "title": "Stillness Speaks",
+  "date": "2003",
+  "length_seconds": null,
+  "url": "https://eckharttolle.com/books/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "eckhart-tolle",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:a-new-earth",
+  "type": "book",
+  "title": "A New Earth",
+  "date": "2005",
+  "length_seconds": null,
+  "url": "https://eckharttolle.com/books/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "eckhart-tolle",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:awaken-your-myth",
+  "type": "book",
+  "title": "Awaken Your Myth",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://awakenyourmyth.com/book/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "erik-ireland",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:my-stroke-of-insight",
+  "type": "book",
+  "title": "My Stroke of Insight",
+  "date": "2008",
+  "length_seconds": null,
+  "url": "https://www.drjilltaylor.com/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "jill-bolte-taylor",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:whole-brain-living",
+  "type": "book",
+  "title": "Whole Brain Living",
+  "date": "2021",
+  "length_seconds": null,
+  "url": "https://www.drjilltaylor.com/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "jill-bolte-taylor",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:bare-bones-meditation",
+  "type": "book",
+  "title": "Bare-Bones Meditation: Waking Up from the Story of My Life",
+  "date": "1996",
+  "length_seconds": null,
+  "url": "https://www.joantollifson.com/books-joan-tollifson.html",
+  "publisher": null,
+  "people": [
+   {
+    "person": "joan-tollifson",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:awake-in-the-heartland",
+  "type": "book",
+  "title": "Awake in the Heartland",
+  "date": "2003",
+  "length_seconds": null,
+  "url": "https://www.joantollifson.com/books-joan-tollifson.html",
+  "publisher": null,
+  "people": [
+   {
+    "person": "joan-tollifson",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:painting-the-sidewalk-with-water",
+  "type": "book",
+  "title": "Painting the Sidewalk with Water",
+  "date": "2010",
+  "length_seconds": null,
+  "url": "https://www.joantollifson.com/books-joan-tollifson.html",
+  "publisher": null,
+  "people": [
+   {
+    "person": "joan-tollifson",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:nothing-to-grasp",
+  "type": "book",
+  "title": "Nothing to Grasp",
+  "date": "2012",
+  "length_seconds": null,
+  "url": "https://www.joantollifson.com/books-joan-tollifson.html",
+  "publisher": null,
+  "people": [
+   {
+    "person": "joan-tollifson",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:death-the-end-of-self-improvement",
+  "type": "book",
+  "title": "Death: The End of Self-Improvement",
+  "date": "2019",
+  "length_seconds": null,
+  "url": "https://www.joantollifson.com/books-joan-tollifson.html",
+  "publisher": null,
+  "people": [
+   {
+    "person": "joan-tollifson",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:for-the-love-of-everything",
+  "type": "book",
+  "title": "For the Love of Everything",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://www.lisacairns.com/store",
+  "publisher": null,
+  "people": [
+   {
+    "person": "lisa-cairns",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:fast-times-in-palestine",
+  "type": "book",
+  "title": "Fast Times in Palestine",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://pamolson.org",
+  "publisher": null,
+  "people": [
+   {
+    "person": "pamela-olson",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:seeing-who-you-really-are",
+  "type": "book",
+  "title": "Seeing Who You Really Are",
+  "date": "2003",
+  "length_seconds": null,
+  "url": "https://headless.org/books/swyra",
+  "publisher": null,
+  "people": [
+   {
+    "person": "richard-lang",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:celebrating-who-we-are",
+  "type": "book",
+  "title": "Celebrating Who We Are",
+  "date": "2018",
+  "length_seconds": null,
+  "url": "https://headless.org/harding-books/celebrating-who-we-are",
+  "publisher": null,
+  "people": [
+   {
+    "person": "richard-lang",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-end-of-faith",
+  "type": "book",
+  "title": "The End of Faith",
+  "date": "2004",
+  "length_seconds": null,
+  "url": "https://www.samharris.org/books",
+  "publisher": null,
+  "people": [
+   {
+    "person": "sam-harris",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-moral-landscape",
+  "type": "book",
+  "title": "The Moral Landscape",
+  "date": "2010",
+  "length_seconds": null,
+  "url": "https://www.samharris.org/books",
+  "publisher": null,
+  "people": [
+   {
+    "person": "sam-harris",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:free-will",
+  "type": "book",
+  "title": "Free Will",
+  "date": "2012",
+  "length_seconds": null,
+  "url": "https://www.samharris.org/books",
+  "publisher": null,
+  "people": [
+   {
+    "person": "sam-harris",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:waking-up",
+  "type": "book",
+  "title": "Waking Up: A Guide to Spirituality Without Religion",
+  "date": "2014",
+  "length_seconds": null,
+  "url": "https://www.samharris.org/books",
+  "publisher": null,
+  "people": [
+   {
+    "person": "sam-harris",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:letter-to-a-christian-nation",
+  "type": "book",
+  "title": "Letter to a Christian Nation",
+  "date": "2006",
+  "length_seconds": null,
+  "url": "https://www.samharris.org/books",
+  "publisher": null,
+  "people": [
+   {
+    "person": "sam-harris",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:no-destination",
+  "type": "book",
+  "title": "No Destination",
+  "date": "1978",
+  "length_seconds": null,
+  "url": "https://www.resurgence.org/satish-kumar/books.html",
+  "publisher": null,
+  "people": [
+   {
+    "person": "satish-kumar",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:you-are-therefore-i-am",
+  "type": "book",
+  "title": "You Are, Therefore I Am",
+  "date": "2002",
+  "length_seconds": null,
+  "url": "https://www.resurgence.org/satish-kumar/books.html",
+  "publisher": null,
+  "people": [
+   {
+    "person": "satish-kumar",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:soil-soul-society",
+  "type": "book",
+  "title": "Soil, Soul, Society",
+  "date": "2013",
+  "length_seconds": null,
+  "url": "https://www.resurgence.org/satish-kumar/books.html",
+  "publisher": null,
+  "people": [
+   {
+    "person": "satish-kumar",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:elegant-simplicity",
+  "type": "book",
+  "title": "Elegant Simplicity",
+  "date": "2019",
+  "length_seconds": null,
+  "url": "https://www.resurgence.org/satish-kumar/books.html",
+  "publisher": null,
+  "people": [
+   {
+    "person": "satish-kumar",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:being-no-one",
+  "type": "book",
+  "title": "Being No One",
+  "date": "2003",
+  "length_seconds": null,
+  "url": "https://thomasmetzinger.com/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "thomas-metzinger",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-ego-tunnel",
+  "type": "book",
+  "title": "The Ego Tunnel",
+  "date": "2009",
+  "length_seconds": null,
+  "url": "https://thomasmetzinger.com/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "thomas-metzinger",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-elephant-and-the-blind",
+  "type": "book",
+  "title": "The Elephant and the Blind",
+  "date": "2024",
+  "length_seconds": null,
+  "url": "https://www.penguinrandomhouse.com/books/730963/the-elephant-and-the-blind-by-thomas-metzinger/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "thomas-metzinger",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:this-deafening-silence",
+  "type": "book",
+  "title": "This Deafening Silence",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://timclissthis.com/book-store",
+  "publisher": null,
+  "people": [
+   {
+    "person": "tim-cliss",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-open-secret",
+  "type": "book",
+  "title": "The Open Secret",
+  "date": "1995",
+  "length_seconds": null,
+  "url": "https://www.theopensecret.com/books",
+  "publisher": null,
+  "people": [
+   {
+    "person": "tony-parsons",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:all-there-is",
+  "type": "book",
+  "title": "All There Is",
+  "date": "2003",
+  "length_seconds": null,
+  "url": "https://www.theopensecret.com/books",
+  "publisher": null,
+  "people": [
+   {
+    "person": "tony-parsons",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:this-freedom",
+  "type": "book",
+  "title": "This Freedom",
+  "date": "2015",
+  "length_seconds": null,
+  "url": "https://www.theopensecret.com/books",
+  "publisher": null,
+  "people": [
+   {
+    "person": "tony-parsons",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:untethered",
+  "type": "book",
+  "title": "Untethered",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://www.somasanctuaryspa.com/book",
+  "publisher": null,
+  "people": [
+   {
+    "person": "violet-synergy",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:nothing-being-everything",
+  "type": "book",
+  "title": "Nothing Being Everything",
+  "date": "2007",
+  "length_seconds": null,
+  "url": "https://www.theopensecret.com/books",
+  "publisher": null,
+  "people": [
+   {
+    "person": "tony-parsons",
+    "role": "author"
+   }
+  ],
+  "themes": []
  }
 ]

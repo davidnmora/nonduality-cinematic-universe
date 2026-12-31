@@ -21,8 +21,10 @@
    Krishnamurti is quoted in `lMaV5S3fUys`; Jung rests on David's word, which settles it: no need to search the
    remaining videos. David confirmed that Sri Vasudeva is the Blue Star teacher from Trinidad. Karuna used to
    teach "Direct Path meditation" and yoga, left out of the paths because it is past and the lineage is unclear.
-2. **Phase 4, quotes and books:** the brief is `pipeline/quotes_brief.md`. Plan: three Sonnet agents (modern, Buddhist, the rest), then merge
-   into `data/quotes.json` and `data/media.json` and show both in the person panel. `make sources` already checks quotes.
+2. **Phase 4, quotes and books: done** for 124 of 128 people, from three research groups, read through by Claude. No quotes: Arvis Joen
+   Justi, Harada Daiun, Marpa and Bhausaheb Maharaj are the gaps to fill if a good source turns up.
+   About 20 people are quoted from YouTube's automatic captions; speakers were judged from context. YouTube's `en` captions can be a
+   retranslation, so prefer `en-orig`; the checked copies are only in `data/raw/captions/` (not committed), so `make sources` elsewhere may flag them.
 3. **Phase 5, faces:** asked for by David; see *Faces* in PLAN.md. The brief for choosing photos is `pipeline/faces_brief.md`. Plan: two Sonnet agents
    (about 40 living, about 50 past) save photos to `data/raw/faces/`; then reuse the pipeline in
    `../pop-music-meta-folder/foundational-billboard-hits-data/images` (`detect`, `parse`, `compose`, the Swift `faceprobe`; its `.venv` has the
