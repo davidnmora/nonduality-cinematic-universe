@@ -1578,5 +1578,25 @@
   "source": "https://www.youtube.com/watch?v=YgTcn3mMiAk&t=38s",
   "evidence": "the guest is someone I've known for quite some time. She's been a channel member for quite some time and um I've just watched her mature so much in the realization process",
   "note": "Angelo introducing Pamela Olson, from automatic captions"
+ },
+ {
+  "id": "rick-archer--spent_time_with--adyashanti",
+  "from": "rick-archer",
+  "to": "adyashanti",
+  "type": "spent_time_with",
+  "confidence": "high",
+  "source": "https://batgap.com/rick-archer-interviewed-by-angelo-dilullo-transcript/",
+  "evidence": "I like Adyashanti a lot. I’ve interviewed him quite a few times, been to his house a few times, spent the night there, and gotten to know him personally.",
+  "note": "Friendship and visits, not formal study"
+ },
+ {
+  "id": "eshwar--influenced_by--neem-karoli-baba",
+  "from": "eshwar",
+  "to": "neem-karoli-baba",
+  "type": "influenced_by",
+  "confidence": "medium",
+  "source": "https://www.youtube.com/watch?v=WFlaEEpYUYw&t=224s",
+  "evidence": "So when I was in Denver a couple months back, I had this huge heart opening with Nim Karoli Baba and um Bina and Tom.",
+  "note": "An inner experience, long after Neem Karoli Baba died in 1973; from automatic captions"
  }
 ]

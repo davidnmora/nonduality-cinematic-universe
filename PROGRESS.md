@@ -103,11 +103,12 @@
 20. **Links for people known only as guests: researched** (2026-12-31, `pipeline/links_brief.md`). Six sourced links: Kat van Oudheusden (Byron Katie), Tim Cliss (Eckhart Tolle),
    Michaela Carlin, Josh Putnam and Pamela Olson (all Angelo), and Zubin influenced by Donald Hoffman. Nothing firm for ten: Ann Weiser Cornell, Britt Hartley,
    Culadasa, David Berceli, Eshwar, Jill Bolte Taylor, Lisette Larkins, Mira Funk, Rick Archer and Violet Synergy.
-   Left out as a stretch: Eshwar's "huge heart opening" with Neem Karoli Baba (an inner experience, `WFlaEEpYUYw` at 224 s), and Rick Archer's visits to Adyashanti's house
-   (friendship, in Angelo's interview of Rick on batgap.com). YouTube answered 429, so unread captions remain: `5E_B0J7yH10` (Mira), `dlhKwIcFYTU` (Violet),
-   `_wjRKz4_r-U` (Kat), and Eshwar's episodes with Zubin.
+   David then chose: Rick Archer *spent time with* Adyashanti (visits to the house) and Eshwar *influenced by* Neem Karoli Baba (a "huge heart opening"), both with a note;
+   Britt Hartley, Jill Bolte Taylor, Mira Funk and Violet Synergy are hidden by a `null` in `data/overrides/people.json`; Ann Weiser Cornell, Culadasa,
+   David Berceli and Lisette Larkins stay as guests. YouTube answered 429, so unread captions remain:
+   `_wjRKz4_r-U` (Kat) and Eshwar's episodes with Zubin.
 
-**Next:** David decides which of those ten stay as guests. To hide someone, add `"id": null` to `data/overrides/people.json`.
+**Next:** nothing planned; see *Still open*.
 
 ## Reviewed by David (2026-12-30)
 
