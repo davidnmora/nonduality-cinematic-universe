@@ -307,6 +307,7 @@
   .person, .name { text-decoration: none; transition: transform 0.7s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.15s; }
   .person.dragging { transition: none; }
   .link { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: 0.9; pointer-events: none; }
+  .link.taught { fill: var(--accent); stroke: none; }
   .link.influence { stroke-dasharray: 5 3; }
   .link.lineage { stroke-dasharray: 1 3; }
   .link.unverified { opacity: 0.35; }

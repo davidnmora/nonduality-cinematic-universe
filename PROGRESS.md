@@ -76,6 +76,9 @@
 12. **The *Leaving the tradition* tab is gone**, at David's request (2026-12-31). The timeline's legend has a box that highlights the 10 who left; old addresses
    open the timeline. The table of origins and the comparison of families went with it (`web/src/Leaving.svelte` in git, if wanted back).
 
+13. **Teaching ties stand out**, at David's request: *studied with* and *authorized by* are ribbons, wide at the teacher and in the colour of the teacher's stream
+   (`curve.ts`), and in the constellation they pull far harder than any other link (`pull` in `layout.ts`). Median distance between teacher and student: 129 before, 82 now.
+
 **Next:** nothing planned; David will bring the next round.
 
 ## Reviewed by David (2026-12-30)

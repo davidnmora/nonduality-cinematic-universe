@@ -169,10 +169,11 @@
           {#each LINK_GROUPS as g (g.id)}
             <label>
               <input type="checkbox" value={g.id} bind:group={groups} />
-              <svg width="30" height="8" aria-hidden="true"><line class={g.id} x1="0" x2="30" y1="4" y2="4" /></svg>
+              <svg width="30" height="8" aria-hidden="true">{#if g.id === 'taught'}<path d="M0,1L30,3.6V4.4L0,7Z" />{:else}<line class={g.id} x1="0" x2="30" y1="4" y2="4" />{/if}</svg>
               {g.name}
             </label>
           {/each}
+          <p>Teaching is the closest tie: its line is wide at the teacher, in the colour of the teacher's stream, and narrows to the student.{view === 'constellation' ? ' It also draws the two together.' : ''}</p>
         </fieldset>
       {/if}
       {#if drawn}<label class="faces"><input type="checkbox" bind:checked={showFaces} /> Show faces</label>{/if}
@@ -233,6 +234,8 @@
   .faces { margin-bottom: 1rem; }
   .count { color: var(--muted); }
   line { stroke: var(--muted); stroke-width: 1.4; }
+  path { fill: var(--muted); }
+  fieldset p { margin: 0.4rem 0 0; color: var(--muted); }
   .influence { stroke-dasharray: 5 3; }
   .lineage { stroke-dasharray: 1 3; }
   .company { stroke-width: 0.6; }

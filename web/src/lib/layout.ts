@@ -1,7 +1,7 @@
 /** Positions for the two layouts of the network. Both are the same on every visit. */
 import { forceLink, forceManyBody, forceSimulation, forceX, forceY, type SimulationNodeDatum } from 'd3-force';
 import type { Person, Relation } from './data';
-import { STREAMS, type StreamId } from './streams';
+import { groupOf, STREAMS, type StreamId } from './streams';
 
 export interface Point {
   x: number;
@@ -126,6 +126,13 @@ interface Node extends SimulationNodeDatum {
   stream: StreamId;
 }
 
+/** How hard a link draws two people together: a teacher and their student by far the most, even across streams. */
+function pull(r: Relation) {
+  if (r.type === 'appeared_with' || r.confidence === 'unverified') return { distance: 70, strength: 0.02 };
+  if (groupOf(r) === 'taught') return { distance: 45, strength: 0.6 };
+  return { distance: 70, strength: 0.08 };
+}
+
 export function constellation(people: Person[], relations: Relation[], home: Map<string, StreamId>, faces: Faces) {
   const grow = faces.size ? 1.25 : 1; // faces need more room
   const height = HEIGHT * grow;
@@ -135,9 +142,9 @@ export function constellation(people: Person[], relations: Relation[], home: Map
     const h = faces.has(p.id) ? FACE_ROW : ROW;
     return { id: p.id, w: labelWidth(p, faces), h, stream, x: c.x + 90 * Math.cos(i * 2.4), y: c.y * grow + 90 * Math.sin(i * 2.4) };
   });
-  const links = relations.map((r) => ({ source: r.from, target: r.to, weak: r.type === 'appeared_with' }));
+  const links = relations.map((r) => ({ source: r.from, target: r.to, ...pull(r) }));
   forceSimulation(nodes)
-    .force('link', forceLink<Node, (typeof links)[number]>(links).id((n) => n.id).distance(70).strength((l) => (l.weak ? 0.02 : 0.12)))
+    .force('link', forceLink<Node, (typeof links)[number]>(links).id((n) => n.id).distance((l) => l.distance).strength((l) => l.strength))
     .force('charge', forceManyBody().strength(-150).distanceMax(260))
     .force('x', forceX<Node>((n) => CENTERS[n.stream].x - n.w / 2).strength((n) => (n.stream === 'open' ? 0.05 : 0.12)))
     .force('y', forceY<Node>((n) => CENTERS[n.stream].y * grow).strength(0.16))

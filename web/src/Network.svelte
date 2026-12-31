@@ -104,7 +104,7 @@
           {/each}
         {/if}
         {#each links as r (r.id)}
-          <path class={['link', groupOf(r), view, { lit: touches(r), kept: joins(r), unverified: r.confidence === 'unverified' }]} d={curve(r, layout.at.get(r.from)!, layout.at.get(r.to)!)} />
+          <path class={['link', groupOf(r), view, { lit: touches(r), kept: joins(r), unverified: r.confidence === 'unverified' }]} d={curve(r, layout.at.get(r.from)!, layout.at.get(r.to)!)} style:--c="var(--{home.get(r.to)})" />
         {/each}
       </g>
     {/key}
@@ -156,6 +156,8 @@
   .link.influence { stroke-dasharray: 5 3; }
   .link.lineage { stroke-dasharray: 1 3; }
   .link.company { stroke-width: 0.6; }
+  .link.taught { fill: var(--c); stroke: none; opacity: 0.8; }
+  .link.taught:where(.timeline) { opacity: 0.45; }
   .link.unverified { opacity: 0.12; }
   .step { fill: none; stroke-width: 1.4; stroke-dasharray: 2 4; opacity: 0.75; }
   .step.left { stroke-width: 2.6; stroke-dasharray: none; opacity: 1; }
@@ -164,6 +166,7 @@
   .focused .link.kept { opacity: 0.6; }
   .focused .step.kept:not(.quiet) { opacity: 0.9; }
   .focused .link.lit { opacity: 0.9; stroke: var(--accent); stroke-width: 1.5; }
+  .focused .link.taught.lit { fill: var(--accent); stroke: none; }
   .focused .step.lit { opacity: 1; }
 
   .person { transition: transform 0.9s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.15s; text-decoration: none; }
