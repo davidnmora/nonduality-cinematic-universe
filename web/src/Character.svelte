@@ -19,8 +19,12 @@
     selected: string | null;
     showFaces: boolean;
     shown: Set<string>;
+    /** Who matches the search; everyone else fades. */
+    matching: Set<string> | null;
+    /** The person singled out in the search menu. */
+    pointed: string | null;
   }
-  let { data, home, selected, showFaces, shown }: Props = $props();
+  let { data, home, selected, showFaces, shown, matching, pointed }: Props = $props();
 
   const IMAGE = 58; // as in the network, before scaling
   const STEP = 0.05;
@@ -42,12 +46,18 @@
   const withFace = $derived(new Set(faces.keys()));
   const people = $derived(data.people.filter((p) => shown.has(p.id) && (!fullOnly || p.tier === 'full')));
   const at = $derived(spread(people, axes.x, axes.y, values, withFace));
-  const names = $derived(labels(people, at, withFace));
+  const usual = $derived(labels(people, at, withFace));
+  // Every match gets a name, placed as if the others were not there.
+  const matched = $derived(matching && labels(people.filter((p) => matching.has(p.id)), at, withFace));
+  const ABOVE = { dx: 0, dy: -DISC - 8, anchor: 'middle' } as const;
+  const nameOf = (id: string) => (matching?.has(id) ? (matched?.get(id) ?? ABOVE) : usual.get(id));
   // The widely known are drawn last, on top.
   const placed = $derived(people.filter((p) => at.has(p.id)).sort((a, b) => Number(a.major) - Number(b.major)));
   const missing = $derived(people.filter((p) => !at.has(p.id)));
-  const focused = $derived(placed.find((p) => p.id === (drag?.id ?? hovered ?? selected)));
+  const focused = $derived(placed.find((p) => p.id === (drag?.id ?? hovered ?? pointed ?? (matching ? null : selected))));
   const focus = $derived(focused?.id ?? null);
+  /** How far someone steps back: a little beside the person in focus, more when a search leaves them out. */
+  const fade = (id: string) => (matching ? { dim: !matching.has(id) && id !== focus } : { faded: focus !== null && focus !== id });
   const changes = $derived(Object.keys(drafts).length);
 
   const spot = (id: string) => (drag?.id === id && drag.moved ? drag.at : at.get(id)!);
@@ -202,7 +212,7 @@
         href="#character{p.id === selected ? '' : `/${p.id}`}"
         aria-label={describe(p.id)}
         draggable="false"
-        class={['person', p.tier, { dragging: drag?.id === p.id, faded: focus !== null && focus !== p.id }]}
+        class={['person', p.tier, { dragging: drag?.id === p.id }, fade(p.id)]}
         style:transform="translate({spot(p.id).x}px, {spot(p.id).y}px)"
         onclick={click}
         onkeydown={(e) => key(e, p.id)}
@@ -221,10 +231,10 @@
     {/each}
     <!-- Names in a layer of their own, so that no face covers one. -->
     {#each placed as p (p.id)}
-      {const name = $derived(names.get(p.id))}
+      {const name = $derived(nameOf(p.id))}
       {#if name && p.id !== focus}
         <g
-          class={['name', p.tier, { faded: focus !== null }]}
+          class={['name', p.tier, fade(p.id)]}
           style:font-size="{12 * scaleOf(p)}px"
           style:transform="translate({spot(p.id).x}px, {spot(p.id).y}px)"
           aria-hidden="true"
@@ -236,7 +246,7 @@
 
     {#if focused}
       {const point = $derived(spot(focused.id))}
-      {const label = $derived(names.get(focused.id) ?? { dx: 0, dy: -DISC - 8, anchor: 'middle' })}
+      {const label = $derived(nameOf(focused.id) ?? ABOVE)}
       <text class="focus" x={point.x + label.dx} y={point.y + label.dy} text-anchor={label.anchor} style:font-size="{14 * scaleOf(focused)}px">{shortName(focused)}</text>
     {/if}
   </svg>
@@ -265,6 +275,7 @@
   .person, .name { text-decoration: none; transition: transform 0.7s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.15s; }
   .person.dragging { transition: none; }
   .faded { opacity: 0.45; }
+  .dim { opacity: 0.15; }
   .editing .person { cursor: grab; touch-action: none; }
   .editing .person.dragging { cursor: grabbing; }
   .person circle { fill: var(--c); stroke: var(--bg); stroke-width: 1.5; }

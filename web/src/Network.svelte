@@ -12,8 +12,12 @@
     groups: string[];
     showFaces: boolean;
     shown: Set<string>;
+    /** Who matches the search; everyone else fades. */
+    matching: Set<string> | null;
+    /** The person singled out in the search menu. */
+    pointed: string | null;
   }
-  let { data, ties, home, view, selected, groups, showFaces, shown }: Props = $props();
+  let { data, ties, home, view, selected, groups, showFaces, shown, matching, pointed }: Props = $props();
 
   const faces = $derived(new Map(showFaces ? data.faces.map((f) => [f.person, f]) : []));
   const withFace = $derived(new Set(faces.keys()));
@@ -24,7 +28,7 @@
   const layout = $derived(view === 'timeline' ? line : free);
 
   let hovered = $state<string | null>(null);
-  const focus = $derived(hovered ?? (selected && shown.has(selected) ? selected : null));
+  const focus = $derived(hovered ?? [pointed, matching ? null : selected].find((id) => id && shown.has(id)) ?? null);
 
   const links = $derived(data.relations.filter((r) => groups.includes(groupOf(r)) && shown.has(r.from) && shown.has(r.to)));
   // When some are hidden, the timeline closes up and the constellation keeps everyone in place.
@@ -33,6 +37,8 @@
     new Set([focus, ...links.filter((r) => r.from === focus || r.to === focus).flatMap((r) => [r.from, r.to])]),
   );
   const touches = (r: Relation) => r.from === focus || r.to === focus;
+
+  const joins = (r: Relation) => matching !== null && matching.has(r.from) && matching.has(r.to);
 
   const place = (id: string) => `translate(${layout.at.get(id)!.x}px, ${layout.at.get(id)!.y}px)`;
 
@@ -66,7 +72,7 @@
 </script>
 
 <div class="scroll">
-  <svg viewBox="0 0 {WIDTH} {layout.height}" class={{ focused: focus !== null }} aria-label="Network of people, {view} layout">
+  <svg viewBox="0 0 {WIDTH} {layout.height}" class={{ focused: focus !== null || matching }} aria-label="Network of people, {view} layout">
     {#key view}
       <g class="arrive">
         {#if view === 'timeline'}
@@ -86,7 +92,7 @@
           {/each}
           {#each steps as s (`${s.id}/${s.from}`)}
             <path
-              class={['step', { left: s.left, quiet: !s.left && home.get(s.id) !== 'open', lit: s.id === focus }]}
+              class={['step', { left: s.left, quiet: !s.left && home.get(s.id) !== 'open', lit: s.id === focus, kept: matching?.has(s.id) }]}
               d={s.d}
               style:stroke="var(--{s.from})"
             />
@@ -95,7 +101,7 @@
           {#each free.names as n (n.id)}<text class="cloud" x={n.x} y={n.y}>{n.name}</text>{/each}
         {/if}
         {#each links as r (r.id)}
-          <path class={['link', groupOf(r), view, { lit: touches(r), unverified: r.confidence === 'unverified' }]} d={curve(r)} />
+          <path class={['link', groupOf(r), view, { lit: touches(r), kept: joins(r), unverified: r.confidence === 'unverified' }]} d={curve(r)} />
         {/each}
       </g>
     {/key}
@@ -107,7 +113,7 @@
       <a
         href="#{view}{p.id === selected ? '' : `/${p.id}`}"
         onclick={() => (hovered = null)}
-        class={['person', p.tier, { near: near.has(p.id), selected: p.id === selected }]}
+        class={['person', p.tier, { near: near.has(p.id) || matching?.has(p.id), selected: p.id === selected, pointed: p.id === pointed }]}
         style:transform={place(p.id)}
         onpointerenter={(e) => e.pointerType === 'mouse' && (hovered = p.id)}
         onpointerleave={() => (hovered = null)}
@@ -148,6 +154,8 @@
   .step.left { stroke-width: 2.6; stroke-dasharray: none; opacity: 1; }
   .step.quiet { opacity: 0; }
   .focused .link, .focused .step:not(.quiet) { opacity: 0.06; }
+  .focused .link.kept { opacity: 0.6; }
+  .focused .step.kept:not(.quiet) { opacity: 0.9; }
   .focused .link.lit { opacity: 0.9; stroke: var(--accent); stroke-width: 1.5; }
   .focused .step.lit { opacity: 1; }
 
@@ -160,7 +168,7 @@
   .person.full text { font-weight: 600; }
   .focused .person { opacity: 0.22; }
   .focused .person.near { opacity: 1; }
-  .person.selected text, .person:hover text { fill: var(--accent); }
+  .person.selected text, .person.pointed text, .person:hover text { fill: var(--accent); }
   @media (prefers-reduced-motion: reduce) {
     .person { transition: none; }
     .arrive { animation: none; }

@@ -2,7 +2,21 @@
   import type { Dataset, Path, Person } from './lib/data';
   import { families, STREAMS, stance, streamOf, traditionName } from './lib/streams';
 
-  let { data, ties }: { data: Dataset; ties: Map<string, Path[]> } = $props();
+  interface Props {
+    data: Dataset;
+    ties: Map<string, Path[]>;
+    /** Who matches the search; everyone else fades. */
+    matching: Set<string> | null;
+    /** The person singled out in the search menu. */
+    pointed: string | null;
+  }
+  let { data, ties, matching, pointed }: Props = $props();
+
+  /** Classes for a name or entry about these people. */
+  const mark = (...ids: string[]) => ({
+    dim: matching && !ids.some((id) => matching.has(id) || id === pointed),
+    pointed: pointed && ids.includes(pointed),
+  });
 
   const of = (p: Person) => ties.get(p.id) ?? [];
   const byStance = $derived(Map.groupBy(data.people, (p) => stance(of(p))));
@@ -45,7 +59,7 @@
 </script>
 
 {#snippet who(people: Person[])}
-  {#each people as p, i (p.id)}{i ? ', ' : ''}<a href="#leaving/{p.id}">{p.name}</a>{:else}<span class="muted">none on record</span>{/each}
+  {#each people as p, i (p.id)}{i ? ', ' : ''}<a href="#leaving/{p.id}" class={mark(p.id)}>{p.name}</a>{:else}<span class="muted">none on record</span>{/each}
 {/snippet}
 
 <section>
@@ -60,7 +74,7 @@
   <h3>Who left, and what they teach from now</h3>
   <ul class="breaks">
     {#each breaks as { p, t } (t.id)}
-      <li>
+      <li class={mark(p.id)}>
         <span class="year">{t.year ?? ''}</span>
         <div>
           <a href="#leaving/{p.id}">{p.name}</a> left {traditionName(t.tradition)}{now(p)}.
@@ -95,11 +109,11 @@
   <ul>
     <li>
       When the teacher had stepped out, so did the student in <strong>{outTeachers.out.length} of {outTeachers.all}</strong> pairs{#if outTeachers.out.length}:
-        {#each outTeachers.out as x, i (i)}{i ? '; ' : ' '}{x.teacher.name} → {x.student.name}{/each}{/if}.
+        {#each outTeachers.out as x, i (i)}{i ? '; ' : ' '}<span class={mark(x.teacher.id, x.student.id)}>{x.teacher.name} → {x.student.name}</span>{/each}{/if}.
     </li>
     <li>
       When the teacher taught within a tradition, the student stepped out in <strong>{inTeachers.out.length} of {inTeachers.all}</strong> pairs{#if inTeachers.out.length}:
-        {#each inTeachers.out as x, i (i)}{i ? '; ' : ' '}{x.teacher.name} → {x.student.name}{/each}{/if}.
+        {#each inTeachers.out as x, i (i)}{i ? '; ' : ' '}<span class={mark(x.teacher.id, x.student.id)}>{x.teacher.name} → {x.student.name}</span>{/each}{/if}.
     </li>
   </ul>
   <p class="muted">These are few pairs, chosen by what this map covers, and someone with several teachers counts once for each. Read them as stories and not as a rate.</p>
@@ -113,6 +127,8 @@
   .breaks li { display: grid; grid-template-columns: 3rem 1fr; margin: 0.8rem 0; }
   .year, .muted { color: var(--muted); }
   blockquote { margin: 0.1rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .dim { opacity: 0.25; }
+  a.pointed, span.pointed, li.pointed a:first-child { background: color-mix(in oklab, var(--accent) 22%, transparent); border-radius: 3px; }
   .scroll { overflow-x: auto; }
   table { border-collapse: collapse; min-width: 44rem; font-size: 0.92rem; }
   th, td { padding: 0.6rem 1rem 0.6rem 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }

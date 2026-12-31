@@ -29,6 +29,9 @@
  {
   "id": "adyashanti",
   "name": "Adyashanti",
+  "aliases": [
+   "Stephen Gray"
+  ],
   "born": 1962,
   "died": null,
   "living": true,
@@ -212,6 +215,9 @@
  {
   "id": "anandamayi-ma",
   "name": "Anandamayi Ma",
+  "aliases": [
+   "Nirmala Sundari"
+  ],
   "born": 1896,
   "died": 1982,
   "living": false,
@@ -408,6 +414,9 @@
  {
   "id": "bodhidharma",
   "name": "Bodhidharma",
+  "aliases": [
+   "Daruma"
+  ],
   "born": null,
   "died": null,
   "living": false,
@@ -464,6 +473,10 @@
  {
   "id": "buddha",
   "name": "The Buddha (Siddhartha Gautama)",
+  "aliases": [
+   "Gotama",
+   "Shakyamuni"
+  ],
   "born": -480,
   "died": -400,
   "living": false,
@@ -826,6 +839,9 @@
  {
   "id": "dogen",
   "name": "Dogen",
+  "aliases": [
+   "Eihei Dogen"
+  ],
   "born": 1200,
   "died": 1253,
   "living": false,
@@ -915,6 +931,9 @@
  {
   "id": "eckhart-tolle",
   "name": "Eckhart Tolle",
+  "aliases": [
+   "Ulrich Leonard Tölle"
+  ],
   "born": 1948,
   "died": null,
   "living": true,
@@ -1198,6 +1217,9 @@
  {
   "id": "hafez",
   "name": "Hafez",
+  "aliases": [
+   "Hafiz"
+  ],
   "born": 1325,
   "died": 1390,
   "living": false,
@@ -1424,6 +1446,9 @@
  {
   "id": "jiddu-krishnamurti",
   "name": "Jiddu Krishnamurti",
+  "aliases": [
+   "J. Krishnamurti"
+  ],
   "born": 1895,
   "died": 1986,
   "living": false,
@@ -1546,6 +1571,9 @@
  {
   "id": "john-of-the-cross",
   "name": "John of the Cross",
+  "aliases": [
+   "Juan de la Cruz"
+  ],
   "born": 1542,
   "died": 1591,
   "living": false,
@@ -1804,6 +1832,10 @@
  {
   "id": "laozi",
   "name": "Laozi",
+  "aliases": [
+   "Lao Tzu",
+   "Lao Tse"
+  ],
   "born": null,
   "died": null,
   "living": false,
@@ -1831,6 +1863,10 @@
  {
   "id": "linji",
   "name": "Linji Yixuan",
+  "aliases": [
+   "Rinzai",
+   "Lin-chi"
+  ],
   "born": null,
   "died": 866,
   "living": false,
@@ -2268,6 +2304,9 @@
  {
   "id": "mooji",
   "name": "Mooji",
+  "aliases": [
+   "Anthony Paul Moo-Young"
+  ],
   "born": 1954,
   "died": null,
   "living": true,
@@ -2359,6 +2398,9 @@
  {
   "id": "neem-karoli-baba",
   "name": "Neem Karoli Baba",
+  "aliases": [
+   "Maharaj-ji"
+  ],
   "born": 1900,
   "died": 1973,
   "living": false,
@@ -2417,6 +2459,10 @@
  {
   "id": "osho",
   "name": "Osho (Rajneesh)",
+  "aliases": [
+   "Bhagwan Shree Rajneesh",
+   "Chandra Mohan Jain"
+  ],
   "born": 1931,
   "died": 1990,
   "living": false,
@@ -2509,6 +2555,10 @@
  {
   "id": "papaji",
   "name": "H. W. L. Poonja (Papaji)",
+  "aliases": [
+   "Poonjaji",
+   "Hariwansh Lal Poonja"
+  ],
   "born": 1910,
   "died": 1997,
   "living": false,
@@ -2541,6 +2591,9 @@
  {
   "id": "pema-chodron",
   "name": "Pema Chodron",
+  "aliases": [
+   "Deirdre Blomfield-Brown"
+  ],
   "born": 1936,
   "died": null,
   "living": true,
@@ -2603,6 +2656,9 @@
  {
   "id": "ram-dass",
   "name": "Ram Dass",
+  "aliases": [
+   "Richard Alpert"
+  ],
   "born": 1931,
   "died": 2019,
   "living": false,
@@ -2639,6 +2695,9 @@
  {
   "id": "ramakrishna",
   "name": "Ramakrishna",
+  "aliases": [
+   "Gadadhar Chattopadhyay"
+  ],
   "born": 1836,
   "died": 1886,
   "living": false,
@@ -2668,6 +2727,10 @@
  {
   "id": "ramana-maharshi",
   "name": "Ramana Maharshi",
+  "aliases": [
+   "Venkataraman Iyer",
+   "Bhagavan"
+  ],
   "born": 1879,
   "died": 1950,
   "living": false,
@@ -2880,6 +2943,11 @@
  {
   "id": "rumi",
   "name": "Rumi",
+  "aliases": [
+   "Jalal al-Din Muhammad Rumi",
+   "Mevlana",
+   "Mawlana"
+  ],
   "born": 1207,
   "died": 1273,
   "living": false,
@@ -3093,6 +3161,10 @@
  {
   "id": "shankara",
   "name": "Adi Shankara",
+  "aliases": [
+   "Shankaracharya",
+   "Sankara"
+  ],
   "born": 700,
   "died": 750,
   "living": false,
@@ -3179,6 +3251,9 @@
  {
   "id": "shunryu-suzuki",
   "name": "Shunryu Suzuki",
+  "aliases": [
+   "Suzuki Roshi"
+  ],
   "born": 1904,
   "died": 1971,
   "living": false,
@@ -3331,6 +3406,9 @@
  {
   "id": "taizan-maezumi",
   "name": "Taizan Maezumi",
+  "aliases": [
+   "Maezumi Roshi"
+  ],
   "born": 1931,
   "died": 1995,
   "living": false,
@@ -3365,6 +3443,9 @@
  {
   "id": "teresa-of-avila",
   "name": "Teresa of Avila",
+  "aliases": [
+   "Teresa of Jesus"
+  ],
   "born": 1515,
   "died": 1582,
   "living": false,
@@ -3392,6 +3473,9 @@
  {
   "id": "thich-nhat-hanh",
   "name": "Thich Nhat Hanh",
+  "aliases": [
+   "Thay"
+  ],
   "born": 1926,
   "died": 2022,
   "living": false,
@@ -3621,6 +3705,9 @@
  {
   "id": "ug-krishnamurti",
   "name": "U. G. Krishnamurti",
+  "aliases": [
+   "Uppaluri Gopala Krishnamurti"
+  ],
   "born": 1918,
   "died": 2007,
   "living": false,
@@ -3676,6 +3763,9 @@
  {
   "id": "vivekananda",
   "name": "Swami Vivekananda",
+  "aliases": [
+   "Narendranath Datta"
+  ],
   "born": 1863,
   "died": 1902,
   "living": false,
@@ -3708,6 +3798,9 @@
  {
   "id": "wayne-liquorman",
   "name": "Wayne Liquorman",
+  "aliases": [
+   "Ram Tzu"
+  ],
   "born": null,
   "died": null,
   "living": true,
@@ -3765,6 +3858,9 @@
  {
   "id": "zubin-damania",
   "name": "Zubin Damania",
+  "aliases": [
+   "ZDoggMD"
+  ],
   "born": 1973,
   "died": null,
   "living": true,

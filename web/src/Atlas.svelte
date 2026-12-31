@@ -1,11 +1,13 @@
 <script lang="ts">
   import type { Dataset } from './lib/data';
+  import { search } from './lib/search';
   import { homeStream, LINK_GROUPS } from './lib/streams';
   import Character from './Character.svelte';
   import Leaving from './Leaving.svelte';
   import Network from './Network.svelte';
   import PeopleList from './PeopleList.svelte';
   import PersonCard from './PersonCard.svelte';
+  import Search from './Search.svelte';
   import Suzanne from './Suzanne.svelte';
   import TopicList from './TopicList.svelte';
   import Topics from './Topics.svelte';
@@ -49,21 +51,38 @@
     if (person && drawn && !target.closest('a, aside, input, label, select, button')) location.hash = view;
   }
 
-  function find(event: Event & { currentTarget: HTMLInputElement }) {
-    const found = data.people.find((p) => p.name === event.currentTarget.value);
-    if (!found) return;
-    location.hash = `${view}/${found.id}`;
-    event.currentTarget.value = '';
+  let query = $state('');
+  let pointed = $state<string | null>(null);
+  const results = $derived(search(data.people, query));
+  // The boxes for men and women do not apply to the views without them.
+  const visible = $derived(view === 'leaving' || view === 'suzanne' ? new Set(data.people.map((p) => p.id)) : shown);
+  /** Who matches the typed text, best first; null when nothing is typed. The views fade everyone else. */
+  const matching = $derived(query.trim() ? new Set(results.map((r) => r.person.id).filter((id) => visible.has(id))) : null);
+  // With no match at all, fading everyone would only empty the page.
+  const lit = $derived(matching?.size ? matching : null);
+
+  function choose(id: string) {
+    if (!visible.has(id)) genders = ['man', 'woman'];
+    location.hash = `${view}/${id}`;
   }
+
+  function move() {
+    const before = person?.id;
+    hash = location.hash;
+    // Choosing someone in the drawing ends the search too; the list of everyone keeps its filter.
+    if (person && person.id !== before && view !== 'people') query = '';
+  }
+
+  let barHeight = $state(0);
 </script>
 
 <svelte:window
   onclick={background}
-  onhashchange={() => (hash = location.hash)}
+  onhashchange={move}
   onkeydown={(e) => e.key === 'Escape' && (person || theme) && (location.hash = view)}
 />
 
-<div class="bar">
+<div class="bar" bind:offsetHeight={barHeight}>
   <nav aria-label="Views">
     {#each VIEWS as [id, name] (id)}
       <a href="#{id}{person ? `/${person.id}` : ''}" aria-current={id === view ? 'page' : undefined}>{name}</a>
@@ -75,24 +94,23 @@
       <label><input type="checkbox" value="woman" bind:group={genders} /> Women</label>
     </div>
   {/if}
-  <input type="search" list="everyone" placeholder="Find a person" aria-label="Find a person" oninput={find} />
-  <datalist id="everyone">{#each data.people as p (p.id)}<option value={p.name}></option>{/each}</datalist>
+  <div class="find"><Search {data} {home} {results} shown={visible} bind:query bind:pointed onchoose={choose} /></div>
 </div>
 
-<div class="page">
+<div class="page" style:--bar="{barHeight}px">
   <div class="view">
     {#if view === 'constellation' || view === 'timeline'}
-      <Network {data} {ties} {home} {view} {groups} {showFaces} {shown} selected={person?.id ?? null} />
+      <Network {data} {ties} {home} {view} {groups} {showFaces} {shown} matching={lit} {pointed} selected={person?.id ?? null} />
     {:else if view === 'character'}
-      <Character {data} {home} {showFaces} {shown} selected={person?.id ?? null} />
+      <Character {data} {home} {showFaces} {shown} matching={lit} {pointed} selected={person?.id ?? null} />
     {:else if view === 'topics'}
-      <Topics {data} {shown} person={person?.id ?? null} theme={theme?.id ?? null} />
+      <Topics {data} {shown} matching={lit} {pointed} person={person?.id ?? null} theme={theme?.id ?? null} />
     {:else if view === 'suzanne'}
       <Suzanne {data} />
     {:else if view === 'leaving'}
-      <Leaving {data} {ties} />
+      <Leaving {data} {ties} matching={lit} {pointed} />
     {:else}
-      <PeopleList {data} {shown} />
+      <PeopleList {data} {shown} {matching} {pointed} />
     {/if}
   </div>
 
@@ -160,14 +178,17 @@
 </div>
 
 <style>
-  .bar { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+  /* Stays in view, so the search is at hand and its menu keeps still when a match is scrolled to. */
+  .bar {
+    position: sticky; z-index: 10; top: 0; display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; align-items: center; justify-content: space-between;
+    margin-bottom: 0.5rem; padding: 0.5rem 0; background: var(--bg);
+  }
   .genders { display: flex; gap: 1rem; margin-left: auto; font-size: 0.9rem; }
-  .bar input[type='search'] { width: 16rem; margin: 0; }
   nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
   nav a { padding: 0.35rem 0; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; }
   nav a[aria-current] { color: var(--text); border-color: var(--accent); }
   .page { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 1.5rem; align-items: start; }
-  aside { position: sticky; top: 1rem; box-sizing: border-box; max-height: calc(100vh - 2rem); overflow-y: auto; font-size: 0.9rem; }
+  aside { position: sticky; top: calc(var(--bar) + 0.5rem); box-sizing: border-box; max-height: calc(100vh - var(--bar) - 1.5rem); overflow-y: auto; font-size: 0.9rem; }
   aside > p { margin: 0 0 0.9rem; color: var(--muted); }
   .close { float: right; margin-left: 1rem; }
   fieldset { margin: 0 0 1rem; padding: 0; border: 0; }
@@ -182,10 +203,14 @@
   .formed { stroke: var(--zen); stroke-dasharray: 2 4; }
 
   @media (max-width: 60rem) {
+    /* The tabs take several lines here, so only the search stays in view. */
+    .bar { display: contents; }
+    .genders { margin: 0.5rem 0 0; }
+    .find { position: sticky; z-index: 10; top: 0; margin-bottom: 0.5rem; padding: 0.5rem 0; background: var(--bg); }
     .page { grid-template-columns: minmax(0, 1fr); }
     aside { position: static; max-height: none; }
     aside.open {
-      position: fixed; inset: auto 0 0; max-height: 55vh; padding: 1rem 1.25rem;
+      position: fixed; z-index: 5; inset: auto 0 0; max-height: 55vh; padding: 1rem 1.25rem;
       background: var(--bg); border-top: 1px solid var(--line); box-shadow: 0 -4px 20px rgb(0 0 0 / 0.2);
     }
   }

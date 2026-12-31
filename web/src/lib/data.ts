@@ -11,6 +11,8 @@ export type RelationType =
 export interface Person {
   id: string;
   name: string;
+  /** Other names, for the search. */
+  aliases?: string[];
   born: number | null;
   died: number | null;
   living: boolean | null;
