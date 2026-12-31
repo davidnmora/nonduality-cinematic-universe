@@ -41,6 +41,8 @@ Relation types are kept apart, because they are different claims:
 - **studied with:** a direct teacher
 - **authorized by:** formal transmission or permission to teach
 - **influenced by:** stated by the person, no direct study needed
+- **in the lineage of:** a tradition names the descent, but the teachers in between are not on the map
+- **companion:** friends who say they went through it together, neither teaching the other
 - **appeared with:** computed from shared media
 
 Every teaching or influence link needs a source URL. Without one it is marked unverified and drawn faintly.

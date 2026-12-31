@@ -11,6 +11,7 @@
     authorized_by: 'Authorized by',
     influenced_by: 'Influenced by',
     in_lineage_of: 'In the lineage of',
+    companion: 'Companion of',
     appeared_with: 'Appeared with',
   };
   const IN: Record<RelationType, string> = {
@@ -18,6 +19,7 @@
     authorized_by: 'Authorized',
     influenced_by: 'Influenced',
     in_lineage_of: 'Lineage leads to',
+    companion: 'Companion of',
     appeared_with: 'Appeared with',
   };
 

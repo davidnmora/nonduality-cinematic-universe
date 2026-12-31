@@ -710,6 +710,16 @@
   "note": "traditional"
  },
  {
+  "id": "marc-nolan--influenced_by--ramana-maharshi",
+  "from": "marc-nolan",
+  "to": "ramana-maharshi",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://marc-nolan.wixsite.com/no-one/about",
+  "evidence": "a lover of yoga, meditation, Ramana, his guru",
+  "note": "from an earlier period; later called another identity"
+ },
+ {
   "id": "maria-schonfeld--influenced_by--byron-katie",
   "from": "maria-schonfeld",
   "to": "byron-katie",
@@ -944,20 +954,20 @@
   "from": "raven-rise",
   "to": "adyashanti",
   "type": "influenced_by",
-  "confidence": "medium",
-  "source": "https://www.youtube.com/watch?v=VLXlXxrTb-I",
-  "evidence": "Adyashanti teaches a beautifully simple and powerful technique that I call Neck Up / Neck Down.",
-  "note": "in the K2BP2p2PvLE conversation also calls Adyashanti the main thread of the path (captions)"
+  "confidence": "high",
+  "source": "https://www.youtube.com/watch?v=K2BP2p2PvLE&t=500s",
+  "evidence": "main kind of thread through all my",
+  "note": "of the path to awakening, on Simply Always Awake"
  },
  {
-  "id": "raven-rise--studied_with--angelo-dilullo",
+  "id": "raven-rise--influenced_by--angelo-dilullo",
   "from": "raven-rise",
   "to": "angelo-dilullo",
-  "type": "studied_with",
-  "confidence": "unverified",
-  "source": null,
-  "evidence": null,
-  "note": "Raven says Angelo 'pushed me off' into awakening, in Simply Always Awake video K2BP2p2PvLE (auto-captions only)"
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://www.youtube.com/watch?v=K2BP2p2PvLE&t=590s",
+  "evidence": "I felt like Adyashanti got me to the diving board ... you pushed me off into the void",
+  "note": "said to Angelo on Simply Always Awake; found the channel and book first"
  },
  {
   "id": "richard-lang--studied_with--douglas-harding",
@@ -1168,6 +1178,16 @@
   "source": "https://en.wikipedia.org/wiki/Siddharameshwar_Maharaj",
   "evidence": "he was initiated into Inchagiri by his guru Shri Bhausaheb Maharaj",
   "note": "initiated 1906"
+ },
+ {
+  "id": "suzanne-chang--companion--marc-nolan",
+  "from": "suzanne-chang",
+  "to": "marc-nolan",
+  "type": "companion",
+  "confidence": "high",
+  "source": "https://suzannechang.net/",
+  "evidence": "With the support of my dear friend, Marc We were each others only true companions in the depths of the unknown",
+  "note": null
  },
  {
   "id": "swami-sarvapriyananda--in_lineage_of--ramakrishna",

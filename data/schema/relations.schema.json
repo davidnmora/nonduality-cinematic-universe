@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "One row per claimed link. 'from' is the student or the one influenced; 'to' is the teacher or the influence. For appeared_with the order means nothing.",
+  "description": "One row per claimed link. 'from' is the student or the one influenced; 'to' is the teacher or the influence. For companion (friends who say they went through it together, neither teaching the other) and appeared_with, the order means nothing.",
   "type": "array",
   "items": {
     "type": "object",
@@ -34,6 +34,7 @@
           "authorized_by",
           "influenced_by",
           "in_lineage_of",
+          "companion",
           "appeared_with"
         ]
       },

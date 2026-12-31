@@ -1738,6 +1738,30 @@
   "why_included": "source of the Mahasi noting method"
  },
  {
+  "id": "marc-nolan",
+  "name": "Marc Nolan",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": 2022,
+  "active_to": null,
+  "traditions": [
+   "radical-nonduality"
+  ],
+  "tier": "light",
+  "bio": "Friend and companion of Suzanne Chang through what Suzanne calls the death of 'me'. A former punk musician from the UK, later a yoga and meditation practitioner devoted to Ramana Maharshi. Writes short posts on radical nonduality and offers one-to-one voice calls.",
+  "bio_source": "https://marc-nolan.wixsite.com/no-one/about",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://marc-nolan.wixsite.com/no-one"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Suzanne Chang's companion in the process"
+ },
+ {
   "id": "maria-schonfeld",
   "name": "Maria Schönfeld",
   "born": null,
@@ -2867,7 +2891,7 @@
    "independent"
   ],
   "tier": "full",
-  "bio": "Speaks about nonduality through YouTube monologues, live meetings and one-to-one sessions, focusing on the unraveling of identity. Describes a long period of seeking that ended with the sense of a separate 'me' vanishing.",
+  "bio": "Speaks about nonduality through YouTube videos that document the loss of a sense of self as it unfolds, live meetings and one-to-one sessions. Trained in Vipassana, Tibetan Buddhist meditation and yoga in Thailand and India (2016-2020), but credits none of it, naming instead the radical message and a close friend, Marc Nolan.",
   "bio_source": "https://suzannechang.net/about/",
   "links": [
    {

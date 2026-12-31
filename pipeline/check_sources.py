@@ -71,7 +71,22 @@ def youtube(url):
         info = json.loads(done.stdout)
     except (subprocess.TimeoutExpired, json.JSONDecodeError):
         return ""
-    return f"{info.get('title')}\n{info.get('description')}" if info else ""
+    if not info:
+        return ""
+    return f"{info.get('title')}\n{info.get('description')}\n{captions(video[1], ytdlp) if video else ''}"
+
+
+def captions(video_id, ytdlp):
+    """The video's automatic captions, or nothing when YouTube refuses them (it often does)."""
+    path = ROOT / "data" / "raw" / "captions" / f"{video_id}.en.json3"
+    if not path.exists():
+        args = ["--skip-download", "--write-auto-subs", "--sub-langs", "en", "--sub-format", "json3"]
+        out = str(path.parent / "%(id)s")
+        subprocess.run([*ytdlp, *args, "-o", out, "--", video_id], capture_output=True, timeout=60)
+    if not path.exists():
+        return ""
+    events = json.loads(path.read_text())["events"]
+    return " ".join("".join(s["utf8"] for s in e.get("segs", [])) for e in events)
 
 
 def plain(text):

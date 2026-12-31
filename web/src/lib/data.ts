@@ -1,6 +1,12 @@
 /** Types and loading for the tables pipeline/build.py writes. Schemas: data/schema/. */
 
-export type RelationType = 'studied_with' | 'authorized_by' | 'influenced_by' | 'in_lineage_of' | 'appeared_with';
+export type RelationType =
+  | 'studied_with'
+  | 'authorized_by'
+  | 'influenced_by'
+  | 'in_lineage_of'
+  | 'companion'
+  | 'appeared_with';
 
 export interface Person {
   id: string;
@@ -20,7 +26,7 @@ export interface Person {
   why_included: string;
 }
 
-/** `from` is the student or the one influenced; `to` is the teacher or the influence. */
+/** `from` is the student or the one influenced; `to` is the teacher or the influence. Companions have no direction. */
 export interface Relation {
   id: string;
   from: string;
