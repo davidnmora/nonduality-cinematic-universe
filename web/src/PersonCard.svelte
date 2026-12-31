@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ExternalLink from './ExternalLink.svelte';
   import Face from './Face.svelte';
   import { lifespan, type Dataset, type Path, type Person, type Relation, type RelationType } from './lib/data';
   import { traditionName } from './lib/streams';
@@ -77,21 +78,21 @@
 </script>
 
 {#snippet source(r: Relation | Path)}
-  {#if r.source}<a class="source" href={r.source} title={r.evidence}>source</a>{:else}<span class="source">unverified</span>{/if}
+  {#if r.source}<ExternalLink quiet href={r.source} title={r.evidence}>source</ExternalLink>{:else}<span class="source">unverified</span>{/if}
   {#if r.note}<span class="note">{r.note}</span>{/if}
 {/snippet}
 
 {#snippet start()}
   {const began = $derived(p.living === false ? 'Taught from' : 'Teaching since')}
-  {#if p.active_from !== null}{began} {p.active_from}{#if p.active_from_source}{" "}<a class="source" href={p.active_from_source}>source</a>{/if}
+  {#if p.active_from !== null}{began} {p.active_from}{#if p.active_from_source}{" "}<ExternalLink quiet href={p.active_from_source}>source</ExternalLink>{/if}
   {:else if p.active_from_guess}
     {const g = $derived(p.active_from_guess)}
-    {began} about {g.year}, going by <a class="source" href={g.source} title={g.evidence}>{CLUE[g.kind]}</a>
+    {began} about {g.year}, going by <ExternalLink quiet href={g.source} title={g.evidence}>{CLUE[g.kind]}</ExternalLink>
   {/if}
 {/snippet}
 
 {#snippet item(m: Dataset['media'][number])}
-  <li><a href={m.url}>{m.title}</a> {#if m.date}<span class="note">{m.date.slice(0, 4)}</span>{/if}</li>
+  <li><ExternalLink href={m.url}>{m.title}</ExternalLink> {#if m.date}<span class="note">{m.date.slice(0, 4)}</span>{/if}</li>
 {/snippet}
 
 <article>
@@ -105,16 +106,16 @@
     {#if p.active_from !== null || p.active_from_guess}{@render start()}<br />{/if}
     {p.traditions.map(traditionName).join(', ')}
   </p>
-  <p>{p.bio} <a class="source" href={p.bio_source}>source</a></p>
-  {#if p.controversy}<p>{p.controversy.note} <a class="source" href={p.controversy.source}>source</a></p>{/if}
-  <p class="links">{#each p.links as l (l.url)}<a href={l.url}>{l.label === 'other' ? new URL(l.url).hostname.replace(/^www\./, '') : l.label}</a>{/each}</p>
+  <p>{p.bio} <ExternalLink quiet href={p.bio_source}>source</ExternalLink></p>
+  {#if p.controversy}<p>{p.controversy.note} <ExternalLink quiet href={p.controversy.source}>source</ExternalLink></p>{/if}
+  <p class="links">{#each p.links as l (l.url)}<ExternalLink href={l.url}>{l.label === 'other' ? new URL(l.url).hostname.replace(/^www\./, '') : l.label}</ExternalLink>{/each}</p>
 
   {#if quotes.length}
     <h3>In their words</h3>
     {#each quotes as q (q.id)}
       <blockquote>
         {q.text}
-        <footer>{q.attribution === 'attributed' ? 'Attributed. ' : ''}{q.work ?? ''}{q.date ? `, ${q.date.slice(0, 4)}` : ''} <a class="source" href={q.source}>source</a></footer>
+        <footer>{q.attribution === 'attributed' ? 'Attributed. ' : ''}{q.work ?? ''}{q.date ? `, ${q.date.slice(0, 4)}` : ''} <ExternalLink quiet href={q.source}>source</ExternalLink></footer>
       </blockquote>
     {/each}
   {/if}
@@ -161,7 +162,7 @@
   {#if face}
     <p class="note">
       {face.kind === 'photo' ? 'Photo' : `Face from a ${face.kind}, not a likeness from life`}: {face.author ?? 'author not named'}, {face.license}
-      <a class="source" href={face.source}>source</a>. Cut out and made grey for this site.
+      <ExternalLink quiet href={face.source}>source</ExternalLink>. Cut out and made grey for this site.
     </p>
   {/if}
 </article>

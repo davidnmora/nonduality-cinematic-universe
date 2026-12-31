@@ -2088,30 +2088,6 @@
   "set_by": "guess"
  },
  {
-  "person": "robert-rhyne",
-  "axis": "serious-playful",
-  "value": -0.1,
-  "set_by": "guess"
- },
- {
-  "person": "robert-rhyne",
-  "axis": "intellectual-visceral",
-  "value": 0.5,
-  "set_by": "guess"
- },
- {
-  "person": "robert-rhyne",
-  "axis": "structured-intuitive",
-  "value": 0.0,
-  "set_by": "guess"
- },
- {
-  "person": "robert-rhyne",
-  "axis": "traditional-freeform",
-  "value": 0.15,
-  "set_by": "guess"
- },
- {
   "person": "rumi",
   "axis": "serious-playful",
   "value": 0.4,

@@ -3188,40 +3188,6 @@
   "why_included": "widely read American teacher of self-enquiry"
  },
  {
-  "id": "robert-rhyne",
-  "name": "Robert Rhyne",
-  "born": null,
-  "died": null,
-  "living": true,
-  "dates_note": null,
-  "gender": null,
-  "gender_source": null,
-  "active_from": null,
-  "active_from_guess": {
-   "year": 2017,
-   "kind": "video",
-   "source": "https://www.youtube.com/watch?v=M-fQOtK1Cuk",
-   "evidence": "Anapanasati Sutra (MN 118) - 10.21.17"
-  },
-  "active_to": null,
-  "traditions": [
-   "independent",
-   "theravada"
-  ],
-  "tier": "light",
-  "major": false,
-  "bio": "Posts guided meditations and dharma talks on his own YouTube channel, on themes such as breath, the body, impermanence and deconstructing the sense of self. Appears on Simply Always Awake to answer questions on inquiry.",
-  "bio_source": "https://www.youtube.com/@robertrhyne9660",
-  "links": [
-   {
-    "label": "youtube",
-    "url": "https://www.youtube.com/@robertrhyne9660"
-   }
-  ],
-  "controversy": null,
-  "why_included": "guest on Simply Always Awake"
- },
- {
   "id": "rumi",
   "name": "Rumi",
   "aliases": [

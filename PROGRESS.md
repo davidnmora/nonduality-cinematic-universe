@@ -3,13 +3,13 @@
 **Done**
 
 - Phase 1: schemas, validation (`make data`), hand corrections (`data/overrides/`), 98 playlist videos with exact dates, site on Pages.
-- Phase 2: 126 people (19 in full depth) and 203 links: 147 about teaching, influence or friendship, and 56 *appeared with*.
+- Phase 2: 125 people (19 in full depth) and 203 links: 147 about teaching, influence or friendship, and 56 *appeared with*.
   Every quoted source is checked word for word (`make sources`). The site lists everyone with their links, for review.
 - Early part of phase 4: `make appearances` credits people on 122 shared videos and interviews (Simply Always Awake, Zubin, Suzanne
   Chang, Chris West, Listen To Sleep, Buddha at the Gas Pump), going by titles. Most of those YouTube videos have no date yet.
 - Phase 3: tabs on the site: constellation, timeline (each tradition a stream, with open water between them), leaving the tradition, and
   everyone. Clicking the selected person, empty space or Escape deselects. A person panel is shared by all, and the address holds the view and person (`#timeline/toni-packer`).
-  `data/paths.json` has 232 sourced ties for 105 of 126 people: 10 left a tradition, 11 more teach outside theirs, 69 teach within one, 36 not on record.
+  `data/paths.json` has 232 sourced ties for 105 of 125 people: 10 left a tradition, 11 more teach outside theirs, 69 teach within one, 36 not on record.
 
 - Kat van Oudheusden (*Seeing No-Self*) added in full depth at David's request, with quotes, books and the first face. Kat's teachers and
   influences are not on record: captions of the Zubin episode (`HENI80P_Of0`) answered 429, so try again later.
@@ -21,7 +21,7 @@
    Krishnamurti is quoted in `lMaV5S3fUys`, Jean Klein in `luGVZ-3fxXE`; Jung rests on David's word, which settles it: no need to search the
    remaining videos. David confirmed that Sri Vasudeva is the Blue Star teacher from Trinidad. Karuna used to
    teach "Direct Path meditation" and yoga, left out of the paths because it is past and the lineage is unclear.
-2. **Phase 4, quotes and books: done** for 122 of 126 people, from three research groups, read through by Claude. No quotes: Arvis Joen
+2. **Phase 4, quotes and books: done** for 121 of 125 people, from three research groups, read through by Claude. No quotes: Arvis Joen
    Justi, Harada Daiun, Marpa and Bhausaheb Maharaj are the gaps to fill if a good source turns up.
    About 20 people are quoted from YouTube's automatic captions; speakers were judged from context. YouTube's `en` captions can be a
    retranslation, so prefer `en-orig`; the checked copies are only in `data/raw/captions/` (not committed), so `make sources` elsewhere may flag them.
@@ -31,7 +31,7 @@
    image), Huineng (his mummy), Dhammarato (too dim), Greg Goode and Taizan Maezumi (head tilted too far for the script).
 
 4. **Phase 6, character plots: built**, tab *Character* (`web/src/Character.svelte`, `web/src/lib/character.ts`). `data/scores.json` holds Claude's first
-   guesses for 118 people on the four axes, from their quotes and general knowledge. Not placed, for lack of material: Alma Campiani, Arvis Joen
+   guesses for 117 people on the four axes, from their quotes and general knowledge. Not placed, for lack of material: Alma Campiani, Arvis Joen
    Justi, Bhausaheb Maharaj, Eshwar, Harada Daiun, Lisette Larkins, Marpa and Michaela Carlin.
    **Waiting on David:** tick *Move people*, drag, *Export*, and save the file as `data/overrides/scores.json` (it replaces the old one and already
    holds earlier corrections). Then `make data`, commit and push. Unexported changes live only in that browser.
@@ -39,7 +39,7 @@
 5. **Easier scanning, at David's request:** `major: true` in `data/people.json` marks 26 widely known people, drawn 1.45 times larger on the timeline and
    the character plot, where they always get a name. David named Ram Dass, Adyashanti and Gangaji; Claude chose the rest. *Men* and *Women* boxes filter every
    view but *Leaving the tradition*. `gender` comes from Wikidata or from how a person's own or a host's page refers to them, never from a name or photo.
-   Not on record, so shown only when both boxes are ticked: Chris West, Eshwar, Lisette Larkins, Maria Schönfeld and Robert Rhyne. Mira Funk
+   Not on record, so shown only when both boxes are ticked: Chris West, Eshwar, Lisette Larkins and Maria Schönfeld. Mira Funk
    describes themself as nonbinary (she/her) and is recorded so, with the same effect.
 
 6. **Phase 7, themes, topics and Suzanne views: done.** `make channels` adds people's own channels to `data/media.json`: up to 100 of the most watched videos
@@ -76,6 +76,7 @@
 
 - Every thin entry stays (Alma Campiani, Eshwar, Lisette Larkins). One anonymous YouTube channel was removed on 2026-12-31 at David's request;
   its two playlist videos are in `DROPPED` in `pipeline/fetch_playlists.py`, so they do not come back.
+  One light-tier guest of Simply Always Awake was removed the same day; the two videos are in `data/off_topic.txt`.
 - Raven Rise is influenced by Angelo, Adyashanti and Eckhart Tolle, in Raven's own words on Simply Always Awake.
 - Suzanne Chang's close friend in the process is Marc Nolan, now on the map, joined by a new *companion* link. Suzanne's site lists
   Vipassana, Tibetan Buddhist and yoga training but names no teacher.
@@ -108,6 +109,7 @@
 
 ## Decisions
 
+- Links that leave the site open in a new tab, through `web/src/ExternalLink.svelte`; links within it stay in the same tab.
 - About 100 people in two tiers. Toni Packer (Joan Tollifson's teacher), Gangaji, Erik Ireland and Thomas Metzinger (*The Elephant and the Blind*) are in full depth, at David's request. `../pure-consciousness` (his interactive version of the book) has the full text and themes as JSON, useful in phases 4 and 7.
 - All four views are in the first version.
 - Themes come from titles and descriptions first; captions later if YouTube allows it.

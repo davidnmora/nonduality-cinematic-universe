@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ExternalLink from './ExternalLink.svelte';
   import type { Dataset, Media, Person, Theme } from './lib/data';
   import { spoken, watchFirst } from './lib/topics';
 
@@ -35,7 +36,7 @@
   <ul>
     {#each items as m (m.id)}
       <li>
-        <a href={m.url}>{m.title}</a>
+        <ExternalLink href={m.url}>{m.title}</ExternalLink>
         <span class="muted">
           {[person ? '' : spoken(m).map((p) => names.get(p)).join(', ') || m.publisher, minutes(m), m.date?.slice(0, 4)].filter(Boolean).join(' · ')}
         </span>

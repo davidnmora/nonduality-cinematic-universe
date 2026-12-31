@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ExternalLink from './ExternalLink.svelte';
   import { tick } from 'svelte';
   import type { Dataset, Media } from './lib/data';
 
@@ -120,7 +121,7 @@
         {#each items as m (m.id)}
           <li>
             <span class="muted">{day(m.date!)}</span>
-            <div><a href={m.url}>{m.title}</a><span class="muted tags">{m.themes.map((t) => themes.get(t.theme)).join(', ')}</span></div>
+            <div><ExternalLink href={m.url}>{m.title}</ExternalLink><span class="muted tags">{m.themes.map((t) => themes.get(t.theme)).join(', ')}</span></div>
           </li>
         {/each}
       </ol>
@@ -130,7 +131,7 @@
   {#if quotes.length}
     <h3>In Suzanne's words</h3>
     {#each quotes as q (q.id)}
-      <blockquote>{q.text} <footer>{q.work ?? ''}{q.date ? `, ${q.date.slice(0, 4)}` : ''} <a href={q.source}>source</a></footer></blockquote>
+      <blockquote>{q.text} <footer>{q.work ?? ''}{q.date ? `, ${q.date.slice(0, 4)}` : ''} <ExternalLink href={q.source}>source</ExternalLink></footer></blockquote>
     {/each}
   {/if}
 </section>

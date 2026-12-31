@@ -2272,36 +2272,6 @@
   "views": null
  },
  {
-  "id": "yt:8UjGXXKm2B0",
-  "type": "video",
-  "title": "\"When Thoughts Get Too Subtle for Inquiry\" -- Double Barrel Non-Duality with Robert Rhyne",
-  "date": null,
-  "length_seconds": 4646,
-  "url": "https://www.youtube.com/watch?v=8UjGXXKm2B0",
-  "publisher": "Simply Always Awake",
-  "people": [
-   {
-    "person": "angelo-dilullo",
-    "role": "host"
-   },
-   {
-    "person": "robert-rhyne",
-    "role": "guest"
-   }
-  ],
-  "themes": [
-   {
-    "theme": "inquiry",
-    "evidence": "Too Subtle for Inquiry"
-   },
-   {
-    "theme": "thoughts",
-    "evidence": "Thoughts"
-   }
-  ],
-  "views": 3600
- },
- {
   "id": "yt:mjiDjk7-7ww",
   "type": "video",
   "title": "Trauma and Awakening (with Alma Campiani) -- Part 2",
@@ -2501,27 +2471,6 @@
    }
   ],
   "views": 1700
- },
- {
-  "id": "yt:uekI5S7C4Zc",
-  "type": "video",
-  "title": "Double Barrel Non-Duality with Robert Rhyne",
-  "date": null,
-  "length_seconds": 2825,
-  "url": "https://www.youtube.com/watch?v=uekI5S7C4Zc",
-  "publisher": "Simply Always Awake",
-  "people": [
-   {
-    "person": "angelo-dilullo",
-    "role": "host"
-   },
-   {
-    "person": "robert-rhyne",
-    "role": "guest"
-   }
-  ],
-  "themes": [],
-  "views": 3800
  },
  {
   "id": "yt:hJO4dAuMyls",

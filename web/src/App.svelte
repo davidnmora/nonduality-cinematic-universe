@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ExternalLink from './ExternalLink.svelte';
   import { loadDataset } from './lib/data';
   import Atlas from './Atlas.svelte';
 
@@ -23,9 +24,9 @@
   {/await}
 
   <footer>
-    <a href="https://github.com/davidnmora/nonduality-cinematic-universe">Data and code on GitHub</a>. If you are
+    <ExternalLink href="https://github.com/davidnmora/nonduality-cinematic-universe">Data and code on GitHub</ExternalLink>. If you are
     on this map and want something corrected or removed,
-    <a href="https://github.com/davidnmora/nonduality-cinematic-universe/issues">open an issue</a>.
+    <ExternalLink href="https://github.com/davidnmora/nonduality-cinematic-universe/issues">open an issue</ExternalLink>.
   </footer>
 </main>
 

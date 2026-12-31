@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ExternalLink from './ExternalLink.svelte';
   import type { Dataset, Path, Person } from './lib/data';
   import { families, STREAMS, stance, streamOf, traditionName } from './lib/streams';
 
@@ -78,7 +79,7 @@
         <span class="year">{t.year ?? ''}</span>
         <div>
           <a href="#leaving/{p.id}">{p.name}</a> left {traditionName(t.tradition)}{now(p)}.
-          <blockquote>{t.evidence} <a class="muted" href={t.source}>source</a></blockquote>
+          <blockquote>{t.evidence} <ExternalLink quiet href={t.source}>source</ExternalLink></blockquote>
         </div>
       </li>
     {/each}
