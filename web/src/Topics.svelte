@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Dataset } from './lib/data';
+  import { reveal } from './lib/reveal';
   import { ENOUGH, groups, share, table } from './lib/topics';
 
   interface Props {
@@ -31,6 +32,13 @@
     body.querySelector(`[data-person="${target}"]`)?.scrollIntoView({ block: 'nearest', behavior });
   });
 
+  // On a phone most themes are off to the side, so the chosen one is brought in.
+  let scroller: HTMLElement;
+  $effect(() => {
+    const head = theme && scroller.querySelector(`[data-theme="${theme}"]`)?.getBoundingClientRect();
+    if (head) reveal(scroller, head.left + head.width / 2, head.bottom, body.querySelector('th')?.clientWidth);
+  });
+
   const pct = (n: number) => `${Math.round(n * 100)}%`;
   // Half of someone's works on one theme is about the most there is, so the strongest colour stands for that or more.
   const depth = (n: number) => `${Math.round(12 + 88 * Math.min(1, n / 0.5))}%`;
@@ -45,7 +53,16 @@
   <p class="key" aria-hidden="true">
     {#each [0.05, 0.15, 0.25, 0.35, 0.5] as n (n)}<span><i style:--d={depth(n)}></i>{pct(n)}{n === 0.5 ? ' or more' : ''}</span>{/each}
   </p>
-  <div class="scroll">
+  <label class="jump">
+    Theme
+    <select value={theme ?? ''} onchange={(e) => (location.hash = e.currentTarget.value ? `topics/-/${e.currentTarget.value}` : 'topics')}>
+      <option value="">All of them</option>
+      {#each cols as g (g.id)}
+        <optgroup label={g.name}>{#each g.themes as t (t.id)}<option value={t.id}>{t.name}</option>{/each}</optgroup>
+      {/each}
+    </select>
+  </label>
+  <div class="scroll" bind:this={scroller}>
     <table>
       <thead>
         <tr>
@@ -56,7 +73,7 @@
           <td></td>
           {#each cols as g (g.id)}
             {#each g.themes as t, i (t.id)}
-              <th scope="col" class={['theme', { first: i === 0, on: t.id === theme }]}><a href="#topics/-/{t.id}" title={t.description}>{t.name}</a></th>
+              <th scope="col" data-theme={t.id} class={['theme', { first: i === 0, on: t.id === theme }]}><a href="#topics/-/{t.id}" title={t.description}>{t.name}</a></th>
             {/each}
           {/each}
         </tr>
@@ -110,4 +127,11 @@
   .theme.first a { margin-right: 0; }
   .cell { display: block; height: 100%; }
   .cell:hover, .picked { outline: 2px solid var(--text); outline-offset: 0; }
+  .jump { display: none; }
+  @media (max-width: 45rem) {
+    .jump { display: flex; gap: 0.6rem; align-items: center; margin-bottom: 0.8rem; }
+    select { flex: 1; min-width: 0; padding: 0.45rem 0.6rem; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+    tbody th { width: 6.5rem; min-width: 6.5rem; padding-right: 0.4rem; font-size: 0.8rem; line-height: 1.15; white-space: normal; }
+    tbody td { width: 1.9rem; min-width: 1.9rem; height: 1.9rem; }
+  }
 </style>

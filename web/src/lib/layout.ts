@@ -146,11 +146,27 @@ export function constellation(people: Person[], relations: Relation[], home: Map
     .tick(320);
   for (let i = 0; i < 200; i++) separate(nodes, height);
   const at = new Map(nodes.map((n) => [n.id, { x: n.x!, y: n.y! }]));
+  // What each person covers: a face reaches higher than its disc.
+  const taken = nodes.map((n) => {
+    const face = n.h > ROW;
+    return { left: n.x! - (face ? 18 : 6), right: n.x! + n.w, top: n.y! - (face ? 24 : 8), bottom: n.y! + (face ? 16 : 8) };
+  });
   const names = STREAMS.map((s) => {
     const mine = nodes.filter((n) => n.stream === s.id);
     const xs = mine.map((n) => n.x! + n.w / 2);
     return { id: s.id, name: s.name, x: xs.reduce((a, b) => a + b, 0) / (xs.length || 1), y: Math.min(...mine.map((n) => n.y! - n.h / 2)) - 7 };
-  }).filter((s) => Number.isFinite(s.y));
+  })
+    .filter((s) => Number.isFinite(s.y))
+    .map((s) => {
+      // The nearest spot above the stream, or to the side, where the name covers nobody.
+      const half = s.name.length * 4;
+      const spots = [0, -8, -16, -24, -32, 8].flatMap((dy) => Array.from({ length: 25 }, (_, i) => ({ x: s.x + (i - 12) * 15, y: s.y + dy })));
+      const free = spots
+        .filter(({ x, y }) => y > 14 && x > half && x < WIDTH - half)
+        .filter(({ x, y }) => taken.every((t) => x + half < t.left || x - half > t.right || y + 5 < t.top || y - 13 > t.bottom))
+        .sort((a, b) => Math.abs(a.x - s.x) + 2 * Math.abs(a.y - s.y) - Math.abs(b.x - s.x) - 2 * Math.abs(b.y - s.y));
+      return { ...s, ...free[0] };
+    });
   return { at, names, height };
 }
 

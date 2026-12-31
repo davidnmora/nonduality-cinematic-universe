@@ -6,12 +6,14 @@
 </script>
 
 <script lang="ts">
+  import { untrack } from 'svelte';
   import {
     AXES, fromPoint, keyOf, labels, loadDrafts, overridesFile, radius, saveDrafts, SIZE, spread, TIME_TICKS, toX, toY, valueOf,
   } from './lib/character';
   import { curve } from './lib/curve';
   import { faceUrl, type Dataset } from './lib/data';
   import { DISC, inferred, placedAt, scaleOf, shortName, type Point } from './lib/layout';
+  import { reveal } from './lib/reveal';
   import { groupOf, STREAMS, type StreamId } from './lib/streams';
 
   interface Props {
@@ -38,6 +40,19 @@
   let drag = $state.raw<{ id: string; at: Point; moved: boolean } | null>(null);
   let hovered = $state<string | null>(null);
   let svg: SVGSVGElement;
+  let scroller: HTMLElement;
+  // Where the drawing is wider than the screen, start in the middle, with the names of the axes in view.
+  $effect(() => {
+    scroller.scrollLeft = (scroller.scrollWidth - scroller.clientWidth) / 2;
+  });
+  $effect(() => {
+    const id = selected;
+    const to = id && untrack(() => at.get(id));
+    if (!to) return;
+    const box = svg.getBoundingClientRect();
+    const k = box.width / SIZE.width;
+    reveal(scroller, box.left + to.x * k, box.top + to.y * k);
+  });
 
   const xAxis = $derived(AXES.find((a) => a.id === axes.x)!);
   const yAxis = $derived(AXES.find((a) => a.id === axes.y)!);
@@ -187,7 +202,7 @@
   </div>
 {/if}
 
-<div class="scroll">
+<div class="scroll" bind:this={scroller}>
   <svg bind:this={svg} viewBox="0 0 {SIZE.width} {SIZE.height}" class={{ editing }} role="group" aria-label="People by character">
     {#if axes.x === 'time'}
       {#each TIME_TICKS as t (t.label)}

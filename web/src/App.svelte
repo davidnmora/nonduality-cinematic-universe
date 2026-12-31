@@ -34,4 +34,9 @@
   h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 0 0 0.4rem; }
   header p { max-width: 46rem; margin: 0 0 1rem; color: var(--muted); }
   footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+  @media (max-width: 45rem) {
+    main { padding-top: 1rem; }
+    h1 { font-size: 1.5rem; }
+    header p { margin-bottom: 0.4rem; font-size: 0.88rem; }
+  }
 </style>

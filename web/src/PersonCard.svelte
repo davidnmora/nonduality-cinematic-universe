@@ -107,7 +107,7 @@
   </p>
   <p>{p.bio} <a class="source" href={p.bio_source}>source</a></p>
   {#if p.controversy}<p>{p.controversy.note} <a class="source" href={p.controversy.source}>source</a></p>{/if}
-  <p class="links">{#each p.links as l (l.url)}<a href={l.url}>{l.label}</a>{/each}</p>
+  <p class="links">{#each p.links as l (l.url)}<a href={l.url}>{l.label === 'other' ? new URL(l.url).hostname.replace(/^www\./, '') : l.label}</a>{/each}</p>
 
   {#if quotes.length}
     <h3>In their words</h3>
@@ -168,7 +168,7 @@
 
 <style>
   article { font-size: 0.92rem; overflow-wrap: anywhere; }
-  header { display: flex; align-items: center; gap: 0.6rem; }
+  header { display: flex; align-items: center; gap: 1.1rem; }
   blockquote { margin: 0.5rem 0 0.8rem; font: 1.02rem/1.45 Georgia, 'Times New Roman', serif; }
   blockquote footer { margin-top: 0.15rem; font: 0.82rem/1.4 system-ui, sans-serif; color: var(--muted); }
   h2 { margin: 0; font-size: 1.6rem; }

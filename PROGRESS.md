@@ -65,8 +65,12 @@
    blue. Playfulness set for Raven Rise, Karuna, Toni Packer and Joan Tollifson in `data/overrides/scores.json`. On the Character tab, whoever is
    in focus is joined by lines to their connections.
 
-**Next: phase 10** (polish, phone layout, performance, 3D if wanted). On a phone the topics table scrolls sideways, and the open panel covers much of it. Small thing seen:
-in the constellation a face can cover part of a stream's name (Karuna over "Advaita and Hindu").
+10. **Phase 10, polish: done, kept light at David's request**, since more rounds will follow. On a phone the tabs are one row that scrolls sideways, the
+   panel is a 45% sheet with *Show more*, and whoever or whatever theme is chosen is scrolled into the part still visible (`web/src/lib/reveal.ts`, on
+   desktop too, when out of view). Topics has a theme menu on phones. Stream names in the constellation keep clear of faces. Links once labelled "other" show their site's name.
+   Performance needed no work (51 kB of script, gzipped). 3D was not built: nothing in 2D has called for it.
+
+**Next:** nothing planned; David will bring the next round.
 
 ## Reviewed by David (2026-12-30)
 

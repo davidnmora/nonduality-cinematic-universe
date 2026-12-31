@@ -74,6 +74,22 @@
   }
 
   let barHeight = $state(0);
+
+  // On a phone the tabs are one row that scrolls sideways.
+  let nav: HTMLElement;
+  $effect(() => {
+    const tab = nav.querySelector<HTMLElement>(`[href^="#${view}"]`)!;
+    nav.scrollLeft = tab.offsetLeft - nav.offsetLeft - (nav.clientWidth - tab.offsetWidth) / 2;
+  });
+
+  /** On a phone, whether the open panel takes most of the screen. */
+  let tall = $state(false);
+  let panel: HTMLElement;
+  $effect(() => {
+    const open = [person, theme].some(Boolean); // reads both, so a change of either starts the panel at its top
+    if (!open) tall = false;
+    panel.scrollTop = 0;
+  });
 </script>
 
 <svelte:window
@@ -82,8 +98,15 @@
   onkeydown={(e) => e.key === 'Escape' && (person || theme) && (location.hash = view)}
 />
 
+{#snippet tools()}
+  <div class="tools">
+    <button aria-expanded={tall} onclick={() => (tall = !tall)}>{tall ? 'Show less' : 'Show more'}</button>
+    <a href="#{view}">Close</a>
+  </div>
+{/snippet}
+
 <div class="bar" bind:offsetHeight={barHeight}>
-  <nav aria-label="Views">
+  <nav aria-label="Views" bind:this={nav}>
     {#each VIEWS as [id, name] (id)}
       <a href="#{id}{person ? `/${person.id}` : ''}" aria-current={id === view ? 'page' : undefined}>{name}</a>
     {/each}
@@ -97,7 +120,7 @@
   <div class="find"><Search {data} {home} {results} shown={visible} bind:query bind:pointed onchoose={choose} /></div>
 </div>
 
-<div class="page" style:--bar="{barHeight}px">
+<div class={['page', { covered: person || theme }]} style:--bar="{barHeight}px">
   <div class="view">
     {#if view === 'constellation' || view === 'timeline'}
       <Network {data} {ties} {home} {view} {groups} {showFaces} {shown} matching={lit} {pointed} selected={person?.id ?? null} />
@@ -114,12 +137,12 @@
     {/if}
   </div>
 
-  <aside class={{ open: person || theme }}>
+  <aside class={{ open: person || theme, tall }} bind:this={panel}>
     {#if theme}
-      <a class="close" href="#{view}">Close</a>
+      {@render tools()}
       <TopicList {data} {theme} {person} {shown} />
     {:else if person}
-      <a class="close" href="#{view}">Close</a>
+      {@render tools()}
       {#key person.id}<PersonCard {data} {person} {view} ties={ties.get(person.id) ?? []} />{/key}
     {:else}
       {#if view === 'suzanne'}
@@ -194,7 +217,8 @@
   .page { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 1.5rem; align-items: start; }
   aside { position: sticky; top: calc(var(--bar) + 0.5rem); box-sizing: border-box; max-height: calc(100vh - var(--bar) - 1.5rem); overflow-y: auto; font-size: 0.9rem; }
   aside > p { margin: 0 0 0.9rem; color: var(--muted); }
-  .close { float: right; margin-left: 1rem; }
+  .tools { float: right; margin-left: 1rem; }
+  .tools button { display: none; }
   fieldset { margin: 0 0 1rem; padding: 0; border: 0; }
   legend { padding: 0; font-weight: 600; }
   label { display: flex; gap: 0.5rem; align-items: center; padding: 0.2rem 0; }
@@ -209,15 +233,28 @@
   .formed { stroke: var(--zen); stroke-dasharray: 2 4; }
 
   @media (max-width: 60rem) {
-    /* The tabs take several lines here, so only the search stays in view. */
+    /* Only the search stays in view here. */
     .bar { display: contents; }
+    nav {
+      flex-wrap: nowrap; margin-right: -1.25rem; padding-right: 3rem; overflow-x: auto; white-space: nowrap; scrollbar-width: none;
+      mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+    }
+    nav a { flex: none; padding: 0.6rem 0; }
     .genders { margin: 0.5rem 0 0; }
     .find { position: sticky; z-index: 10; top: 0; margin-bottom: 0.5rem; padding: 0.5rem 0; background: var(--bg); }
     .page { grid-template-columns: minmax(0, 1fr); }
     aside { position: static; max-height: none; }
     aside.open {
-      position: fixed; z-index: 5; inset: auto 0 0; max-height: 55vh; padding: 1rem 1.25rem;
+      position: fixed; z-index: 5; inset: auto 0 0; max-height: 45dvh; padding: 0 1.25rem 1rem; overscroll-behavior: contain;
       background: var(--bg); border-top: 1px solid var(--line); box-shadow: 0 -4px 20px rgb(0 0 0 / 0.2);
     }
+    aside.tall { z-index: 11; max-height: 85dvh; }
+    /* So the end of the page can be scrolled out from behind the panel. */
+    .covered { padding-bottom: 45dvh; }
+    .tools {
+      position: sticky; z-index: 1; top: 0; display: flex; float: none; justify-content: space-between; margin: 0 -1.25rem; padding: 0 1.25rem;
+      background: var(--bg);
+    }
+    .tools button, .tools a { display: block; padding: 0.7rem 0; font: inherit; color: var(--accent); background: none; border: 0; text-decoration: underline; cursor: pointer; }
   }
 </style>

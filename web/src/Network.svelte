@@ -1,7 +1,9 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import { curve } from './lib/curve';
   import { faceUrl, type Dataset, type Path, type Relation } from './lib/data';
   import { constellation, DISC, GUTTER, inferred, scaleOf, shortName, TICKS, timeline, WIDTH } from './lib/layout';
+  import { reveal } from './lib/reveal';
   import { crossings, groupOf, type StreamId } from './lib/streams';
 
   interface Props {
@@ -58,13 +60,23 @@
     ),
   );
 
+  let scroller: HTMLElement;
+  $effect(() => {
+    const [id] = [selected, view];
+    const to = id && untrack(() => (shown.has(id) ? layout.at.get(id) : null));
+    if (!to) return;
+    const box = scroller.firstElementChild!.getBoundingClientRect();
+    const k = box.width / WIDTH;
+    reveal(scroller, box.left + to.x * k, box.top + to.y * k);
+  });
+
   function river(b: { top: number; bottom: number; start: number }) {
     const [x, mid] = [Math.max(GUTTER - 8, b.start - 46), (b.top + b.bottom) / 2];
     return `M${x},${mid}C${x + 14},${b.top} ${x + 26},${b.top} ${x + 46},${b.top}H${WIDTH}V${b.bottom}H${x + 46}C${x + 26},${b.bottom} ${x + 14},${b.bottom} ${x},${mid}Z`;
   }
 </script>
 
-<div class="scroll">
+<div class="scroll" bind:this={scroller}>
   <svg viewBox="0 0 {WIDTH} {layout.height}" class={{ focused: focus !== null || matching }} aria-label="Network of people, {view} layout">
     {#key view}
       <g class="arrive">
@@ -88,8 +100,6 @@
               style:stroke="var(--{s.from})"
             />
           {/each}
-        {:else}
-          {#each free.names as n (n.id)}<text class="cloud" x={n.x} y={n.y}>{n.name}</text>{/each}
         {/if}
         {#each links as r (r.id)}
           <path class={['link', groupOf(r), view, { lit: touches(r), kept: joins(r), unverified: r.confidence === 'unverified' }]} d={curve(r, layout.at.get(r.from)!, layout.at.get(r.to)!)} />
@@ -118,6 +128,9 @@
         </g>
       </a>
     {/each}
+    {#if view === 'constellation'}
+      {#each free.names as n (n.id)}<text class="cloud arrive" x={n.x} y={n.y}>{n.name}</text>{/each}
+    {/if}
   </svg>
 </div>
 
@@ -134,7 +147,7 @@
     display: flex; align-items: center; justify-content: flex-end; height: 100%; text-align: right;
     font: 14px/1.15 Georgia, 'Times New Roman', serif; color: var(--text);
   }
-  .cloud { fill: var(--muted); font: italic 16px Georgia, 'Times New Roman', serif; text-anchor: middle; }
+  .cloud { fill: var(--muted); font: italic 16px Georgia, 'Times New Roman', serif; text-anchor: middle; pointer-events: none; }
 
   .link { fill: none; stroke: var(--muted); stroke-width: 1; opacity: 0.4; }
   .link.timeline { opacity: 0.13; }
