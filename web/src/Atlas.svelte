@@ -156,7 +156,7 @@
           nothing about how deep or true the teaching is.
         </p>
         <p>
-          Widely known people are drawn larger. People too close together are nudged apart. Not every name fits: point at a face or dot to see whose it is. Bold names
+          Widely known people are drawn larger. People too close together are nudged apart. Not every name fits: point at a face or dot to see whose it is and whom they are connected to. Bold names
           are covered in full depth.
         </p>
       {:else if drawn}
@@ -171,6 +171,10 @@
         <p>
           Widely known people are drawn larger. Each dot sits where the person began teaching, or in midlife when that year is not known. Time is stretched toward the
           present.
+        </p>
+        <p>
+          <svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="4" /><circle class="inferred" r="6.5" /></svg>
+          Start year inferred, for example from a first video or book. Choose the person to see from what.
         </p>
       {/if}
     {/if}
@@ -199,6 +203,8 @@
   .influence { stroke-dasharray: 5 3; }
   .lineage { stroke-dasharray: 1 3; }
   .company { stroke-width: 0.6; }
+  circle { fill: var(--muted); }
+  .inferred { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 2.5 2; }
   .left { stroke: var(--zen); stroke-width: 2.6; }
   .formed { stroke: var(--zen); stroke-dasharray: 2 4; }
 

@@ -112,6 +112,9 @@ def check_references(t):
         if p["born"] is not None and p["died"] is not None:
             need(p["born"] <= p["died"], f"people[{p['id']}]: died before born")
         need(not (p["living"] and p["died"] is not None), f"people[{p['id']}]: living but has a death year")
+        dated = [p["active_from"], p["born"], p["died"], p.get("active_from_guess"), p["dates_note"]]
+        need(any(d is not None for d in dated), f"people[{p['id']}]: nothing to place them on the timeline by")
+        need(p["active_from"] is None or "active_from_guess" not in p, f"people[{p['id']}]: a sourced start year and a guess")
         urls = [link["url"] for link in p["links"]]
         need(len(urls) == len(set(urls)), f"people[{p['id']}]: the same link twice")
     for r in t["relations"]:

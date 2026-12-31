@@ -1,6 +1,7 @@
 <script lang="ts">
+  import { curve } from './lib/curve';
   import { faceUrl, type Dataset, type Path, type Relation } from './lib/data';
-  import { constellation, DISC, GUTTER, placedAt, scaleOf, shortName, TICKS, timeline, TODAY, WIDTH } from './lib/layout';
+  import { constellation, DISC, GUTTER, inferred, scaleOf, shortName, TICKS, timeline, WIDTH } from './lib/layout';
   import { crossings, groupOf, type StreamId } from './lib/streams';
 
   interface Props {
@@ -42,14 +43,6 @@
 
   const place = (id: string) => `translate(${layout.at.get(id)!.x}px, ${layout.at.get(id)!.y}px)`;
 
-  // Links bow a little, so that two between the same people can both be seen.
-  function curve(r: Relation) {
-    const [a, b] = [layout.at.get(r.from)!, layout.at.get(r.to)!];
-    const bow = { taught: 0.08, influence: 0.14, lineage: 0.02, company: -0.1 }[groupOf(r)] ?? 0;
-    const [mx, my] = [(a.x + b.x) / 2 - (b.y - a.y) * bow, (a.y + b.y) / 2 + (b.x - a.x) * bow];
-    return `M${a.x},${a.y}Q${mx},${my} ${b.x},${b.y}`;
-  }
-
   // The way out of a stream: along its near edge, then across to where the person is now.
   const steps = $derived(
     people.flatMap((p) =>
@@ -83,8 +76,6 @@
             <line class="tick" x1={t.x} x2={t.x} y1="20" y2={line.height} />
             <text class="year" x={t.x} y="13">{t.year < 0 ? `${-t.year} BCE` : t.year}</text>
           {/each}
-          <line class="tick" x1={TODAY + 10} x2={TODAY + 10} y1="20" y2={line.height} />
-          <text class="year" x={TODAY + 18} y="13" style:text-anchor="start">Teaching now, start year not known</text>
           {#each line.bands as b (b.id)}
             <foreignObject x="0" y={b.top} width={GUTTER - 14} height={b.bottom - b.top}>
               <div class="band">{b.name}</div>
@@ -101,7 +92,7 @@
           {#each free.names as n (n.id)}<text class="cloud" x={n.x} y={n.y}>{n.name}</text>{/each}
         {/if}
         {#each links as r (r.id)}
-          <path class={['link', groupOf(r), view, { lit: touches(r), kept: joins(r), unverified: r.confidence === 'unverified' }]} d={curve(r)} />
+          <path class={['link', groupOf(r), view, { lit: touches(r), kept: joins(r), unverified: r.confidence === 'unverified' }]} d={curve(r, layout.at.get(r.from)!, layout.at.get(r.to)!)} />
         {/each}
       </g>
     {/key}
@@ -109,7 +100,7 @@
       {const face = $derived(faces.get(p.id))}
       {const name = $derived(view === 'timeline' ? shortName(p) : p.name)}
       {const k = $derived(view === 'timeline' ? scaleOf(p) : 1)}
-      {const undated = $derived(placedAt(p) === null && view === 'timeline')}
+      {const r = $derived(face ? DISC : p.tier === 'full' ? 5.5 : 4)}
       <a
         href="#{view}{p.id === selected ? '' : `/${p.id}`}"
         onclick={() => (hovered = null)}
@@ -120,7 +111,8 @@
       >
         <g transform="scale({k})">
           <rect x="-9" y={face ? -DISC : -9} width={name.length * 6.4 + (face ? DISC + 14 : 20)} height={face ? DISC * 2 : 18} />
-          <circle r={face ? DISC : p.tier === 'full' ? 5.5 : 4} class={{ hollow: undated }} style:--c="var(--{home.get(p.id)})" />
+          <circle {r} style:--c="var(--{home.get(p.id)})" />
+          {#if view === 'timeline' && inferred(p)}<circle class="inferred" r={r + 2} style:--c="var(--{home.get(p.id)})" />{/if}
           {#if face}<image href={faceUrl(face)} x={-IMAGE / 2} y={-IMAGE * 0.44} width={IMAGE} height={IMAGE} />{/if}
           <text x={face ? DISC + 5 : 10} y="4">{name}</text>
         </g>
@@ -163,7 +155,7 @@
   .person rect { fill: transparent; }
   .person text { fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
   .person circle { fill: var(--c); stroke: var(--bg); stroke-width: 1.5; }
-  .person circle.hollow { fill: var(--bg); stroke: var(--c); stroke-width: 2; }
+  .person circle.inferred { fill: none; stroke: var(--c); stroke-width: 1.3; stroke-dasharray: 2.5 2; }
   .person image { pointer-events: none; }
   .person.full text { font-weight: 600; }
   .focused .person { opacity: 0.22; }

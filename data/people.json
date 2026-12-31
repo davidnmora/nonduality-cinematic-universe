@@ -109,7 +109,8 @@
   "dates_note": null,
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q411930",
-  "active_from": null,
+  "active_from": 1954,
+  "active_from_source": "https://en.wikipedia.org/wiki/Ajahn_Chah",
   "active_to": 1992,
   "traditions": [
    "theravada"
@@ -137,6 +138,12 @@
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q411953",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1914,
+   "kind": "stated",
+   "source": "https://en.wikipedia.org/wiki/Ajahn_Mun",
+   "evidence": "was invited to teach vipassana at Wat Pathum Wanaram, Bangkok in 1914"
+  },
   "active_to": 1949,
   "traditions": [
    "theravada"
@@ -200,6 +207,12 @@
   "gender": "woman",
   "gender_source": null,
   "active_from": null,
+  "active_from_guess": {
+   "year": 2022,
+   "kind": "video",
+   "source": "https://www.youtube.com/watch?v=fdAirTc2vEE",
+   "evidence": "Simply Always Awake: 'Double Barrel Non-Duality #2: Alma Returns!', listed as '4y ago' in YouTube search"
+  },
   "active_to": null,
   "traditions": [
    "independent"
@@ -225,6 +238,12 @@
   "gender": "woman",
   "gender_source": "https://www.wikidata.org/wiki/Q433594",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1924,
+   "kind": "stated",
+   "source": "https://en.wikipedia.org/wiki/Anandamayi_Ma",
+   "evidence": "Moved to Shahbag in 1924; 'During this period Nirmala went into ecstasies at public kirtans.'"
+  },
   "active_to": 1982,
   "traditions": [
    "hindu-other",
@@ -257,6 +276,12 @@
   "gender": "man",
   "gender_source": "https://artoflivingretreatcenter.org/teacher/angelo-dilullo",
   "active_from": null,
+  "active_from_guess": {
+   "year": 2019,
+   "kind": "video",
+   "source": "https://www.youtube.com/watch?v=sRfYfzbP91g",
+   "evidence": "2019-05-10: Shortest Path to Non-Dual State (Hint: It's NOT a path!)"
+  },
   "active_to": null,
   "traditions": [
    "independent"
@@ -316,6 +341,12 @@
   "gender": "woman",
   "gender_source": "https://www.commongroundmag.com/adyashantis-personal-path-to-enlightenment/",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1981,
+   "kind": "stated",
+   "source": "https://tricycle.org/magazine/taboo-enlightenment/",
+   "evidence": "Beginning at age nineteen, Steve Gray ... practicing meditation under the guidance of Arvis Justi, a lay teacher"
+  },
   "active_to": null,
   "traditions": [
    "chan-zen"
@@ -337,7 +368,8 @@
   "dates_note": null,
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q4817058",
-  "active_from": null,
+  "active_from": 1923,
+  "active_from_source": "https://en.wikipedia.org/wiki/Atmananda_Krishna_Menon",
   "active_to": 1959,
   "traditions": [
    "advaita",
@@ -366,6 +398,12 @@
   "gender": "woman",
   "gender_source": "https://www.wikidata.org/wiki/Q4892809",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1982,
+   "kind": "book",
+   "source": "https://archive.org/metadata/roberts.experience-of-no-self/metadata",
+   "evidence": "Catalogue record: The Experience of No-Self, date 1982."
+  },
   "active_to": 2017,
   "traditions": [
    "christian"
@@ -452,6 +490,12 @@
   "gender": "woman",
   "gender_source": "https://nononsensespirituality.com/",
   "active_from": null,
+  "active_from_guess": {
+   "year": 2019,
+   "kind": "interview",
+   "source": "https://latterdayfaith.libsyn.com/rss",
+   "evidence": "27 Aug 2019, Latter-day Faith 021: 'Guided by the brilliant Brittney Hartley'; her book Mormon Philosophy Simplified followed in Nov 2019"
+  },
   "active_to": null,
   "traditions": [
    "secular",
@@ -512,6 +556,12 @@
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q714446",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1928,
+   "kind": "stated",
+   "source": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/buddhadasa",
+   "evidence": "by 1928 he had passed the third and final level of the monastic curriculum and was invited to teach at ... Wat Boromathat monastery in Chaiya"
+  },
   "active_to": 1993,
   "traditions": [
    "theravada"
@@ -568,6 +618,12 @@
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q41532",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1902,
+   "kind": "book",
+   "source": "https://api.wellcomecollection.org/catalogue/v2/works/ygd6mxfx?include=production",
+   "evidence": "Zur Psychologie und Pathologie sogenannter occulter Phänomene: eine psychiatrische Studie, 1902."
+  },
   "active_to": 1961,
   "tier": "light",
   "major": true,
@@ -600,6 +656,12 @@
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q548323",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1954,
+   "kind": "talk",
+   "source": "https://www.chronicleproject.com/?p=5023",
+   "evidence": "first of these empowerments ... at Drolma Lhakhang Monastery in 1954 ... I was still only fourteen"
+  },
   "active_to": 1987,
   "traditions": [
    "tibetan-buddhism"
@@ -630,6 +692,12 @@
   "gender": null,
   "gender_source": null,
   "active_from": null,
+  "active_from_guess": {
+   "year": 2017,
+   "kind": "video",
+   "source": "https://www.youtube.com/watch?v=fWuhPGxX3wU",
+   "evidence": "2017-12-05 upload: 'Let it in - How to heal the nervous system (anxiety, panic, fear)'"
+  },
   "active_to": null,
   "traditions": [
    "somatic",
@@ -662,6 +730,12 @@
   "gender": "man",
   "gender_source": "https://batgap.com/culadasa-john-yates/",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1996,
+   "kind": "stated",
+   "source": "https://www.mindmuar.com/articles/culadasa",
+   "evidence": "In 1996, he retired from academia... Their home became a place for sustained practice and for teaching students from around the world."
+  },
   "active_to": 2021,
   "traditions": [
    "insight",
@@ -690,7 +764,8 @@
   "dates_note": null,
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q17293",
-  "active_from": null,
+  "active_from": 1954,
+  "active_from_source": "https://www.dalailama.com/the-dalai-lama/events-and-awards/chronology-of-events",
   "active_to": null,
   "traditions": [
    "tibetan-buddhism"
@@ -729,6 +804,12 @@
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q132891371",
   "active_from": null,
+  "active_from_guess": {
+   "year": 2007,
+   "kind": "book",
+   "source": "https://archive.org/stream/pdfy-VkckCHtzI2kEZxvd/Mastering+the+Core+Teachings+of+the+Buddha_djvu.txt",
+   "evidence": "Mastering the Core Teachings of the Buddha, 'Third Edition Copyright © April, 2007, By Daniel M. Ingram'"
+  },
   "active_to": null,
   "traditions": [
    "insight",
@@ -792,6 +873,12 @@
   "gender": "man",
   "gender_source": "https://treglobal.org/about-dr-david-berceli/",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1999,
+   "kind": "book",
+   "source": "https://treglobal.org/wp-content/uploads/2026/03/Dr-David-Berceli-CV-2026.pdf",
+   "evidence": "Berceli, D. (1999). Trauma and the startle reflex: Its creation and resolution. Bioenergetic Analysis, 10, 22-24."
+  },
   "active_to": null,
   "traditions": [
    "somatic"
@@ -819,6 +906,12 @@
   "gender": "man",
   "gender_source": "https://opensanghafoundation.org/teachers/dhammarato/index.html",
   "active_from": null,
+  "active_from_guess": {
+   "year": 2016,
+   "kind": "mention",
+   "source": "https://dhammaratoblog.wordpress.com/about/",
+   "evidence": "Blog archive March 2016: 'we are starting a blog to introduce the deeper teachings ... drawn from dialog done through emails and Skype'"
+  },
   "active_to": null,
   "traditions": [
    "theravada"
@@ -876,6 +969,12 @@
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q23769269",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1982,
+   "kind": "book",
+   "source": "https://sites.socsci.uci.edu/~ddhoff/publications.pdf",
+   "evidence": "1982: 'Equation counting and the interpretation of sensory data', Perception 11, 557-576"
+  },
   "active_to": null,
   "traditions": [
    "science"
@@ -903,6 +1002,12 @@
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q2672827",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1952,
+   "kind": "book",
+   "source": "https://headless.org/bibliography.htm",
+   "evidence": "The Hierarchy of Heaven and Earth, A New Diagram of Man in the Universe. Faber & Faber, 1952."
+  },
   "active_to": 2007,
   "traditions": [
    "independent"
@@ -941,6 +1046,12 @@
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q60137",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1980,
+   "kind": "stated",
+   "source": "https://en.wikipedia.org/wiki/Eckhart_Tolle",
+   "evidence": "Former Cambridge students and acquaintances began to ask Tolle about his beliefs. He started working as a counselor and spiritual teacher."
+  },
   "active_to": null,
   "traditions": [
    "independent"
@@ -1044,6 +1155,12 @@
   "gender": null,
   "gender_source": null,
   "active_from": null,
+  "active_from_guess": {
+   "year": 2024,
+   "kind": "interview",
+   "source": "https://buzzsprout.com/2223929/15181655-come-back-to-your-senses-with-eshwar-segobind",
+   "evidence": "Awakening Now, 5 June 2024: 'Come Back to Your Senses With Eshwar Segobind'"
+  },
   "active_to": null,
   "traditions": [
    "independent"
@@ -1071,6 +1188,12 @@
   "gender": "man",
   "gender_source": "https://francislucille.com/",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1985,
+   "kind": "stated",
+   "source": "https://spirituality-media.com/lexicon/jean-klein",
+   "evidence": "Francis Lucille met him in the early 1970s and was authorised to teach in 1985."
+  },
   "active_to": null,
   "traditions": [
    "advaita",
@@ -1166,6 +1289,12 @@
   "gender": "man",
   "gender_source": "https://brand.84000.co/about/person/ven-geshe-dorji-damdul",
   "active_from": null,
+  "active_from_guess": {
+   "year": 2004,
+   "kind": "stated",
+   "source": "https://bodhiwisdom.blogspot.com/2010/11/about-geshe-dorji-damdul_12.html",
+   "evidence": "In 2004 - 05, for two years, he was assigned as the Philosophy Lecturer for the Emory University Study Abroad Program"
+  },
   "active_to": null,
   "traditions": [
    "tibetan-buddhism"
@@ -1197,6 +1326,12 @@
   "gender": "man",
   "gender_source": "https://radiusfoundation.org/GregGoode/",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1995,
+   "kind": "stated",
+   "source": "https://www.advaita.org.uk/SAND/GregGoodeSAND.htm",
+   "evidence": "Since the mid-1990s he has been a moderator and active contributor on philosophical and spiritual internet lists, including the Nonduality Salon, Advaitin"
+  },
   "active_to": null,
   "traditions": [
    "direct-path"
@@ -1280,7 +1415,8 @@
   "dates_note": null,
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q5949807",
-  "active_from": null,
+  "active_from": 1911,
+  "active_from_source": "https://terebess.hu/zen/mesterek/harada.html",
   "active_to": 1961,
   "traditions": [
    "chan-zen"
@@ -1392,7 +1528,8 @@
   "dates_note": null,
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q1682182",
-  "active_from": null,
+  "active_from": 1960,
+  "active_from_source": "http://web.archive.org/web/2015id_/http://nonduality.com/klein.htm",
   "active_to": 1998,
   "traditions": [
    "advaita",
@@ -1456,6 +1593,12 @@
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q179266",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1910,
+   "kind": "book",
+   "source": "https://en.wikipedia.org/wiki/At_the_Feet_of_the_Master",
+   "evidence": "At the Feet of the Master, written under the name Alcyone, first published December 1910."
+  },
   "active_to": 1986,
   "traditions": [
    "independent"
@@ -1487,6 +1630,12 @@
   "gender": "woman",
   "gender_source": "https://www.wikidata.org/wiki/Q2550602",
   "active_from": null,
+  "active_from_guess": {
+   "year": 2006,
+   "kind": "book",
+   "source": "https://en.wikipedia.org/wiki/My_Stroke_of_Insight",
+   "evidence": "The book was initially released in October 2006 as a paperback by Dr. Taylor through the self-publishing company Lulu"
+  },
   "active_to": null,
   "traditions": [
    "science"
@@ -1514,6 +1663,12 @@
   "gender": "man",
   "gender_source": "https://www.awakeningcollective.org/jim-newman-non-duality.html",
   "active_from": null,
+  "active_from_guess": {
+   "year": 2014,
+   "kind": "video",
+   "source": "https://www.youtube.com/watch?v=4wFLSsCL-PI",
+   "evidence": "2014-10-08: Jim Newman • Non-Duality • Vienna Sept 2014"
+  },
   "active_to": null,
   "traditions": [
    "radical-nonduality"
@@ -1608,6 +1763,12 @@
   "gender": "man",
   "gender_source": "https://www.soawake.org/about-us",
   "active_from": null,
+  "active_from_guess": {
+   "year": 2023,
+   "kind": "video",
+   "source": "https://www.youtube.com/watch?v=gZhJG1-t4Fk",
+   "evidence": "2023-05-02 upload: 'Common Mistakes in non duality'"
+  },
   "active_to": null,
   "traditions": [
    "independent"
@@ -1693,6 +1854,12 @@
   "gender": "man",
   "gender_source": "https://www.spiritualteachers.org/?p=607",
   "active_from": null,
+  "active_from_guess": {
+   "year": 2003,
+   "kind": "book",
+   "source": "https://services.dnb.de/sru/dnb?version=1.1&operation=searchRetrieve&query=atr%3D%22Renz%2C%20Karl%22&recordSchema=oai_dc&maximumRecords=40",
+   "evidence": "Das Buch Karl : Erleuchtung und andere Irrtümer / Karl Renz. Hrsg. von Dietmar Bittrich. 2003"
+  },
   "active_to": null,
   "traditions": [
    "advaita",
@@ -1719,6 +1886,12 @@
   "gender": "woman",
   "gender_source": "https://hubfortheheart.com/about-karuna-cptsd-healing/",
   "active_from": null,
+  "active_from_guess": {
+   "year": 2015,
+   "kind": "video",
+   "source": "https://www.youtube.com/watch?v=nof7_IsKQ58",
+   "evidence": "2015-10-25 upload: 'Philosophy & Myths: What IS Unconditional Love?'"
+  },
   "active_to": null,
   "tier": "light",
   "major": false,
@@ -1752,6 +1925,12 @@
   "gender": "woman",
   "gender_source": "https://www.simonandschuster.co.uk/books/Seeing-No-Self/Katrijn-Van-Oudheusden/9781950253777",
   "active_from": null,
+  "active_from_guess": {
+   "year": 2022,
+   "kind": "book",
+   "source": "https://www.audiobooksnow.com/audiobook/selfless-leadership/7681986/",
+   "evidence": "Selfless Leadership, published 11/22/2022"
+  },
   "active_to": null,
   "traditions": [
    "independent"
@@ -1779,6 +1958,12 @@
   "gender": "man",
   "gender_source": "https://simplytheseen.com/about.html",
   "active_from": null,
+  "active_from_guess": {
+   "year": 2020,
+   "kind": "site",
+   "source": "https://rdap.org/domain/simplytheseen.com",
+   "evidence": "Domain simplytheseen.com registered 2020-07-06"
+  },
   "active_to": null,
   "traditions": [
    "insight",
@@ -1807,6 +1992,12 @@
   "gender": "man",
   "gender_source": "https://batgap.com/kogen-czarnik-transcript/",
   "active_from": null,
+  "active_from_guess": {
+   "year": 2023,
+   "kind": "book",
+   "source": "https://www.shambhala.com/throw-yourself-into-house-of-buddha.html",
+   "evidence": "Shambhala Publications August 8, 2023 ... Kogen Czarnik has devotedly collected and edited these translations"
+  },
   "active_to": null,
   "traditions": [
    "chan-zen",
@@ -1901,6 +2092,12 @@
   "gender": "woman",
   "gender_source": "https://www.lisacairns.com/about-me",
   "active_from": null,
+  "active_from_guess": {
+   "year": 2011,
+   "kind": "video",
+   "source": "https://www.youtube.com/watch?v=-5nU6wi7Sjo",
+   "evidence": "Oldest upload 'Just is.wmv', 2011-08-13; also 'Death - part 1', 2011-09-25"
+  },
   "active_to": null,
   "traditions": [
    "radical-nonduality",
@@ -1933,6 +2130,12 @@
   "gender": null,
   "gender_source": null,
   "active_from": null,
+  "active_from_guess": {
+   "year": 2002,
+   "kind": "book",
+   "source": "https://www.abebooks.co.uk/9781571743343/Talking-Extraterrestrials-Communicating-Enlightened-Beings-1571743340/plp",
+   "evidence": "Talking to Extraterrestrials: Communicating With Enlightened Beings, Lisette Larkins, Hampton Roads, 2002"
+  },
   "active_to": null,
   "traditions": [
    "independent"
@@ -2069,6 +2272,12 @@
   "gender": null,
   "gender_source": null,
   "active_from": null,
+  "active_from_guess": {
+   "year": 2018,
+   "kind": "site",
+   "source": "https://www.mariaschonfeld.com/about",
+   "evidence": "'self-inquiry facilitator' on a site footed '© Maria Schonfeld 2018'; sitemap pages dated 2018-02"
+  },
   "active_to": null,
   "traditions": [
    "independent"
@@ -2154,6 +2363,12 @@
   "gender": "man",
   "gender_source": "https://dynamic.wakingup.com/person/PEFF485",
   "active_from": null,
+  "active_from_guess": {
+   "year": 2011,
+   "kind": "book",
+   "source": "https://openroadmedia.com/ebook/ego/9781604076561",
+   "evidence": "Ego (co-authored by Michael W. Taft with Peter Baumann), Sounds True, datePublished 2011-09-01"
+  },
   "active_to": null,
   "traditions": [
    "insight",
@@ -2186,6 +2401,12 @@
   "gender": "woman",
   "gender_source": "https://www.thepsychedelicmom.com",
   "active_from": null,
+  "active_from_guess": {
+   "year": 2022,
+   "kind": "video",
+   "source": "https://www.youtube.com/watch?v=tSh0Rbk0EdU",
+   "evidence": "'Psychedelic Mom Podcast Trailer', 2022-11-18"
+  },
   "active_to": null,
   "traditions": [
    "independent"
@@ -2244,6 +2465,12 @@
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q3314967",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1992,
+   "kind": "stated",
+   "source": "https://kagyu.org/teachers/main_YongeyMingyurRinpoche",
+   "evidence": "At the age of seventeen, he was invited to be a teacher at his monastery's three-year retreat center (born 1975)."
+  },
   "active_to": null,
   "traditions": [
    "tibetan-buddhism"
@@ -2279,6 +2506,12 @@
   "gender": "nonbinary",
   "gender_source": "https://www.unjourneying.com/",
   "active_from": null,
+  "active_from_guess": {
+   "year": 2022,
+   "kind": "mention",
+   "source": "https://fitforjoy.squarespace.com/guests1/mira-funk",
+   "evidence": "August 15, 2022 ... Nondual Psychedelic Integration Psychotherapist, Licensed Clinical Social Worker, And Coach"
+  },
   "active_to": null,
   "traditions": [
    "independent",
@@ -2408,6 +2641,12 @@
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q708116",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1930,
+   "kind": "mention",
+   "source": "https://vedicfeed.com/neem-karoli-baba",
+   "evidence": "Only in the 1930s did the Maharaj-Ji frequently appear in the villages at the foot of the Himalayas and the northern plains"
+  },
   "active_to": 1973,
   "traditions": [
    "bhakti"
@@ -2531,6 +2770,12 @@
   "gender": "woman",
   "gender_source": "https://pamolson.org",
   "active_from": null,
+  "active_from_guess": {
+   "year": 2024,
+   "kind": "video",
+   "source": "https://www.youtube.com/watch?v=m8BdDU0J4ug",
+   "evidence": "'Nonduality and Saving the World', 2024-09-08"
+  },
   "active_to": null,
   "traditions": [
    "independent"
@@ -2566,6 +2811,12 @@
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q1033977",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1953,
+   "kind": "stated",
+   "source": "https://avadhuta.com/about-papaji/",
+   "evidence": "In the following years H.W.L Poonja earned money to support his family, meeting with seekers and sharing satsangs. In 1953 he met Henri Le Saux"
+  },
   "active_to": 1997,
   "traditions": [
    "advaita",
@@ -2601,6 +2852,12 @@
   "gender": "woman",
   "gender_source": "https://www.wikidata.org/wiki/Q442384",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1981,
+   "kind": "stated",
+   "source": "https://en.wikipedia.org/wiki/Pema_Ch%C3%B6dr%C3%B6n",
+   "evidence": "Trungpa appointed Chödrön director of the Boulder Shambhala Center (Boulder Dharmadhatu) in Colorado in the early 1980s"
+  },
   "active_to": null,
   "traditions": [
    "tibetan-buddhism"
@@ -2805,6 +3062,12 @@
   "gender": "woman",
   "gender_source": "https://www.ravenrise.com/about-5",
   "active_from": null,
+  "active_from_guess": {
+   "year": 2025,
+   "kind": "interview",
+   "source": "https://www.youtube.com/watch?v=YOOGMWLQM2c",
+   "evidence": "Double Barrel Non-Duality with Raven Rise!, 2025-09-04"
+  },
   "active_to": null,
   "traditions": [
    "independent"
@@ -2836,6 +3099,12 @@
   "gender": "man",
   "gender_source": "https://headless.org/contact/richard-lang.htm",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1970,
+   "kind": "stated",
+   "source": "https://batgap.com/richard-lang/",
+   "evidence": "'in a workshop in 1970 ... Since then he has devoted his life to Seeing, and to sharing the simple, accessible Headless Way'"
+  },
   "active_to": null,
   "traditions": [
    "independent"
@@ -2890,6 +3159,12 @@
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q16856763",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1986,
+   "kind": "stated",
+   "source": "https://robert-adams.de/All%20Available%20Biographical%20Information%20about%20Robert%20Adams%20from%20People%20who%20Knew%20Him%20-%20Collected%20from%20the%20Internet%20-%20May%202021.pdf",
+   "evidence": "Steven Strouth: \"In 1986 I operated a Ramana Maharshi study group ... he called me up\"; then \"When we first decided to hold satsang\""
+  },
   "active_to": 1997,
   "traditions": [
    "advaita",
@@ -2922,6 +3197,12 @@
   "gender": null,
   "gender_source": null,
   "active_from": null,
+  "active_from_guess": {
+   "year": 2017,
+   "kind": "video",
+   "source": "https://www.youtube.com/watch?v=M-fQOtK1Cuk",
+   "evidence": "Anapanasati Sutra (MN 118) - 10.21.17"
+  },
   "active_to": null,
   "traditions": [
    "independent",
@@ -2982,6 +3263,12 @@
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q7380364",
   "active_from": null,
+  "active_from_guess": {
+   "year": 2008,
+   "kind": "book",
+   "source": "https://en.wikipedia.org/wiki/Rupert_Spira",
+   "evidence": "The Transparency of Things: Contemplating the Nature of Experience, Non-Duality Press, 2008"
+  },
   "active_to": null,
   "traditions": [
    "direct-path",
@@ -3018,6 +3305,12 @@
   "gender": "man",
   "gender_source": "https://www.podpage.com/the-skeptic-metaphysician/videos/using-meditation-for-radical-awakening",
   "active_from": null,
+  "active_from_guess": {
+   "year": 2020,
+   "kind": "video",
+   "source": "https://www.youtube.com/watch?v=1LcSQPlB8lM",
+   "evidence": "'Heart of Meditation EP 001 - Going Back In Time', 2020-01-15"
+  },
   "active_to": null,
   "traditions": [
    "independent",
@@ -3051,6 +3344,12 @@
   "gender": "man",
   "gender_source": "https://www.sailorbobadamson.com/",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1977,
+   "kind": "stated",
+   "source": "https://www.sailorbobadamson.com/",
+   "evidence": "In 1976/77 he spent twelve months with Sri Nisargadatta Maharaj... Since that time thousands of seekers ... have come to his home in Melbourne"
+  },
   "active_to": 2025,
   "traditions": [
    "advaita"
@@ -3082,6 +3381,12 @@
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q296047",
   "active_from": null,
+  "active_from_guess": {
+   "year": 2004,
+   "kind": "book",
+   "source": "https://en.wikipedia.org/wiki/The_End_of_Faith",
+   "evidence": "The End of Faith (2004) discusses consciousness and how the sense of 'self' can be made to vanish by meditation"
+  },
   "active_to": null,
   "traditions": [
    "secular",
@@ -3114,6 +3419,12 @@
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q1105898",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1969,
+   "kind": "stated",
+   "source": "https://www.resurgence.org/education/media-resources/Resurgence-50-Satish-Kumars-Story.pdf",
+   "evidence": "Travelling to England in 1969, Satish co-founded The London School of Non Violence ... where he and others lectured"
+  },
   "active_to": null,
   "traditions": [
    "independent"
@@ -3198,7 +3509,8 @@
   "dates_note": null,
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q7497849",
-  "active_from": null,
+  "active_from": 1975,
+  "active_from_source": "https://www.atpweb.org/jtparchive/trps-22-90-02-149.pdf",
   "active_to": null,
   "traditions": [
    "insight",
@@ -3260,7 +3572,8 @@
   "dates_note": null,
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q572599",
-  "active_from": null,
+  "active_from": 1929,
+  "active_from_source": "https://www.cuke.com/Cucumber-Project/shunryu%20info/suzuki%20chronology.html",
   "active_to": 1971,
   "traditions": [
    "chan-zen"
@@ -3288,6 +3601,12 @@
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q3483108",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1925,
+   "kind": "book",
+   "source": "https://en.wikipedia.org/wiki/Siddharameshwar_Maharaj",
+   "evidence": "Golden Day is a 10-page publication by Siddharameshwar Maharaj from 1925"
+  },
   "active_to": 1936,
   "traditions": [
    "advaita"
@@ -3346,6 +3665,12 @@
   "gender": "woman",
   "gender_source": null,
   "active_from": null,
+  "active_from_guess": {
+   "year": 2022,
+   "kind": "video",
+   "source": "https://www.youtube.com/watch?v=I2lOA4T8FcE",
+   "evidence": "The unknowable mystery || Non-Duality, 2022-01-10"
+  },
   "active_to": null,
   "traditions": [
    "radical-nonduality",
@@ -3378,6 +3703,12 @@
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q99543109",
   "active_from": null,
+  "active_from_guess": {
+   "year": 2012,
+   "kind": "talk",
+   "source": "https://www.youtube.com/watch?v=cEioT-XS4p0",
+   "evidence": "'Swami Sarvapriyananda - Core of Swami Vivekananda's Philosophy - Belur Math - 1/15/2012'"
+  },
   "active_to": null,
   "traditions": [
    "advaita"
@@ -3415,7 +3746,8 @@
   "dates_note": null,
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q1952144",
-  "active_from": null,
+  "active_from": 1956,
+  "active_from_source": "https://en.wikipedia.org/wiki/Taizan_Maezumi",
   "active_to": 1995,
   "traditions": [
    "chan-zen"
@@ -3483,6 +3815,12 @@
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q310913",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1950,
+   "kind": "book",
+   "source": "https://plumvillage.org/about/thich-nhat-hanh/thich-nhat-hanh-full-biography/",
+   "evidence": "Thầy published in 1950 his first book on Buddhism, Oriental Logic"
+  },
   "active_to": 2022,
   "traditions": [
    "chan-zen",
@@ -3583,6 +3921,12 @@
   "gender": "man",
   "gender_source": "https://timclissthis.com/about-tim",
   "active_from": null,
+  "active_from_guess": {
+   "year": 2017,
+   "kind": "video",
+   "source": "https://www.youtube.com/watch?v=PfGblKjls2E",
+   "evidence": "2017-08-19: Nonduality talk - Tim Cliss; London 19/08/17"
+  },
   "active_to": null,
   "traditions": [
    "radical-nonduality"
@@ -3658,6 +4002,12 @@
   "gender": "man",
   "gender_source": "https://batgap.com/tony-parsons/",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1995,
+   "kind": "book",
+   "source": "https://www.theopensecret.com/books",
+   "evidence": "Published in 1995 (revised 2011), The Open Secret"
+  },
   "active_to": null,
   "traditions": [
    "radical-nonduality"
@@ -3684,7 +4034,8 @@
   "dates_note": null,
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q1364408",
-  "active_from": null,
+  "active_from": 1940,
+  "active_from_source": "https://www.samyeinstitute.org/wiki/tulku-urgyen-rinpoche/",
   "active_to": 1996,
   "traditions": [
    "tibetan-buddhism"
@@ -3715,6 +4066,12 @@
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q423541",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1967,
+   "kind": "talk",
+   "source": "https://en.wikipedia.org/wiki/U._G._Krishnamurti",
+   "evidence": "Mukunda Rao, The Biology of Enlightenment: Unpublished Conversations of U.G. Krishnamurti After He Came into The Natural State (1967-71)"
+  },
   "active_to": 2007,
   "traditions": [
    "independent"
@@ -3742,6 +4099,12 @@
   "gender": "woman",
   "gender_source": "https://www.somasanctuaryspa.com/",
   "active_from": null,
+  "active_from_guess": {
+   "year": 2021,
+   "kind": "site",
+   "source": "https://rdap.org/domain/violet-synergy.com",
+   "evidence": "violet-synergy.com registered 2021-07-25; somasanctuaryspa.com/blog says 'Formerly Violet-Synergy.com'"
+  },
   "active_to": null,
   "traditions": [
    "independent",
@@ -3835,6 +4198,12 @@
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q5640677",
   "active_from": null,
+  "active_from_guess": {
+   "year": 1925,
+   "kind": "stated",
+   "source": "https://terebess.hu/english/yasutani.html",
+   "evidence": "In 1925... he returned to his vocation as a Buddhist priest. Soon after... Specially Dispatched Priest... travelling around giving lectures"
+  },
   "active_to": 1973,
   "traditions": [
    "chan-zen"
@@ -3868,6 +4237,12 @@
   "gender": "man",
   "gender_source": "https://www.wikidata.org/wiki/Q8063004",
   "active_from": null,
+  "active_from_guess": {
+   "year": 2017,
+   "kind": "video",
+   "source": "https://zdoggmd.com/podcasting/meditation-and-the-mind-illuminated/",
+   "evidence": "Meditation and \"The Mind Illuminated\", December 2nd, 2017"
+  },
   "active_to": null,
   "traditions": [
    "radical-nonduality",
@@ -3904,6 +4279,12 @@
   "gender": null,
   "gender_source": null,
   "active_from": null,
+  "active_from_guess": {
+   "year": 2025,
+   "kind": "video",
+   "source": "https://www.youtube.com/watch?v=0e7WPtbPvk8",
+   "evidence": "2025-07-06: Time Doesn’t Exist - The Past and Future Are Now"
+  },
   "active_to": null,
   "traditions": [
    "independent"

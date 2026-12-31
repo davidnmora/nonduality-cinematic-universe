@@ -20,6 +20,10 @@ export interface Person {
   gender: 'man' | 'woman' | 'nonbinary' | null;
   gender_source: string | null;
   active_from: number | null;
+  /** Where the start year is stated, when that is not the bio's own source. */
+  active_from_source?: string;
+  /** The start year as clues suggest, where no source states it. */
+  active_from_guess?: { year: number; kind: 'stated' | 'video' | 'book' | 'talk' | 'interview' | 'site' | 'mention'; source: string; evidence: string };
   active_to: number | null;
   traditions: string[];
   tier: 'full' | 'light';

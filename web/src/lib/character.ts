@@ -10,25 +10,19 @@ export const AXES: { id: AxisId; low: string; high: string; about: string }[] = 
   { id: 'intellectual-visceral', low: 'Intellectual', high: 'Visceral', about: 'whether they speak to the mind, or to the body and feeling' },
   { id: 'structured-intuitive', low: 'Structured', high: 'Intuitive', about: 'how they guide people: step by step, or by feel' },
   { id: 'traditional-freeform', low: 'Traditional', high: 'Freeform', about: 'what they stand on: a tradition or framework, or little of either' },
-  { id: 'time', low: 'Past', high: 'Present', about: 'when they began teaching, or midlife when that is not known' },
+  { id: 'time', low: 'Past', high: 'Present', about: 'when they began teaching, as far as known, or midlife' },
 ];
 
 /** Every value by `person/axis`, from -1 to 1. */
 export type Values = Map<string, number>;
 export const keyOf = (person: string, axis: AxisId) => `${person}/${axis}`;
 
-// Dated people fill most of the time axis; the living with no known start year share a lane at its end.
-const UNDATED = 1;
-const timeValue = (year: number) => -1 + (1.75 * (xOf(year) - xOf(-500))) / (TODAY - xOf(-500));
-export const TIME_TICKS = [
-  ...TICKS.map(({ year }) => ({ value: timeValue(year), label: year < 0 ? `${-year} BCE` : `${year}` })),
-  { value: UNDATED, label: 'no start year' },
-];
+const timeValue = (year: number) => -1 + (2 * (xOf(year) - xOf(-500))) / (TODAY - xOf(-500));
+export const TIME_TICKS = TICKS.map(({ year }) => ({ value: timeValue(year), label: year < 0 ? `${-year} BCE` : `${year}` }));
 
 export function valueOf(p: Person, axis: AxisId, values: Values): number | undefined {
   if (axis !== 'time') return values.get(keyOf(p.id, axis));
-  const year = placedAt(p);
-  return year === null ? UNDATED : timeValue(year);
+  return timeValue(placedAt(p));
 }
 
 export const SIZE = { width: 1120, height: 860 };

@@ -20,6 +20,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from pypdf import PdfReader
+from pypdf.errors import PyPdfError
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data" / "raw" / "pages"
@@ -30,6 +31,8 @@ OPENED_BY_HAND = {
     "https://gangaji.org/about-gangaji": "2026-12-30",
     "https://pemachodronfoundation.org/": "2026-12-30",
     "https://www.simplyalwaysawake.com": "2026-12-30",
+    "https://www.shambhala.com/throw-yourself-into-house-of-buddha.html": "2026-12-30",
+    "https://www.samyeinstitute.org/wiki/tulku-urgyen-rinpoche/": "2026-12-30",
 }
 AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/140 Safari/537.36"
 HOST_LOCKS = defaultdict(lambda: threading.Semaphore(2))  # at most two requests at a time per site
@@ -52,7 +55,10 @@ def fetch(url):
             )
             body, _, code = done.stdout.rpartition(b"\n")
             if body[:5] == b"%PDF-":
-                text = "\n".join(page.extract_text() for page in PdfReader(io.BytesIO(body)).pages)
+                try:
+                    text = "\n".join(page.extract_text() for page in PdfReader(io.BytesIO(body)).pages)
+                except PyPdfError:  # it opens in a browser, but its text cannot be read here
+                    text = ""
             else:
                 text = body.decode("utf-8", "replace")
             result = [int(code or 0), text]
@@ -144,7 +150,13 @@ def main():
     urls = [
         (p["id"], u)
         for p in people
-        for u in [p["bio_source"], *(l["url"] for l in p["links"]), *([p["controversy"]["source"]] if p["controversy"] else [])]
+        for u in [
+            p["bio_source"],
+            *(l["url"] for l in p["links"]),
+            *([p["controversy"]["source"]] if p["controversy"] else []),
+            *([p["active_from_source"]] if "active_from_source" in p else []),
+            *([p["active_from_guess"]["source"]] if "active_from_guess" in p else []),
+        ]
     ]
     sourced = [r for r in relations if r["source"]]
     with ThreadPoolExecutor(16) as pool:

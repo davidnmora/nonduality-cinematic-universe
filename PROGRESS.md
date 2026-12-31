@@ -56,8 +56,17 @@
    sourced one by one. Beyond the plan: typed text of three letters or more is also found inside names, ranked before traditions; Enter with no row chosen takes the first;
    the tabs and search stay in view while scrolling (on a phone, only the search).
 
-**Next: phase 9** (infer missing start years from first publications and mentions; PLAN.md, *Start years, inferred*, also David's request), then 10 (polish, phone layout, performance, 3D if wanted). On a phone the topics table scrolls sideways, and the open panel covers much of it. Small thing seen: in the constellation a face can cover part of
-a stream's name (Karuna over "Advaita and Hindu").
+8. **Phase 9, start years: done.** Everyone now has a place on the timeline, so its undated column is gone and the recent years have the room. 62 people have
+   `active_from_guess` (year, kind of clue, link, evidence), shown by a dashed ring and in the panel; 9 more got a stated year, with its page in
+   `active_from_source`. Brief: `pipeline/start_years_brief.md`. Blind check on 12 people with a sourced year: 9 exact, 3 one to six years early.
+   Weakest: Eckhart Tolle (1980), Neem Karoli Baba (1930), Francis Lucille (1985), Kevin Schanilec and Violet Synergy (domain registrations), Culadasa (1996),
+   Alma Campiani (2022), Kogen (2023, a book edited), Lisette Larkins (2002). Suzanne Chang is at the first video (2022), not the yoga and meditation classes of 2017.
+9. **Also at David's request:** traditions coloured by family (`web/src/app.css`): Buddhist gold, orange and red, Advaita pink, modern nonduality violet, Christian and Sufi
+   blue. Playfulness set for Raven Rise, Karuna, Toni Packer and Joan Tollifson in `data/overrides/scores.json`. On the Character tab, whoever is
+   in focus is joined by lines to their connections.
+
+**Next: phase 10** (polish, phone layout, performance, 3D if wanted). On a phone the topics table scrolls sideways, and the open panel covers much of it. Small thing seen:
+in the constellation a face can cover part of a stream's name (Karuna over "Advaita and Hindu").
 
 ## Reviewed by David (2026-12-30)
 

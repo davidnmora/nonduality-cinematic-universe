@@ -9,9 +9,10 @@
   import {
     AXES, fromPoint, keyOf, labels, loadDrafts, overridesFile, radius, saveDrafts, SIZE, spread, TIME_TICKS, toX, toY, valueOf,
   } from './lib/character';
+  import { curve } from './lib/curve';
   import { faceUrl, type Dataset } from './lib/data';
-  import { DISC, placedAt, scaleOf, shortName, type Point } from './lib/layout';
-  import { STREAMS, type StreamId } from './lib/streams';
+  import { DISC, inferred, placedAt, scaleOf, shortName, type Point } from './lib/layout';
+  import { groupOf, STREAMS, type StreamId } from './lib/streams';
 
   interface Props {
     data: Dataset;
@@ -47,17 +48,22 @@
   const people = $derived(data.people.filter((p) => shown.has(p.id) && (!fullOnly || p.tier === 'full')));
   const at = $derived(spread(people, axes.x, axes.y, values, withFace));
   const usual = $derived(labels(people, at, withFace));
-  // Every match gets a name, placed as if the others were not there.
-  const matched = $derived(matching && labels(people.filter((p) => matching.has(p.id)), at, withFace));
-  const ABOVE = { dx: 0, dy: -DISC - 8, anchor: 'middle' } as const;
-  const nameOf = (id: string) => (matching?.has(id) ? (matched?.get(id) ?? ABOVE) : usual.get(id));
   // The widely known are drawn last, on top.
   const placed = $derived(people.filter((p) => at.has(p.id)).sort((a, b) => Number(a.major) - Number(b.major)));
   const missing = $derived(people.filter((p) => !at.has(p.id)));
   const focused = $derived(placed.find((p) => p.id === (drag?.id ?? hovered ?? pointed ?? (matching ? null : selected))));
   const focus = $derived(focused?.id ?? null);
-  /** How far someone steps back: a little beside the person in focus, more when a search leaves them out. */
-  const fade = (id: string) => (matching ? { dim: !matching.has(id) && id !== focus } : { faded: focus !== null && focus !== id });
+  // Lines from the person in focus to those they are connected to, where both are drawn.
+  const links = $derived(data.relations.filter((r) => (r.from === focus || r.to === focus) && at.has(r.from) && at.has(r.to)));
+  const near = $derived(new Set(focus ? [focus, ...links.flatMap((r) => [r.from, r.to])] : []));
+  // Every match and connection gets a name, placed as if the others were not there.
+  const called = $derived(new Set([...(matching ?? []), ...near]));
+  const named = $derived(labels(people.filter((p) => called.has(p.id)), at, withFace));
+  const ABOVE = { dx: 0, dy: -DISC - 8, anchor: 'middle' } as const;
+  const nameOf = (id: string) => (called.has(id) ? (named.get(id) ?? ABOVE) : usual.get(id));
+  /** How far someone steps back: away from the person in focus and their connections, further when a search leaves them out. */
+  const fade = (id: string) =>
+    near.has(id) ? {} : matching ? { dim: !matching.has(id) } : { faded: focus !== null };
   const changes = $derived(Object.keys(drafts).length);
 
   const spot = (id: string) => (drag?.id === id && drag.moved ? drag.at : at.get(id)!);
@@ -139,7 +145,7 @@
   function describe(id: string) {
     const p = data.people.find((x) => x.id === id)!;
     const say = (a: typeof xAxis) => {
-      if (a.id === 'time') return placedAt(p) === null ? 'start year not known' : `around ${placedAt(p)}`;
+      if (a.id === 'time') return `around ${placedAt(p)}`;
       const v = valueOf(p, a.id, values)!;
       if (Math.abs(v) < 0.15) return `between ${a.low.toLowerCase()} and ${a.high.toLowerCase()}`;
       return `${Math.abs(v) > 0.6 ? 'very' : 'fairly'} ${(v < 0 ? a.low : a.high).toLowerCase()}`;
@@ -204,10 +210,19 @@
     <text class="pole" transform="translate(16 {SIZE.height / 2}) rotate(-90)">{xAxis.low}</text>
     <text class="pole" transform="translate({SIZE.width - 16} {SIZE.height / 2}) rotate(90)">{xAxis.high}</text>
 
+    <!-- Drawn afresh when the axes change, so they appear once people have arrived. -->
+    {#key `${axes.x} ${axes.y}`}
+      <g class="arrive" aria-hidden="true">
+        {#each links as r (r.id)}
+          <path class={['link', groupOf(r), { unverified: r.confidence === 'unverified' }]} d={curve(r, spot(r.from), spot(r.to))} />
+        {/each}
+      </g>
+    {/key}
+
     {#each placed as p (p.id)}
       {const face = $derived(faces.get(p.id))}
       {const size = $derived(IMAGE * scaleOf(p))}
-      {const undated = $derived((axes.x === 'time' || axes.y === 'time') && placedAt(p) === null)}
+      {const guessed = $derived((axes.x === 'time' || axes.y === 'time') && inferred(p))}
       <a
         href="#character{p.id === selected ? '' : `/${p.id}`}"
         aria-label={describe(p.id)}
@@ -225,7 +240,8 @@
         onpointerleave={() => (hovered = null)}
       >
         <circle class="reach" r={Math.max(12, radius(p, !!face))} />
-        <circle r={radius(p, !!face)} class={{ hollow: undated }} style:--c="var(--{home.get(p.id)})" />
+        <circle r={radius(p, !!face)} style:--c="var(--{home.get(p.id)})" />
+        {#if guessed}<circle class="inferred" r={radius(p, !!face) + 2} style:--c="var(--{home.get(p.id)})" />{/if}
         {#if face}<image href={faceUrl(face)} x={-size / 2} y={-size * 0.44} width={size} height={size} />{/if}
       </a>
     {/each}
@@ -257,6 +273,7 @@
 </ul>
 <p class="note">
   {xAxis.low} to {xAxis.high.toLowerCase()} is {xAxis.about}. {yAxis.low} to {yAxis.high.toLowerCase()} is {yAxis.about}.
+  {#if axes.x === 'time' || axes.y === 'time'}A dashed ring means the start year is inferred, for example from a first video or book.{/if}
   {#if missing.length}Not placed, for lack of material to go by: {missing.map((p) => p.name).join(', ')}.{/if}
 </p>
 
@@ -274,13 +291,19 @@
 
   .person, .name { text-decoration: none; transition: transform 0.7s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.15s; }
   .person.dragging { transition: none; }
-  .faded { opacity: 0.45; }
+  .link { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: 0.9; pointer-events: none; }
+  .link.influence { stroke-dasharray: 5 3; }
+  .link.lineage { stroke-dasharray: 1 3; }
+  .link.unverified { opacity: 0.35; }
+  .arrive { animation: arrive 0.3s 0.7s both; }
+  @keyframes arrive { from { opacity: 0; } }
+  .faded { opacity: 0.22; }
   .dim { opacity: 0.15; }
   .editing .person { cursor: grab; touch-action: none; }
   .editing .person.dragging { cursor: grabbing; }
   .person circle { fill: var(--c); stroke: var(--bg); stroke-width: 1.5; }
   .person circle.reach { fill: transparent; stroke: none; }
-  .person circle.hollow { fill: var(--bg); stroke: var(--c); stroke-width: 2; }
+  .person circle.inferred { fill: none; stroke: var(--c); stroke-width: 1.3; stroke-dasharray: 2.5 2; }
   .person image { pointer-events: none; }
   .name text, .focus { fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
   .name.full text { font-weight: 600; }
@@ -289,5 +312,8 @@
   .legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0.75rem 0 0; padding: 0; list-style: none; font-size: 0.88rem; }
   .legend span { display: inline-block; width: 0.65rem; height: 0.65rem; margin-right: 0.4rem; border-radius: 50%; }
   .note { max-width: 60rem; color: var(--muted); font-size: 0.88rem; }
-  @media (prefers-reduced-motion: reduce) { .person, .name { transition: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .person, .name { transition: none; }
+    .arrive { animation: none; }
+  }
 </style>

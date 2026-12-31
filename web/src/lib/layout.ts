@@ -18,8 +18,7 @@ export interface Band {
 
 export const WIDTH = 1120;
 export const GUTTER = 118;
-export const TODAY = 806;
-const UNDATED = [832, 966];
+export const TODAY = 950;
 const ROW = 18;
 const FACE_ROW = 31;
 /** Radius of the disc behind a face; the name starts just past it. */
@@ -42,10 +41,10 @@ const SCALE: [number, number][] = [
   [700, 210],
   [1400, 290],
   [1850, 375],
-  [1900, 450],
+  [1900, 445],
   [1950, 555],
-  [1975, 645],
-  [2000, 730],
+  [1975, 665],
+  [2000, 795],
   [2026, TODAY],
 ];
 export const TICKS = [-500, 700, 1400, 1850, 1900, 1950, 1975, 2000].map((year) => ({ year, x: xOf(year) }));
@@ -57,22 +56,25 @@ export function xOf(year: number): number {
   return x0 + ((y - y0) / (y1 - y0)) * (x1 - x0);
 }
 
-/** Rough years for people whose only dates are in `dates_note`, or in their student's story. */
+/** Rough years for people whose only dates are in `dates_note` alone. */
 const ROUGH: Record<string, number> = {
   bodhidharma: 500,
   gaudapada: 550,
   kabir: 1450,
   laozi: -500,
   padmasambhava: 780,
-  'arvis-joen-justi': 1982,
 };
 
-/** When someone began teaching, or midlife when that is not known; null for the living with no dates at all. */
-export function placedAt(p: Person): number | null {
+/** Whether someone's place rests on clues, such as a first video, rather than on a source that says when they began. */
+export const inferred = (p: Person) => p.active_from === null && p.active_from_guess !== undefined;
+
+/** When someone began teaching: on record, or inferred; else midlife, or a rough year. The build checks that everyone has one of these. */
+export function placedAt(p: Person): number {
   if (p.active_from !== null) return p.active_from;
+  if (p.active_from_guess) return p.active_from_guess.year;
   if (p.born !== null) return Math.min(p.born + 35, p.died ?? 2026);
   if (p.died !== null) return p.died - 20;
-  return ROUGH[p.id] ?? null;
+  return ROUGH[p.id] ?? 2026;
 }
 
 /** Only those in `shown` get a place, but each stream still begins where its first person of all does. */
@@ -85,17 +87,16 @@ export function timeline(people: Person[], home: Map<string, StreamId>, faces: F
     const members = people
       .filter((p) => home.get(p.id) === stream.id)
       .map((p) => ({ p, year: placedAt(p), w: labelWidth(p, faces, scaleOf(p), shortName(p)), rows: p.major && faces.has(p.id) ? 2 : 1 }))
-      .sort((a, b) => Number(b.p.major) - Number(a.p.major) || (a.year ?? 9999) - (b.year ?? 9999) || a.p.name.localeCompare(b.p.name));
+      .sort((a, b) => Number(b.p.major) - Number(a.p.major) || a.year - b.year || a.p.name.localeCompare(b.p.name));
     const rows: [number, number][][] = [[], []]; // taken spans; never less than two rows, for the band's name
-    const start = Math.min(TODAY, ...members.map(({ year }) => (year === null ? TODAY : xOf(year))));
+    const start = Math.min(TODAY, ...members.map(({ year }) => xOf(year)));
     for (const { p, year, w, rows: span } of members) {
       if (!shown.has(p.id)) continue;
-      const options = year === null ? UNDATED : [xOf(year)];
+      const x = xOf(year);
       for (let row = 0; !at.has(p.id); row++) {
         const spanned = Array.from({ length: span }, (_, i) => (rows[row + i] ??= []));
         const left = 8 * scaleOf(p);
-        const x = options.find((x) => spanned.every((taken) => taken.every(([a, b]) => x + w < a || x - left > b)));
-        if (x === undefined) continue;
+        if (!spanned.every((taken) => taken.every(([a, b]) => x + w < a || x - left > b))) continue;
         for (const taken of spanned) taken.push([x - left, x + w]);
         at.set(p.id, { x, y: top + 7 + (row + span / 2) * rowHeight });
       }

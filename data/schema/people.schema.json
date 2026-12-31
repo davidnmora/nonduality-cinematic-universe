@@ -77,7 +77,51 @@
           "integer",
           "null"
         ],
-        "description": "Negative for BCE; null when unknown or not public"
+        "description": "The year they began teaching or publishing, as a source says; negative for BCE, null when unknown"
+      },
+      "active_from_source": {
+        "type": "string",
+        "pattern": "^https?://\\S+$",
+        "description": "The page that states active_from, when that is not bio_source"
+      },
+      "active_from_guess": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "year",
+          "kind",
+          "source",
+          "evidence"
+        ],
+        "description": "Inferred from clues when no source is on file for active_from, which always wins",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "minimum": 1850,
+            "maximum": 2026
+          },
+          "kind": {
+            "enum": [
+              "stated",
+              "video",
+              "book",
+              "talk",
+              "interview",
+              "site",
+              "mention"
+            ],
+            "description": "What the year rests on"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^https?://\\S+$"
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        }
       },
       "active_to": {
         "type": [

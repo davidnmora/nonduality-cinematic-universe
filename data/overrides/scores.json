@@ -1,0 +1,26 @@
+{
+ "joan-tollifson/serious-playful": {
+  "person": "joan-tollifson",
+  "axis": "serious-playful",
+  "value": -0.1,
+  "set_by": "corrected"
+ },
+ "karuna/serious-playful": {
+  "person": "karuna",
+  "axis": "serious-playful",
+  "value": 0.6,
+  "set_by": "corrected"
+ },
+ "raven-rise/serious-playful": {
+  "person": "raven-rise",
+  "axis": "serious-playful",
+  "value": 0.45,
+  "set_by": "corrected"
+ },
+ "toni-packer/serious-playful": {
+  "person": "toni-packer",
+  "axis": "serious-playful",
+  "value": 0.3,
+  "set_by": "corrected"
+ }
+}

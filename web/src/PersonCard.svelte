@@ -30,6 +30,15 @@
     teaches_in: 'Teaches in',
     teaches_outside: 'Teaches outside',
   };
+  const CLUE: Record<NonNullable<Person['active_from_guess']>['kind'], string> = {
+    stated: 'what is said of them',
+    video: 'a first video',
+    book: 'a first book',
+    talk: 'an early talk',
+    interview: 'an early interview',
+    site: 'an early website',
+    mention: 'an early mention',
+  };
   const ORDER: Path['tie'][] = ['raised_in', 'trained_in', 'left', 'teaches_in', 'teaches_outside'];
 
   const names = $derived(new Map(data.people.map((x) => [x.id, x.name])));
@@ -72,6 +81,15 @@
   {#if r.note}<span class="note">{r.note}</span>{/if}
 {/snippet}
 
+{#snippet start()}
+  {const began = $derived(p.living === false ? 'Taught from' : 'Teaching since')}
+  {#if p.active_from !== null}{began} {p.active_from}{#if p.active_from_source}{" "}<a class="source" href={p.active_from_source}>source</a>{/if}
+  {:else if p.active_from_guess}
+    {const g = $derived(p.active_from_guess)}
+    {began} about {g.year}, going by <a class="source" href={g.source} title={g.evidence}>{CLUE[g.kind]}</a>
+  {/if}
+{/snippet}
+
 {#snippet item(m: Dataset['media'][number])}
   <li><a href={m.url}>{m.title}</a> {#if m.date}<span class="note">{m.date.slice(0, 4)}</span>{/if}</li>
 {/snippet}
@@ -84,6 +102,7 @@
   <p class="muted">
     {#if lifespan(p)}{lifespan(p)}<br />{/if}
     {#if p.dates_note}{p.dates_note}<br />{/if}
+    {#if p.active_from !== null || p.active_from_guess}{@render start()}<br />{/if}
     {p.traditions.map(traditionName).join(', ')}
   </p>
   <p>{p.bio} <a class="source" href={p.bio_source}>source</a></p>
