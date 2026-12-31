@@ -82,6 +82,8 @@
 14. **Quotes can carry `context`**, a line of ours saying what prompted the words, shown above them. First used for Kat van Oudheusden on cake (David's wording,
    lightly tidied from the captions). The captions of that episode did download on 2026-12-31, but a keyword search finds no teacher named by Kat, only by Zubin.
 
+15. **The *Everyone* tab is gone**, at David's request (2026-12-31). Search finds anyone; old `#people` addresses open the constellation.
+
 **Next:** nothing planned; David will bring the next round.
 
 ## Reviewed by David (2026-12-30)

@@ -4,7 +4,6 @@
   import { homeStream, LINK_GROUPS } from './lib/streams';
   import Character from './Character.svelte';
   import Network from './Network.svelte';
-  import PeopleList from './PeopleList.svelte';
   import PersonCard from './PersonCard.svelte';
   import Search from './Search.svelte';
   import Suzanne from './Suzanne.svelte';
@@ -19,7 +18,6 @@
     ['vibes', 'Vibes'],
     ['topics', 'Topics'],
     ['suzanne', 'Suzanne over time'],
-    ['people', 'Everyone'],
   ] as const;
 
   // The address holds the view and the person, as in #timeline/toni-packer, so both can be shared and the back button works.
@@ -75,8 +73,8 @@
   function move() {
     const before = person?.id;
     hash = location.hash;
-    // Choosing someone in the drawing ends the search too; the list of everyone keeps its filter.
-    if (person && person.id !== before && view !== 'people') query = '';
+    // Choosing someone in the drawing ends the search too.
+    if (person && person.id !== before) query = '';
   }
 
   let barHeight = $state(0);
@@ -134,10 +132,8 @@
       <Character {data} {home} {showFaces} {shown} matching={lit} {pointed} selected={person?.id ?? null} />
     {:else if view === 'topics'}
       <Topics {data} {shown} matching={lit} {pointed} person={person?.id ?? null} theme={theme?.id ?? null} />
-    {:else if view === 'suzanne'}
-      <Suzanne {data} />
     {:else}
-      <PeopleList {data} {shown} {matching} {pointed} />
+      <Suzanne {data} />
     {/if}
   </div>
 
