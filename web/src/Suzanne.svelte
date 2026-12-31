@@ -21,6 +21,7 @@
   /** Quarters counted from year 0, so that they can be stepped through. */
   const quarter = (m: Media) => Number(m.date!.slice(0, 4)) * 4 + Math.floor((Number(m.date!.slice(5, 7)) - 1) / 3);
   const quarterName = (q: number) => `${['January to March', 'April to June', 'July to September', 'October to December'][q % 4]} ${Math.floor(q / 4)}`;
+  const quarterShort = (q: number) => `${['Jan–Mar', 'Apr–Jun', 'Jul–Sep', 'Oct–Dec'][q % 4]} ${Math.floor(q / 4)}`;
   const first = $derived(quarter(videos[0]!));
   const span = $derived(quarter(videos.at(-1)!) - first + 1);
   const quarters = $derived(Array.from({ length: span }, (_, i) => first + i));
@@ -94,11 +95,11 @@
   <div class="chart">
     {@render strip(null, 'All videos', quarters.map((q) => {
       const n = byQuarter.get(q)?.length ?? 0;
-      return { q, height: n / most, label: `${n} videos, ${quarterName(q)}`, note: `${n} videos, ${quarterName(q)}` };
+      return { q, height: n / most, label: `${n} videos, ${quarterName(q)}`, note: `${n} videos, ${quarterShort(q)}` };
     }))}
     {#each rows as r (r.id)}
       {@render strip(r.id, r.name, r.bars.map((b) => ({
-        q: b.q, height: b.share / top, label: `${r.name}: ${b.n} of ${b.of} videos, ${quarterName(b.q)}`, note: `${b.n} of ${b.of}, ${quarterName(b.q)}`,
+        q: b.q, height: b.share / top, label: `${r.name}: ${b.n} of ${b.of} videos, ${quarterName(b.q)}`, note: `${b.n} of ${b.of}, ${quarterShort(b.q)}`,
       })))}
     {/each}
     <div class="strip axis" aria-hidden="true">
@@ -154,7 +155,7 @@
   g:hover .hit { fill: var(--line); }
   g:focus-visible { outline: none; }
   g:focus-visible .hit { fill: var(--line); stroke: var(--accent); vector-effect: non-scaling-stroke; }
-  .tip { color: var(--muted); font-size: 0.8rem; }
+  .tip { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
   .years { position: relative; height: 1.4rem; color: var(--muted); font-size: 0.82rem; }
   .years span { position: absolute; }
   blockquote { max-width: 46rem; margin: 0.5rem 0 0.9rem; font: 1.08rem/1.45 Georgia, 'Times New Roman', serif; }
