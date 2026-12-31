@@ -726,6 +726,47 @@
   "why_included": "School of Embodiment videos in the playlists"
  },
  {
+  "id": "christina-guimond",
+  "name": "Christina Guimond",
+  "aliases": [
+   "Chris Guimond"
+  ],
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "gender": "woman",
+  "gender_source": "https://www.youtube.com/watch?v=TJ3Cc3bizu8",
+  "active_from": null,
+  "active_from_guess": {
+   "year": 2023,
+   "kind": "video",
+   "source": "https://www.youtube.com/watch?v=TJ3Cc3bizu8",
+   "evidence": "2023-02-03 upload, Angelo DiLullo: 'I did ask Chris to teach I do refer people to her'"
+  },
+  "active_to": null,
+  "traditions": [
+   "independent",
+   "insight"
+  ],
+  "tier": "light",
+  "major": false,
+  "bio": "Guides people one-to-one through awakening, and teaches TRE, a set of exercises that release tension by shaking, as a support for it. She spent 14 years in Vipassana retreats before leaving, then worked with Gary Weber and later Angelo DiLullo, who asked her to teach and refers people to her.",
+  "bio_source": "https://christinaguimond.com/about-us/",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://christinaguimond.com/"
+   },
+   {
+    "label": "other",
+    "url": "https://christinaguimond.com/book-awakening/"
+   }
+  ],
+  "controversy": null,
+  "why_included": "asked to teach by Angelo DiLullo"
+ },
+ {
   "id": "culadasa",
   "name": "Culadasa (John Yates)",
   "born": null,

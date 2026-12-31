@@ -456,6 +456,30 @@
   "set_by": "guess"
  },
  {
+  "person": "christina-guimond",
+  "axis": "serious-playful",
+  "value": 0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "christina-guimond",
+  "axis": "intellectual-visceral",
+  "value": 0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "christina-guimond",
+  "axis": "structured-intuitive",
+  "value": 0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "christina-guimond",
+  "axis": "traditional-freeform",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
   "person": "culadasa",
   "axis": "serious-playful",
   "value": -0.4,

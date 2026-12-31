@@ -360,6 +360,46 @@
   "note": null
  },
  {
+  "id": "christina-guimond/left/insight",
+  "person": "christina-guimond",
+  "tradition": "insight",
+  "tie": "left",
+  "year": 2015,
+  "source": "https://christinaguimond.com/about-us/",
+  "evidence": "I trusted that intuition and left the only spiritual community I had ever known.",
+  "note": "after 14 years of Vipassana retreats; the year is approximate"
+ },
+ {
+  "id": "christina-guimond/raised_in/christian",
+  "person": "christina-guimond",
+  "tradition": "christian",
+  "tie": "raised_in",
+  "year": null,
+  "source": "https://christinaguimond.com/about-us/",
+  "evidence": "I grew up in a strongly religious household (Catholic).",
+  "note": "Catholic"
+ },
+ {
+  "id": "christina-guimond/trained_in/insight",
+  "person": "christina-guimond",
+  "tradition": "insight",
+  "tie": "trained_in",
+  "year": 2001,
+  "source": "https://christinaguimond.com/about-us/",
+  "evidence": "In 2001, a ten-day Vipassana retreat initiated a radical shift in identity",
+  "note": "and many more retreats over the next 14 years"
+ },
+ {
+  "id": "christina-guimond/trained_in/transcendental-meditation",
+  "person": "christina-guimond",
+  "tradition": "transcendental-meditation",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://christinaguimond.com/about-us/",
+  "evidence": "I took a TM course, and that helped for a while.",
+  "note": "a course"
+ },
+ {
   "id": "culadasa/trained_in/theravada",
   "person": "culadasa",
   "tradition": "theravada",

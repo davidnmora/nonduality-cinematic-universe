@@ -19206,14 +19206,18 @@
   "id": "yt:kuqmDYYnLSA",
   "type": "video",
   "title": "\"I Took This On Very Seriously\" -- Awakening Interview with Chris",
-  "date": null,
+  "date": "2022-12-17",
   "length_seconds": 6126,
   "url": "https://www.youtube.com/watch?v=kuqmDYYnLSA",
   "publisher": "Simply Always Awake",
   "people": [
    {
     "person": "angelo-dilullo",
-    "role": "speaker"
+    "role": "host"
+   },
+   {
+    "person": "christina-guimond",
+    "role": "guest"
    }
   ],
   "themes": [
@@ -58873,5 +58877,165 @@
    }
   ],
   "themes": []
+ },
+ {
+  "id": "yt:c1LA13LMaA0",
+  "type": "video",
+  "title": "Shadow Work, Trauma, and the Risks of Awakening - Christina Guimond | Buddha at the Gas Pump",
+  "date": "2025-12-18",
+  "length_seconds": 7148,
+  "url": "https://www.youtube.com/watch?v=c1LA13LMaA0",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "christina-guimond",
+    "role": "guest"
+   }
+  ],
+  "themes": [
+   {
+    "theme": "emotions",
+    "evidence": "Shadow Work"
+   },
+   {
+    "theme": "trauma",
+    "evidence": "Trauma"
+   },
+   {
+    "theme": "after-awakening",
+    "evidence": "the Risks of Awakening"
+   }
+  ],
+  "views": 21295
+ },
+ {
+  "id": "yt:swMV3NEh-g8",
+  "type": "video",
+  "title": "Leaving Vipassana, Finding Liberation - w/ Chris Guimond",
+  "date": "2023-11-29",
+  "length_seconds": 5625,
+  "url": "https://www.youtube.com/watch?v=swMV3NEh-g8",
+  "publisher": "Sam Roff",
+  "people": [
+   {
+    "person": "christina-guimond",
+    "role": "guest"
+   }
+  ],
+  "themes": [
+   {
+    "theme": "teachers",
+    "evidence": "Leaving Vipassana"
+   },
+   {
+    "theme": "awakening",
+    "evidence": "Finding Liberation"
+   }
+  ],
+  "views": 10869
+ },
+ {
+  "id": "yt:UUg8R0izw-s",
+  "type": "video",
+  "title": "Trauma Release Exercises for Awakening and Nondual Realization with Christina Guimond | LM #125",
+  "date": "2024-02-17",
+  "length_seconds": 3727,
+  "url": "https://www.youtube.com/watch?v=UUg8R0izw-s",
+  "publisher": "Dr. James Cooke",
+  "people": [
+   {
+    "person": "christina-guimond",
+    "role": "guest"
+   }
+  ],
+  "themes": [
+   {
+    "theme": "trauma",
+    "evidence": "Trauma Release Exercises"
+   },
+   {
+    "theme": "awakening",
+    "evidence": "Awakening and Nondual Realization"
+   }
+  ],
+  "views": 7331
+ },
+ {
+  "id": "yt:-tshWqOFU3o",
+  "type": "video",
+  "title": "Energetic Regulation Accelerates Awakening (w/Chris Guimond)",
+  "date": "2023-09-11",
+  "length_seconds": 4758,
+  "url": "https://www.youtube.com/watch?v=-tshWqOFU3o",
+  "publisher": "Sam Roff",
+  "people": [
+   {
+    "person": "christina-guimond",
+    "role": "guest"
+   }
+  ],
+  "themes": [
+   {
+    "theme": "body",
+    "evidence": "Energetic Regulation"
+   },
+   {
+    "theme": "awakening",
+    "evidence": "Accelerates Awakening"
+   }
+  ],
+  "views": 5227
+ },
+ {
+  "id": "yt:u5X-jTJdWuE",
+  "type": "video",
+  "title": "\"I Got More Out Of It Than Out Of 14 Years Of Meditation And Yoga\" / a chat with Chris Guimond",
+  "date": "2024-06-15",
+  "length_seconds": 8005,
+  "url": "https://www.youtube.com/watch?v=u5X-jTJdWuE",
+  "publisher": "Humanising Awakening With Maggie G.",
+  "people": [
+   {
+    "person": "christina-guimond",
+    "role": "guest"
+   }
+  ],
+  "themes": [
+   {
+    "theme": "meditation",
+    "evidence": "14 Years Of Meditation And Yoga"
+   }
+  ],
+  "views": 4439
+ },
+ {
+  "id": "yt:sZXN8ckEd6A",
+  "type": "video",
+  "title": "The Journey To Spiritual Awakening Beyond Thinking with Christina Guimond [Episode #63]",
+  "date": "2024-10-02",
+  "length_seconds": 3631,
+  "url": "https://www.youtube.com/watch?v=sZXN8ckEd6A",
+  "publisher": "Ilona Ciunaite",
+  "people": [
+   {
+    "person": "christina-guimond",
+    "role": "guest"
+   }
+  ],
+  "themes": [
+   {
+    "theme": "awakening",
+    "evidence": "The Journey To Spiritual Awakening"
+   },
+   {
+    "theme": "thoughts",
+    "evidence": "Beyond Thinking"
+   }
+  ],
+  "views": 2107
  }
 ]

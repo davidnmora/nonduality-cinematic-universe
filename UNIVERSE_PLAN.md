@@ -99,8 +99,7 @@ All allow embedding. Lines are from automatic captions, so check them by ear bef
 of it all..." "It's so boring." Then the stamp: *Nonduality. All the cool things you expected aren't here.*
 A "Why explore nonduality?" button opens it.
 
-The retreat guest stays unnamed, and Chris Guimond appears as a guest star with a link to
-[christinaguimond.com](https://christinaguimond.com/), not as a new person on the map. Chris's clip also mentions thoughts of
+The retreat guest stays unnamed. Chris Guimond is on the map, as someone Angelo asked to teach. Chris's clip also mentions thoughts of
 death amid the laughter, so it is introduced as an awakening story, not as a gag.
 
 ## The intro
@@ -115,7 +114,7 @@ About 70 seconds. It opens on a "Begin" button, because browsers block sound unt
 | The turn | Silence. "When you truly see that most spiritual teachers are no different than a con-artist, you're closer to freedom than most." |
 | Reveal | A hero landing: **SUZANNE CHANG**. A beat. Then, stamped below: *Spiritual Teacher* |
 | Again | Music rebuilds. "What drove you on this journey?" **KAT VAN OUDHEUSDEN**, back turned. "It never made sense... I'd just rather go eat a piece of cake." Turns round. Cake. |
-| Title | All 118 land in a group pose, and one arrives late, on foot. **NONDUALITY CINEMATIC UNIVERSE**, then "Starring: no one" |
+| Title | All 119 land in a group pose, and one arrives late, on foot. **NONDUALITY CINEMATIC UNIVERSE**, then "Starring: no one" |
 
 When it ends the address gains `?intro=off`, so reloads and bookmarks skip it. "Replay intro" stays in the menu.
 
@@ -141,7 +140,7 @@ Each ends in a commit and a deploy, and is recorded in `PROGRESS.md`. The page i
 
 1. **Material.** Humor research, personas, quote themes, schemas. *Done when* every person has a persona, and the 40
    above have a sourced funny line or a deadpan one.
-2. **World.** Page, figures, faces, camera, the Multiverse, flight. *Done when* all 118 fly smoothly on a laptop and a
+2. **World.** Page, figures, faces, camera, the Multiverse, flight. *Done when* all 119 fly smoothly on a laptop and a
    phone. You judge the look here, before more is built on it.
 3. **Arrangements.** Timeline, Power Levels, Assemble, search, shareable addresses.
 4. **Voices and things.** Bubbles, conversations, media, props and special moves.
@@ -151,7 +150,7 @@ Each ends in a commit and a deploy, and is recorded in `PROGRESS.md`. The page i
 
 ## Risks
 
-- **118 animated figures on a phone.** Bodies are drawn in batches and all faces share one image; phones get fewer effects. Tested in phase 2.
+- **119 animated figures on a phone.** Bodies are drawn in batches and all faces share one image; phones get fewer effects. Tested in phase 2.
 - **Faces are 256 px**, soft in the intro's close-ups. Suzanne and Kat may need larger cutouts from better photos.
 - **Teasing living people.** Affectionate only, nothing about controversies, looks or illness. The existing "open an issue to be removed" note appears here too.
 - **Motion sickness.** With reduced motion set, people fade between places and the intro becomes still cards.

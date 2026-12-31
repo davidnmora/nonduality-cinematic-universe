@@ -210,6 +210,26 @@
   "note": null
  },
  {
+  "id": "christina-guimond--authorized_by--angelo-dilullo",
+  "from": "christina-guimond",
+  "to": "angelo-dilullo",
+  "type": "authorized_by",
+  "confidence": "high",
+  "source": "https://www.youtube.com/watch?v=TJ3Cc3bizu8",
+  "evidence": "so I did ask Chris to teach I do refer people to her",
+  "note": "Angelo's own video of support, 2023. From automatic captions"
+ },
+ {
+  "id": "christina-guimond--spent_time_with--angelo-dilullo",
+  "from": "christina-guimond",
+  "to": "angelo-dilullo",
+  "type": "spent_time_with",
+  "confidence": "high",
+  "source": "https://christinaguimond.com/about-us/",
+  "evidence": "A few years later I met Angelo who guided me in accessing the intimacy of non-dual realization",
+  "note": null
+ },
+ {
   "id": "dalai-lama--influenced_by--nagarjuna",
   "from": "dalai-lama",
   "to": "nagarjuna",
