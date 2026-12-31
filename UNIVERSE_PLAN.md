@@ -69,20 +69,35 @@ With a theme chosen, works on that theme come forward. A click opens the work.
 **Search and links.** Type a name and the camera flies there. The address holds arrangement, person and theme, so any
 view can be shared.
 
-## The sacred secrets
+## The Convergence
 
-Two places glow faintly at the edge of the world. Opening one dims the sky; everyone flies in, forms rings and kneels.
+David's idea (2026-12-31): everyone combines their spiritual energy to distill all their insight into a single artefact.
+It replaces the two hidden shrines. A button that glows a little too seriously, **"Combine their powers"**, starts it.
 
-- **The Final Scripture.** A huge book, chained and lit from above, with three grave warnings to click through. It
-  opens on the [Key & Peele continental breakfast sketch](https://www.youtube.com/watch?v=yPhLlniGGVs), 2:40 to 3:05.
-- **The Unstruck Song.** "It holds the entire teaching. Few are ready." It plays
-  [I'm Mr. Meeseeks](https://www.youtube.com/watch?v=eKBbUdfvwrU).
+1. **The question.** The sky dims. The narrator: "Twenty-five centuries of insight. One hundred and twenty masters. What if
+   they combined it all... into a single artefact?"
+2. **The gathering.** All fly in and form rings by tradition. One arrives on foot; everyone waits.
+3. **The offering.** Each stream sends up a beam in its own color, and real one-line quotes rise into the light, faster and
+   faster, until they blur. Some offer what they have: Kat a forkful of cake, Ram Dass a cookie (reluctantly), Harding his head.
+4. **The strain.** Capes whip, the ground shakes, the music climbs. The beams fuse, blinding white. Then silence.
+5. **The artefact.** It descends slowly, turning, in a shaft of light. All kneel. "Touch it, if you are ready."
+6. **The truth.** The visitor touches it and it opens.
 
-The crowd murmurs in awe ("It was never about the breakfast." "Lifetimes. Lifetimes I have waited."). These
-lines are ours, so they come in a different, wobbly thought bubble.
+| | Artefact | Opens on |
+|---|---|---|
+| First time | **The Final Scripture**, a huge book bound in chains | [Key & Peele, continental breakfast](https://www.youtube.com/watch?v=yPhLlniGGVs), 2:40 to 3:05 |
+| Second time | **The Unstruck Song**, a humming golden orb. "There was... one more thing." | [I'm Mr. Meeseeks](https://www.youtube.com/watch?v=eKBbUdfvwrU) |
 
-Both videos allow embedding. They must play in a visible YouTube player, with no bubble over it, and YouTube may show
-an ad first. If one is ever removed, the book reads "The secret has been removed. This is also the secret."
+The crowd watches in worship, murmuring in awe ("It was never about the breakfast." "Lifetimes. Lifetimes I have waited.").
+These lines are ours, so they come in a different, wobbly thought bubble. When it ends, everyone sits in silence for a
+moment, nods, and flies home changed. Nothing has changed.
+
+Afterwards both artefacts rest on pedestals at the edge of the world, to replay without the ritual. The ritual takes about 30
+seconds, can be skipped, and has its own link for sharing. With reduced motion it is a series of still cards.
+
+The touch in step 5 is also practical: browsers may block sound that does not follow a click. Both videos allow embedding.
+They must play in a visible YouTube player, with no bubble over it, and YouTube may show an ad first. If one is ever removed,
+the artefact reads "The secret has been removed. This is also the secret."
 
 ## Post-credits scenes
 
@@ -146,7 +161,7 @@ Each ends in a commit and a deploy, and is recorded in `PROGRESS.md`. The page i
    phone. You judge the look here, before more is built on it.
 3. **Arrangements.** Timeline, Power Levels, Assemble, search, shareable addresses.
 4. **Voices and things.** Bubbles, conversations, media, props and special moves.
-5. **Secrets.** Both shrines, the gathering and the awe, the paper cinema and the advert.
+5. **The Convergence.** The ritual, both artefacts and the awe; then the paper cinema and the advert.
 6. **Intro.** Last, because it films the finished world. Includes the music.
 7. **Finish.** Phones, reduced motion, keyboard, speed, and the link between the pages.
 
