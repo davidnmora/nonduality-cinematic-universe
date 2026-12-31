@@ -77,6 +77,13 @@
   "source": "https://commons.wikimedia.org/wiki/File:Hakuin_Ekaku_-_Half-length_Portrait_of_Bodhidharma_-_2018.66.1_-_Minneapolis_Institute_of_Art.jpg"
  },
  {
+  "person": "britt-hartley",
+  "kind": "photo",
+  "author": null,
+  "license": "used with permission or fair use",
+  "source": "https://nononsensespirituality.com/"
+ },
+ {
   "person": "buddha",
   "kind": "statue",
   "author": "Rama",
@@ -187,6 +194,13 @@
   "author": "Listen To Sleep",
   "license": "used with permission or fair use",
   "source": "https://www.youtube.com/@ListenToSleep"
+ },
+ {
+  "person": "eshwar",
+  "kind": "photo",
+  "author": null,
+  "license": "used with permission or fair use",
+  "source": "https://www.youtube.com/watch?v=_VyTzxMc8S4"
  },
  {
   "person": "francis-lucille",
@@ -371,6 +385,13 @@
   "source": "https://www.lisacairns.com/about-me"
  },
  {
+  "person": "lisette-larkins",
+  "kind": "photo",
+  "author": null,
+  "license": "used with permission or fair use",
+  "source": "https://www.youtube.com/watch?v=hJO4dAuMyls"
+ },
+ {
   "person": "loch-kelly",
   "kind": "photo",
   "author": "Loch Kelly",
@@ -392,6 +413,13 @@
   "source": "https://commons.wikimedia.org/wiki/File:Mahasi_Sayadaw.jpg"
  },
  {
+  "person": "maria-schonfeld",
+  "kind": "photo",
+  "author": null,
+  "license": "used with permission or fair use",
+  "source": "https://www.youtube.com/watch?v=-lG_CXuf-JA"
+ },
+ {
   "person": "marpa",
   "kind": "painting",
   "author": "Karshu Gonpo Dorje",
@@ -411,6 +439,13 @@
   "author": "Michael W. Taft",
   "license": "used with permission or fair use",
   "source": "https://www.youtube.com/channel/UCnKdQDH10tUQNhdyXhAy0Tw"
+ },
+ {
+  "person": "michaela-carlin",
+  "kind": "photo",
+  "author": null,
+  "license": "used with permission or fair use",
+  "source": "https://www.youtube.com/watch?v=DkN5CGhuRQI"
  },
  {
   "person": "milarepa",
@@ -483,6 +518,13 @@
   "source": "https://commons.wikimedia.org/wiki/File:Guru_-_Boudha.jpg"
  },
  {
+  "person": "pamela-olson",
+  "kind": "photo",
+  "author": null,
+  "license": "used with permission or fair use",
+  "source": "https://pamolson.org"
+ },
+ {
   "person": "papaji",
   "kind": "photo",
   "author": null,
@@ -544,6 +586,13 @@
   "author": "Buddha at the Gas Pump",
   "license": "used with permission or fair use",
   "source": "https://batgap.com/richard-lang/"
+ },
+ {
+  "person": "rick-archer",
+  "kind": "photo",
+  "author": null,
+  "license": "used with permission or fair use",
+  "source": "https://batgap.com/about-us/"
  },
  {
   "person": "robert-adams",
@@ -733,6 +782,13 @@
   "author": "Wisdom From Beyond",
   "license": "used with permission or fair use",
   "source": "https://www.youtube.com/watch?v=geNGNBS1SBM"
+ },
+ {
+  "person": "violet-synergy",
+  "kind": "photo",
+  "author": null,
+  "license": "used with permission or fair use",
+  "source": "https://www.somasanctuaryspa.com/about-1"
  },
  {
   "person": "vivekananda",

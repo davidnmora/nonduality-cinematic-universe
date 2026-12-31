@@ -110,6 +110,10 @@
 21. **Angelo and Zubin are close friends**, from David (2026-12-31): a *close friend* link (type `close_friend`, called *companion* until David found that confusing) beside Zubin's *influenced by*. Zubin's chapter title "Gratitude for Spiritual Friends"
    (`KqaODTDq_l0`) is the source; that they are close is David's word.
 
+22. **Faces for 118 of 120 people** (2026-12-31). What the face detector cannot read (statues, ink paintings, thangkas) is traced by hand in `pipeline/face_outlines.json`,
+   which `make faces` uses by itself. No photo was found of Arvis Joen Justi or Marc Nolan (Marc's site shows only artwork). Doubtful: Meister Eckhart is the picture Wikipedia uses, from
+   a fresco painted after Eckhart's death; U. G. Krishnamurti is from a captioned YouTube thumbnail. This replaces the gaps listed in item 3.
+
 **Next:** the Universe page; its plan and state are in `UNIVERSE_PLAN.md`.
 
 ## Reviewed by David (2026-12-30)
@@ -165,8 +169,7 @@
 - **Universe page** (plan and state in `UNIVERSE_PLAN.md`): the humor was cut by Claude from 238 lines to 207. Out went crude lines about the
   living, drugs, and what needs explaining. 39 lines cite scans of books on archive.org or terebess.hu, some likely in copyright: decide before they are linked publicly.
   Speakers in some video captions were inferred from context, so listen before showing them.
-- Zhuangzi was added (2026-12-31) for the humor, at David's request. He is linked to Laozi as *influenced by*: he came later, and was not Laozi's teacher. The only
-  portrait tried was too faint to cut a face from. The scores are first guesses.
+- Zhuangzi was added (2026-12-31) for the humor, at David's request. He is linked to Laozi as *influenced by*: he came later, and was not Laozi's teacher. The scores are first guesses.
 - Christina (Chris) Guimond was added (2026-12-31): Angelo DiLullo asked Chris to teach and refers people to Chris, in a video on Chris's channel. Drawn as *spent time
   with* plus *asked to teach*. Gary Weber, an earlier teacher, is not on the map. The scores are first guesses.
 - Guests who only told their own story once are not listed.
