@@ -82,7 +82,7 @@ def main():
             done[person] = {
                 "person": person,
                 "kind": row["kind"],
-                "author": row["author"],
+                "author": row["author"] or None,
                 "license": row["license"],
                 "source": row["page_url"],
             }

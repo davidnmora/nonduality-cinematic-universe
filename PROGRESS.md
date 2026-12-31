@@ -2,14 +2,14 @@
 
 **Done**
 
-- Phase 1: schemas, validation (`make data`), hand corrections (`data/overrides/`), 101 playlist videos with exact dates, site on Pages.
-- Phase 2: 128 people (19 in full depth) and 203 links: 147 about teaching, influence or friendship, and 56 *appeared with*.
+- Phase 1: schemas, validation (`make data`), hand corrections (`data/overrides/`), 98 playlist videos with exact dates, site on Pages.
+- Phase 2: 127 people (19 in full depth) and 203 links: 147 about teaching, influence or friendship, and 56 *appeared with*.
   Every quoted source is checked word for word (`make sources`). The site lists everyone with their links, for review.
 - Early part of phase 4: `make appearances` credits people on 122 shared videos and interviews (Simply Always Awake, Zubin, Suzanne
   Chang, Chris West, Listen To Sleep, Buddha at the Gas Pump), going by titles. Most of those YouTube videos have no date yet.
 - Phase 3: four tabs on the site: constellation, timeline (each tradition a stream, with open water between them), leaving the tradition, and
   everyone. Clicking the selected person, empty space or Escape deselects. A person panel is shared by all, and the address holds the view and person (`#timeline/toni-packer`).
-  `data/paths.json` has 232 sourced ties for 105 of 128 people: 10 left a tradition, 11 more teach outside theirs, 69 teach within one, 38 not on record.
+  `data/paths.json` has 232 sourced ties for 105 of 127 people: 10 left a tradition, 11 more teach outside theirs, 69 teach within one, 37 not on record.
 
 - Kat van Oudheusden (*Seeing No-Self*) added in full depth at David's request, with quotes, books and the first face. Kat's teachers and
   influences are not on record: captions of the Zubin episode (`HENI80P_Of0`) answered 429, so try again later.
@@ -21,7 +21,7 @@
    Krishnamurti is quoted in `lMaV5S3fUys`, Jean Klein in `luGVZ-3fxXE`; Jung rests on David's word, which settles it: no need to search the
    remaining videos. David confirmed that Sri Vasudeva is the Blue Star teacher from Trinidad. Karuna used to
    teach "Direct Path meditation" and yoga, left out of the paths because it is past and the lineage is unclear.
-2. **Phase 4, quotes and books: done** for 124 of 128 people, from three research groups, read through by Claude. No quotes: Arvis Joen
+2. **Phase 4, quotes and books: done** for 123 of 127 people, from three research groups, read through by Claude. No quotes: Arvis Joen
    Justi, Harada Daiun, Marpa and Bhausaheb Maharaj are the gaps to fill if a good source turns up.
    About 20 people are quoted from YouTube's automatic captions; speakers were judged from context. YouTube's `en` captions can be a
    retranslation, so prefer `en-orig`; the checked copies are only in `data/raw/captions/` (not committed), so `make sources` elsewhere may flag them.
@@ -33,7 +33,7 @@
 
 ## Reviewed by David (2026-12-30)
 
-- Every thin entry stays (Alma Campiani, Eshwar, Lisette Larkins, Knowe Rata, zuckerabudi).
+- Every thin entry stays (Alma Campiani, Eshwar, Lisette Larkins, zuckerabudi).
 - Raven Rise is influenced by Angelo, Adyashanti and Eckhart Tolle, in Raven's own words on Simply Always Awake.
 - Suzanne Chang's close friend in the process is Marc Nolan, now on the map, joined by a new *companion* link. Suzanne's site lists
   Vipassana, Tibetan Buddhist and yoga training but names no teacher.

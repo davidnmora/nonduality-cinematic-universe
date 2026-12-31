@@ -1213,22 +1213,6 @@
   "themes": []
  },
  {
-  "id": "yt:2EvPjlduFuE",
-  "type": "video",
-  "title": "You’re not going crazy. You’re awakening.",
-  "date": "2026-12-11",
-  "length_seconds": 245,
-  "url": "https://www.youtube.com/watch?v=2EvPjlduFuE",
-  "publisher": "Knowe Rata",
-  "people": [
-   {
-    "person": "knowe-rata",
-    "role": "speaker"
-   }
-  ],
-  "themes": []
- },
- {
   "id": "yt:NjMYMvjLwJw",
   "type": "video",
   "title": "Maria Schönfeld - Trains and Planes (Official Visualiser)",
@@ -1239,22 +1223,6 @@
   "people": [
    {
     "person": "maria-schonfeld",
-    "role": "speaker"
-   }
-  ],
-  "themes": []
- },
- {
-  "id": "yt:I2bm-peau-M",
-  "type": "video",
-  "title": "walk with me in the rain for 1 minute",
-  "date": "2026-12-14",
-  "length_seconds": 67,
-  "url": "https://www.youtube.com/watch?v=I2bm-peau-M",
-  "publisher": "Knowe Rata",
-  "people": [
-   {
-    "person": "knowe-rata",
     "role": "speaker"
    }
   ],
@@ -1287,22 +1255,6 @@
   "people": [
    {
     "person": "chris-west",
-    "role": "speaker"
-   }
-  ],
-  "themes": []
- },
- {
-  "id": "yt:j9iPqY5hx8I",
-  "type": "video",
-  "title": "Relax. You’re having an awakening.",
-  "date": "2026-12-16",
-  "length_seconds": 362,
-  "url": "https://www.youtube.com/watch?v=j9iPqY5hx8I",
-  "publisher": "Knowe Rata",
-  "people": [
-   {
-    "person": "knowe-rata",
     "role": "speaker"
    }
   ],

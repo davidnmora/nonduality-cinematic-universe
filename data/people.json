@@ -1594,30 +1594,6 @@
   "why_included": "Ten fetters method; interviewed Angelo DiLullo"
  },
  {
-  "id": "knowe-rata",
-  "name": "Knowe Rata",
-  "born": null,
-  "died": null,
-  "living": true,
-  "dates_note": null,
-  "active_from": null,
-  "active_to": null,
-  "traditions": [
-   "independent"
-  ],
-  "tier": "light",
-  "bio": "Runs a YouTube channel of short videos on consciousness, reality and nonduality, framed around awakening.",
-  "bio_source": "https://www.youtube.com/@KnoweRata",
-  "links": [
-   {
-    "label": "youtube",
-    "url": "https://www.youtube.com/@KnoweRata"
-   }
-  ],
-  "controversy": null,
-  "why_included": "YouTube channel in the playlists"
- },
- {
   "id": "kogen",
   "name": "Kogen",
   "born": null,
