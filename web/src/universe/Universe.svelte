@@ -20,8 +20,9 @@
     { id: 'power', name: 'Power Levels', hint: 'Choose what the axes stand for. The playful cannot keep still' },
     { id: 'assemble', name: '(There’s no one to) Assemble!', hint: 'Pick a theme, and those who dwell on it take the stage' },
   ];
-  /** The joke on the loading screen gets at least this long, in milliseconds, however fast the page is. */
-  const NOTHING_TO_LOAD = 4200;
+  /** On a first visit the joke on the loading screen gets at least this long, in milliseconds, however fast the page is. */
+  const NOTHING_TO_LOAD = 2000;
+  const JOKE_SEEN = 'universe-joke-seen';
   /** How many works the card lists. */
   const LISTED = 12;
   const USUAL: Axes = { x: 'traditional-freeform', y: 'serious-playful', z: null };
@@ -126,6 +127,17 @@
     };
   }
 
+  /** True once per browser; where nothing can be stored, never, so that nobody waits every time. */
+  function firstVisit() {
+    try {
+      if (localStorage.getItem(JOKE_SEEN)) return false;
+      localStorage.setItem(JOKE_SEEN, '1');
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   function bringBack() {
     selfless = false;
   }
@@ -190,7 +202,7 @@
       };
       made = new World(canvas, report, still, small);
       await made.load(dataset, cast, dwellers, banter, tags);
-      await new Promise((done) => setTimeout(done, NOTHING_TO_LOAD - (performance.now() - began)));
+      if (firstVisit()) await new Promise((done) => setTimeout(done, NOTHING_TO_LOAD - (performance.now() - began)));
       if (gone) return made.dispose();
       if (import.meta.env.DEV) Object.assign(window, { world: made });
       world = made;
@@ -432,8 +444,8 @@
   .stats i { position: absolute; top: 50%; width: 0.95rem; height: 0.95rem; transform: translate(-50%, -50%); background: var(--gold); border: 2px solid var(--ink); border-radius: 50%; box-sizing: border-box; }
   .stats span { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); }
   .notice { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; text-align: center; font-size: 1.3rem; padding: 1rem; pointer-events: none; }
-  .nothing span { opacity: 0; animation: nothing 1.1s 0.3s forwards; }
-  .nothing span + span { animation-delay: 1.9s; }
+  .nothing span { opacity: 0; animation: nothing 0.5s 0.1s forwards; }
+  .nothing span + span { animation-delay: 0.8s; }
   @keyframes nothing { to { opacity: 1; } }
   .notice a { color: var(--gold); pointer-events: auto; }
   article {

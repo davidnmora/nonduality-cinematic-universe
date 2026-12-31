@@ -185,7 +185,7 @@ bubble holds it. *Noble silence* turns the talk off. With nobody chosen, short l
 drawn prop and one of 28 moves: the chosen person does theirs on arrival, others at random. Up to eight works circle with a title (up to three of them books, or none would show), up to 60 more as a small
 swarm overhead; the card lists the first twelve as links. Thumbnails come from YouTube, only for whoever is chosen.
 
-**From David (2026-12-31, later):** the loading line "There is nothing to load... and no one to load it for..." shows for at least 4 seconds, on purpose. The search says "There is no one to
+**From David (2026-12-31, later):** the loading line "There is nothing to load... and no one to load it for..." shows for at least 2 seconds on a first visit, on purpose, and after that only while the page loads (a flag in `localStorage`). The search says "There is no one to
 search for". On this page only: Abrahamic is "Making Abraham nonproud", Open water is "Pathless path (or whatever)" (`NAMES` in `multiverse.ts`); *Assemble!* is "(There's no one to) Assemble!",
 *The Sacred Timeline* is "The Illusion of Time(line)". The widely known are a little larger still, with larger names that show first.
 
