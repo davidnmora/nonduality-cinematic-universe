@@ -1,0 +1,125 @@
+<script lang="ts">
+  import type { Dataset } from './lib/data';
+  import { homeStream, LINK_GROUPS } from './lib/streams';
+  import Leaving from './Leaving.svelte';
+  import Network from './Network.svelte';
+  import PeopleList from './PeopleList.svelte';
+  import PersonCard from './PersonCard.svelte';
+
+  let { data }: { data: Dataset } = $props();
+
+  const VIEWS = [
+    ['constellation', 'Constellation'],
+    ['timeline', 'Timeline'],
+    ['leaving', 'Leaving the tradition'],
+    ['people', 'Everyone'],
+  ] as const;
+
+  // The address holds the view and the person, as in #timeline/toni-packer, so both can be shared and the back button works.
+  let hash = $state(location.hash);
+  const parts = $derived(hash.slice(1).split('/'));
+  const view = $derived(VIEWS.find(([id]) => id === parts[0])?.[0] ?? 'constellation');
+  const person = $derived(data.people.find((p) => p.id === parts[1]) ?? null);
+
+  const ties = $derived(Map.groupBy(data.paths, (x) => x.person));
+  const home = $derived(new Map(data.people.map((p) => [p.id, homeStream(p, ties.get(p.id) ?? [])])));
+
+  let groups = $state(LINK_GROUPS.map((g) => g.id));
+
+  function find(event: Event & { currentTarget: HTMLInputElement }) {
+    const found = data.people.find((p) => p.name === event.currentTarget.value);
+    if (!found) return;
+    location.hash = `${view}/${found.id}`;
+    event.currentTarget.value = '';
+  }
+</script>
+
+<svelte:window
+  onhashchange={() => (hash = location.hash)}
+  onkeydown={(e) => e.key === 'Escape' && person && (location.hash = view)}
+/>
+
+<div class="bar">
+  <nav aria-label="Views">
+    {#each VIEWS as [id, name] (id)}
+      <a href="#{id}{person ? `/${person.id}` : ''}" aria-current={id === view ? 'page' : undefined}>{name}</a>
+    {/each}
+  </nav>
+  <input type="search" list="everyone" placeholder="Find a person" aria-label="Find a person" oninput={find} />
+  <datalist id="everyone">{#each data.people as p (p.id)}<option value={p.name}></option>{/each}</datalist>
+</div>
+
+<div class="page">
+  <div class="view">
+    {#if view === 'constellation' || view === 'timeline'}
+      <Network {data} {ties} {home} {view} {groups} selected={person?.id ?? null} />
+    {:else if view === 'leaving'}
+      <Leaving {data} {ties} />
+    {:else}
+      <PeopleList {data} />
+    {/if}
+  </div>
+
+  <aside class={{ open: person }}>
+    {#if person}
+      <a class="close" href="#{view}">Close</a>
+      {#key person.id}<PersonCard {data} {person} {view} ties={ties.get(person.id) ?? []} />{/key}
+    {:else}
+      <p>Choose anyone to see their story, their teachers and where to watch them.</p>
+      {#if view === 'constellation' || view === 'timeline'}
+        <fieldset>
+          <legend>Links between people</legend>
+          {#each LINK_GROUPS as g (g.id)}
+            <label>
+              <input type="checkbox" value={g.id} bind:group={groups} />
+              <svg width="30" height="8" aria-hidden="true"><line class={g.id} x1="0" x2="30" y1="4" y2="4" /></svg>
+              {g.name}
+            </label>
+          {/each}
+        </fieldset>
+        <p>
+          Colour shows the stream someone teaches from now, by their own words where we have them. Grey is open water: no
+          tradition, or an independent path. Bold names are covered in full depth.
+        </p>
+      {/if}
+      {#if view === 'timeline'}
+        <p><svg width="30" height="8" aria-hidden="true"><line class="left" x1="0" x2="30" y1="4" y2="4" /></svg> Left the tradition, on record.</p>
+        <p><svg width="30" height="8" aria-hidden="true"><line class="formed" x1="0" x2="30" y1="4" y2="4" /></svg> Formed by it and now elsewhere, with no break on record.</p>
+        <p>
+          Each dot sits where the person began teaching, or in midlife when that year is not known. Time is stretched toward the
+          present.
+        </p>
+      {/if}
+    {/if}
+  </aside>
+</div>
+
+<style>
+  .bar { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+  .bar input { width: 16rem; margin: 0; }
+  nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+  nav a { padding: 0.35rem 0; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; }
+  nav a[aria-current] { color: var(--text); border-color: var(--accent); }
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 1.5rem; align-items: start; }
+  aside { position: sticky; top: 1rem; box-sizing: border-box; max-height: calc(100vh - 2rem); overflow-y: auto; font-size: 0.9rem; }
+  aside > p { margin: 0 0 0.9rem; color: var(--muted); }
+  .close { float: right; margin-left: 1rem; }
+  fieldset { margin: 0 0 1rem; padding: 0; border: 0; }
+  legend { padding: 0; font-weight: 600; }
+  label { display: flex; gap: 0.5rem; align-items: center; padding: 0.2rem 0; }
+  line { stroke: var(--muted); stroke-width: 1.4; }
+  .influence { stroke-dasharray: 5 3; }
+  .lineage { stroke-dasharray: 1 3; }
+  .company { stroke-width: 0.6; }
+  .left { stroke: var(--zen); stroke-width: 2.6; }
+  .formed { stroke: var(--zen); stroke-dasharray: 2 4; }
+
+  @media (max-width: 60rem) {
+    .page { grid-template-columns: minmax(0, 1fr); }
+    aside { position: static; max-height: none; }
+    aside.open {
+      position: fixed; inset: auto 0 0; max-height: 55vh; padding: 1rem 1.25rem;
+      background: var(--bg); border-top: 1px solid var(--line); box-shadow: 0 -4px 20px rgb(0 0 0 / 0.2);
+    }
+  }
+</style>

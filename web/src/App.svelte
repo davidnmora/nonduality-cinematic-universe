@@ -1,6 +1,6 @@
 <script lang="ts">
   import { loadDataset } from './lib/data';
-  import PeopleList from './PeopleList.svelte';
+  import Atlas from './Atlas.svelte';
 
   const dataset = loadDataset();
 </script>
@@ -10,14 +10,14 @@
     <h1>Nonduality Cinematic Universe</h1>
     <p>
       One fan's map of the people of nonduality and its neighbours. It is not an authority, and being on it says
-      nothing about anyone's realization. The constellation is being built; this is the data so far.
+      nothing about anyone's realization.
     </p>
   </header>
 
   {#await dataset}
     <p>Loading…</p>
   {:then data}
-    <PeopleList {data} />
+    <Atlas {data} />
   {:catch error}
     <p role="alert">The data did not load ({error.message}). Reload the page to try again.</p>
   {/await}
@@ -30,8 +30,8 @@
 </main>
 
 <style>
-  main { max-width: 52rem; margin: 0 auto; padding: 3rem 1.25rem; }
-  h1 { font-size: clamp(2rem, 6vw, 3.2rem); margin: 0 0 1rem; }
-  header p { max-width: 38rem; margin: 0 0 2rem; }
-  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+  main { max-width: 100rem; margin: 0 auto; padding: 1.5rem 1.25rem; }
+  h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 0 0 0.4rem; }
+  header p { max-width: 46rem; margin: 0 0 1rem; color: var(--muted); }
+  footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
 </style>

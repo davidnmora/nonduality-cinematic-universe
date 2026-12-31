@@ -1,0 +1,163 @@
+/** Positions for the two layouts of the network. Both are the same on every visit. */
+import { forceLink, forceManyBody, forceSimulation, forceX, forceY, type SimulationNodeDatum } from 'd3-force';
+import type { Person, Relation } from './data';
+import { STREAMS, type StreamId } from './streams';
+
+export interface Point {
+  x: number;
+  y: number;
+}
+
+export interface Band {
+  id: StreamId;
+  name: string;
+  top: number;
+  bottom: number;
+  start: number;
+}
+
+export const WIDTH = 1120;
+export const GUTTER = 118;
+export const TODAY = 806;
+const UNDATED = [832, 976];
+const ROW = 18;
+
+/** Room for the dot and the name to its right, at the label size the network uses. */
+const labelWidth = (p: Person) => p.name.length * (p.tier === 'full' ? 6.7 : 6.1) + 20;
+
+// Time is stretched toward the present, where most of the people are.
+const SCALE: [number, number][] = [
+  [-500, GUTTER + 10],
+  [700, 210],
+  [1400, 290],
+  [1850, 375],
+  [1900, 450],
+  [1950, 555],
+  [1975, 645],
+  [2000, 730],
+  [2026, TODAY],
+];
+export const TICKS = [-500, 700, 1400, 1850, 1900, 1950, 1975, 2000].map((year) => ({ year, x: xOf(year) }));
+
+export function xOf(year: number): number {
+  const y = Math.min(2026, Math.max(-500, year));
+  const i = Math.max(1, SCALE.findIndex(([end]) => y <= end));
+  const [[y0, x0], [y1, x1]] = [SCALE[i - 1], SCALE[i]];
+  return x0 + ((y - y0) / (y1 - y0)) * (x1 - x0);
+}
+
+/** Rough years for people whose only dates are in `dates_note`, or in their student's story. */
+const ROUGH: Record<string, number> = {
+  bodhidharma: 500,
+  gaudapada: 550,
+  kabir: 1450,
+  laozi: -500,
+  padmasambhava: 780,
+  'arvis-joen-justi': 1982,
+};
+
+/** When someone began teaching, or midlife when that is not known; null for the living with no dates at all. */
+export function placedAt(p: Person): number | null {
+  if (p.active_from !== null) return p.active_from;
+  if (p.born !== null) return Math.min(p.born + 35, p.died ?? 2026);
+  if (p.died !== null) return p.died - 20;
+  return ROUGH[p.id] ?? null;
+}
+
+export function timeline(people: Person[], home: Map<string, StreamId>) {
+  const at = new Map<string, Point>();
+  const bands: Band[] = [];
+  let top = 34;
+  for (const stream of STREAMS) {
+    const members = people
+      .filter((p) => home.get(p.id) === stream.id)
+      .map((p) => ({ p, year: placedAt(p), w: labelWidth(p) }))
+      .sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999) || a.p.name.localeCompare(b.p.name));
+    const rows: [number, number][][] = [[], []]; // taken spans; never less than two rows, for the band's name
+    let start = TODAY;
+    for (const { p, year, w } of members) {
+      const options = year === null ? UNDATED : [xOf(year)];
+      start = Math.min(start, options[0]);
+      for (let row = 0; !at.has(p.id); row++) {
+        const taken = (rows[row] ??= []);
+        const x = options.find((x) => taken.every(([a, b]) => x + w < a || x - 8 > b));
+        if (x === undefined) continue;
+        taken.push([x - 8, x + w]);
+        at.set(p.id, { x, y: top + 16 + row * ROW });
+      }
+    }
+    const bottom = top + rows.length * ROW + 14;
+    bands.push({ id: stream.id, name: stream.name, top, bottom, start });
+    top = bottom + 14;
+  }
+  return { at, bands, height: top + 6 };
+}
+
+const HEIGHT = 860;
+const CENTERS: Record<StreamId, Point> = {
+  theravada: { x: 170, y: 170 },
+  tibetan: { x: 540, y: 110 },
+  mystics: { x: 960, y: 130 },
+  zen: { x: 170, y: 470 },
+  open: { x: 620, y: 430 },
+  modern: { x: 980, y: 580 },
+  advaita: { x: 440, y: 760 },
+};
+
+interface Node extends SimulationNodeDatum {
+  id: string;
+  w: number;
+  stream: StreamId;
+}
+
+export function constellation(people: Person[], relations: Relation[], home: Map<string, StreamId>) {
+  const nodes: Node[] = people.map((p, i) => {
+    const stream = home.get(p.id)!;
+    const c = CENTERS[stream];
+    return { id: p.id, w: labelWidth(p), stream, x: c.x + 90 * Math.cos(i * 2.4), y: c.y + 90 * Math.sin(i * 2.4) };
+  });
+  const links = relations.map((r) => ({ source: r.from, target: r.to, weak: r.type === 'appeared_with' }));
+  forceSimulation(nodes)
+    .force('link', forceLink<Node, (typeof links)[number]>(links).id((n) => n.id).distance(70).strength((l) => (l.weak ? 0.02 : 0.12)))
+    .force('charge', forceManyBody().strength(-150).distanceMax(260))
+    .force('x', forceX<Node>((n) => CENTERS[n.stream].x - n.w / 2).strength((n) => (n.stream === 'open' ? 0.05 : 0.12)))
+    .force('y', forceY<Node>((n) => CENTERS[n.stream].y).strength(0.16))
+    .force('labels', () => separate(nodes))
+    .stop()
+    .tick(320);
+  for (let i = 0; i < 200; i++) separate(nodes);
+  const at = new Map(nodes.map((n) => [n.id, { x: n.x!, y: n.y! }]));
+  const names = STREAMS.map((s) => {
+    const mine = nodes.filter((n) => n.stream === s.id);
+    const xs = mine.map((n) => n.x! + n.w / 2);
+    return { id: s.id, name: s.name, x: xs.reduce((a, b) => a + b, 0) / (xs.length || 1), y: Math.min(...mine.map((n) => n.y!)) - 16 };
+  }).filter((s) => Number.isFinite(s.y));
+  return { at, names, height: HEIGHT };
+}
+
+/** Push overlapping dot-and-name boxes apart along the shorter way out, and keep them on the page. */
+function separate(nodes: Node[]) {
+  for (let i = 0; i < nodes.length; i++) {
+    for (let j = i + 1; j < nodes.length; j++) {
+      const [a, b] = [nodes[i], nodes[j]];
+      const dx = b.x! + b.w / 2 - (a.x! + a.w / 2);
+      const dy = b.y! - a.y!;
+      const ox = (a.w + b.w) / 2 + 6 - Math.abs(dx);
+      const oy = ROW - Math.abs(dy);
+      if (ox <= 0 || oy <= 0) continue;
+      if (oy * 2.2 < ox) {
+        const push = (oy / 2) * (dy < 0 ? -1 : 1);
+        a.y! -= push;
+        b.y! += push;
+      } else {
+        const push = (ox / 2) * (dx < 0 ? -1 : 1);
+        a.x! -= push;
+        b.x! += push;
+      }
+    }
+  }
+  for (const n of nodes) {
+    n.x = Math.min(WIDTH - n.w, Math.max(10, n.x!));
+    n.y = Math.min(HEIGHT - 14, Math.max(34, n.y!));
+  }
+}
