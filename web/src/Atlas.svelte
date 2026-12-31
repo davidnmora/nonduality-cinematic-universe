@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import type { Dataset } from './lib/data';
   import { search } from './lib/search';
   import { homeStream, LINK_GROUPS } from './lib/streams';
@@ -29,6 +30,9 @@
   const view = $derived(VIEWS.find(([id]) => id === (MOVED[parts[0]] ?? parts[0]))?.[0] ?? 'constellation');
   const person = $derived(data.people.find((p) => p.id === parts[1]) ?? null);
   const theme = $derived(view === 'topics' ? (data.themes.find((t) => t.parent !== null && t.id === parts[2]) ?? null) : null);
+
+  /** The theme the topics are sorted by: the last one chosen, kept when a person is chosen or the panel closed. */
+  let sorted = $state(untrack(() => theme?.id ?? null));
 
   const ties = $derived(Map.groupBy(data.paths, (x) => x.person));
   const home = $derived(new Map(data.people.map((p) => [p.id, homeStream(p, ties.get(p.id) ?? [])])));
@@ -73,6 +77,7 @@
   function move() {
     const before = person?.id;
     hash = location.hash;
+    if (theme) sorted = theme.id;
     // Choosing someone in the drawing ends the search too.
     if (person && person.id !== before) query = '';
   }
@@ -131,7 +136,7 @@
     {:else if view === 'vibes'}
       <Character {data} {home} {showFaces} {shown} matching={lit} {pointed} selected={person?.id ?? null} />
     {:else if view === 'topics'}
-      <Topics {data} {home} {shown} matching={lit} {pointed} person={person?.id ?? null} theme={theme?.id ?? null} />
+      <Topics {data} {home} {shown} matching={lit} {pointed} person={person?.id ?? null} theme={theme?.id ?? null} {sorted} />
     {:else}
       <Suzanne {data} />
     {/if}

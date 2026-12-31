@@ -17,9 +17,12 @@
     /** The person singled out in the search menu. */
     pointed: string | null;
     person: string | null;
+    /** The theme whose works the panel lists. */
     theme: string | null;
+    /** The theme the rows are sorted by. */
+    sorted: string | null;
   }
-  let { data, home, shown, matching, pointed, person, theme }: Props = $props();
+  let { data, home, shown, matching, pointed, person, theme, sorted }: Props = $props();
 
   const people = $derived(new Map(data.people.map((p) => [p.id, p])));
   const faces = $derived(new Map(data.faces.map((f) => [f.person, f])));
@@ -28,7 +31,7 @@
   const rows = $derived(
     table(data.media)
       .filter((r) => shown.has(r.person))
-      .sort((a, b) => (theme ? share(b, theme) - share(a, theme) : 0) || people.get(a.person)!.name.localeCompare(people.get(b.person)!.name)),
+      .sort((a, b) => (sorted ? share(b, sorted) - share(a, sorted) : 0) || people.get(a.person)!.name.localeCompare(people.get(b.person)!.name)),
   );
 
   // The one singled out, or else the best match that has a row, is scrolled to.
@@ -107,7 +110,7 @@
 <section>
   <h2>Who speaks to what</h2>
   <p>
-    The stronger a square, the larger the part of someone's videos, books and posts on that theme. {theme ? 'Those who dwell on the chosen theme most come first; those with nothing on it are grayed out.' : 'Choose a theme or a square to sort by that theme.'}
+    The stronger a square, the larger the part of someone's videos, books and posts on that theme. {sorted ? 'Those who dwell on the chosen theme most come first; those with nothing on it are grayed out.' : 'Choose a theme or a square to sort by that theme.'}
     Shown are the {rows.length} people with {ENOUGH} or more tagged works.
   </p>
   <p class="key" aria-hidden="true">
@@ -115,8 +118,8 @@
   </p>
   <label class="jump">
     Theme
-    <select value={theme ?? ''} onchange={(e) => (location.hash = e.currentTarget.value ? `topics/-/${e.currentTarget.value}` : 'topics')}>
-      <option value="">All of them</option>
+    <select value={sorted ?? ''} onchange={(e) => (location.hash = `topics/-/${e.currentTarget.value}`)}>
+      <option value="" disabled hidden>Choose one</option>
       {#each cols as g (g.id)}
         <optgroup label={g.name}>{#each g.themes as t (t.id)}<option value={t.id}>{t.name}</option>{/each}</optgroup>
       {/each}
@@ -136,7 +139,7 @@
           <td></td>
           {#each cols as g (g.id)}
             {#each g.themes as t, i (t.id)}
-              <th scope="col" data-theme={t.id} class={['theme', { first: i === 0, on: t.id === theme, hot: t.id === hot?.theme }]}><a href="#topics/-/{t.id}" data-tip={t.id}>{t.name}</a></th>
+              <th scope="col" data-theme={t.id} class={['theme', { first: i === 0, on: t.id === sorted, hot: t.id === hot?.theme }]}><a href="#topics/-/{t.id}" data-tip={t.id}>{t.name}</a></th>
             {/each}
           {/each}
           <td class="lean"></td>
@@ -144,7 +147,7 @@
       </thead>
       <tbody bind:this={body}>
         {#each rows as r (r.person)}
-          <tr data-person={r.person} animate:flip={{ duration: prefersReducedMotion.current ? 0 : 700, easing: cubicInOut }} class={{ on: r.person === (pointed ?? person), none: theme && !r.counts.has(theme), dim: matching && r.person !== pointed && !matching.has(r.person) }}>
+          <tr data-person={r.person} animate:flip={{ duration: prefersReducedMotion.current ? 0 : 700, easing: cubicInOut }} class={{ on: r.person === (pointed ?? person), none: sorted && !r.counts.has(sorted), dim: matching && r.person !== pointed && !matching.has(r.person) }}>
             {const p = $derived(people.get(r.person)!)}
             {const face = $derived(faces.get(r.person))}
             <th scope="row" class={{ hot: r.person === hot?.person }}>
@@ -156,7 +159,7 @@
             {#each cols as g (g.id)}
               {#each g.themes as t, i (t.id)}
                 {const n = $derived(r.counts.get(t.id) ?? 0)}
-                <td class={{ first: i === 0, on: t.id === theme }}>
+                <td class={{ first: i === 0, on: t.id === sorted }}>
                   {#if n}
                     {const label = $derived(`${p.name} on ${t.name}: ${n} of ${r.works} works, ${pct(n / r.works)}`)}
                     <a href="#topics/{p.id}/{t.id}" class={['cell', { picked: r.person === person && t.id === theme }]} style:--d={depth(n / r.works)} data-tip={t.id} aria-label={label}></a>
@@ -176,11 +179,11 @@
         {const n = $derived(hotRow.counts.get(t.id) ?? 0)}
         <strong>{people.get(hotRow.person)!.name} on {t.name}</strong>
         <span>{pct(n / hotRow.works)} of their tagged works ({n} of {hotRow.works}).</span>
-        <em>{t.id === theme ? 'Click to list these works' : 'Click to sort by this theme and list these works'}</em>
+        <em>{t.id === sorted ? 'Click to list these works' : 'Click to sort by this theme and list these works'}</em>
       {:else}
         <strong>{t.name}</strong>
         <span>{t.description}</span>
-        <em>{t.id === theme ? 'Sorted by this theme' : 'Click to sort by this theme'}</em>
+        <em>{t.id !== sorted ? 'Click to sort by this theme' : t.id === theme && !person ? 'Sorted by this theme' : 'Click to list the works on this theme'}</em>
       {/if}
     </div>
   {/if}
