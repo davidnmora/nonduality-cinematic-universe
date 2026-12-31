@@ -11,8 +11,8 @@
   everyone. Clicking the selected person, empty space or Escape deselects. A person panel is shared by all, and the address holds the view and person (`#timeline/toni-packer`).
   `data/paths.json` has 232 sourced ties for 105 of 125 people: 10 left a tradition, 11 more teach outside theirs, 69 teach within one, 36 not on record.
 
-- Kat van Oudheusden (*Seeing No-Self*) added in full depth at David's request, with quotes, books and the first face. Kat's teachers and
-  influences are not on record: captions of the Zubin episode (`HENI80P_Of0`) answered 429, so try again later.
+- Kat van Oudheusden (*Seeing No-Self*) added in full depth at David's request, with quotes, books and the first face. Kat's link to
+  Byron Katie came on 2026-12-31 (item 20).
 - The site shows quotes, books and faces (switch: *Show faces*). `make faces` cuts the heads out; `data/faces/` and `data/faces.json` are committed.
 
 **Done on 2026-12-30, second session**
@@ -100,7 +100,14 @@
    (Krishnamurti) and Geshe Dorji Damdul (the Dalai Lama) got sourced links; Culadasa a talk with Michael Taft. No link was found for Abhinavagupta, Anandamayi Ma, Ibn Arabi,
    Julian of Norwich and Karl Renz: they are off the map by a `null` in `data/overrides/people.json`, and deleting that line brings one back.
 
-**Next:** find teachers and influences for the 16 people known only as guests, then ask David who stays: `pipeline/links_brief.md` has the plan and the brief. Not started.
+20. **Links for people known only as guests: researched** (2026-12-31, `pipeline/links_brief.md`). Six sourced links: Kat van Oudheusden (Byron Katie), Tim Cliss (Eckhart Tolle),
+   Michaela Carlin, Josh Putnam and Pamela Olson (all Angelo), and Zubin influenced by Donald Hoffman. Nothing firm for ten: Ann Weiser Cornell, Britt Hartley,
+   Culadasa, David Berceli, Eshwar, Jill Bolte Taylor, Lisette Larkins, Mira Funk, Rick Archer and Violet Synergy.
+   Left out as a stretch: Eshwar's "huge heart opening" with Neem Karoli Baba (an inner experience, `WFlaEEpYUYw` at 224 s), and Rick Archer's visits to Adyashanti's house
+   (friendship, in Angelo's interview of Rick on batgap.com). YouTube answered 429, so unread captions remain: `5E_B0J7yH10` (Mira), `dlhKwIcFYTU` (Violet),
+   `_wjRKz4_r-U` (Kat), and Eshwar's episodes with Zubin.
+
+**Next:** David decides which of those ten stay as guests. To hide someone, add `"id": null` to `data/overrides/people.json`.
 
 ## Reviewed by David (2026-12-30)
 
@@ -120,7 +127,7 @@
 - **Weak or disputed links:** Robert Adams with Ramana Maharshi and Bernadette Roberts with John of the Cross are unverified.
   Francis Lucille's permission to teach from Jean Klein is disputed. Eckhart Tolle's link to Ramana and Krishnamurti rests on
   a reprinted interview.
-- **Angelo's Zen teacher:** quoted often, never named on the pages read. Tim Cliss names no teachers either.
+- **Angelo's Zen teacher:** quoted often, never named on the pages read. Tim Cliss names no teachers either, only having been into Eckhart Tolle.
 - **Metzinger's teachers:** David says he had some, on retreats in India. His book leaves out places and techniques on purpose, and his
   interviews name only Krishnamurti. A New Yorker profile (2018) reports a ten-week retreat at 19.
 - **Controversies:** noted for Osho, Maezumi, Trungpa, Yasutani and the Dalai Lama. Nothing is noted for Mooji, Balsekar, Culadasa or

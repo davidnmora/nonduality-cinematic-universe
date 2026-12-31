@@ -1518,5 +1518,65 @@
   "source": "https://tushita.info/?p=56592",
   "evidence": "Appointed as translator to H.H. the Dalai Lama since 2005",
   "note": "The Dalai Lama's translator, and co-author of books with him"
+ },
+ {
+  "id": "zubin-damania--influenced_by--donald-hoffman",
+  "from": "zubin-damania",
+  "to": "donald-hoffman",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://zdoggmd.com/incident-report-266/",
+  "evidence": "I’ve been to workshops with your. I’ve read your book, “The Case Against Reality: Why Evolution Hid the Truth from our Eyes.” ... it’s the one thing that’s actually felt right to me about the nature of reality, that we don’t see it, as it actually is.",
+  "note": null
+ },
+ {
+  "id": "kat-van-oudheusden--spent_time_with--byron-katie",
+  "from": "kat-van-oudheusden",
+  "to": "byron-katie",
+  "type": "spent_time_with",
+  "confidence": "medium",
+  "source": "https://beyondego.com/articles/thor-olafsson-conversation-katrijn-van-oudheusden/",
+  "evidence": "After intensive work with Byron Katie, she reached a point, where for her things changed.",
+  "note": "From the host's write-up of a conversation; the page also lists training at Byron Katie's School for The Work"
+ },
+ {
+  "id": "tim-cliss--influenced_by--eckhart-tolle",
+  "from": "tim-cliss",
+  "to": "eckhart-tolle",
+  "type": "influenced_by",
+  "confidence": "medium",
+  "source": "https://howtosavetheworld.ca/?p=10672",
+  "evidence": "When I was into Eckhart Tolle and the Power of Now , that was OK [with her]. Then she worried about me after that.",
+  "note": "From an edited transcript of an interview"
+ },
+ {
+  "id": "michaela-carlin--student_of--angelo-dilullo",
+  "from": "michaela-carlin",
+  "to": "angelo-dilullo",
+  "type": "student_of",
+  "confidence": "high",
+  "source": "https://sozai.app/transcript/psychedelic-experiences-vs-non-dual-self-realization/",
+  "evidence": "today's episode is with Dr Angelo delullo who is a teacher of mine I just started working with him and I can say in the last two months he has broken my brain bended reality and pointed me to the",
+  "note": "Introducing Angelo on The Psychedelic Mom Podcast, from an automatic transcript"
+ },
+ {
+  "id": "josh-putnam--spent_time_with--angelo-dilullo",
+  "from": "josh-putnam",
+  "to": "angelo-dilullo",
+  "type": "spent_time_with",
+  "confidence": "high",
+  "source": "https://www.youtube.com/watch?v=r9r8X-ag9vc&t=516s",
+  "evidence": "I didn't really have any formal inquiry before uh I had met Angelo ... there was this really intense moment post uh whatever happened in Angelo's basement",
+  "note": "From automatic captions"
+ },
+ {
+  "id": "pamela-olson--spent_time_with--angelo-dilullo",
+  "from": "pamela-olson",
+  "to": "angelo-dilullo",
+  "type": "spent_time_with",
+  "confidence": "medium",
+  "source": "https://www.youtube.com/watch?v=YgTcn3mMiAk&t=38s",
+  "evidence": "the guest is someone I've known for quite some time. She's been a channel member for quite some time and um I've just watched her mature so much in the realization process",
+  "note": "Angelo introducing Pamela Olson, from automatic captions"
  }
 ]

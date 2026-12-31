@@ -1,6 +1,6 @@
 # Brief: find sourced teachers and influences for people known only as guests
 
-Status: **not started** (written 2026-12-31). Nothing has been researched or changed yet.
+Status: **steps 1 to 4 done** (2026-12-31); results are in `PROGRESS.md`, item 20. Step 5, asking David who stays, is what is left.
 
 ## Why
 
