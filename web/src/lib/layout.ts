@@ -26,9 +26,15 @@ const FACE_ROW = 31;
 export const DISC = 12;
 
 type Faces = Set<string>;
+/** The name as drawn on the timeline and the character plot: the widely known need no second name in brackets. */
+export const shortName = (p: Person) => (p.major ? p.name.replace(/ \(.*\)$/, '') : p.name);
+
 /** Room for the dot or face and the name to its right, at the label size the network uses. */
-const labelWidth = (p: Person, faces: Faces) =>
-  p.name.length * (p.tier === 'full' ? 6.7 : 6.1) + (faces.has(p.id) ? DISC + 14 : 20);
+const labelWidth = (p: Person, faces: Faces, scale = 1, name = p.name) =>
+  (name.length * (p.tier === 'full' ? 6.7 : 6.1) + (faces.has(p.id) ? DISC + 14 : 20)) * scale;
+
+/** How much larger the widely known are drawn on the timeline and the character plot, to give the eye a way in. */
+export const scaleOf = (p: Person) => (p.major ? 1.45 : 1);
 
 // Time is stretched toward the present, where most of the people are.
 const SCALE: [number, number][] = [
@@ -69,7 +75,8 @@ export function placedAt(p: Person): number | null {
   return ROUGH[p.id] ?? null;
 }
 
-export function timeline(people: Person[], home: Map<string, StreamId>, faces: Faces) {
+/** Only those in `shown` get a place, but each stream still begins where its first person of all does. */
+export function timeline(people: Person[], home: Map<string, StreamId>, faces: Faces, shown: Set<string>) {
   const rowHeight = faces.size ? FACE_ROW : ROW;
   const at = new Map<string, Point>();
   const bands: Band[] = [];
@@ -77,19 +84,20 @@ export function timeline(people: Person[], home: Map<string, StreamId>, faces: F
   for (const stream of STREAMS) {
     const members = people
       .filter((p) => home.get(p.id) === stream.id)
-      .map((p) => ({ p, year: placedAt(p), w: labelWidth(p, faces) }))
-      .sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999) || a.p.name.localeCompare(b.p.name));
+      .map((p) => ({ p, year: placedAt(p), w: labelWidth(p, faces, scaleOf(p), shortName(p)), rows: p.major && faces.has(p.id) ? 2 : 1 }))
+      .sort((a, b) => Number(b.p.major) - Number(a.p.major) || (a.year ?? 9999) - (b.year ?? 9999) || a.p.name.localeCompare(b.p.name));
     const rows: [number, number][][] = [[], []]; // taken spans; never less than two rows, for the band's name
-    let start = TODAY;
-    for (const { p, year, w } of members) {
+    const start = Math.min(TODAY, ...members.map(({ year }) => (year === null ? TODAY : xOf(year))));
+    for (const { p, year, w, rows: span } of members) {
+      if (!shown.has(p.id)) continue;
       const options = year === null ? UNDATED : [xOf(year)];
-      start = Math.min(start, options[0]);
       for (let row = 0; !at.has(p.id); row++) {
-        const taken = (rows[row] ??= []);
-        const x = options.find((x) => taken.every(([a, b]) => x + w < a || x - 8 > b));
+        const spanned = Array.from({ length: span }, (_, i) => (rows[row + i] ??= []));
+        const left = 8 * scaleOf(p);
+        const x = options.find((x) => spanned.every((taken) => taken.every(([a, b]) => x + w < a || x - left > b)));
         if (x === undefined) continue;
-        taken.push([x - 8, x + w]);
-        at.set(p.id, { x, y: top + 7 + (row + 0.5) * rowHeight });
+        for (const taken of spanned) taken.push([x - left, x + w]);
+        at.set(p.id, { x, y: top + 7 + (row + span / 2) * rowHeight });
       }
     }
     const bottom = top + rows.length * rowHeight + 14;

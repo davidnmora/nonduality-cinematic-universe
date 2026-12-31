@@ -28,6 +28,10 @@
 
   let groups = $state(LINK_GROUPS.map((g) => g.id));
 
+  let genders = $state(['man', 'woman']);
+  // With both ticked nothing is filtered, so those who are neither, or not on record, show as well.
+  const shown = $derived(new Set(data.people.filter((p) => genders.length === 2 || genders.includes(p.gender ?? '')).map((p) => p.id)));
+
   let showFaces = $state(localStorage.getItem('faces') !== 'off');
   $effect(() => localStorage.setItem('faces', showFaces ? 'on' : 'off'));
 
@@ -58,6 +62,12 @@
       <a href="#{id}{person ? `/${person.id}` : ''}" aria-current={id === view ? 'page' : undefined}>{name}</a>
     {/each}
   </nav>
+  {#if view !== 'leaving'}
+    <div class="genders" role="group" aria-label="Show" title="Those who are neither, or whose gender is not on record, show when both are ticked.">
+      <label><input type="checkbox" value="man" bind:group={genders} /> Men</label>
+      <label><input type="checkbox" value="woman" bind:group={genders} /> Women</label>
+    </div>
+  {/if}
   <input type="search" list="everyone" placeholder="Find a person" aria-label="Find a person" oninput={find} />
   <datalist id="everyone">{#each data.people as p (p.id)}<option value={p.name}></option>{/each}</datalist>
 </div>
@@ -65,13 +75,13 @@
 <div class="page">
   <div class="view">
     {#if view === 'constellation' || view === 'timeline'}
-      <Network {data} {ties} {home} {view} {groups} {showFaces} selected={person?.id ?? null} />
+      <Network {data} {ties} {home} {view} {groups} {showFaces} {shown} selected={person?.id ?? null} />
     {:else if view === 'character'}
-      <Character {data} {home} {showFaces} selected={person?.id ?? null} />
+      <Character {data} {home} {showFaces} {shown} selected={person?.id ?? null} />
     {:else if view === 'leaving'}
       <Leaving {data} {ties} />
     {:else}
-      <PeopleList {data} />
+      <PeopleList {data} {shown} />
     {/if}
   </div>
 
@@ -100,7 +110,7 @@
           nothing about how deep or true the teaching is.
         </p>
         <p>
-          People too close together are nudged apart. Not every name fits: point at a face or dot to see whose it is. Bold names
+          Widely known people are drawn larger. People too close together are nudged apart. Not every name fits: point at a face or dot to see whose it is. Bold names
           are covered in full depth.
         </p>
       {:else if drawn}
@@ -113,7 +123,7 @@
         <p><svg width="30" height="8" aria-hidden="true"><line class="left" x1="0" x2="30" y1="4" y2="4" /></svg> Left the tradition, on record.</p>
         <p><svg width="30" height="8" aria-hidden="true"><line class="formed" x1="0" x2="30" y1="4" y2="4" /></svg> Formed by it and now in open water, with no break on record. Choose a person to see every tradition that formed them.</p>
         <p>
-          Each dot sits where the person began teaching, or in midlife when that year is not known. Time is stretched toward the
+          Widely known people are drawn larger. Each dot sits where the person began teaching, or in midlife when that year is not known. Time is stretched toward the
           present.
         </p>
       {/if}
@@ -123,7 +133,8 @@
 
 <style>
   .bar { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
-  .bar input { width: 16rem; margin: 0; }
+  .genders { display: flex; gap: 1rem; margin-left: auto; font-size: 0.9rem; }
+  .bar input[type='search'] { width: 16rem; margin: 0; }
   nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
   nav a { padding: 0.35rem 0; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; }
   nav a[aria-current] { color: var(--text); border-color: var(--accent); }

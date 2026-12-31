@@ -3,7 +3,7 @@
   import { lifespan, type Dataset } from './lib/data';
   import { traditionName } from './lib/streams';
 
-  let { data }: { data: Dataset } = $props();
+  let { data, shown }: { data: Dataset; shown: Set<string> } = $props();
 
   const faces = $derived(new Map(data.faces.map((f) => [f.person, f])));
 
@@ -11,7 +11,7 @@
   const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   const matches = $derived(
     data.people
-      .filter((p) => fold(`${p.name} ${p.traditions.map(traditionName).join(' ')}`).includes(fold(query.trim())))
+      .filter((p) => shown.has(p.id) && fold(`${p.name} ${p.traditions.map(traditionName).join(' ')}`).includes(fold(query.trim())))
       .sort((a, b) => a.name.localeCompare(b.name)),
   );
 </script>

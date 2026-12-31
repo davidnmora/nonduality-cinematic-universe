@@ -1,6 +1,6 @@
 <script lang="ts">
   import { faceUrl, type Dataset, type Path, type Relation } from './lib/data';
-  import { constellation, DISC, GUTTER, placedAt, TICKS, timeline, TODAY, WIDTH } from './lib/layout';
+  import { constellation, DISC, GUTTER, placedAt, scaleOf, shortName, TICKS, timeline, TODAY, WIDTH } from './lib/layout';
   import { crossings, groupOf, type StreamId } from './lib/streams';
 
   interface Props {
@@ -11,21 +11,24 @@
     selected: string | null;
     groups: string[];
     showFaces: boolean;
+    shown: Set<string>;
   }
-  let { data, ties, home, view, selected, groups, showFaces }: Props = $props();
+  let { data, ties, home, view, selected, groups, showFaces, shown }: Props = $props();
 
   const faces = $derived(new Map(showFaces ? data.faces.map((f) => [f.person, f]) : []));
   const withFace = $derived(new Set(faces.keys()));
   const IMAGE = 58; // px across the whole picture; the face itself is 30% of that
 
   const free = $derived(constellation(data.people, data.relations, home, withFace));
-  const line = $derived(timeline(data.people, home, withFace));
+  const line = $derived(timeline(data.people, home, withFace, shown));
   const layout = $derived(view === 'timeline' ? line : free);
 
   let hovered = $state<string | null>(null);
-  const focus = $derived(hovered ?? selected);
+  const focus = $derived(hovered ?? (selected && shown.has(selected) ? selected : null));
 
-  const links = $derived(data.relations.filter((r) => groups.includes(groupOf(r))));
+  const links = $derived(data.relations.filter((r) => groups.includes(groupOf(r)) && shown.has(r.from) && shown.has(r.to)));
+  // When some are hidden, the timeline closes up and the constellation keeps everyone in place.
+  const people = $derived(data.people.filter((p) => shown.has(p.id)));
   const near = $derived(
     new Set([focus, ...links.filter((r) => r.from === focus || r.to === focus).flatMap((r) => [r.from, r.to])]),
   );
@@ -43,14 +46,15 @@
 
   // The way out of a stream: along its near edge, then across to where the person is now.
   const steps = $derived(
-    data.people.flatMap((p) =>
+    people.flatMap((p) =>
       crossings(ties.get(p.id) ?? [], home.get(p.id)!).map((c) => {
         const to = line.at.get(p.id)!;
+        const k = scaleOf(p);
         const band = line.bands.find((b) => b.id === c.from)!;
         const below = to.y > band.top;
-        const x = Math.max(GUTTER + 4, to.x - 64);
+        const x = Math.max(GUTTER + 4, to.x - 64 * k);
         const y = below ? band.bottom - 5 : band.top + 5;
-        return { ...c, id: p.id, d: `M${x - 22},${y}H${x}C${x + 40},${y} ${to.x - 34},${to.y} ${to.x - 6},${to.y}` };
+        return { ...c, id: p.id, d: `M${x - 22},${y}H${x}C${x + 40},${y} ${to.x - 34 * k},${to.y} ${to.x - 6 * k},${to.y}` };
       }),
     ),
   );
@@ -95,8 +99,10 @@
         {/each}
       </g>
     {/key}
-    {#each data.people as p (p.id)}
+    {#each people as p (p.id)}
       {const face = $derived(faces.get(p.id))}
+      {const name = $derived(view === 'timeline' ? shortName(p) : p.name)}
+      {const k = $derived(view === 'timeline' ? scaleOf(p) : 1)}
       {const undated = $derived(placedAt(p) === null && view === 'timeline')}
       <a
         href="#{view}{p.id === selected ? '' : `/${p.id}`}"
@@ -106,10 +112,12 @@
         onpointerenter={(e) => e.pointerType === 'mouse' && (hovered = p.id)}
         onpointerleave={() => (hovered = null)}
       >
-        <rect x="-9" y={face ? -DISC : -9} width={p.name.length * 6.4 + (face ? DISC + 14 : 20)} height={face ? DISC * 2 : 18} />
-        <circle r={face ? DISC : p.tier === 'full' ? 5.5 : 4} class={{ hollow: undated }} style:--c="var(--{home.get(p.id)})" />
-        {#if face}<image href={faceUrl(face)} x={-IMAGE / 2} y={-IMAGE * 0.44} width={IMAGE} height={IMAGE} />{/if}
-        <text x={face ? DISC + 5 : 10} y="4">{p.name}</text>
+        <g transform="scale({k})">
+          <rect x="-9" y={face ? -DISC : -9} width={name.length * 6.4 + (face ? DISC + 14 : 20)} height={face ? DISC * 2 : 18} />
+          <circle r={face ? DISC : p.tier === 'full' ? 5.5 : 4} class={{ hollow: undated }} style:--c="var(--{home.get(p.id)})" />
+          {#if face}<image href={faceUrl(face)} x={-IMAGE / 2} y={-IMAGE * 0.44} width={IMAGE} height={IMAGE} />{/if}
+          <text x={face ? DISC + 5 : 10} y="4">{name}</text>
+        </g>
       </a>
     {/each}
   </svg>

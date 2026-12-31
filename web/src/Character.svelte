@@ -10,7 +10,7 @@
     AXES, fromPoint, keyOf, labels, loadDrafts, overridesFile, radius, saveDrafts, SIZE, spread, TIME_TICKS, toX, toY, valueOf,
   } from './lib/character';
   import { faceUrl, type Dataset } from './lib/data';
-  import { DISC, placedAt, type Point } from './lib/layout';
+  import { DISC, placedAt, scaleOf, shortName, type Point } from './lib/layout';
   import { STREAMS, type StreamId } from './lib/streams';
 
   interface Props {
@@ -18,10 +18,11 @@
     home: Map<string, StreamId>;
     selected: string | null;
     showFaces: boolean;
+    shown: Set<string>;
   }
-  let { data, home, selected, showFaces }: Props = $props();
+  let { data, home, selected, showFaces, shown }: Props = $props();
 
-  const IMAGE = 58; // as in the network
+  const IMAGE = 58; // as in the network, before scaling
   const STEP = 0.05;
 
   let editing = $state(false);
@@ -39,13 +40,14 @@
   const values = $derived(new Map([...data.scores.map((s) => [keyOf(s.person, s.axis), s.value] as const), ...Object.entries(drafts)]));
   const faces = $derived(new Map(showFaces ? data.faces.map((f) => [f.person, f]) : []));
   const withFace = $derived(new Set(faces.keys()));
-  const people = $derived(data.people.filter((p) => !fullOnly || p.tier === 'full'));
+  const people = $derived(data.people.filter((p) => shown.has(p.id) && (!fullOnly || p.tier === 'full')));
   const at = $derived(spread(people, axes.x, axes.y, values, withFace));
   const names = $derived(labels(people, at, withFace));
-  const placed = $derived(people.filter((p) => at.has(p.id)));
+  // The widely known are drawn last, on top.
+  const placed = $derived(people.filter((p) => at.has(p.id)).sort((a, b) => Number(a.major) - Number(b.major)));
   const missing = $derived(people.filter((p) => !at.has(p.id)));
-  const focus = $derived(drag?.id ?? hovered ?? selected);
-  const focused = $derived(placed.find((p) => p.id === focus));
+  const focused = $derived(placed.find((p) => p.id === (drag?.id ?? hovered ?? selected)));
+  const focus = $derived(focused?.id ?? null);
   const changes = $derived(Object.keys(drafts).length);
 
   const spot = (id: string) => (drag?.id === id && drag.moved ? drag.at : at.get(id)!);
@@ -194,7 +196,7 @@
 
     {#each placed as p (p.id)}
       {const face = $derived(faces.get(p.id))}
-      {const name = $derived(names.get(p.id))}
+      {const size = $derived(IMAGE * scaleOf(p))}
       {const undated = $derived((axes.x === 'time' || axes.y === 'time') && placedAt(p) === null)}
       <a
         href="#character{p.id === selected ? '' : `/${p.id}`}"
@@ -214,15 +216,28 @@
       >
         <circle class="reach" r={Math.max(12, radius(p, !!face))} />
         <circle r={radius(p, !!face)} class={{ hollow: undated }} style:--c="var(--{home.get(p.id)})" />
-        {#if face}<image href={faceUrl(face)} x={-IMAGE / 2} y={-IMAGE * 0.44} width={IMAGE} height={IMAGE} />{/if}
-        {#if name && p.id !== focus}<text x={name.dx} y={name.dy} text-anchor={name.anchor}>{p.name}</text>{/if}
+        {#if face}<image href={faceUrl(face)} x={-size / 2} y={-size * 0.44} width={size} height={size} />{/if}
       </a>
+    {/each}
+    <!-- Names in a layer of their own, so that no face covers one. -->
+    {#each placed as p (p.id)}
+      {const name = $derived(names.get(p.id))}
+      {#if name && p.id !== focus}
+        <g
+          class={['name', p.tier, { faded: focus !== null }]}
+          style:font-size="{12 * scaleOf(p)}px"
+          style:transform="translate({spot(p.id).x}px, {spot(p.id).y}px)"
+          aria-hidden="true"
+        >
+          <text x={name.dx} y={name.dy} text-anchor={name.anchor}>{shortName(p)}</text>
+        </g>
+      {/if}
     {/each}
 
     {#if focused}
       {const point = $derived(spot(focused.id))}
       {const label = $derived(names.get(focused.id) ?? { dx: 0, dy: -DISC - 8, anchor: 'middle' })}
-      <text class="focus" x={point.x + label.dx} y={point.y + label.dy} text-anchor={label.anchor}>{focused.name}</text>
+      <text class="focus" x={point.x + label.dx} y={point.y + label.dy} text-anchor={label.anchor} style:font-size="{14 * scaleOf(focused)}px">{shortName(focused)}</text>
     {/if}
   </svg>
 </div>
@@ -247,21 +262,21 @@
   .year { fill: var(--muted); font-size: 11px; text-anchor: middle; }
   .pole { fill: var(--text); font: 17px Georgia, 'Times New Roman', serif; text-anchor: middle; }
 
-  .person { text-decoration: none; transition: transform 0.7s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.15s; }
+  .person, .name { text-decoration: none; transition: transform 0.7s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.15s; }
   .person.dragging { transition: none; }
-  .person.faded { opacity: 0.45; }
+  .faded { opacity: 0.45; }
   .editing .person { cursor: grab; touch-action: none; }
   .editing .person.dragging { cursor: grabbing; }
   .person circle { fill: var(--c); stroke: var(--bg); stroke-width: 1.5; }
   .person circle.reach { fill: transparent; stroke: none; }
   .person circle.hollow { fill: var(--bg); stroke: var(--c); stroke-width: 2; }
   .person image { pointer-events: none; }
-  .person text, .focus { fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
-  .person.full text { font-weight: 600; }
-  .focus { fill: var(--accent); font-size: 14px; font-weight: 600; }
+  .name text, .focus { fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+  .name.full text { font-weight: 600; }
+  .focus { fill: var(--accent); font-weight: 600; }
 
   .legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0.75rem 0 0; padding: 0; list-style: none; font-size: 0.88rem; }
   .legend span { display: inline-block; width: 0.65rem; height: 0.65rem; margin-right: 0.4rem; border-radius: 50%; }
   .note { max-width: 60rem; color: var(--muted); font-size: 0.88rem; }
-  @media (prefers-reduced-motion: reduce) { .person { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .person, .name { transition: none; } }
 </style>

@@ -1,7 +1,7 @@
 /** Axes of the character plot, where people sit on them, and the hand corrections made in the browser. */
 import { forceCollide, forceSimulation, forceX, forceY } from 'd3-force';
 import type { Person, Score, ScoreAxis } from './data';
-import { DISC, placedAt, TICKS, TODAY, xOf, type Point } from './layout';
+import { DISC, placedAt, scaleOf, shortName, TICKS, TODAY, xOf, type Point } from './layout';
 
 export type AxisId = ScoreAxis | 'time';
 
@@ -40,7 +40,7 @@ export const toY = (v: number) => SIZE.height / 2 - v * HALF.y;
 const clamp = (v: number) => Math.round(Math.min(1, Math.max(-1, v)) * 100) / 100;
 export const fromPoint = (p: Point) => ({ x: clamp((p.x - SIZE.width / 2) / HALF.x), y: clamp((SIZE.height / 2 - p.y) / HALF.y) });
 
-export const radius = (p: Person, face: boolean) => (face ? DISC : p.tier === 'full' ? 5.5 : 4);
+export const radius = (p: Person, face: boolean) => (face ? DISC : p.tier === 'full' ? 5.5 : 4) * scaleOf(p);
 
 /** Where to draw everyone: their own spot, nudged only as far as it takes not to cover a neighbour. */
 export function spread(people: Person[], x: AxisId, y: AxisId, values: Values, faces: Set<string>): Map<string, Point> {
@@ -60,40 +60,52 @@ export function spread(people: Person[], x: AxisId, y: AxisId, values: Values, f
   return new Map(nodes.map((n) => [n.id, { x: n.x, y: n.y }]));
 }
 
+type Box = [left: number, top: number, right: number, bottom: number];
+const overlap = (a: Box, b: Box) =>
+  Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+
 export interface Label {
   dx: number;
   dy: number;
   anchor: 'start' | 'middle' | 'end';
 }
 
-/** Names for as many people as fit without covering anyone; the full-depth people choose first. */
+/** Names for as many people as fit without covering anyone. The widely known choose first, then the full-depth people;
+ * the widely known always get a name, where it covers the least. */
 export function labels(people: Person[], at: Map<string, Point>, faces: Set<string>): Map<string, Label> {
-  type Box = [left: number, top: number, right: number, bottom: number];
   const shown = people.filter((p) => at.has(p.id));
-  const taken: { id: string; box: Box }[] = shown.map((p) => {
+  const taken: { id: string; box: Box; weight: number }[] = shown.map((p) => {
     const { x, y } = at.get(p.id)!;
     const r = radius(p, faces.has(p.id)) + 1;
-    return { id: p.id, box: [x - r, y - r, x + r, y + r] };
+    return { id: p.id, box: [x - r, y - r, x + r, y + r], weight: p.major ? 20 : 1 };
   });
   const found = new Map<string, Label>();
-  for (const p of shown.toSorted((a, b) => Number(b.tier === 'full') - Number(a.tier === 'full'))) {
+  for (const p of shown.toSorted((a, b) => Number(b.major) - Number(a.major) || Number(b.tier === 'full') - Number(a.tier === 'full'))) {
     const { x, y } = at.get(p.id)!;
     const r = radius(p, faces.has(p.id));
-    const w = p.name.length * (p.tier === 'full' ? 6.7 : 6.1);
+    const k = scaleOf(p);
+    const w = shortName(p).length * (p.tier === 'full' ? 6.7 : 6.1) * k;
     const options: [Label, Box][] = [
-      [{ dx: r + 5, dy: 4, anchor: 'start' }, [x + r + 2, y - 8, x + r + 10 + w, y + 8]],
-      [{ dx: -r - 5, dy: 4, anchor: 'end' }, [x - r - 10 - w, y - 8, x - r - 2, y + 8]],
-      [{ dx: 0, dy: r + 13, anchor: 'middle' }, [x - w / 2 - 4, y + r + 2, x + w / 2 + 4, y + r + 17]],
-      [{ dx: 0, dy: -r - 6, anchor: 'middle' }, [x - w / 2 - 4, y - r - 18, x + w / 2 + 4, y - r - 2]],
+      [{ dx: r + 5, dy: 4 * k, anchor: 'start' }, [x + r + 2, y - 8 * k, x + r + 10 + w, y + 8 * k]],
+      [{ dx: -r - 5, dy: 4 * k, anchor: 'end' }, [x - r - 10 - w, y - 8 * k, x - r - 2, y + 8 * k]],
+      [{ dx: 0, dy: r + 2 + 11 * k, anchor: 'middle' }, [x - w / 2 - 4, y + r + 2, x + w / 2 + 4, y + r + 2 + 15 * k]],
+      [{ dx: 0, dy: -r - 6, anchor: 'middle' }, [x - w / 2 - 4, y - r - 3 - 15 * k, x + w / 2 + 4, y - r - 2]],
     ];
-    const fit = options.find(
-      ([, b]) =>
-        b[0] > EDGE && b[2] < SIZE.width - EDGE && b[1] > EDGE && b[3] < SIZE.height - EDGE &&
-        taken.every(({ id, box: o }) => id === p.id || b[2] < o[0] || b[0] > o[2] || b[3] < o[1] || b[1] > o[3]),
-    );
-    if (!fit) continue;
+    if (p.major) {
+      // Corners as well: above or below, running out to one side.
+      for (const [dy, top] of [[-r - 6, y - r - 3 - 15 * k], [r + 2 + 11 * k, y + r + 2]]) {
+        options.push([{ dx: -r, dy, anchor: 'start' }, [x - r - 4, top, x - r + w + 4, top + 15 * k]]);
+        options.push([{ dx: r, dy, anchor: 'end' }, [x + r - w - 4, top, x + r + 4, top + 15 * k]]);
+      }
+    }
+    const costs = options
+      .filter(([, b]) => b[0] > EDGE && b[2] < SIZE.width - EDGE && b[1] > EDGE && b[3] < SIZE.height - EDGE)
+      .map((option) => ({ option, covers: taken.reduce((sum, o) => sum + (o.id === p.id ? 0 : overlap(option[1], o.box) * o.weight), 0) }));
+    const best = costs.reduce<(typeof costs)[number] | null>((a, b) => (a && a.covers <= b.covers ? a : b), null);
+    if (!best || (best.covers > 0 && !p.major)) continue;
+    const fit = best.option;
     found.set(p.id, fit[0]);
-    taken.push({ id: `${p.id}/name`, box: fit[1] });
+    taken.push({ id: `${p.id}/name`, box: fit[1], weight: 5 });
   }
   return found;
 }

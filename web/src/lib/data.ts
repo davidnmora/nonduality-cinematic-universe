@@ -15,10 +15,14 @@ export interface Person {
   died: number | null;
   living: boolean | null;
   dates_note: string | null;
+  gender: 'man' | 'woman' | 'nonbinary' | null;
+  gender_source: string | null;
   active_from: number | null;
   active_to: number | null;
   traditions: string[];
   tier: 'full' | 'light';
+  /** Widely known: drawn larger on the timeline and the character plot. */
+  major: boolean;
   bio: string;
   bio_source: string;
   links: { label: string; url: string }[];

@@ -20,7 +20,10 @@
       "bio_source",
       "links",
       "controversy",
-      "why_included"
+      "why_included",
+      "gender",
+      "gender_source",
+      "major"
     ],
     "properties": {
       "id": {
@@ -170,6 +173,27 @@
       "why_included": {
         "type": "string",
         "maxLength": 200
+      },
+      "gender": {
+        "enum": [
+          "man",
+          "woman",
+          "nonbinary",
+          null
+        ],
+        "description": "Only as a source or David says, never guessed from a name or photo; null when nothing is on record"
+      },
+      "gender_source": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "pattern": "^https?://\\S+$",
+        "description": "null when gender is null, or rests on how David or a video on file refers to them"
+      },
+      "major": {
+        "type": "boolean",
+        "description": "Widely known: drawn larger on the timeline and the character plot, to help the eye. Says nothing about depth"
       }
     }
   }

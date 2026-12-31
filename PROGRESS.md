@@ -36,6 +36,12 @@
    **Waiting on David:** tick *Move people*, drag, *Export*, and save the file as `data/overrides/scores.json` (it replaces the old one and already
    holds earlier corrections). Then `make data`, commit and push. Unexported changes live only in that browser.
 
+5. **Easier scanning, at David's request:** `major: true` in `data/people.json` marks 26 widely known people, drawn 1.45 times larger on the timeline and
+   the character plot, where they always get a name. David named Ram Dass, Adyashanti and Gangaji; Claude chose the rest. *Men* and *Women* boxes filter every
+   view but *Leaving the tradition*. `gender` comes from Wikidata or from how a person's own or a host's page refers to them, never from a name or photo.
+   Not on record, so shown only when both boxes are ticked: Chris West, Eshwar, Lisette Larkins, Maria Schönfeld, Robert Rhyne and zuckerabudi. Mira Funk
+   describes themself as nonbinary (she/her) and is recorded so, with the same effect.
+
 **Next: phase 7** (themes, topics and Suzanne views), then 8 (polish, phone layout). Small thing seen: in the constellation a face can cover part of
 a stream's name (Karuna over "Advaita and Hindu").
 
