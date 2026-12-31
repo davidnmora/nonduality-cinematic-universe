@@ -100,7 +100,7 @@
    (Krishnamurti) and Geshe Dorji Damdul (the Dalai Lama) got sourced links; Culadasa a talk with Michael Taft. No link was found for Abhinavagupta, Anandamayi Ma, Ibn Arabi,
    Julian of Norwich and Karl Renz: they are off the map by a `null` in `data/overrides/people.json`, and deleting that line brings one back.
 
-**Next:** nothing planned; David will bring the next round.
+**Next:** find teachers and influences for the 16 people known only as guests, then ask David who stays: `pipeline/links_brief.md` has the plan and the brief. Not started.
 
 ## Reviewed by David (2026-12-30)
 
