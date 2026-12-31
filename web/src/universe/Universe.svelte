@@ -1,23 +1,29 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import ExternalLink from '../ExternalLink.svelte';
+  import Bubble from './Bubble.svelte';
   import Search from '../Search.svelte';
   import { AXES, keyOf, loadDrafts, type AxisId } from '../lib/character';
-  import { faceUrl, lifespan, loadDataset, table, type Dataset, type Quote } from '../lib/data';
+  import { faceUrl, lifespan, loadDataset, table, type Dataset, type Media, type Quote } from '../lib/data';
   import { search } from '../lib/search';
   import { drawn, groupOf, homeStream } from '../lib/streams';
   import { groups } from '../lib/topics';
   import type { Axes } from './board';
   import type { Persona } from './figures';
   import type { Dwellers, QuoteTheme } from './stage';
+  import type { Turn } from './voices';
   import type { Journey, Place, World } from './world';
 
   const PLACES: { id: Place; name: string; hint: string }[] = [
     { id: 'multiverse', name: 'The Multiverse', hint: 'Drag to travel, scroll or pinch to come closer, choose anyone to meet them' },
-    { id: 'timeline', name: 'The Sacred Timeline', hint: 'Scroll up or drag down to travel along the river, from the Buddha to today' },
+    { id: 'timeline', name: 'The Illusion of Time(line)', hint: 'Scroll up or drag down to travel along the river, from the Buddha to today' },
     { id: 'power', name: 'Power Levels', hint: 'Choose what the axes stand for. The playful cannot keep still' },
-    { id: 'assemble', name: 'Assemble!', hint: 'Pick a theme, and those who dwell on it take the stage' },
+    { id: 'assemble', name: '(There’s no one to) Assemble!', hint: 'Pick a theme, and those who dwell on it take the stage' },
   ];
+  /** The joke on the loading screen gets at least this long, in milliseconds, however fast the page is. */
+  const NOTHING_TO_LOAD = 4200;
+  /** How many works the card lists. */
+  const LISTED = 12;
   const USUAL: Axes = { x: 'traditional-freeform', y: 'serious-playful', z: null };
 
   let canvas: HTMLCanvasElement;
@@ -32,6 +38,12 @@
   let touched = $state(false);
   let picking = $state(false);
   let selfless = $state(false);
+  let turns = $state.raw<Turn[]>([]);
+  let hovered = $state.raw<Media | null>(null);
+  let silent = $state(false);
+  let worksOf = $state.raw<((data: Dataset, person: string, theme: string | null) => Media[]) | null>(null);
+  let card = $state<HTMLElement>();
+  let dock = $state<HTMLElement>();
   let journey = $state.raw<Journey>({ year: -500, along: 0, era: null, beyond: 0 });
   let eras = $state.raw<{ name: string; from: number; to: number }[]>([]);
 
@@ -78,6 +90,7 @@
     return value === undefined ? [] : [{ ...a, value }];
   }) : []);
   const claim = $derived(chosen && theme ? dwellers?.claim(chosen, theme.id) : null);
+  const works = $derived(chosen && data && worksOf ? worksOf(data, chosen, theme?.id ?? null) : []);
   /** The same person on the map, in the view that matches this one. */
   const onMap = $derived(`../#${{ multiverse: 'constellation', together: 'constellation', timeline: 'timeline', power: 'vibes', assemble: 'topics' }[place]}/${chosen}${theme ? `/${theme.id}` : ''}`);
   const yearName = $derived(
@@ -92,12 +105,26 @@
   $effect(() => world?.light(query.trim() && results.length ? new Set(results.map((r) => r.person.id)) : null));
   $effect(() => world?.point(pointed));
   $effect(() => world?.vanish(selfless));
+  $effect(() => world?.hush(silent));
 
   // On a phone the row of arrangements scrolls sideways: keep the current one in view.
   $effect(() => {
     const tab = place && nav?.querySelector<HTMLElement>('[aria-current]');
     if (tab) nav!.scrollLeft = tab.offsetLeft - (nav!.clientWidth - tab.offsetWidth) / 2;
   });
+
+  /** What the card, the heading and the controls leave free for faces and bubbles. */
+  function room() {
+    const narrow = innerWidth < 720;
+    const panel = card?.getBoundingClientRect();
+    const floor = dock?.getBoundingClientRect().top ?? innerHeight;
+    return {
+      left: 12,
+      top: narrow ? 132 : 128,
+      right: panel && !narrow ? panel.left - 14 : innerWidth - 12,
+      bottom: (panel && narrow ? panel.top : floor) - 10,
+    };
+  }
 
   function bringBack() {
     selfless = false;
@@ -133,28 +160,37 @@
       return;
     }
     probe.getExtension('WEBGL_lose_context')?.loseContext();
+    const began = performance.now();
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const small = matchMedia('(pointer: coarse)').matches;
     (async () => {
-      const [dataset, cast, banter, tags, { World, PARTS }, { Dwellers }] = await Promise.all([
+      const [dataset, cast, banter, tags, { World, PARTS }, { Dwellers }, made3d] = await Promise.all([
         loadDataset(), table('personas') as Promise<Persona[]>, table('banter') as Promise<Quote[]>, table('quote_themes') as Promise<QuoteTheme[]>,
-        import('./world'), import('./stage'),
+        import('./world'), import('./stage'), import('./works'),
       ]);
       if (gone) return;
       data = dataset;
+      worksOf = made3d.worksOf;
       personas = new Map(cast.map((p) => [p.person, p]));
       eras = PARTS;
       dwellers = new Dwellers(dataset, banter, tags);
       const report = {
         point: (id: string | null) => (pointed = id),
         choose,
+        room,
+        hover: (work: Media | null) => (hovered = work),
+        talk: (said: Turn[]) => {
+          turns = said;
+          if (!said.length && made) made.held = false;
+        },
         travel: (to: Journey) => {
           if (to.year !== journey.year || to.era !== journey.era || to.beyond !== journey.beyond || Math.abs(to.along - journey.along) > 0.0005) journey = to;
           if (to.along > 0.02) touched = true;
         },
       };
       made = new World(canvas, report, still, small);
-      await made.load(dataset, cast, dwellers);
+      await made.load(dataset, cast, dwellers, banter, tags);
+      await new Promise((done) => setTimeout(done, NOTHING_TO_LOAD - (performance.now() - began)));
       if (gone) return made.dispose();
       if (import.meta.env.DEV) Object.assign(window, { world: made });
       world = made;
@@ -172,7 +208,7 @@
 
 <svelte:window onkeydown={key} onhashchange={() => { hash = location.hash; if (chosen) selfless = false; }} />
 
-<main class={{ pointing: pointed }}>
+<main class={{ pointing: pointed || hovered }}>
   <canvas bind:this={canvas} aria-label="Everyone on the map as paper superheroes, in space. The search and the buttons lead to the same people."></canvas>
   <div class="vignette"></div>
 
@@ -182,7 +218,7 @@
   </header>
 
   {#if status === 'loading'}
-    <p class="notice" role="status">Assembling everyone. There is no one to assemble.</p>
+    <p class="notice nothing" role="status"><span>There is nothing to load...</span> <span>and no one to load it for...</span></p>
   {:else if status === 'no3d' || status === 'failed'}
     <div class="notice" role="alert">
       <p>{status === 'no3d' ? 'This browser cannot draw in 3D.' : 'The universe did not load. Reload the page to try again.'}</p>
@@ -190,7 +226,7 @@
     </div>
   {:else}
     <div class="find">
-      <Search data={data!} {home} {results} shown={everyone} bind:query bind:pointed onchoose={choose}>
+      <Search data={data!} {home} {results} shown={everyone} placeholder="There is no one to search for" bind:query bind:pointed onchoose={choose}>
         {#snippet foot()}
           <label class="filter"><input type="checkbox" bind:checked={() => selfless, vanish} /> Show only separate selves</label>
         {/snippet}
@@ -204,7 +240,25 @@
       </div>
     {/if}
 
-    <div class="dock">
+    <div class="bubbles" aria-live={person ? 'polite' : 'off'}>
+      {#each turns as turn (turn.id)}
+        <!-- Pointing at a bubble only keeps it from leaving. -->
+        <div
+          class="bubble"
+          role="group"
+          aria-label={people.get(turn.line.person)?.name}
+          onpointerenter={(e) => e.pointerType === 'mouse' && (world!.held = true)}
+          onpointerleave={() => (world!.held = false)}
+          onfocusin={() => (world!.held = true)}
+          onfocusout={() => (world!.held = false)}
+          {@attach (el) => world!.hang(turn, el)}
+        >
+          <Bubble line={turn.line} name={people.get(turn.line.person)?.name ?? ''} />
+        </div>
+      {/each}
+    </div>
+
+    <div class="dock" bind:this={dock}>
       {#if !touched && place !== 'assemble' && !person}<p class="hint">{PLACES.find((p) => p.id === place)?.hint}</p>{/if}
       {#if place === 'timeline'}
         <div class="panel river">
@@ -247,6 +301,7 @@
         {/each}
         <span></span>
         <button class="minor" onclick={() => go({ place: place === 'together' ? 'multiverse' : 'together', person: null })}>{place === 'together' ? 'Send everyone home' : 'Gather everyone'}</button>
+        <button class="minor" aria-pressed={silent} title="Nobody says anything" onclick={() => (silent = !silent)}>Noble silence</button>
         <button class="minor" onclick={() => { choose(null); world?.overview(); }}>{place === 'timeline' ? 'Back to the start' : 'See it all'}</button>
       </nav>
     </div>
@@ -254,7 +309,7 @@
 
   {#if person && persona}
     {#key person.id}
-      <article aria-label={person.name}>
+      <article aria-label={person.name} bind:this={card}>
         <button class="close" aria-label="Close" onclick={() => choose(null)}>×</button>
         <div class="top">
           <div class="head">
@@ -266,7 +321,9 @@
           </div>
         </div>
         <p class="power"><b>Power</b> {persona.power}</p>
+        <p class="power"><b>Never without</b> {persona.prop}</p>
         <p class="narrator">{persona.narrator}</p>
+        {#if !silent}<button class="again" onclick={() => world?.more()}>Say something else</button>{/if}
         {#if stats.length}
           <dl class="stats">
             {#each stats as a (a.id)}
@@ -286,6 +343,12 @@
             </p>
           {/if}
         {/each}
+        {#if works.length}
+          <details>
+            <summary>{works.length === 1 ? 'The one work' : works.length > LISTED ? `First ${LISTED} of ${works.length} works` : `All ${works.length} works`} circling them</summary>
+            <ul>{#each works.slice(0, LISTED) as w (w.id)}<li><ExternalLink href={w.url}>{w.title}</ExternalLink></li>{/each}</ul>
+          </details>
+        {/if}
         <p class="more"><a href={onMap}>Bio, quotes and works on the map</a> · <ExternalLink href={person.bio_source}>Source</ExternalLink></p>
       </article>
     {/key}
@@ -322,6 +385,8 @@
   .nobody p { margin: 0; font: 900 clamp(3rem, 9vw, 7rem)/1 'Londrina Solid', sans-serif; text-shadow: 0 0 30px #05040f; }
   .nobody button { pointer-events: auto; }
   @keyframes late { from { opacity: 0; } }
+  .bubbles { position: absolute; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; }
+  .bubble { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: auto; }
   .dock { position: absolute; z-index: 1; left: 1.4rem; right: 1.4rem; bottom: max(1.2rem, env(safe-area-inset-bottom)); display: grid; justify-items: start; gap: 0.9rem; pointer-events: none; }
   .dock > :global(*) { pointer-events: auto; }
   nav { display: flex; flex-wrap: wrap; gap: 0.7rem; }
@@ -333,7 +398,7 @@
   nav button:hover, .nobody button:hover, nav button[aria-current] { background: var(--gold); }
   nav button[aria-current] { box-shadow: 0 0 0 3px var(--gold); }
   nav .minor { color: var(--paper); background: #1c1826cc; border-color: var(--paper); box-shadow: none; }
-  nav .minor:hover { color: var(--ink); }
+  nav .minor:hover, nav .minor[aria-pressed='true'] { color: var(--ink); background: var(--gold); }
   .hint { margin: 0; text-shadow: 0 0 8px #05040f, 0 0 3px #05040f; pointer-events: none; }
   .panel {
     box-sizing: border-box; padding: 0.7rem 0.9rem; color: var(--ink); background: var(--paper); border: 2.5px solid var(--ink); box-shadow: 0 0 0 3px var(--paper), 0 12px 40px #05040f99;
@@ -367,6 +432,9 @@
   .stats i { position: absolute; top: 50%; width: 0.95rem; height: 0.95rem; transform: translate(-50%, -50%); background: var(--gold); border: 2px solid var(--ink); border-radius: 50%; box-sizing: border-box; }
   .stats span { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); }
   .notice { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; text-align: center; font-size: 1.3rem; padding: 1rem; pointer-events: none; }
+  .nothing span { opacity: 0; animation: nothing 1.1s 0.3s forwards; }
+  .nothing span + span { animation-delay: 1.9s; }
+  @keyframes nothing { to { opacity: 1; } }
   .notice a { color: var(--gold); pointer-events: auto; }
   article {
     position: absolute; z-index: 2; right: 1.6rem; top: 50%; transform: translateY(-50%) rotate(-0.6deg); width: min(23rem, 38vw); box-sizing: border-box; max-height: calc(100% - 9.5rem); overflow: auto;
@@ -386,6 +454,11 @@
   .narrator { padding: 0.55rem 0.8rem; background: var(--gold); border: 2px solid var(--ink); font-size: 1.14rem; }
   .ties button { font: inherit; color: inherit; background: none; border: 0; border-bottom: 1.5px solid #8a4d10; padding: 0; margin: 0 0.55rem 0.15rem 0; cursor: pointer; }
   .ties button:hover { color: #8a4d10; }
+  .again { margin-top: 0.7rem; padding: 0.3rem 0.8rem; font: inherit; color: inherit; background: #fffaf0; border: 1.5px solid var(--ink); border-radius: 9px 12px 8px 13px / 12px 8px 13px 9px; cursor: pointer; }
+  .again:hover { background: var(--gold); }
+  details { margin-top: 0.7rem; }
+  summary { cursor: pointer; }
+  details ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
   .more { font-size: 0.98rem; }
   article :global(a) { color: #8a4d10; }
   .close { position: absolute; top: 0.4rem; right: 0.6rem; font: 1.7rem/1 system-ui; color: var(--ink); background: none; border: 0; cursor: pointer; padding: 0.3rem; }
@@ -407,5 +480,5 @@
     h2 { font-size: 1.45rem; }
     @keyframes in { from { opacity: 0; transform: translateY(2rem); } }
   }
-  @media (prefers-reduced-motion: reduce) { article, .nobody { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { article, .nobody { animation: none; } .nothing span { opacity: 1; animation: none; } }
 </style>

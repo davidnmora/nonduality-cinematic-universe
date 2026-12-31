@@ -114,6 +114,8 @@
    which `make faces` uses by itself. Arvis Joen Justi's photo is from David, lightly sharpened, its page not known. Doubtful: Meister Eckhart is the picture Wikipedia uses, from
    a fresco painted after Eckhart's death; U. G. Krishnamurti is from a captioned YouTube thumbnail. This replaces the gaps listed in item 3.
 
+23. **Universe page, phase 4 done** (2026-12-31): speech bubbles, conversations, props, moves and circling works. Phase 5 is next.
+
 **Next:** the Universe page; its plan and state are in `UNIVERSE_PLAN.md`.
 
 ## Reviewed by David (2026-12-30)

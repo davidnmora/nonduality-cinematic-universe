@@ -7,6 +7,8 @@ import type { StreamId } from '../lib/streams';
 import type { Manner } from './arrangement';
 import { LABEL, type Atlas } from './atlas';
 import { chance, clock, HASH, INK, PAINT, PAPER } from './look';
+import { moveOf, perform, plain, reset, type Effects } from './moves';
+import type { Prop } from './propArt';
 import { blend, CLOTH, J, POSES, SIZE, stride, type Pose } from './poses';
 import { live, ribbon, RIBBON } from './ribbon';
 
@@ -48,10 +50,23 @@ export interface Figure {
   garment: 'cape' | 'robe' | 'none';
   walks: boolean;
   headless: boolean;
+  /** Looks at the wall, not at us. */
+  away: boolean;
+  carries: Prop | null;
+  /** How much of what they carry is out, from 0 to 1 or a little more. */
+  shown: number;
+  /** The act they are in the middle of. */
+  act: { move: ReturnType<typeof moveOf>; start: number } | null;
+  fx: Effects;
+  /** 1 while speaking. */
+  talk: number;
   /** Middle of the head, for pointing at it. */
   head: Vector3;
 }
 
+/** Heights of a name in pixels; the widely known stand out, to help with scanning. */
+const NAME = 17.5;
+const MAJOR_NAME = 23;
 const LIMBS = 7;
 const CROUCH = 0.4;
 const LAND = 0.55;
@@ -81,12 +96,14 @@ export class Crowd {
   private heads: InstancedBufferGeometry;
   private labels: InstancedBufferGeometry;
   private cups: InstancedBufferGeometry;
+  private props: InstancedBufferGeometry;
+  private cells: Map<string, number>;
   private labelGoal: Float32Array;
   private lastLabels = -1;
   private widths: number[];
   private viewport = { value: [1, 1] };
 
-  constructor(data: Dataset, personas: Persona[], home: Map<string, StreamId>, heads: Atlas, names: Atlas & { widths: number[] }) {
+  constructor(data: Dataset, personas: Persona[], home: Map<string, StreamId>, heads: Atlas, names: Atlas & { widths: number[] }, props: Atlas & { cells: Map<string, number> }, art: Record<string, Prop>) {
     const persona = new Map(personas.map((p) => [p.person, p]));
     const n = data.people.length;
     this.widths = names.widths;
@@ -94,11 +111,14 @@ export class Crowd {
     this.figures = data.people.map((person): Figure => {
       const cape = persona.get(person.id)?.cape ?? '';
       const garment = /robe/.test(cape) && cape !== 'bathrobe' ? 'robe' : cape ? 'cape' : 'none';
-      const idles = garment === 'robe' ? [POSES.sit, POSES.sit, POSES.stand, POSES.folded] : [POSES.hero, POSES.hero, POSES.stand, POSES.folded, POSES.wave];
+      const carries = art[person.id] ?? null;
+      const idles = carries?.hold === 'hand'
+        ? garment === 'robe' ? [POSES.sitHold, POSES.hold] : [POSES.heroHold, POSES.heroHold, POSES.hold]
+        : garment === 'robe' ? [POSES.sit, POSES.sit, POSES.stand, POSES.folded] : [POSES.hero, POSES.hero, POSES.stand, POSES.folded, POSES.wave];
       return {
         person,
         at: new Vector3(),
-        scale: person.major ? 1.22 : 1,
+        scale: person.major ? 1.34 : 1,
         tone: 1,
         present: 1,
         idle: idles[Math.floor(chance(person.id, 3) * idles.length)],
@@ -112,6 +132,12 @@ export class Crowd {
         walks: person.id === 'thich-nhat-hanh',
         headless: person.id === 'douglas-harding',
         head: new Vector3(),
+        away: person.id === 'bodhidharma',
+        carries,
+        shown: 0,
+        act: null,
+        fx: plain(),
+        talk: 0,
       };
     });
 
@@ -122,11 +148,15 @@ export class Crowd {
     this.add(this.cloth, clothMaterial(), 1);
     this.figures.forEach((f, i) => PAINT[home.get(f.person.id)!].clone().offsetHSL((chance(f.person.id, 5) - 0.5) * 0.035, 0, (chance(f.person.id, 6) - 0.5) * 0.09).toArray(this.cloth.attributes.iPaint.array, i * 3));
 
-    this.heads = instanced(new PlaneGeometry(1, 1), n, { iCenter: 3, iTurn: 4 });
+    this.heads = instanced(new PlaneGeometry(1, 1), n, { iCenter: 3, iTurn: 4, iSpin: 1 });
     this.add(this.heads, headMaterial(heads), 1);
 
     this.cups = instanced(new PlaneGeometry(1, 1), n, { iCenter: 3, iCup: 3 });
     this.add(this.cups, cupMaterial(), 3);
+
+    this.cells = props.cells;
+    this.props = instanced(new PlaneGeometry(1, 1), n, { iCenter: 3, iProp: 4, iLayer: 1 });
+    this.add(this.props, propMaterial(props), 1);
 
     this.labels = instanced(new PlaneGeometry(1, 1), n, { iCenter: 3, iName: 4 });
     this.labelGoal = new Float32Array(n);
@@ -181,6 +211,21 @@ export class Crowd {
   /** Show only separate selves: there are none. */
   vanished = false;
   private vanishedAt = 0;
+
+  /** Whoever is speaking: the others lean in to listen. */
+  speaker: Figure | null = null;
+
+  /** Parts of the screen where no name may be, as left, right, top and bottom. */
+  covered: [number, number, number, number][] = [];
+
+  /** Everyone with a bubble over their head: lit, whoever else is not. */
+  voiced = new Set<string>();
+
+  /** Have someone do their thing, unless they are in the air or at it already. */
+  perform(person: string, now: number) {
+    const f = this.figures[this.index.get(person)!];
+    if (!f.trip && !f.act) f.act = { move: moveOf(person), start: now };
+  }
 
   get flying() {
     return this.figures.filter((f) => f.trip).length;
@@ -249,6 +294,23 @@ export class Crowd {
         blend(pose, idle, POSES.leap, Math.sin(air * Math.PI) * clamp(f.manner.hop * 1.3));
       }
     }
+    reset(f.fx);
+    if (f.away) f.fx.spin = -1;
+    if (f.trip || still) f.act = null;
+    f.talk += ((this.speaker === f && !f.trip ? 1 : 0) - f.talk) * (1 - Math.exp(-dt * 6));
+    if (f.talk > 0.01 && !still) {
+      // The free hand helps the words along.
+      const beat = Math.sin(now * 5.3) + Math.sin(now * 3.1);
+      pose[J.handL] += (pose[J.neck] - 0.5 - pose[J.handL] + beat * 0.05) * f.talk * 0.8;
+      pose[J.handL + 1] += (pose[J.neck + 1] - 0.16 - pose[J.handL + 1] + beat * 0.1) * f.talk * 0.8;
+      pose[J.neck + 1] += Math.abs(Math.sin(now * 6.1)) * 0.025 * f.talk;
+      f.fx.tilt += Math.sin(now * 3.7) * 0.07 * f.talk;
+    }
+    if (f.act) {
+      const t = now - f.act.start;
+      if (t >= f.act.move.seconds) f.act = null;
+      else perform(f.act.move, t, pose, f.fx);
+    }
     return flat;
   }
 
@@ -268,6 +330,7 @@ export class Crowd {
     const cameraUp = new Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
     const { axis, right, toCamera, p, base, pose } = this;
     const cups = this.cups.attributes;
+    const props = this.props.attributes;
     if (!this.vanished) this.vanishedAt = now;
 
     // The line of sight to whoever is chosen.
@@ -285,17 +348,21 @@ export class Crowd {
 
     this.figures.forEach((f, i) => {
       f.present += ((inTheWay(f) ? 0 : 1) - f.present) * (1 - Math.exp(-dt * 9));
-      const s = f.scale * Math.max(0.001, f.present);
       const flat = this.step(f, now, dt, i, still);
-      const goal = !this.focus || this.focus.has(f.person.id) ? 1 : 0;
+      const { fx } = f;
+      const whole = f.scale * f.present;
+      const s = Math.max(0.001, whole * fx.body);
+      const goal = !this.focus || this.focus.has(f.person.id) || this.voiced.has(f.person.id) ? 1 : 0;
       f.tone += (goal - f.tone) * (1 - Math.exp(-dt * 7));
 
       axis.copy(WORLD_UP);
       const speed = f.velocity.length();
       if (speed > 0.1) axis.addScaledVector(f.velocity, (flat * 2.2) / speed).normalize();
-      base.copy(f.at).addScaledVector(WORLD_UP, f.lift * f.scale);
+      base.copy(f.at).addScaledVector(WORLD_UP, (f.lift + fx.lift) * f.scale).addScaledVector(cameraRight, fx.shift * f.scale);
       toCamera.subVectors(camera.position, f.at).normalize();
       right.crossVectors(axis, toCamera).addScaledVector(cameraRight, 0.15).normalize();
+      // Turning is flat paper going edge on, never quite to nothing.
+      right.multiplyScalar(Math.abs(fx.spin) < 0.08 ? 0.08 : fx.spin);
 
       // Flying turns the body about its middle, standing leaves the feet where they are.
       const mid = 0.9;
@@ -349,11 +416,16 @@ export class Crowd {
 
       const [ax, ay] = [axis.dot(cameraRight), axis.dot(cameraUp)];
       const tilt = Math.atan2(-ax, Math.max(0.25, ay)) * 0.7 + (still ? 0 : Math.sin(now * 0.8 + i * 2.1) * 0.035);
+      const listening = this.speaker && this.speaker !== f && !f.trip ? 1 - clamp((f.at.distanceTo(this.speaker.at) - 6) / 4) : 0;
+      const lean = listening ? -Math.sign(p.subVectors(this.speaker!.at, f.at).dot(cameraRight)) * 0.16 * listening : 0;
       point(J.neck, 0, 0.29);
       if (f.headless) p.addScaledVector(cameraRight, 1.05 * s).addScaledVector(WORLD_UP, (0.35 + (still ? 0 : Math.sin(now * 1.3) * 0.12)) * s).addScaledVector(f.velocity, -0.05);
       f.head.copy(p);
       p.toArray(h.iCenter.array, i * 3);
-      h.iTurn.array.set([HEAD_SIZE * s, tilt, f.tone, 9 * LAYER * s], i * 4);
+      h.iTurn.array.set([HEAD_SIZE * s * fx.head, tilt + fx.tilt + lean, f.tone, 9 * LAYER * s], i * 4);
+      h.iSpin.array[i] = fx.spin;
+
+      this.carry(f, i, whole, tilt, dt, cameraRight, cameraUp, point, props);
 
       p.copy(f.at).addScaledVector(WORLD_UP, -0.12 * s).toArray(l.iCenter.array, i * 3);
     });
@@ -364,38 +436,74 @@ export class Crowd {
     }
     this.figures.forEach((f, i) => {
       const shown = l.iName.array[i * 4];
-      l.iName.array.set([shown + (this.labelGoal[i] - shown) * (1 - Math.exp(-dt * 10)), this.widths[i] / LABEL.width, f.person.major ? 21 : 17.5, 0], i * 4);
+      l.iName.array.set([shown + (this.labelGoal[i] - shown) * (1 - Math.exp(-dt * 10)), this.widths[i] / LABEL.width, f.person.major ? MAJOR_NAME : NAME, 0], i * 4);
     });
-    for (const g of [this.limbs, this.cloth, this.heads, this.cups, this.labels])
+    for (const g of [this.limbs, this.cloth, this.heads, this.cups, this.props, this.labels])
       for (const a of Object.values(g.attributes)) if ('isInstancedBufferAttribute' in a) a.needsUpdate = true;
+  }
+
+  /** Put what someone carries in their hand, beside them, above or behind them. */
+  private carry(f: Figure, i: number, whole: number, tilt: number, dt: number, cameraRight: Vector3, cameraUp: Vector3, point: (joint: number) => Vector3, props: InstancedBufferGeometry['attributes']) {
+    const { fx, carries } = f;
+    const { p } = this;
+    if (!carries) return void (props.iProp.array[i * 4] = 0);
+    const held = carries.hold === 'hand';
+    // Tea takes a hand; big things stay behind on a flight, and grow a little for whoever is chosen.
+    const goal = f.trip ? (held ? 1 : 0) : f.manner.tea && held ? 0 : f.manner.bare && !held ? 0 : held || carries.hold === 'over' ? 1 : f === this.chosen ? 1 : 0.8;
+    f.shown += (goal - f.shown) * (1 - Math.exp(-dt * 7));
+    const other = fx.prop.cell !== null;
+    const size = (other ? 1.7 : carries.size) * whole * f.shown * fx.prop.size;
+    let turn = held ? tilt * 0.6 + fx.prop.tilt : fx.prop.tilt;
+    let layer = 11;
+    if (other) p.copy(f.at).addScaledVector(WORLD_UP, 1.15 * whole), (turn = fx.prop.tilt);
+    else if (held) {
+      point(J.handR);
+      const [x, y] = [(50 - (carries.grip?.[0] ?? 50)) / 108, ((carries.grip?.[1] ?? 50) - 50) / 108];
+      const [c, s] = [Math.cos(turn), Math.sin(turn)];
+      p.addScaledVector(cameraRight, (c * x - s * y) * size).addScaledVector(cameraUp, (s * x + c * y) * size);
+    } else if (carries.hold === 'over') {
+      p.copy(f.head).addScaledVector(WORLD_UP, 0.42 * whole + size * 0.42);
+      layer = -1;
+    } else {
+      // The drawings stand on a line at 95 of 100.
+      p.copy(f.at).addScaledVector(WORLD_UP, size * 0.417);
+      if (carries.hold === 'floor') p.addScaledVector(cameraRight, 0.42 * whole + size * 0.4);
+      layer = carries.hold === 'floor' ? 7 : -9;
+    }
+    p.addScaledVector(cameraRight, fx.prop.x * whole).addScaledVector(WORLD_UP, fx.prop.y * whole);
+    // A bubble hangs over whatever they are by now.
+    if (other) f.head.copy(p).addScaledVector(WORLD_UP, 0.3 * whole);
+    p.toArray(props.iCenter.array, i * 3);
+    props.iProp.array.set([size, turn, f.tone, this.cells.get(fx.prop.cell ?? f.person.id) ?? 0], i * 4);
+    props.iLayer.array[i] = layer * LAYER * whole;
   }
 
   pointed: string | null = null;
 
   /** Names appear where there is room: whoever is pointed at first, then the widely known, then the nearest. */
   private chooseLabels(camera: PerspectiveCamera, viewport: { width: number; height: number }) {
-    const taken: [number, number, number, number][] = [];
+    const taken = [...this.covered];
     const v = new Vector3();
-    const rank = (f: Figure) => (f.person.id === this.pointed ? 1e6 : 0) + (this.focus?.has(f.person.id) ? 1e4 : 0) + (f.person.major ? 25 : 0) - f.at.distanceTo(camera.position);
-    // A name may not cover the face of someone else.
+    const rank = (f: Figure) => (f.person.id === this.pointed ? 1e6 : 0) + (this.focus?.has(f.person.id) ? 1e4 : 0) + (f.person.major ? 70 : 0) - f.at.distanceTo(camera.position);
+    // A name may not cover the face of someone else, unless only one of the two is widely known.
     const perUnit = viewport.height / 2 / Math.tan((camera.fov * Math.PI) / 360);
     const faces = this.figures.map((f) => {
       const r = (0.36 * f.scale * f.present * perUnit) / f.head.distanceTo(camera.position);
       v.copy(f.head).project(camera);
-      return { x: (v.x * 0.5 + 0.5) * viewport.width, y: (0.5 - v.y * 0.5) * viewport.height, r };
+      return { x: (v.x * 0.5 + 0.5) * viewport.width, y: (0.5 - v.y * 0.5) * viewport.height, r, major: f.person.major };
     });
     const order = this.figures.map((f, i) => ({ f, i, rank: rank(f) })).sort((a, b) => b.rank - a.rank);
     for (const { f, i } of order) {
       v.copy(f.at).project(camera);
       const x = (v.x * 0.5 + 0.5) * viewport.width;
       const y = (0.5 - v.y * 0.5) * viewport.height;
-      const size = f.person.major ? 21 : 17.5;
+      const size = f.person.major ? MAJOR_NAME : NAME;
       const half = ((this.widths[i] / LABEL.height) * size * 1.5) / 2;
       const box: [number, number, number, number] = [x - half, x + half, y, y + size * 1.3];
       const near = f.at.distanceTo(camera.position) < 100 || f.person.major;
       const lit = !this.focus || this.focus.has(f.person.id);
       const first = f.person.id === this.pointed || f === this.chosen;
-      const clear = first || faces.every((o, k) => k === i || box[1] < o.x - o.r || box[0] > o.x + o.r || box[3] < o.y - o.r * 1.1 || box[2] > o.y + o.r * 1.1);
+      const clear = first || faces.every((o, k) => k === i || (f.person.major && !o.major) || box[1] < o.x - o.r || box[0] > o.x + o.r || box[3] < o.y - o.r * 1.1 || box[2] > o.y + o.r * 1.1);
       const free = v.z < 1 && f.present > 0.5 && clear && taken.every(([l, r, t, b]) => box[1] < l || box[0] > r || box[3] < t || box[2] > b);
       const show = free && lit && near && !(f.trip && f.velocity.lengthSq() > 4);
       this.labelGoal[i] = show ? 1 : 0;
@@ -428,7 +536,7 @@ export class Crowd {
   }
 }
 
-function instanced(base: PlaneGeometry, count: number, attributes: Record<string, number>) {
+export function instanced(base: PlaneGeometry, count: number, attributes: Record<string, number>) {
   const g = new InstancedBufferGeometry();
   g.instanceCount = count;
   g.setIndex(base.index);
@@ -514,8 +622,8 @@ const clothMaterial = () =>
   });
 
 const cell = (a: Atlas) => /* glsl */ `
-  vec2 atlasUv(vec2 uv) {
-    float i = float(gl_InstanceID); vec2 grid = vec2(${a.columns}., ${a.rows}.);
+  vec2 atlasUv(vec2 uv, float i) {
+    vec2 grid = vec2(${a.columns}., ${a.rows}.);
     vec2 at = vec2(mod(i, grid.x), floor(i / grid.x));
     return vec2((at.x + uv.x) / grid.x, 1. - (at.y + 1. - uv.y) / grid.y);
   }`;
@@ -525,17 +633,17 @@ const headMaterial = (atlas: Atlas) =>
     alphaToCoverage: true,
     uniforms: { uMap: { value: atlas.texture }, uInk: { value: INK } },
     vertexShader: /* glsl */ `
-      attribute vec3 iCenter; attribute vec4 iTurn; varying vec2 vUv; varying float vTone; ${cell(atlas)}
+      attribute vec3 iCenter; attribute vec4 iTurn; attribute float iSpin; varying vec2 vUv; varying float vTone, vBack; ${cell(atlas)}
       void main() {
-        vUv = atlasUv(uv); vTone = iTurn.z;
+        vUv = atlasUv(uv, float(gl_InstanceID)); vTone = iTurn.z; vBack = step(iSpin, 0.);
         float c = cos(iTurn.y), s = sin(iTurn.y);
         vec4 view = viewMatrix * vec4(iCenter, 1.);
-        view.xy += mat2(c, s, -s, c) * position.xy * iTurn.x;
+        view.xy += mat2(c, s, -s, c) * (position.xy * vec2(sign(iSpin + .0001) * max(.06, abs(iSpin)), 1.)) * iTurn.x;
         view.z += iTurn.w;
         gl_Position = projectionMatrix * view;
       }`,
     fragmentShader: /* glsl */ `
-      uniform sampler2D uMap; uniform vec3 uInk; varying vec2 vUv; varying float vTone; ${shade}
+      uniform sampler2D uMap; uniform vec3 uInk; varying vec2 vUv; varying float vTone, vBack; ${shade}
       void main() {
         vec4 c = texture2D(uMap, vUv);
         float a = clamp((c.a - .5) / max(fwidth(c.a), .0001) + .5, 0., 1.);
@@ -543,7 +651,37 @@ const headMaterial = (atlas: Atlas) =>
         // Photos of every age become one warm print.
         float light = dot(c.rgb, vec3(.333));
         vec3 color = mix(uInk, vec3(.93, .885, .8), smoothstep(-.02, .8, light));
+        // The back of a head has nothing on it.
+        color = mix(color, vec3(.5, .41, .31) * (.9 + .2 * smoothstep(.3, .7, fract(vUv.x * 90. + vUv.y * 14.))), vBack);
         gl_FragColor = vec4(toned(color, vTone), a);
+        #include <colorspace_fragment>
+      }`,
+  });
+
+/** A picture from the sheet of props, turned to the camera. */
+export const propMaterial = (atlas: Atlas) =>
+  new ShaderMaterial({
+    side: DoubleSide,
+    alphaToCoverage: true,
+    uniforms: { uMap: { value: atlas.texture } },
+    vertexShader: /* glsl */ `
+      attribute vec3 iCenter; attribute vec4 iProp; attribute float iLayer; varying vec2 vUv; varying float vTone; ${cell(atlas)}
+      void main() {
+        vUv = atlasUv(uv, iProp.w); vTone = iProp.z;
+        float c = cos(iProp.y), s = sin(iProp.y);
+        vec4 view = viewMatrix * vec4(iCenter, 1.);
+        view.xy += mat2(c, s, -s, c) * position.xy * iProp.x;
+        view.z += iLayer;
+        gl_Position = projectionMatrix * view;
+        if (iProp.x < .02) gl_Position = vec4(2., 2., 2., 1.);
+      }`,
+    fragmentShader: /* glsl */ `
+      uniform sampler2D uMap; varying vec2 vUv; varying float vTone; ${shade}
+      void main() {
+        vec4 c = texture2D(uMap, vUv);
+        float a = clamp((c.a - .5) / max(fwidth(c.a), .0001) + .5, 0., 1.);
+        if (a < .02) discard;
+        gl_FragColor = vec4(toned(min(c.rgb, vec3(.93)), vTone), a);
         #include <colorspace_fragment>
       }`,
   });
@@ -594,7 +732,7 @@ const labelMaterial = (atlas: Atlas, viewport: { value: number[] }) =>
       attribute vec3 iCenter; attribute vec4 iName; uniform vec2 uViewport; varying vec2 vUv; varying float vShown; ${cell(atlas)}
       void main() {
         vShown = iName.x;
-        vUv = atlasUv(vec2(.5 + (uv.x - .5) * iName.y, uv.y));
+        vUv = atlasUv(vec2(.5 + (uv.x - .5) * iName.y, uv.y), float(gl_InstanceID));
         gl_Position = projectionMatrix * viewMatrix * vec4(iCenter, 1.);
         float high = iName.z * 1.5;
         vec2 px = vec2(position.x * iName.y * ${LABEL.width}. / ${LABEL.height}. * high, (position.y - .42) * high);

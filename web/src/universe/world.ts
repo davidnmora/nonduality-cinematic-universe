@@ -5,11 +5,11 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import type { Dataset } from '../lib/data';
+import type { Dataset, Media, Quote } from '../lib/data';
 import { shortName } from '../lib/layout';
 import type { StreamId } from '../lib/streams';
 import type { Arrangement, Scenery, View } from './arrangement';
-import { headAtlas, nameAtlas } from './atlas';
+import { headAtlas, nameAtlas, propAtlas } from './atlas';
 import { Board, type Axes } from './board';
 import { Crowd, type Persona } from './figures';
 import { buildIslands } from './islands';
@@ -17,8 +17,11 @@ import { chance, clock } from './look';
 import { groupPose, multiverse } from './multiverse';
 import { ERAS, FUTURE, heading, overRiver, river, STOPS, type River } from './river';
 import { LIGHT, light, paintSky, stars } from './sky';
-import { Stage, type Dwellers } from './stage';
+import { Stage, type Dwellers, type QuoteTheme } from './stage';
+import { PROPS } from './propArt';
 import { Threads } from './threads';
+import { linesOf, Voices, type Turn } from './voices';
+import { Works, worksOf } from './works';
 
 const FOV = 35;
 /** The year shown is that of the water this far ahead of the camera's stop. */
@@ -44,8 +47,29 @@ export interface Report {
   /** Who is under the pointer, and where on the screen. */
   point(person: string | null): void;
   choose(person: string | null): void;
+  /** The work under the pointer. */
+  hover(work: Media | null): void;
+  /** What is being said, oldest first. */
+  talk(turns: Turn[]): void;
+  /** The part of the picture that no panel covers, in pixels. */
+  room(): Box;
   /** Where the traveller on the timeline is. */
   travel(journey: Journey): void;
+}
+
+export interface Box {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
+/** A bubble on the page, and where it is on its way to. */
+interface Bubble {
+  el: HTMLElement;
+  person: string;
+  at: { x: number; y: number } | null;
+  goal: { x: number; y: number };
 }
 
 export type Place = 'multiverse' | 'timeline' | 'power' | 'assemble' | 'together';
@@ -65,6 +89,17 @@ interface Shot {
   seconds: number;
 }
 
+/** The outline of a bubble's tail, from its nearest edge toward a head; both ends of the open side lie just inside the bubble. */
+function tail(x: number, y: number, r: number, w: number, h: number) {
+  const [cx, cy] = [MathUtils.clamp(x, 34, w - 34), MathUtils.clamp(y, 24, h - 24)];
+  const below = y > h || y < 0;
+  const from = below ? { x: cx, y: y > h ? h - 3 : 3 } : { x: x > w ? w - 3 : 3, y: cy };
+  const away = Math.hypot(x - from.x, y - from.y);
+  if (away < r + 8 || (x > 0 && x < w && y > 0 && y < h)) return '';
+  const k = Math.min(1 - (r * 1.05) / away, 90 / away);
+  const tip = `${(from.x + (x - from.x) * k).toFixed(1)} ${(from.y + (y - from.y) * k).toFixed(1)}`;
+  return below ? `M${from.x - 11} ${from.y} L${tip} L${from.x + 11} ${from.y}` : `M${from.x} ${from.y - 11} L${tip} L${from.x} ${from.y + 11}`;
+}
 
 export class World {
   private renderer: WebGLRenderer;
@@ -83,6 +118,17 @@ export class World {
   private stage: Stage | null = null;
   private current: Arrangement | null = null;
   private key = '';
+  private voices: Voices | null = null;
+  private works: Works | null = null;
+  private bubbles = new Map<number, Bubble>();
+  private room: Box = { left: 0, top: 0, right: 1, bottom: 1 };
+  private present = new Set<string>();
+  private looked = -1;
+  private nextAct = 4;
+  /** The chosen person has yet to do their thing. */
+  private firstAct = false;
+  /** True while someone points at a bubble, so that it stays. */
+  held = false;
   /** Every set built so far, how much of it is up, and whether it should be. */
   private sets = new Map<Scenery, { t: number; up: boolean }>();
   /** The camera's place on the river: where it is and where it is going. */
@@ -116,12 +162,12 @@ export class World {
     this.listen();
   }
 
-  async load(data: Dataset, personas: Persona[], dwellers: Dwellers) {
+  async load(data: Dataset, personas: Persona[], dwellers: Dwellers, banter: Quote[], tags: QuoteTheme[]) {
     const { renderer, scene } = this;
     this.data = data;
     const { home, at, islands } = multiverse(data);
-    const [heads, names, land, water] = await Promise.all([
-      headAtlas(data.people, data.faces), nameAtlas(data.people.map(shortName)), buildIslands(islands), river(data, home, this.canvas.clientWidth < 720),
+    const [heads, names, props, land, water] = await Promise.all([
+      headAtlas(data.people, data.faces), nameAtlas(data.people.map(shortName)), propAtlas(PROPS, this.small), buildIslands(islands), river(data, home, this.canvas.clientWidth < 720),
     ]);
     const scenery: Scenery = {
       group: land,
@@ -139,18 +185,20 @@ export class World {
       view: { target: new Vector3(0, 1.6, -3), wide: 42, high: 26, rise: 0.2 },
       bounds: { low: new Vector3(-45, -14, -34), high: new Vector3(45, 24, 26), far: 125 },
     };
-    this.poster = { ...this.islands, at: groupPose(data, home), view: { target: new Vector3(0, 10, 4), wide: 27, high: 14, rise: 0.02 } };
+    this.poster = { ...this.islands, manner: new Map(data.people.map((p) => [p.id, { bare: true }])), at: groupPose(data, home), view: { target: new Vector3(0, 10, 4), wide: 27, high: 14, rise: 0.02 } };
     this.river = water;
     this.board = new Board(data, home as Map<string, StreamId>);
     this.stage = new Stage(data, dwellers, this.small ? 0.4 : 1);
 
     scene.background = paintSky(renderer, this.small ? 768 : 1536);
-    this.crowd = new Crowd(data, personas, home, heads, names);
+    this.crowd = new Crowd(data, personas, home, heads, names, props, PROPS);
+    this.works = new Works(props);
+    this.voices = new Voices(linesOf(data.quotes, banter, tags), data.relations, (turns) => this.report.talk(turns));
     this.threads = new Threads(data.relations, home, this.small ? 0.4 : 1);
     this.backdrop.sun.add(light());
     this.backdrop.sun.position.copy(LIGHT);
     this.backdrop.stars.add(stars(this.small ? 1800 : 3600, this.ratio));
-    scene.add(this.backdrop.sun, this.backdrop.stars, this.crowd.group, this.threads.mesh);
+    scene.add(this.backdrop.sun, this.backdrop.stars, this.crowd.group, this.threads.mesh, this.works.group);
     if (!this.small) {
       const target = new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: 4 });
       this.composer = new EffectComposer(renderer, target);
@@ -205,6 +253,15 @@ export class World {
       else this.crowd.flyTo(next.at, this.now, 2.2);
     }
     const { person } = scene;
+    const theme = scene.place === 'assemble' ? scene.theme : null;
+    if (moved || person !== this.chosen) {
+      this.voices!.turnTo({ person, theme }, person ? 1.2 : first ? 7 : 5);
+      this.works!.show(person ? this.crowd.figures[this.crowd.index.get(person)!] : null, person ? worksOf(this.data!, person, theme) : [], theme, this.now);
+      this.report.hover(null);
+      // Once there, they do their thing.
+      this.nextAct = this.now + (person ? 2 : 4);
+      this.firstAct = person !== null;
+    }
     if (person !== this.chosen) {
       this.chosen = person;
       this.threads.choose(person);
@@ -336,13 +393,109 @@ export class World {
       offset.copy(heading(s)).negate();
     }
     offset.y = MathUtils.clamp(offset.y, 0.2, 0.34);
-    const distance = this.small || this.narrow ? 15 : 13;
+    const distance = this.narrow ? 19 : this.small ? 15 : 13;
     offset.normalize().multiplyScalar(distance);
     const half = Math.tan(MathUtils.degToRad(FOV / 2)) * distance;
     const right = new Vector3(0, 1, 0).cross(offset).normalize();
     if (!this.narrow) target.addScaledVector(right, half * this.camera.aspect * 0.28);
-    else target.y -= half * 0.42;
+    else target.y -= half * 0.36;
     this.aim({ target, offset }, this.crowd!.flying > 60 ? 3.4 : 1.7);
+  }
+
+  /** Put a bubble of the page under the world's care, for as long as it exists. */
+  hang(turn: Turn, el: HTMLElement) {
+    this.bubbles.set(turn.id, { el, person: turn.line.person, at: null, goal: { x: 0, y: 0 } });
+    this.looked = -1;
+    return () => void this.bubbles.delete(turn.id);
+  }
+
+  /** Noble silence, or not. */
+  hush(on: boolean) {
+    this.voices?.hush(on);
+  }
+
+  /** Let the chosen person say something else. */
+  more() {
+    this.voices?.more();
+  }
+
+  /** Where someone's head is on the screen, and its size there. */
+  private headOf(person: string) {
+    const f = this.crowd!.figures[this.crowd!.index.get(person)!];
+    const v = f.head.clone().project(this.camera);
+    const r = (0.6 * f.scale * this.size.height) / 2 / Math.tan(MathUtils.degToRad(FOV / 2)) / f.head.distanceTo(this.camera.position);
+    return { f, x: (v.x * 0.5 + 0.5) * this.size.width, y: (0.5 - v.y * 0.5) * this.size.height, r, ahead: v.z < 1 };
+  }
+
+  /** Who may speak, who is up to something, and where the bubbles hang. */
+  private mind(dt: number) {
+    const { crowd, voices, room } = this;
+    if (!crowd || !voices) return;
+    if (this.now - this.looked > 0.2 || this.looked < 0) {
+      this.looked = this.now;
+      Object.assign(room, this.report.room());
+      this.present.clear();
+      for (const { person } of crowd.figures) {
+        const { f, x, y, ahead } = this.headOf(person.id);
+        const seen = ahead && x > room.left && x < room.right && y > room.top && y < room.bottom;
+        if (seen && f.present > 0.6 && !crowd.vanished && !(f.trip && this.now > f.trip.start)) this.present.add(person.id);
+      }
+      this.arrangeBubbles();
+    }
+    const speaks = voices.update(dt, {
+      present: this.present,
+      apart: (a, b) => crowd.figures[crowd.index.get(a)!].at.distanceTo(crowd.figures[crowd.index.get(b)!].at),
+      most: this.narrow ? (this.chosen ? 1 : 2) : 3,
+    }, this.held);
+    const { speaker } = voices;
+    crowd.voiced = new Set(voices.turns.map((t) => t.line.person));
+    crowd.speaker = speaker ? crowd.figures[crowd.index.get(speaker)!] : null;
+    if (speaks && (speaks === 'zhuangzi' || (speaks !== this.chosen && Math.random() < 0.4))) crowd.perform(speaks, this.now + 0.8);
+    if (this.now > this.nextAct && this.present.size) {
+      const someone = [...this.present][Math.floor(Math.random() * this.present.size)];
+      const own = this.chosen && this.present.has(this.chosen) && Math.random() < 0.45;
+      crowd.perform(own || this.firstAct ? this.chosen! : someone, this.now);
+      this.firstAct = false;
+      this.nextAct = this.now + (this.chosen ? 3 : 0.7);
+    }
+    const k = this.still ? 1 : 1 - Math.exp(-dt * 9);
+    for (const b of this.bubbles.values()) {
+      const { x, y, r } = this.headOf(b.person);
+      if (!b.at) {
+        b.at = { ...b.goal };
+      } else {
+        b.at.x += (b.goal.x - b.at.x) * k;
+        b.at.y += (b.goal.y - b.at.y) * k;
+      }
+      const [w, h] = [b.el.offsetWidth, b.el.offsetHeight];
+      b.el.style.transform = `translate(${b.at.x.toFixed(1)}px, ${b.at.y.toFixed(1)}px)`;
+      b.el.style.visibility = 'visible';
+      b.el.querySelector('.tail')?.setAttribute('d', tail(x - b.at.x, y - b.at.y, r, w, h));
+    }
+  }
+
+  /** Find each bubble the nearest place where it covers no speaker and no other bubble, the oldest first. */
+  private arrangeBubbles() {
+    const { room } = this;
+    const taken: Box[] = [];
+    const heads = [...this.bubbles.values()].map((b) => ({ b, ...this.headOf(b.person) }));
+    const overlap = (a: Box, b: Box) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+    for (const { b, x, y, r } of heads) {
+      const [w, h] = [b.el.offsetWidth, b.el.offsetHeight];
+      let best = Infinity;
+      for (const dx of [-0.32, -0.68, 0, -1, 0.35, -1.35, 0.9, -1.9]) {
+        for (const up of [r + 20, r + 60, r + 120, r + 200, h * 0.4 - h, -r - h - 30]) {
+          const left = MathUtils.clamp(x + dx * w, room.left, Math.max(room.left, room.right - w));
+          const top = MathUtils.clamp(y - up - h, room.top, Math.max(room.top, room.bottom - h));
+          const at = { left, top, right: left + w, bottom: top + h };
+          let cost = Math.hypot(left + w / 2 - x, top + h - (y - r)) * 1.1 + (b.at ? Math.hypot(left - b.goal.x, top - b.goal.y) * 0.25 : 0);
+          for (const t of taken) cost += overlap(at, t) * 0.6;
+          for (const o of heads) cost += overlap(at, { left: o.x - o.r, right: o.x + o.r, top: o.y - o.r, bottom: o.y + o.r * 1.1 }) * 0.5;
+          if (cost < best) (best = cost), (b.goal = { x: left, y: top });
+        }
+      }
+      taken.push({ left: b.goal.x - 8, top: b.goal.y - 8, right: b.goal.x + w + 8, bottom: b.goal.y + h + 8 });
+    }
   }
 
   point(person: string | null) {
@@ -389,6 +542,9 @@ export class World {
     this.camera.updateMatrixWorld();
     this.crowd?.update(this.now, dt, this.camera, this.size, this.still);
     if (this.crowd) this.threads?.update(dt, this.crowd);
+    this.works?.update(this.now, dt, this.camera, this.size, this.still);
+    if (this.crowd && this.works) this.crowd.covered = this.works.boxes;
+    this.mind(dt);
     if (this.composer) this.composer.render();
     else this.renderer.render(this.scene, this.camera);
 
@@ -460,6 +616,14 @@ export class World {
       const box = this.canvas.getBoundingClientRect();
       return this.crowd?.pick(e.clientX - box.left, e.clientY - box.top, this.camera, this.size) ?? null;
     };
+    /** A work, unless its maker stands in front of it. */
+    const workUnder = (e: PointerEvent) => {
+      const box = this.canvas.getBoundingClientRect();
+      const work = this.works?.pick(e.clientX - box.left, e.clientY - box.top) ?? null;
+      if (!work || !this.chosen) return work;
+      const maker = this.crowd!.figures[this.crowd!.index.get(this.chosen)!];
+      return under(e) === this.chosen && this.works!.depthAt(work) > maker.head.distanceTo(this.camera.position) ? null : work;
+    };
     const riding = () => this.current !== null && this.current === this.river;
     this.canvas.addEventListener('wheel', this.wheel, { passive: false });
     this.stop.push(() => this.canvas.removeEventListener('wheel', this.wheel));
@@ -471,16 +635,29 @@ export class World {
       if (riding()) this.canvas.setPointerCapture(e.pointerId);
     });
     on('pointermove', (e) => {
-      if (e.pointerType === 'mouse' && !e.buttons) this.report.point(under(e));
+      if (e.pointerType === 'mouse' && !e.buttons) {
+        const work = workUnder(e);
+        if (this.works) this.works.pointed = work;
+        this.report.hover(work);
+        this.report.point(work ? null : under(e));
+      }
       if (!riding() || !down || !e.isPrimary || Math.hypot(e.clientX - down.x, e.clientY - down.y) < 7) return;
       // As if pulling the river toward you.
       const scale = this.narrow ? 0.1 : 0.07;
       this.travel((e.clientY - last.y) * scale, (last.x - e.clientX) * scale * 0.4);
       last = { x: e.clientX, y: e.clientY };
     });
-    on('pointerleave', () => this.report.point(null));
+    on('pointerleave', () => {
+      if (this.works) this.works.pointed = null;
+      this.report.hover(null);
+      this.report.point(null);
+    });
     on('pointerup', (e) => {
-      if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 7) this.report.choose(under(e));
+      if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 7) {
+        const work = workUnder(e);
+        if (work) window.open(work.url, '_blank', 'noopener');
+        else this.report.choose(under(e));
+      }
       down = null;
     });
     on('pointercancel', () => (down = null));

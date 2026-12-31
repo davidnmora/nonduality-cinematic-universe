@@ -91,7 +91,7 @@ export class Stage {
       const side = chance(p.id, 41) < 0.5 ? -1 : 1;
       const angle = side * MathUtils.lerp(0.62, 2.35, chance(p.id, 42));
       const r = MathUtils.lerp(TIERS[3][0] + 2, OUTER - 1.6, Math.sqrt(chance(p.id, 43)));
-      return { x: Math.sin(angle) * r, z: Math.cos(angle) * r, gap: p.major ? 2.6 : 2.25 };
+      return { x: Math.sin(angle) * r, z: Math.cos(angle) * r, gap: p.major ? 2.75 : 2.25 };
     });
     settle(spots, (s) => {
       const side = s.x < 0 ? -1 : 1;

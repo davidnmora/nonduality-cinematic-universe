@@ -7,6 +7,8 @@ export interface Manner {
   hop?: number;
   /** Holding a cup of tea. */
   tea?: boolean;
+  /** Big things stay out of the picture. */
+  bare?: boolean;
 }
 
 export interface View {

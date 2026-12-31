@@ -158,12 +158,13 @@ someone has no joke on record, the seriousness is the joke, told by the narrator
 Now: phase 1 is done. David approved the personas and the 207 funny lines on 2026-12-31 (`python pipeline/cast.py` writes a page to read them on), and
 all 607 lines have themes (`data/quote_themes.json`, brief in `pipeline/quote_themes_brief.md`). Phase 2 is built and live at `/universe/`, unlinked and hidden from search engines. David approved the look on
 2026-12-31. Phase 3 is built and live: all four arrangements, search, shareable addresses and "Show only separate selves" (at the foot of the search menu).
-**Next: phase 4.** Measured at 60 frames a second in every arrangement on David's laptop; phone size checked in a desktop browser only, not yet on a real phone.
+Phase 4 is built and live: bubbles and conversations, everyone's prop and a move, and works that circle whoever is chosen.
+**Next: phase 5, the Convergence**, then the paper cinema and the advert. Measured at 60 frames a second in every arrangement on David's laptop; phone size checked in a desktop browser only, not yet on a real phone.
 
 **Where things are** (`web/src/universe/`): `Universe.svelte` the page and card; `world.ts` camera, loop and pointer; `multiverse.ts` who stands where, and the group
 pose; `figures.ts` everyone's bodies, flight, names and pointing; `poses.ts` the poses; `ribbon.ts` the pen line that limbs and threads share; `atlas.ts` heads and
 lettering; `islands.ts`, `sky.ts`, `threads.ts`, `look.ts` colours; `cutout.ts` painted paper and signs; `river.ts` the timeline; `board.ts` Power Levels; `stage.ts` Assemble and who
-dwells on a theme. An arrangement (`arrangement.ts`) is places, manners (bouncing, tea), scenery that folds in and out, and a view; `World.show` moves between them.
+dwells on a theme; `voices.ts` who says what and who answers; `Bubble.svelte` one bubble; `propArt.ts` the props as SVG; `moves.ts` the moves and who does which; `works.ts` the circling works. An arrangement (`arrangement.ts`) is places, manners (bouncing, tea), scenery that folds in and out, and a view; `World.show` moves between them.
 
 **Addresses:** `#multiverse/rumi`, `#timeline/kabir`, `#assemble/-/death`, `#power/-/time.serious-playful.structured-intuitive` (across, back, height), `#together`. The `-` stands for no person.
 
@@ -176,7 +177,17 @@ Multiverse. The card shows the four scores on Power Levels, and works on the the
 
 **Decided while building:** cape or robe follows the persona, in the stream's colour; faces are printed as one warm black and white; threads show teaching ties, and all
 of a person's links when chosen; whoever blocks the view of the chosen person steps aside; *Gather everyone* flies all to a group pose, ready for the title and
-the Convergence. The card shows title, power and narrator joke; quotes wait for phase 4. Props are not drawn yet (phase 4).
+the Convergence. The card shows title, power, prop and narrator joke.
+
+**Decided in phase 4:** bubbles are page elements that the world moves, so their text stays sharp and their source is a link. A conversation has up to four turns, each sharing a theme with the
+one before; the chosen person begins, and people linked to the last speaker or standing near are preferred. Nobody answers death, suffering, trauma or fear with a joke. Pointing at a
+bubble holds it. *Noble silence* turns the talk off. With nobody chosen, short lines come up by themselves. On a phone one bubble shows beside a card, two otherwise. All 119 have a
+drawn prop and one of 28 moves: the chosen person does theirs on arrival, others at random. Up to eight works circle with a title (up to three of them books, or none would show), up to 60 more as a small
+swarm overhead; the card lists the first twelve as links. Thumbnails come from YouTube, only for whoever is chosen.
+
+**From David (2026-12-31, later):** the loading line "There is nothing to load... and no one to load it for..." shows for at least 4 seconds, on purpose. The search says "There is no one to
+search for". On this page only: Abrahamic is "Making Abraham nonproud", Open water is "Pathless path (or whatever)" (`NAMES` in `multiverse.ts`); *Assemble!* is "(There's no one to) Assemble!",
+*The Sacred Timeline* is "The Illusion of Time(line)". The widely known are a little larger still, with larger names that show first.
 
 Each ends in a commit and a deploy, and is recorded in `PROGRESS.md`. The page is linked from the current site only at the end.
 

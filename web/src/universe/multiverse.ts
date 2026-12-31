@@ -9,6 +9,8 @@ import { chance } from './look';
 export interface Island {
   id: StreamId;
   name: string;
+  /** Smaller, under the name. */
+  aside?: string;
   center: Vector3;
   radius: number;
 }
@@ -18,6 +20,12 @@ export const groundAt = (island: Island, x: number, z: number) => {
   if (island.id === 'open') return 0;
   const r = Math.min(1, Math.hypot(x - island.center.x, z - island.center.z) / island.radius);
   return island.radius * 0.2 * (1 - r * r);
+};
+
+/** What this world calls them; the map keeps the plain names. */
+const NAMES: Partial<Record<StreamId, { name: string; aside?: string }>> = {
+  mystics: { name: 'Making Abraham nonproud' },
+  open: { name: 'Pathless path', aside: '(or whatever)' },
 };
 
 /** Island centres: the constellation's places, spread so that no two islands touch. Those further back float higher. */
@@ -37,7 +45,7 @@ export function multiverse(data: Dataset) {
   const at = new Map<string, Vector3>();
   const islands = STREAMS.map((s): Island => {
     const members = data.people.filter((p) => home.get(p.id) === s.id);
-    const island = { id: s.id, name: s.name, center: new Vector3(...PLACES[s.id]), radius: 2.7 + 1.42 * Math.sqrt(members.length) };
+    const island = { id: s.id, name: s.name, ...NAMES[s.id], center: new Vector3(...PLACES[s.id]), radius: 2.7 + 1.42 * Math.sqrt(members.length) };
     const room = island.radius - 1.3;
     const points = members.map((p) => flat.get(p.id)!);
     const mid = { x: points.reduce((t, p) => t + p.x, 0) / points.length, y: points.reduce((t, p) => t + p.y, 0) / points.length };
@@ -45,7 +53,7 @@ export function multiverse(data: Dataset) {
     const spots = members.map((p, i) => ({
       x: ((points[i].x - mid.x) / reach.x) * room + chance(p.id) * 0.1,
       z: ((points[i].y - mid.y) / reach.y) * room,
-      gap: p.major ? 2.35 : 2,
+      gap: p.major ? 2.55 : 2,
     }));
     // Apart from each other, and further apart in depth, because the camera looks from the front.
     settle(spots, (s) => {

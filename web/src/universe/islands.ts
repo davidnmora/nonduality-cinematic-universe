@@ -156,6 +156,11 @@ export async function buildIslands(islands: Island[]) {
     const sign = await plate(island.name, PAINT[island.id].clone().lerp(PAPER, 0.5), 1.8);
     sign.position.set(0, -2, island.radius + 1.2);
     g.add(sign);
+    if (island.aside) {
+      const aside = await plate(island.aside, PAPER, 1.35);
+      aside.position.set(0, -3.6, island.radius + 1.2);
+      g.add(aside);
+    }
     group.add(g);
   }
   return group;

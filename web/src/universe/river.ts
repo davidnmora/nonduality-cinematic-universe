@@ -130,7 +130,7 @@ export async function river(data: Dataset, home: Map<string, StreamId>, tight: b
   const spots = data.people.map((p, i) => ({
     x: shares[lanes[i]].mid + (chance(p.id, 31) - 0.5) * shares[lanes[i]].wide * 0.8,
     z: ages.along(placedAt(p)),
-    gap: p.major ? 2.7 : 2.3,
+    gap: p.major ? 2.9 : 2.3,
   }));
   const goal = spots.map((s) => s.z);
   const eras = goal.map((z) => ages.era(z)!);

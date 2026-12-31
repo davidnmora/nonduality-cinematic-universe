@@ -15,10 +15,11 @@
     /** The person under the pointer or the arrow keys. */
     pointed: string | null;
     onchoose: (id: string) => void;
+    placeholder?: string;
     /** Anything more at the foot of the menu. */
     foot?: Snippet;
   }
-  let { data, home, results, shown, query = $bindable(), pointed = $bindable(), onchoose, foot }: Props = $props();
+  let { data, home, results, shown, query = $bindable(), pointed = $bindable(), onchoose, placeholder = 'Find a person', foot }: Props = $props();
 
   const uid = $props.id();
   const faces = $derived(new Map(data.faces.map((f) => [f.person, f])));
@@ -109,7 +110,7 @@
     bind:value={query}
     type="search"
     role="combobox"
-    placeholder="Find a person"
+    {placeholder}
     aria-label="Find a person"
     aria-keyshortcuts="/"
     aria-autocomplete="list"

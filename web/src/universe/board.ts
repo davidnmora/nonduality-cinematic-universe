@@ -35,7 +35,7 @@ export class Board {
     const value = (i: number, axis: AxisId) => valueOf(people[i], axis, this.values) ?? 0;
     const room = { x: HALF.x - 2.5, z: HALF.z - 2.5 };
     const goal = people.map((_, i) => ({ x: value(i, axes.x) * room.x, z: -value(i, axes.y) * room.z }));
-    const spots = people.map((p, i) => ({ x: goal[i].x + i * 1e-3, z: goal[i].z, gap: p.major ? 2.5 : 2.15 }));
+    const spots = people.map((p, i) => ({ x: goal[i].x + i * 1e-3, z: goal[i].z, gap: p.major ? 2.7 : 2.15 }));
     settle(spots, (s, i) => {
       s.x = MathUtils.clamp(s.x + (goal[i].x - s.x) * 0.02, -room.x, room.x);
       s.z = MathUtils.clamp(s.z + (goal[i].z - s.z) * 0.02, -room.z, room.z);

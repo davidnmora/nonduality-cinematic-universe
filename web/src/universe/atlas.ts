@@ -123,3 +123,31 @@ export async function banner(text: string, color: string) {
   g.fillText(text.toUpperCase(), 32, 90);
   return { ...finish(el, 1, 1), ratio: el.width / el.height };
 }
+
+const PROP = 256;
+
+/** Everything people carry, and the few things several share, drawn from SVG with the same cream edge. `cells` says where each one is. */
+export async function propAtlas(art: Record<string, { art: string }>, small: boolean): Promise<Atlas & { cells: Map<string, number>; sheet: HTMLCanvasElement }> {
+  const names = Object.keys(art);
+  const columns = 12;
+  const rows = Math.ceil(names.length / columns);
+  const size = small ? 160 : PROP;
+  const place = names.map((_, i) => [(i % columns) * size, Math.floor(i / columns) * size]);
+  const svg = names.map((name, i) => `<svg x="${place[i][0]}" y="${place[i][1]}" width="${size}" height="${size}" viewBox="-4 -4 108 108">${art[name].art}</svg>`).join('');
+  const url = URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" width="${columns * size}" height="${rows * size}">${svg}</svg>`], { type: 'image/svg+xml' }));
+  const [ink, h] = canvas(columns * size, rows * size);
+  const [edge, e] = canvas(columns * size, rows * size);
+  const [sheet, g] = canvas(columns * size, rows * size);
+  const img = new Image();
+  img.src = url;
+  await img.decode().then(() => h.drawImage(img, 0, 0), (error) => console.error('The props could not be drawn', error));
+  URL.revokeObjectURL(url);
+  e.drawImage(ink, 0, 0);
+  e.globalCompositeOperation = 'source-in';
+  e.fillStyle = '#fffaf0';
+  e.fillRect(0, 0, edge.width, edge.height);
+  const r = size * 0.02;
+  for (let a = 0; a < 16; a++) g.drawImage(edge, r * Math.cos((a / 8) * Math.PI), r * Math.sin((a / 8) * Math.PI));
+  g.drawImage(ink, 0, 0);
+  return { ...finish(sheet, columns, rows), cells: new Map(names.map((name, i) => [name, i])), sheet };
+}
