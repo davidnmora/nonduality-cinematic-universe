@@ -76,7 +76,7 @@
     <h3>Path</h3>
     <ol>
       {#each path as t (t.id)}
-        <li>{TIE[t.tie]} {traditionName(t.tradition)}{t.year ? `, ${t.year}` : ''} {@render source(t)}</li>
+        <li>{p.living === false ? TIE[t.tie].replace('Teaches', 'Taught') : TIE[t.tie]} {traditionName(t.tradition)}{t.year ? `, ${t.year}` : ''} {@render source(t)}</li>
       {/each}
     </ol>
   {/if}

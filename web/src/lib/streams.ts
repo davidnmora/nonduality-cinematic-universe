@@ -20,7 +20,7 @@ export const STREAMS: { id: StreamId; name: string; traditions: string[] }[] = [
 
 const STREAM_OF = new Map(STREAMS.flatMap((s) => s.traditions.map((t) => [t, s.id] as const)));
 
-/** Traditions too small for a stream of their own (Theosophy, Jainism), and none at all, are open water. */
+/** Traditions too small for a stream of their own (Theosophy, Jainism, Buddhist orders of no single school), and none at all, are open water. */
 export const streamOf = (tradition: string): StreamId => STREAM_OF.get(tradition) ?? 'open';
 
 const NAMES: Record<string, string> = {
@@ -30,6 +30,7 @@ const NAMES: Record<string, string> = {
   'radical-nonduality': 'radical nonduality',
   'chan-zen': 'Zen',
   insight: 'insight meditation',
+  'buddhist-other': 'a Buddhist order',
   'kashmir-shaivism': 'Kashmir Shaivism',
   'hindu-other': 'Hinduism',
   christian: 'Christianity',
@@ -59,7 +60,7 @@ export function homeStream(p: Person, ties: Path[]): StreamId {
   const teaches = ties.filter((t) => t.tie === 'teaches_in' && !gone.has(t.tradition)).map((t) => t.tradition);
   // The person's tags are in order of importance, so they decide between several teaching ties.
   const tradition =
-    p.traditions.find((t) => teaches.includes(t)) ?? teaches[0] ?? p.traditions.find((t) => !gone.has(t));
+    p.traditions.find((t) => teaches.includes(t)) ?? p.traditions.find((t) => !gone.has(t)) ?? teaches[0];
   return tradition ? streamOf(tradition) : 'open';
 }
 

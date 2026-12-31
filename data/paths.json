@@ -1,23 +1,873 @@
 [
  {
-  "id": "toni-packer/trained_in/chan-zen",
-  "person": "toni-packer",
-  "tradition": "chan-zen",
+  "id": "abhinavagupta/trained_in/kashmir-shaivism",
+  "person": "abhinavagupta",
+  "tradition": "kashmir-shaivism",
   "tie": "trained_in",
-  "year": 1967,
-  "source": "https://www.springwatercenter.org/teachers/toni-packer/",
-  "evidence": "She began travelling to Rochester NY in 1967 to attend sesshin with Roshi Kapleau at the newly-formed Rochester Zen Center.",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Abhinavagupta",
+  "evidence": "By his own testimony, he had attained spiritual liberation through his Kaula practice, under the guidance of his most admired master, Śambhunātha.",
   "note": null
  },
  {
-  "id": "toni-packer/left/chan-zen",
-  "person": "toni-packer",
+  "id": "abhinavagupta/teaches_in/kashmir-shaivism",
+  "person": "abhinavagupta",
+  "tradition": "kashmir-shaivism",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Abhinavagupta",
+  "evidence": "the largest and most famous of which is Tantrāloka, an encyclopedic treatise on all the philosophical and practical aspects of Kaula and Trika (known today as Kashmir Shaivism).",
+  "note": null
+ },
+ {
+  "id": "adyashanti/trained_in/chan-zen",
+  "person": "adyashanti",
   "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Adyashanti",
+  "evidence": "Gray studied Zen Buddhism under the guidance of Arvis Joen Justi for fourteen years.",
+  "note": null
+ },
+ {
+  "id": "adyashanti/teaches_outside/any",
+  "person": "adyashanti",
+  "tradition": "any",
+  "tie": "teaches_outside",
+  "year": null,
+  "source": "https://www.opengatesangha.org",
+  "evidence": "the exploration of spiritual truth outside of the context of a particular tradition, religion, or teaching",
+  "note": "describing the community, Open Gate Sangha"
+ },
+ {
+  "id": "ajahn-brahm/trained_in/theravada",
+  "person": "ajahn-brahm",
+  "tradition": "theravada",
+  "tie": "trained_in",
+  "year": 1974,
+  "source": "https://en.wikipedia.org/wiki/Ajahn_Brahm",
+  "evidence": "Ordained in 1974, he trained in the Thai Forest Tradition of Theravada Buddhism under his teacher Ajahn Chah.",
+  "note": null
+ },
+ {
+  "id": "ajahn-brahm/teaches_in/theravada",
+  "person": "ajahn-brahm",
+  "tradition": "theravada",
+  "tie": "teaches_in",
+  "year": 1983,
+  "source": "https://en.wikipedia.org/wiki/Ajahn_Brahm",
+  "evidence": "After practicing for nine years as a monk, Ajahn Brahm was sent to Perth by Ajahn Chah in 1983 to assist Ajahn Jagaro in teaching duties.",
+  "note": "Thai Forest Tradition"
+ },
+ {
+  "id": "ajahn-chah/teaches_in/theravada",
+  "person": "ajahn-chah",
+  "tradition": "theravada",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Ajahn_Chah",
+  "evidence": "he was also instrumental in establishing Theravada Buddhism in the West.",
+  "note": null
+ },
+ {
+  "id": "ajahn-mun/teaches_in/theravada",
+  "person": "ajahn-mun",
+  "tradition": "theravada",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Ajahn_Mun",
+  "evidence": "School Theravada, Dhammayuttika Nikaya",
+  "note": "co-founder of the Thai Forest Tradition"
+ },
+ {
+  "id": "alan-watts/raised_in/christian",
+  "person": "alan-watts",
+  "tradition": "christian",
+  "tie": "raised_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Alan_Watts",
+  "evidence": "Watts felt forced to decide between the Anglican Christianity he had been exposed to and the Buddhism he had read about in various libraries",
+  "note": "he then chose Buddhism"
+ },
+ {
+  "id": "alan-watts/trained_in/chan-zen",
+  "person": "alan-watts",
+  "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Alan_Watts",
+  "evidence": "Watts left formal Zen training in New York because the method of the teacher did not suit him.",
+  "note": "brief formal training"
+ },
+ {
+  "id": "alan-watts/trained_in/christian",
+  "person": "alan-watts",
+  "tradition": "christian",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Alan_Watts",
+  "evidence": "He entered Seabury-Western Theological Seminary, an Episcopal (Anglican) school in Evanston, Illinois, where he studied Christian scriptures, theology, and church history.",
+  "note": null
+ },
+ {
+  "id": "alan-watts/left/christian",
+  "person": "alan-watts",
+  "tradition": "christian",
   "tie": "left",
-  "year": 1981,
-  "source": "https://www.springwatercenter.org/teachers/toni-packer/",
-  "evidence": "Toni realized that she could no longer continue working within a traditional Buddhist context.",
-  "note": "founded what became Springwater Center"
+  "year": 1950,
+  "source": "https://en.wikipedia.org/wiki/Alan_Watts",
+  "evidence": "Watts responded to his Bishop's \"letter of inquiry\" about the matter with a letter of resignation as a priest in August 1950.",
+  "note": "resigned as an Episcopal priest"
+ },
+ {
+  "id": "alan-watts/teaches_in/christian",
+  "person": "alan-watts",
+  "tradition": "christian",
+  "tie": "teaches_in",
+  "year": 1945,
+  "source": "https://en.wikipedia.org/wiki/Alan_Watts",
+  "evidence": "Watts was ordained an Episcopalian priest on Ascension Day 1945",
+  "note": "priest until 1950"
+ },
+ {
+  "id": "anandamayi-ma/raised_in/hindu-other",
+  "person": "anandamayi-ma",
+  "tradition": "hindu-other",
+  "tie": "raised_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Anandamayi_Ma",
+  "evidence": "Anandamayi was born Nirmala Sundari Devi on 30 April 1896 to the orthodox Bengali Hindu Brahmin couple Bipinbihari Bhattacharya and Mokshada Sundari Devi",
+  "note": null
+ },
+ {
+  "id": "anandamayi-ma/teaches_in/bhakti",
+  "person": "anandamayi-ma",
+  "tradition": "bhakti",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Anandamayi_Ma",
+  "evidence": "Her life was suffused in Bhakti Yoga and she was considered an epitome of \"divine grace\" that inspired the societal cultural milieu to lead the path of service, love and constant remembrance of the divine.",
+  "note": null
+ },
+ {
+  "id": "angelo-dilullo/trained_in/chan-zen",
+  "person": "angelo-dilullo",
+  "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://batgap.com/angelo-dilullo-transcript/",
+  "evidence": "My Zen teacher had said this a few times, and I always loved when he said it.",
+  "note": "teacher not named; whether Angelo left Zen, or how, is not yet sourced"
+ },
+ {
+  "id": "angelo-dilullo/trained_in/transcendental-meditation",
+  "person": "angelo-dilullo",
+  "tradition": "transcendental-meditation",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://batgap.com/angelo-dilullo-transcript/",
+  "evidence": "By the time I was about 18 or 19, I learned to meditate from a gentleman who learned Transcendental Meditation in the 1960s from Maharishi Mahesh Yogi.",
+  "note": "from Robert 'Rak' Kragle of Boulder"
+ },
+ {
+  "id": "arvis-joen-justi/trained_in/chan-zen",
+  "person": "arvis-joen-justi",
+  "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Adyashanti",
+  "evidence": "Justi was a student of Taizan Maezumi Roshi of the Zen Center of Los Angeles.",
+  "note": null
+ },
+ {
+  "id": "arvis-joen-justi/teaches_in/chan-zen",
+  "person": "arvis-joen-justi",
+  "tradition": "chan-zen",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Adyashanti",
+  "evidence": "In his 20s, Gray studied Zen Buddhism under the guidance of Arvis Joen Justi for fourteen years.",
+  "note": "lay teacher"
+ },
+ {
+  "id": "atmananda-krishna-menon/teaches_in/advaita",
+  "person": "atmananda-krishna-menon",
+  "tradition": "advaita",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://www.stillnessspeaks.com/teacher/atmananda-krishna-menon/",
+  "evidence": "Greg Goode and Chris Hebard discuss Shri Atmananda Krishna Menon’s Advaita non-dual teachings",
+  "note": null
+ },
+ {
+  "id": "atmananda-krishna-menon/teaches_in/direct-path",
+  "person": "atmananda-krishna-menon",
+  "tradition": "direct-path",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Atmananda_Krishna_Menon",
+  "evidence": "His teachings have become a foundation for a spiritual method called the Direct Path.",
+  "note": "source of the approach"
+ },
+ {
+  "id": "bernadette-roberts/raised_in/christian",
+  "person": "bernadette-roberts",
+  "tradition": "christian",
+  "tie": "raised_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Bernadette_Roberts",
+  "evidence": "was born in 1931 in California to devout Catholic parents",
+  "note": null
+ },
+ {
+  "id": "bernadette-roberts/trained_in/christian",
+  "person": "bernadette-roberts",
+  "tradition": "christian",
+  "tie": "trained_in",
+  "year": 1949,
+  "source": "https://en.wikipedia.org/wiki/Bernadette_Roberts",
+  "evidence": "After nine years of monastic life, Roberts left the cloister.",
+  "note": "Discalced Carmelite; left the convent but stayed a Christian contemplative"
+ },
+ {
+  "id": "bernadette-roberts/teaches_in/christian",
+  "person": "bernadette-roberts",
+  "tradition": "christian",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Bernadette_Roberts",
+  "evidence": "For the last 30 years Roberts gave annual retreats entitled \"The Essence of Christian Mysticism,\"",
+  "note": null
+ },
+ {
+  "id": "bhausaheb-maharaj/trained_in/hindu-other",
+  "person": "bhausaheb-maharaj",
+  "tradition": "hindu-other",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Inchegeri_Sampradaya",
+  "evidence": "Bhausaheb Maharaj Deshpande (1843 Umdi – 1914 Inchgiri) received mantra initiation from Shri Raghunathpriya Sadhu Maharaj",
+  "note": "Nimbargi lineage"
+ },
+ {
+  "id": "bhausaheb-maharaj/teaches_in/hindu-other",
+  "person": "bhausaheb-maharaj",
+  "tradition": "hindu-other",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Bhausaheb_Maharaj",
+  "evidence": "Bhausaheb Maharaj (c. 1843 - c. 1914) was the founder of the Inchegeri Sampradaya",
+  "note": "founder"
+ },
+ {
+  "id": "bodhidharma/teaches_in/chan-zen",
+  "person": "bodhidharma",
+  "tradition": "chan-zen",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Bodhidharma",
+  "evidence": "He is traditionally credited as the transmitter of Chan Buddhism to China, and is regarded as its first Chinese patriarch.",
+  "note": "semi-legendary"
+ },
+ {
+  "id": "britt-hartley/raised_in/christian",
+  "person": "britt-hartley",
+  "tradition": "christian",
+  "tie": "raised_in",
+  "year": null,
+  "source": "https://nononsensespirituality.com/about",
+  "evidence": "My story is that I was raised Mormon and had a Mormon faith crisis.",
+  "note": "Mormon"
+ },
+ {
+  "id": "britt-hartley/trained_in/sufi",
+  "person": "britt-hartley",
+  "tradition": "sufi",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://nononsensespirituality.com/about",
+  "evidence": "I've had a mystic teacher from the Chishti–Ruhaniat lineage for 20 years now",
+  "note": null
+ },
+ {
+  "id": "britt-hartley/left/christian",
+  "person": "britt-hartley",
+  "tradition": "christian",
+  "tie": "left",
+  "year": null,
+  "source": "https://nononsensespirituality.com/about",
+  "evidence": "I became a Christian and went to theology school to understand Christianity and the Bible better. I ended up losing my faith in theology school",
+  "note": "after a Mormon faith crisis, then a Christian period"
+ },
+ {
+  "id": "britt-hartley/teaches_outside/any",
+  "person": "britt-hartley",
+  "tradition": "any",
+  "tie": "teaches_outside",
+  "year": null,
+  "source": "https://nononsensespirituality.com/",
+  "evidence": "No belief required - We can explore spirituality, meaning, ritual, and connection without asking you to believe things you do not believe.",
+  "note": "secular"
+ },
+ {
+  "id": "buddhadasa/teaches_in/theravada",
+  "person": "buddhadasa",
+  "tradition": "theravada",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://tricycle.org/magazine/passing-buddhadasa/",
+  "evidence": "was perhaps the best-known and most controversial Thai monk in the contemporary Theravada tradition.",
+  "note": null
+ },
+ {
+  "id": "byron-katie/teaches_outside/any",
+  "person": "byron-katie",
+  "tradition": "any",
+  "tie": "teaches_outside",
+  "year": null,
+  "source": "https://www.goodreads.com/book/show/33640771",
+  "evidence": "The Work has been compared to the Socratic method and to Zen meditation, but Katie is not aligned with any religion or tradition.",
+  "note": "publisher's description"
+ },
+ {
+  "id": "chogyam-trungpa/trained_in/tibetan-buddhism",
+  "person": "chogyam-trungpa",
+  "tradition": "tibetan-buddhism",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Ch%C3%B6gyam_Trungpa",
+  "evidence": "He was deeply trained in the Kagyu tradition and received his khenpo degree at the same time as Thrangu Rinpoche",
+  "note": null
+ },
+ {
+  "id": "chogyam-trungpa/teaches_in/tibetan-buddhism",
+  "person": "chogyam-trungpa",
+  "tradition": "tibetan-buddhism",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Ch%C3%B6gyam_Trungpa",
+  "evidence": "He was recognized by both Tibetan Buddhists and other spiritual practitioners and scholars as a preeminent teacher of Tibetan Buddhism.",
+  "note": null
+ },
+ {
+  "id": "culadasa/trained_in/theravada",
+  "person": "culadasa",
+  "tradition": "theravada",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://batgap.com/culadasa-john-yates/",
+  "evidence": "A meditation master with over four decades of experience in the Tibetan and Theravadin Buddhist traditions",
+  "note": null
+ },
+ {
+  "id": "culadasa/trained_in/tibetan-buddhism",
+  "person": "culadasa",
+  "tradition": "tibetan-buddhism",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://batgap.com/culadasa-john-yates/",
+  "evidence": "A meditation master with over four decades of experience in the Tibetan and Theravadin Buddhist traditions",
+  "note": null
+ },
+ {
+  "id": "culadasa/trained_in/transcendental-meditation",
+  "person": "culadasa",
+  "tradition": "transcendental-meditation",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://batgap.com/culadasa-john-yates-interview-transcript/",
+  "evidence": "I not only practiced TM but I’m also a TM teacher for over 25 years.",
+  "note": null
+ },
+ {
+  "id": "culadasa/teaches_in/transcendental-meditation",
+  "person": "culadasa",
+  "tradition": "transcendental-meditation",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://batgap.com/culadasa-john-yates-interview-transcript/",
+  "evidence": "I not only practiced TM but I’m also a TM teacher for over 25 years.",
+  "note": null
+ },
+ {
+  "id": "dalai-lama/trained_in/tibetan-buddhism",
+  "person": "dalai-lama",
+  "tradition": "tibetan-buddhism",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/14th_Dalai_Lama",
+  "evidence": "He passed with honours and was awarded the Lharampa degree, the highest-level geshe degree, roughly equivalent to a doctorate in Buddhist philosophy.",
+  "note": null
+ },
+ {
+  "id": "dalai-lama/teaches_in/tibetan-buddhism",
+  "person": "dalai-lama",
+  "tradition": "tibetan-buddhism",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/14th_Dalai_Lama",
+  "evidence": "He is the leader and a monk of the newest Gelug school of Tibetan Buddhism.",
+  "note": null
+ },
+ {
+  "id": "daniel-ingram/trained_in/insight",
+  "person": "daniel-ingram",
+  "tradition": "insight",
+  "tie": "trained_in",
+  "year": 1994,
+  "source": "https://en.wikipedia.org/wiki/Daniel_Ingram_(author)",
+  "evidence": "Shortly after this, he went on his first nine-day Insight Meditation Society retreat, at the urging of his friend Kenneth Folk, in August 1994.",
+  "note": null
+ },
+ {
+  "id": "daniel-ingram/trained_in/theravada",
+  "person": "daniel-ingram",
+  "tradition": "theravada",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://mctb.org/mctb2/foreword-and-warning/",
+  "evidence": "Like my own practice, this book is heavily influenced by the teachings of the late, great Mahasi Sayadaw, a Burmese meditation master and scholar in the Theravada Buddhist tradition",
+  "note": null
+ },
+ {
+  "id": "daniel-ingram/teaches_in/theravada",
+  "person": "daniel-ingram",
+  "tradition": "theravada",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://batgap.com/daniel-ingram/",
+  "evidence": "He was also authorized and encouraged to teach by a lineaged abbot of the Mahasi Sayadaw tradition.",
+  "note": null
+ },
+ {
+  "id": "dhammarato/trained_in/theravada",
+  "person": "dhammarato",
+  "tradition": "theravada",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://opensanghafoundation.org/teachers/dhammarato/index.html",
+  "evidence": "studied under Bhikku Buddhadasa and Achan Pho at Wat Suan Mokh in Southen Thailand as a Bhikkhu for 20 or so years.",
+  "note": null
+ },
+ {
+  "id": "dhammarato/teaches_in/theravada",
+  "person": "dhammarato",
+  "tradition": "theravada",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://opensanghafoundation.org/newsite/user/dhammaratohappy/",
+  "evidence": "Dhammarato is a dhamma teacher in the lineage of Bhikkhu Buddhadasa.",
+  "note": null
+ },
+ {
+  "id": "dogen/trained_in/chan-zen",
+  "person": "dogen",
+  "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": 1225,
+  "source": "https://en.wikipedia.org/wiki/D%C5%8Dgen",
+  "evidence": "Then, in 1225, he decided to visit a master named Rújìng (如淨; J. Nyojō), the thirteenth patriarch of the Cáodòng (J. Sōtō) lineage of Zen Buddhism",
+  "note": null
+ },
+ {
+  "id": "dogen/trained_in/mahayana",
+  "person": "dogen",
+  "tradition": "mahayana",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/D%C5%8Dgen",
+  "evidence": "Originally ordained as a monk in the Tendai School in Kyoto, he was ultimately dissatisfied with its teaching",
+  "note": "Tendai"
+ },
+ {
+  "id": "dogen/teaches_in/chan-zen",
+  "person": "dogen",
+  "tradition": "chan-zen",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/D%C5%8Dgen",
+  "evidence": "He eventually founded Eihei-ji, one of the two head temples of the Sōtō school",
+  "note": null
+ },
+ {
+  "id": "douglas-harding/raised_in/christian",
+  "person": "douglas-harding",
+  "tradition": "christian",
+  "tie": "raised_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Douglas_Harding",
+  "evidence": "raised in the Exclusive Brethren, a Christian sect.",
+  "note": "Exclusive Brethren"
+ },
+ {
+  "id": "douglas-harding/left/christian",
+  "person": "douglas-harding",
+  "tradition": "christian",
+  "tie": "left",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Douglas_Harding",
+  "evidence": "At age 21, he presented a ten-page document outlining his objections to the church’s teachings to its elders, after which he was formally excommunicated.",
+  "note": "excommunicated at 21"
+ },
+ {
+  "id": "douglas-harding/teaches_outside/chan-zen",
+  "person": "douglas-harding",
+  "tradition": "chan-zen",
+  "tie": "teaches_outside",
+  "year": null,
+  "source": "https://tricycle.org/magazine/douglas-harding-zen/",
+  "evidence": "after two or three years he realized that the Headless Way was not Zen—it was its own thing.",
+  "note": "as told by Richard Lang"
+ },
+ {
+  "id": "eckhart-tolle/teaches_outside/any",
+  "person": "eckhart-tolle",
+  "tradition": "any",
+  "tie": "teaches_outside",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Eckhart_Tolle",
+  "evidence": "His teachings draw from traditions such as Zen Buddhism, Christian mysticism, Sufism, and Hinduism, although he remains unaffiliated with any particular religion.",
+  "note": null
+ },
+ {
+  "id": "eli-jaxon-bear/trained_in/advaita",
+  "person": "eli-jaxon-bear",
+  "tradition": "advaita",
+  "tie": "trained_in",
+  "year": 1990,
+  "source": "https://leela.org/biography/",
+  "evidence": "he met his final teacher, Sri H.W.L Poonja, lovingly known as Papaji; a direct disciple of the renowned Indian Sage Ramana Maharshi.",
+  "note": null
+ },
+ {
+  "id": "eli-jaxon-bear/trained_in/chan-zen",
+  "person": "eli-jaxon-bear",
+  "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://leela.org/biography/",
+  "evidence": "into many spiritual traditions from a Zen monastery in Japan to a Sufi circle in Marrakesh",
+  "note": null
+ },
+ {
+  "id": "eli-jaxon-bear/trained_in/sufi",
+  "person": "eli-jaxon-bear",
+  "tradition": "sufi",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://leela.org/biography/",
+  "evidence": "from a Zen monastery in Japan to a Sufi circle in Marrakesh, among others.",
+  "note": null
+ },
+ {
+  "id": "eli-jaxon-bear/trained_in/tibetan-buddhism",
+  "person": "eli-jaxon-bear",
+  "tradition": "tibetan-buddhism",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://batgap.com/eli-jaxon-bear-transcript/",
+  "evidence": "I had received a transmission from Jamgon Kongtrul, a Tibetan Buddhist, and I was a Tibetan Buddhist.",
+  "note": null
+ },
+ {
+  "id": "francis-lucille/trained_in/advaita",
+  "person": "francis-lucille",
+  "tradition": "advaita",
+  "tie": "trained_in",
+  "year": 1975,
+  "source": "https://batgap.com/francis-lucille-interview-transcript/",
+  "evidence": "He became a disciple of Jean Klein, a French Advaita teacher whom he met in 1975.",
+  "note": null
+ },
+ {
+  "id": "francis-lucille/teaches_in/advaita",
+  "person": "francis-lucille",
+  "tradition": "advaita",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://francislucille.com/",
+  "evidence": "Francis Lucille is a spiritual teacher in the tradition of Advaita Vedanta.",
+  "note": null
+ },
+ {
+  "id": "francis-lucille/teaches_in/direct-path",
+  "person": "francis-lucille",
+  "tradition": "direct-path",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://francislucille.com/about/",
+  "evidence": "This teaching, Advaita Vedanta, is called the direct path.",
+  "note": "uses 'direct path' for Advaita Vedanta"
+ },
+ {
+  "id": "gangaji/trained_in/chan-zen",
+  "person": "gangaji",
+  "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://weblogtheworld.com/?p=302300",
+  "evidence": "She practiced in many different traditions including Zen, Vipassana and Tibetan Buddhist meditation before meeting her teacher Sri H.W.L. Poonja, also known as Papaji, in India in 1990.",
+  "note": null
+ },
+ {
+  "id": "gangaji/trained_in/theravada",
+  "person": "gangaji",
+  "tradition": "theravada",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://weblogtheworld.com/?p=302300",
+  "evidence": "She practiced in many different traditions including Zen, Vipassana and Tibetan Buddhist meditation before meeting her teacher Sri H.W.L. Poonja, also known as Papaji, in India in 1990.",
+  "note": "Vipassana"
+ },
+ {
+  "id": "gangaji/trained_in/tibetan-buddhism",
+  "person": "gangaji",
+  "tradition": "tibetan-buddhism",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Gangaji",
+  "evidence": "For a time, the two operated a Tibetan Buddhism Dharma center overseen by Kalu Rinpoche.",
+  "note": "with Eli Jaxon-Bear"
+ },
+ {
+  "id": "gangaji/teaches_in/neo-advaita",
+  "person": "gangaji",
+  "tradition": "neo-advaita",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Gangaji",
+  "evidence": "is an American Neo-Advaita spiritual teacher and writer.",
+  "note": null
+ },
+ {
+  "id": "gaudapada/teaches_in/advaita",
+  "person": "gaudapada",
+  "tradition": "advaita",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Gaudapada",
+  "evidence": "was an early medieval era Hindu philosopher and scholar of the Advaita Vedanta school of Hindu philosophy.",
+  "note": null
+ },
+ {
+  "id": "geshe-dorji-damdul/trained_in/tibetan-buddhism",
+  "person": "geshe-dorji-damdul",
+  "tradition": "tibetan-buddhism",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://brand.84000.co/about/person/ven-geshe-dorji-damdul",
+  "evidence": "He completed his Geshe Lharampa degree (PhD in Buddhist philosophy) from Drepung Loseling Monastic University in 2002",
+  "note": null
+ },
+ {
+  "id": "geshe-dorji-damdul/teaches_in/tibetan-buddhism",
+  "person": "geshe-dorji-damdul",
+  "tradition": "tibetan-buddhism",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://studybuddhism.com/en/geshe-dorji-damdul",
+  "evidence": "is a prominent Tibetan Buddhist scholar and teacher",
+  "note": null
+ },
+ {
+  "id": "greg-goode/trained_in/advaita",
+  "person": "greg-goode",
+  "tradition": "advaita",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://batgap.com/greg-goode-transcript/",
+  "evidence": "I also went to a traditional Advaita Vedanta teaching from the Chinmaya Mission.",
+  "note": null
+ },
+ {
+  "id": "greg-goode/trained_in/christian",
+  "person": "greg-goode",
+  "tradition": "christian",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://batgap.com/greg-goode-transcript/",
+  "evidence": "I joined the church and became a deacon. This was like the Pentecostal, Holy Roller, most conservative church you can imagine.",
+  "note": null
+ },
+ {
+  "id": "greg-goode/trained_in/direct-path",
+  "person": "greg-goode",
+  "tradition": "direct-path",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://www.hachette.co.uk/contributor/greg-goode/",
+  "evidence": "Greg’s spiritual search came to its sweet conclusion through the Direct-Path influences of Francis Lucille and Sri Atmananda.",
+  "note": null
+ },
+ {
+  "id": "greg-goode/trained_in/mahayana",
+  "person": "greg-goode",
+  "tradition": "mahayana",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://radiusfoundation.org/GregGoode/",
+  "evidence": "He has also studied Advaita Vedanta, Pure Land Buddhism, Madhyamika Buddhism, and the Direct Path.",
+  "note": null
+ },
+ {
+  "id": "hafez/trained_in/sufi",
+  "person": "hafez",
+  "tradition": "sufi",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Hafez",
+  "evidence": "According to one tradition, before meeting his self-chosen Sufi master Hajji Zayn al-Attar, Hafez had been working in a bakery",
+  "note": "according to one tradition"
+ },
+ {
+  "id": "hakuin/trained_in/chan-zen",
+  "person": "hakuin",
+  "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Hakuin_Ekaku",
+  "evidence": "At the age of fifteen, he obtained consent from his parents to join the monastic life, and was ordained at the local Zen temple, Shōin-ji",
+  "note": null
+ },
+ {
+  "id": "hakuin/teaches_in/chan-zen",
+  "person": "hakuin",
+  "tradition": "chan-zen",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Hakuin_Ekaku",
+  "evidence": "he is regarded as the reviver of the Japanese Rinzai school from a period of stagnation",
+  "note": null
+ },
+ {
+  "id": "harada-daiun/trained_in/chan-zen",
+  "person": "harada-daiun",
+  "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Harada_Daiun_Sogaku",
+  "evidence": "was a Sōtō Zen monk who trained under both Sōtō and Rinzai teachers.",
+  "note": null
+ },
+ {
+  "id": "harada-daiun/teaches_in/chan-zen",
+  "person": "harada-daiun",
+  "tradition": "chan-zen",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Harada_Daiun_Sogaku",
+  "evidence": "Harada Roshi's teaching integrated the Rinzai use of Kōan, a practice which was abolished in the Sōtō-school",
+  "note": null
+ },
+ {
+  "id": "huineng/trained_in/chan-zen",
+  "person": "huineng",
+  "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Huineng",
+  "evidence": "he demonstrated his understanding to the fifth patriarch, Daman Hongren, who then supposedly chose Huineng as his true successor",
+  "note": "traditional account"
+ },
+ {
+  "id": "huineng/teaches_in/chan-zen",
+  "person": "huineng",
+  "tradition": "chan-zen",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Huineng",
+  "evidence": "also commonly known as the Sixth Patriarch or Sixth Ancestor of Chan",
+  "note": null
+ },
+ {
+  "id": "ibn-arabi/trained_in/sufi",
+  "person": "ibn-arabi",
+  "tradition": "sufi",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Ibn_Arabi",
+  "evidence": "Ibn Arabi learned the Sufi path from a number of spiritual masters in al-Andalus",
+  "note": null
+ },
+ {
+  "id": "ibn-arabi/teaches_in/sufi",
+  "person": "ibn-arabi",
+  "tradition": "sufi",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Ibn_Arabi",
+  "evidence": "who exercised notable influence within Sufi metaphysics and Islamic thought in general.",
+  "note": null
+ },
+ {
+  "id": "jakusho-kwong/trained_in/chan-zen",
+  "person": "jakusho-kwong",
+  "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": 1960,
+  "source": "https://en.wikipedia.org/wiki/Jakusho_Kwong",
+  "evidence": "In 1960, he began studying Soto Zen with Shunryu Suzuki in San Francisco and became one of his first students.",
+  "note": null
+ },
+ {
+  "id": "jakusho-kwong/teaches_in/chan-zen",
+  "person": "jakusho-kwong",
+  "tradition": "chan-zen",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Jakusho_Kwong",
+  "evidence": "is a Chinese-American Zen Buddhist teacher in the lineage of Shunryu Suzuki.",
+  "note": null
+ },
+ {
+  "id": "jean-klein/trained_in/advaita",
+  "person": "jean-klein",
+  "tradition": "advaita",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Jean_Klein_(spiritual_teacher)",
+  "evidence": "After the war, Klein again left for India to study Yoga and Advaita Vedanta for three years.",
+  "note": null
+ },
+ {
+  "id": "jean-klein/trained_in/yoga",
+  "person": "jean-klein",
+  "tradition": "yoga",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Jean_Klein_(spiritual_teacher)",
+  "evidence": "After the war, Klein again left for India to study Yoga and Advaita Vedanta for three years.",
+  "note": null
+ },
+ {
+  "id": "jean-klein/teaches_in/advaita",
+  "person": "jean-klein",
+  "tradition": "advaita",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://www.stillnessspeaks.com/teacher/jean-klein/",
+  "evidence": "was sent to the West to teach Advaita Vedanta.",
+  "note": null
+ },
+ {
+  "id": "jean-klein/teaches_in/direct-path",
+  "person": "jean-klein",
+  "tradition": "direct-path",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://spirituality-media.com/lexicon/jean-klein",
+  "evidence": "Jean Klein (1912–1998) was a French musicologist and physician who carried the direct path of Atmananda Krishna Menon from India into Europe.",
+  "note": null
+ },
+ {
+  "id": "jeff-foster/left/neo-advaita",
+  "person": "jeff-foster",
+  "tradition": "neo-advaita",
+  "tie": "left",
+  "year": 2011,
+  "source": "https://en.wikipedia.org/wiki/Jeff_Foster_(spiritual_teacher)",
+  "evidence": "Foster wrote an article explaining why he no longer considered himself to be an \"Advaita teacher\" or \"nonduality teacher,\"",
+  "note": null
  },
  {
   "id": "jiddu-krishnamurti/raised_in/theosophy",
@@ -50,74 +900,114 @@
   "note": null
  },
  {
-  "id": "ug-krishnamurti/raised_in/theosophy",
-  "person": "ug-krishnamurti",
-  "tradition": "theosophy",
-  "tie": "raised_in",
+  "id": "jim-newman/teaches_in/radical-nonduality",
+  "person": "jim-newman",
+  "tradition": "radical-nonduality",
+  "tie": "teaches_in",
   "year": null,
-  "source": "https://en.wikipedia.org/wiki/U._G._Krishnamurti",
-  "evidence": "U.G. also became a member of the Theosophical Society during his teenage years",
-  "note": "through his grandfather"
- },
- {
-  "id": "ug-krishnamurti/teaches_outside/any",
-  "person": "ug-krishnamurti",
-  "tradition": "any",
-  "tie": "teaches_outside",
-  "year": null,
-  "source": "https://en.wikipedia.org/wiki/U._G._Krishnamurti",
-  "evidence": "the idea that anything could or should be taught in any spiritual context",
-  "note": "rejected this idea"
- },
- {
-  "id": "angelo-dilullo/trained_in/transcendental-meditation",
-  "person": "angelo-dilullo",
-  "tradition": "transcendental-meditation",
-  "tie": "trained_in",
-  "year": null,
-  "source": "https://batgap.com/angelo-dilullo-transcript/",
-  "evidence": "By the time I was about 18 or 19, I learned to meditate from a gentleman who learned Transcendental Meditation in the 1960s from Maharishi Mahesh Yogi.",
-  "note": "from Robert 'Rak' Kragle of Boulder"
- },
- {
-  "id": "angelo-dilullo/trained_in/chan-zen",
-  "person": "angelo-dilullo",
-  "tradition": "chan-zen",
-  "tie": "trained_in",
-  "year": null,
-  "source": "https://batgap.com/angelo-dilullo-transcript/",
-  "evidence": "My Zen teacher had said this a few times, and I always loved when he said it.",
-  "note": "teacher not named; whether Angelo left Zen, or how, is not yet sourced"
- },
- {
-  "id": "rick-archer/trained_in/transcendental-meditation",
-  "person": "rick-archer",
-  "tradition": "transcendental-meditation",
-  "tie": "trained_in",
-  "year": 1970,
-  "source": "https://batgap.com/angelo-dilullo-transcript/",
-  "evidence": "I was a TM teacher myself. I became one in Estes Park, right up the road from you, in 1970.",
+  "source": "https://www.awakeningcollective.org/jim-newman-non-duality.html",
+  "evidence": "But after encountering the radical non-duality school of thought from Tony Parsons, his understanding and presentation shifted.",
   "note": null
  },
  {
-  "id": "adyashanti/trained_in/chan-zen",
-  "person": "adyashanti",
+  "id": "joan-tollifson/trained_in/chan-zen",
+  "person": "joan-tollifson",
   "tradition": "chan-zen",
   "tie": "trained_in",
   "year": null,
-  "source": "https://en.wikipedia.org/wiki/Adyashanti",
-  "evidence": "Gray studied Zen Buddhism under the guidance of Arvis Joen Justi for fourteen years.",
-  "note": null
+  "source": "https://batgap.com/joan-tollifson-transcript/",
+  "evidence": "another moment there was doing Zen, very strict Zen practice",
+  "note": "before Springwater"
  },
  {
-  "id": "adyashanti/teaches_outside/any",
-  "person": "adyashanti",
+  "id": "joan-tollifson/teaches_outside/any",
+  "person": "joan-tollifson",
   "tradition": "any",
   "tie": "teaches_outside",
   "year": null,
-  "source": "https://www.opengatesangha.org",
-  "evidence": "the exploration of spiritual truth outside of the context of a particular tradition, religion, or teaching",
-  "note": "describing the community, Open Gate Sangha"
+  "source": "https://www.joantollifson.com/joan.html",
+  "evidence": "but she identifies with no particular tradition",
+  "note": null
+ },
+ {
+  "id": "john-of-the-cross/trained_in/christian",
+  "person": "john-of-the-cross",
+  "tradition": "christian",
+  "tie": "trained_in",
+  "year": 1563,
+  "source": "https://en.wikipedia.org/wiki/John_of_the_Cross",
+  "evidence": "In 1563 he entered the Carmelite Order",
+  "note": null
+ },
+ {
+  "id": "john-of-the-cross/teaches_in/christian",
+  "person": "john-of-the-cross",
+  "tradition": "christian",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/John_of_the_Cross",
+  "evidence": "Both his poetry and his studies on the development of the soul are considered the summit of mystical Christian literature",
+  "note": null
+ },
+ {
+  "id": "julian-of-norwich/teaches_in/christian",
+  "person": "julian-of-norwich",
+  "tradition": "christian",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Julian_of_Norwich",
+  "evidence": "Julian is today considered to be an important Christian mystic and theologian.",
+  "note": null
+ },
+ {
+  "id": "kabir/trained_in/bhakti",
+  "person": "kabir",
+  "tradition": "bhakti",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Kabir",
+  "evidence": "Kabir is believed to have become one of the many disciples of the Bhakti poet-saint Swami Ramananda in Varanasi",
+  "note": "traditional account"
+ },
+ {
+  "id": "kabir/teaches_in/bhakti",
+  "person": "kabir",
+  "tradition": "bhakti",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Kabir",
+  "evidence": "Charlotte Vaudeville states that the philosophy of Kabir and other sants of the Bhakti movement is the seeking of the Absolute.",
+  "note": null
+ },
+ {
+  "id": "kabir/teaches_outside/any",
+  "person": "kabir",
+  "tradition": "any",
+  "tie": "teaches_outside",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Kabir",
+  "evidence": "Kabir emphatically declared his independence from both the major religions of his countrymen",
+  "note": "Hinduism and Islam"
+ },
+ {
+  "id": "kevin-schanilec/trained_in/buddhist-other",
+  "person": "kevin-schanilec",
+  "tradition": "buddhist-other",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://simplytheseen.com/about.html",
+  "evidence": "For over 20 years I meditated, studied, joined and left a Buddhist order, regularly went on various group and solo retreats",
+  "note": "order not named"
+ },
+ {
+  "id": "kevin-schanilec/left/buddhist-other",
+  "person": "kevin-schanilec",
+  "tradition": "buddhist-other",
+  "tie": "left",
+  "year": null,
+  "source": "https://simplytheseen.com/about.html",
+  "evidence": "joined and left a Buddhist order",
+  "note": "left the order, which is not named; still teaches from the early Buddhist texts"
  },
  {
   "id": "kogen/trained_in/chan-zen",
@@ -140,24 +1030,934 @@
   "note": "stays true to 'the essence and marrow of Zen'"
  },
  {
-  "id": "joan-tollifson/trained_in/chan-zen",
-  "person": "joan-tollifson",
+  "id": "linji/trained_in/chan-zen",
+  "person": "linji",
   "tradition": "chan-zen",
   "tie": "trained_in",
   "year": null,
-  "source": "https://batgap.com/joan-tollifson-transcript/",
-  "evidence": "another moment there was doing Zen, very strict Zen practice",
-  "note": "before Springwater"
+  "source": "https://en.wikipedia.org/wiki/Linji_Yixuan",
+  "evidence": "Linji was a student of Huangbo Xiyun and is also considered to be the founder of the influential Linji school of Chan.",
+  "note": null
  },
  {
-  "id": "joan-tollifson/teaches_outside/any",
-  "person": "joan-tollifson",
+  "id": "linji/teaches_in/chan-zen",
+  "person": "linji",
+  "tradition": "chan-zen",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Linji_Yixuan",
+  "evidence": "was a Tang dynasty (618-907) Chinese monk and teacher of the Hongzhou school of Chinese Chan (Zen).",
+  "note": null
+ },
+ {
+  "id": "lisa-cairns/trained_in/buddhist-other",
+  "person": "lisa-cairns",
+  "tradition": "buddhist-other",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://batgap.com/lisa-cairns-interview-transcript/",
+  "evidence": "I became a hard-core Buddhist for 5 years",
+  "note": "in what was then the Western Buddhist Order"
+ },
+ {
+  "id": "lisa-cairns/left/buddhist-other",
+  "person": "lisa-cairns",
+  "tradition": "buddhist-other",
+  "tie": "left",
+  "year": null,
+  "source": "https://batgap.com/lisa-cairns-interview-transcript/",
+  "evidence": "Within 6 months the Buddhist stuff had completely gone and I had a complete life change because my whole life was Buddhism.",
+  "note": "after hearing Tony Parsons"
+ },
+ {
+  "id": "loch-kelly/trained_in/advaita",
+  "person": "loch-kelly",
+  "tradition": "advaita",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://lochkelly.org/about",
+  "evidence": "Advaita at Sri Ramana Ashram.",
+  "note": null
+ },
+ {
+  "id": "loch-kelly/trained_in/theravada",
+  "person": "loch-kelly",
+  "tradition": "theravada",
+  "tie": "trained_in",
+  "year": 1981,
+  "source": "https://batgap.com/loch-kelly-transcript/",
+  "evidence": "I went on this fellowship to Sri Lanka where I studied Theravada, Vipassana and had some experiences there.",
+  "note": null
+ },
+ {
+  "id": "loch-kelly/trained_in/tibetan-buddhism",
+  "person": "loch-kelly",
+  "tradition": "tibetan-buddhism",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://lochkelly.org/about",
+  "evidence": "He met one of his primary teachers of Dzogchen and Sutra Mahamudra Tulku Urgyen Rinpoche",
+  "note": null
+ },
+ {
+  "id": "loch-kelly/teaches_in/insight",
+  "person": "loch-kelly",
+  "tradition": "insight",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://thus.org/?p=43126",
+  "evidence": "Loch served on the New York Insight Teachers Council and was invited to teach meditation by Mingyur Rinpoche.",
+  "note": "New York Insight teachers council"
+ },
+ {
+  "id": "loch-kelly/teaches_in/tibetan-buddhism",
+  "person": "loch-kelly",
+  "tradition": "tibetan-buddhism",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://batgap.com/loch-kelly-transcript/",
+  "evidence": "who was asked to teach Sutra Mahamudra by Mingyur Rinpoche and non-dual meditation by Adyashanti.",
+  "note": null
+ },
+ {
+  "id": "longchenpa/trained_in/tibetan-buddhism",
+  "person": "longchenpa",
+  "tradition": "tibetan-buddhism",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Longchenpa",
+  "evidence": "During this period, Longchenpa also received teachings and transmissions from different Tibetan Buddhist traditions, including Kadam, Sakya, Kagyu and Nyingma.",
+  "note": null
+ },
+ {
+  "id": "longchenpa/teaches_in/tibetan-buddhism",
+  "person": "longchenpa",
+  "tradition": "tibetan-buddhism",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Longchenpa",
+  "evidence": "was a Tibetan scholar-yogi of the Nyingma school, the 'Old School' of Tibetan Buddhism.",
+  "note": null
+ },
+ {
+  "id": "mahasi-sayadaw/trained_in/theravada",
+  "person": "mahasi-sayadaw",
+  "tradition": "theravada",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Mahasi_Sayadaw",
+  "evidence": "Over the course of decades of study, he passed the rigorous series of government examinations in the Theravāda Buddhist texts",
+  "note": null
+ },
+ {
+  "id": "mahasi-sayadaw/teaches_in/insight",
+  "person": "mahasi-sayadaw",
+  "tradition": "insight",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Mahasi_Sayadaw",
+  "evidence": "who had a significant impact on the teaching of Vipassana (insight) meditation in the West and throughout Asia.",
+  "note": null
+ },
+ {
+  "id": "mahasi-sayadaw/teaches_in/theravada",
+  "person": "mahasi-sayadaw",
+  "tradition": "theravada",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Mahasi_Sayadaw",
+  "evidence": "was a Burmese Theravada Buddhist monk and meditation master who had a significant impact on the teaching of Vipassana (insight) meditation",
+  "note": null
+ },
+ {
+  "id": "marpa/teaches_in/tibetan-buddhism",
+  "person": "marpa",
+  "tradition": "tibetan-buddhism",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Marpa_Lotsawa",
+  "evidence": "was a Tibetan Buddhist teacher credited with the transmission of many Vajrayana teachings from India",
+  "note": null
+ },
+ {
+  "id": "meister-eckhart/trained_in/christian",
+  "person": "meister-eckhart",
+  "tradition": "christian",
+  "tie": "trained_in",
+  "year": 1278,
+  "source": "https://en.wikipedia.org/wiki/Meister_Eckhart",
+  "evidence": "Probably around 1278, Eckhart joined the Dominican convent at Erfurt, when he was about eighteen.",
+  "note": "Dominican"
+ },
+ {
+  "id": "meister-eckhart/teaches_in/christian",
+  "person": "meister-eckhart",
+  "tradition": "christian",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Meister_Eckhart",
+  "evidence": "was a German Catholic priest, theologian, philosopher and mystic.",
+  "note": null
+ },
+ {
+  "id": "michael-taft/trained_in/kashmir-shaivism",
+  "person": "michael-taft",
+  "tradition": "kashmir-shaivism",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://www.spiritualteachers.org/?p=949",
+  "evidence": "Michael studied under Professor Paul Muller-Ortega, a well-known scholar of Kashmir Shaivism.",
+  "note": null
+ },
+ {
+  "id": "michaela-carlin/trained_in/transcendental-meditation",
+  "person": "michaela-carlin",
+  "tradition": "transcendental-meditation",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://www.thepsychedelicmom.com/about",
+  "evidence": "Transcendental Meditation Teacher",
+  "note": "TM teacher"
+ },
+ {
+  "id": "milarepa/trained_in/tibetan-buddhism",
+  "person": "milarepa",
+  "tradition": "tibetan-buddhism",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Milarepa",
+  "evidence": "He was a student of Marpa Lotsawa, and a major figure in the history of the Kagyu school of Tibetan Buddhism.",
+  "note": null
+ },
+ {
+  "id": "milarepa/teaches_in/tibetan-buddhism",
+  "person": "milarepa",
+  "tradition": "tibetan-buddhism",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Milarepa",
+  "evidence": "He is generally considered one of Tibet's most famous yogis and spiritual poets, whose teachings are known among several schools of Tibetan Buddhism, particularly the Kagyu.",
+  "note": null
+ },
+ {
+  "id": "mingyur-rinpoche/trained_in/tibetan-buddhism",
+  "person": "mingyur-rinpoche",
+  "tradition": "tibetan-buddhism",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Yongey_Mingyur_Rinpoche",
+  "evidence": "From the age of nine, his father, Tulku Urgyen Rinpoche, taught him meditation, passing on to him the most essential instructions of the Dzogchen and Mahamudra traditions.",
+  "note": null
+ },
+ {
+  "id": "mingyur-rinpoche/teaches_in/tibetan-buddhism",
+  "person": "mingyur-rinpoche",
+  "tradition": "tibetan-buddhism",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Yongey_Mingyur_Rinpoche",
+  "evidence": "is a Tibetan Nepali teacher and master of the Karma Kagyu and Nyingma lineages of Tibetan Buddhism.",
+  "note": null
+ },
+ {
+  "id": "mira-funk/trained_in/chan-zen",
+  "person": "mira-funk",
+  "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://www.unjourneying.com/mira-funk-psychedelic-therapy-oregon",
+  "evidence": "I committed myself to Zen practice at the Cambridge Zen Center.",
+  "note": "Kwan Um school"
+ },
+ {
+  "id": "mira-funk/trained_in/theravada",
+  "person": "mira-funk",
+  "tradition": "theravada",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://www.unjourneying.com/mira-funk-credentials-psychedelic-therapist",
+  "evidence": "20+ years of meditation in Zen, Vajrayana, Theravada, Dzogchen, and Mahamudra styles",
+  "note": null
+ },
+ {
+  "id": "mira-funk/trained_in/tibetan-buddhism",
+  "person": "mira-funk",
+  "tradition": "tibetan-buddhism",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://www.unjourneying.com/mira-funk-credentials-psychedelic-therapist",
+  "evidence": "20+ years of meditation in Zen, Vajrayana, Theravada, Dzogchen, and Mahamudra styles",
+  "note": null
+ },
+ {
+  "id": "mooji/trained_in/advaita",
+  "person": "mooji",
+  "tradition": "advaita",
+  "tie": "trained_in",
+  "year": 1993,
+  "source": "https://en.wikipedia.org/wiki/Mooji",
+  "evidence": "Mooji continued to work as an art teacher until 1993, when he quit and went traveling in India, and attended the satsangs of the Indian guru Papaji.",
+  "note": null
+ },
+ {
+  "id": "mooji/teaches_in/advaita",
+  "person": "mooji",
+  "tradition": "advaita",
+  "tie": "teaches_in",
+  "year": 1999,
+  "source": "https://en.wikipedia.org/wiki/Mooji",
+  "evidence": "is a Jamaican spiritual teacher of Advaita based in the UK and Portugal.",
+  "note": null
+ },
+ {
+  "id": "nagarjuna/teaches_in/mahayana",
+  "person": "nagarjuna",
+  "tradition": "mahayana",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Nagarjuna",
+  "evidence": "was a philosopher and Mahāyāna Buddhist monk from South India, considered the founder of the Madhyamaka (Centrism, Middle Way) school.",
+  "note": null
+ },
+ {
+  "id": "naropa/teaches_in/tibetan-buddhism",
+  "person": "naropa",
+  "tradition": "tibetan-buddhism",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://karmapa.org/karma-kagyu/lives/tilopa/",
+  "evidence": "The most important for the Kagyu lineage is Naropa, as he is the one who later on transmitted the teachings to Marpa.",
+  "note": "Indian master in the Kagyu lineage"
+ },
+ {
+  "id": "neem-karoli-baba/teaches_in/bhakti",
+  "person": "neem-karoli-baba",
+  "tradition": "bhakti",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://nkbmeditation.org/blog/neem-karoli-babas-deep-devotion-to-hanuman",
+  "evidence": "The entire foundation of Neem Karoli Baba’s spiritual life, teachings, and miracles flowed from his absolute surrender to Hanuman — the epitome of devotion, service, strength, and humility.",
+  "note": "devotion to Hanuman"
+ },
+ {
+  "id": "nisargadatta-maharaj/raised_in/bhakti",
+  "person": "nisargadatta-maharaj",
+  "tradition": "bhakti",
+  "tie": "raised_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Nisargadatta_Maharaj",
+  "evidence": "His parents were followers of the Varkari sampradaya, Vaishnavite bhakti tradition which worships Vithoba.",
+  "note": null
+ },
+ {
+  "id": "nisargadatta-maharaj/trained_in/advaita",
+  "person": "nisargadatta-maharaj",
+  "tradition": "advaita",
+  "tie": "trained_in",
+  "year": 1933,
+  "source": "https://en.wikipedia.org/wiki/Nisargadatta_Maharaj",
+  "evidence": "Siddharameshwar initiated him into the Inchegiri Sampradaya, giving him meditation-instruction and a mantra",
+  "note": "Inchagiri Sampradaya"
+ },
+ {
+  "id": "nisargadatta-maharaj/teaches_in/advaita",
+  "person": "nisargadatta-maharaj",
+  "tradition": "advaita",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Nisargadatta_Maharaj",
+  "evidence": "was an Indian guru of nonduality, belonging to the Inchagiri Sampradaya",
+  "note": null
+ },
+ {
+  "id": "osho/raised_in/jain",
+  "person": "osho",
+  "tradition": "jain",
+  "tie": "raised_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Rajneesh",
+  "evidence": "was born Chandra Mohan Jain into a Jain family to Babulal and Saraswati Jain.",
+  "note": null
+ },
+ {
+  "id": "osho/teaches_outside/any",
+  "person": "osho",
   "tradition": "any",
   "tie": "teaches_outside",
   "year": null,
-  "source": "https://www.joantollifson.com/joan.html",
-  "evidence": "but she identifies with no particular tradition",
+  "source": "https://en.wikipedia.org/wiki/Rajneesh",
+  "evidence": "He rejected institutional religions, insisting that spiritual experience could not be organized into any one system of religious dogma.",
   "note": null
+ },
+ {
+  "id": "padmasambhava/teaches_in/tibetan-buddhism",
+  "person": "padmasambhava",
+  "tradition": "tibetan-buddhism",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Padmasambhava",
+  "evidence": "was a semi-legendary tantric Buddhist Vajra master from medieval India, who according to hagiographical sources fully revealed the Vajrayana in Tibet",
+  "note": "semi-legendary"
+ },
+ {
+  "id": "papaji/raised_in/bhakti",
+  "person": "papaji",
+  "tradition": "bhakti",
+  "tie": "raised_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/H._W._L._Poonja",
+  "evidence": "His mother, an ardent devotee of Lord Krishna, persuaded her son, who had experienced this state of supreme consciousness, saying: \"Did you see Krishna?",
+  "note": "Krishna devotion"
+ },
+ {
+  "id": "papaji/trained_in/advaita",
+  "person": "papaji",
+  "tradition": "advaita",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/H._W._L._Poonja",
+  "evidence": "Poonjaji visited Ramana Maharshi's ashram and asked him the same question as always. However, rather than giving him a vision of God, Ramana Maharshi directed his awareness toward his own Self",
+  "note": "with Ramana Maharshi"
+ },
+ {
+  "id": "papaji/teaches_in/neo-advaita",
+  "person": "papaji",
+  "tradition": "neo-advaita",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Neo-Advaita",
+  "evidence": "Poonja, who is credited as one of the main instigators of the neo-Advaita movement",
+  "note": null
+ },
+ {
+  "id": "pema-chodron/raised_in/christian",
+  "person": "pema-chodron",
+  "tradition": "christian",
+  "tie": "raised_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Pema_Ch%C3%B6dr%C3%B6n",
+  "evidence": "She grew up Catholic.",
+  "note": null
+ },
+ {
+  "id": "pema-chodron/trained_in/tibetan-buddhism",
+  "person": "pema-chodron",
+  "tradition": "tibetan-buddhism",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Pema_Ch%C3%B6dr%C3%B6n",
+  "evidence": "In Hong Kong in 1981 she became the first American in the Vajrayana tradition to become a fully ordained nun or bhikṣuṇī.",
+  "note": "student of Chogyam Trungpa and later Dzigar Kongtrul"
+ },
+ {
+  "id": "pema-chodron/teaches_in/tibetan-buddhism",
+  "person": "pema-chodron",
+  "tradition": "tibetan-buddhism",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Pema_Ch%C3%B6dr%C3%B6n",
+  "evidence": "She is an ordained nun, former acharya of Shambhala Buddhism and disciple of Chögyam Trungpa Rinpoche.",
+  "note": "resigned the Shambhala acharya role in 2020"
+ },
+ {
+  "id": "philip-kapleau/trained_in/chan-zen",
+  "person": "philip-kapleau",
+  "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Philip_Kapleau",
+  "evidence": "He trained in the Harada–Yasutani tradition, which is rooted in Japanese Sōtō and incorporates Rinzai-school koan study.",
+  "note": null
+ },
+ {
+  "id": "philip-kapleau/teaches_in/chan-zen",
+  "person": "philip-kapleau",
+  "tradition": "chan-zen",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Philip_Kapleau",
+  "evidence": "was an American Zen Buddhist teacher.",
+  "note": null
+ },
+ {
+  "id": "ram-dass/trained_in/bhakti",
+  "person": "ram-dass",
+  "tradition": "bhakti",
+  "tie": "trained_in",
+  "year": 1967,
+  "source": "https://en.wikipedia.org/wiki/Ram_Dass",
+  "evidence": "In 1967, Alpert traveled to India and became a disciple of Hindu guru Neem Karoli Baba",
+  "note": null
+ },
+ {
+  "id": "ram-dass/trained_in/chan-zen",
+  "person": "ram-dass",
+  "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": 1968,
+  "source": "https://www.ramdass.org/about-ram-dass/",
+  "evidence": "including bhakti or devotional yoga focused on the Hindu deity Hanuman; Buddhist meditation in the Theravadin, Mahayana Tibetan, and Zen Buddhist schools, and Sufi and Jewish mystical studies.",
+  "note": null
+ },
+ {
+  "id": "ram-dass/trained_in/sufi",
+  "person": "ram-dass",
+  "tradition": "sufi",
+  "tie": "trained_in",
+  "year": 1968,
+  "source": "https://www.ramdass.org/about-ram-dass/",
+  "evidence": "including bhakti or devotional yoga focused on the Hindu deity Hanuman; Buddhist meditation in the Theravadin, Mahayana Tibetan, and Zen Buddhist schools, and Sufi and Jewish mystical studies.",
+  "note": null
+ },
+ {
+  "id": "ram-dass/trained_in/theravada",
+  "person": "ram-dass",
+  "tradition": "theravada",
+  "tie": "trained_in",
+  "year": 1968,
+  "source": "https://www.ramdass.org/about-ram-dass/",
+  "evidence": "including bhakti or devotional yoga focused on the Hindu deity Hanuman; Buddhist meditation in the Theravadin, Mahayana Tibetan, and Zen Buddhist schools, and Sufi and Jewish mystical studies.",
+  "note": null
+ },
+ {
+  "id": "ram-dass/trained_in/tibetan-buddhism",
+  "person": "ram-dass",
+  "tradition": "tibetan-buddhism",
+  "tie": "trained_in",
+  "year": 1968,
+  "source": "https://www.ramdass.org/about-ram-dass/",
+  "evidence": "including bhakti or devotional yoga focused on the Hindu deity Hanuman; Buddhist meditation in the Theravadin, Mahayana Tibetan, and Zen Buddhist schools, and Sufi and Jewish mystical studies.",
+  "note": null
+ },
+ {
+  "id": "ram-dass/teaches_in/yoga",
+  "person": "ram-dass",
+  "tradition": "yoga",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Ram_Dass",
+  "evidence": "was an American spiritual teacher, guru of modern yoga, psychologist, and writer.",
+  "note": null
+ },
+ {
+  "id": "ramakrishna/raised_in/bhakti",
+  "person": "ramakrishna",
+  "tradition": "bhakti",
+  "tie": "raised_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Ramakrishna",
+  "evidence": "Ramakrishna grew up practicing Bhakti towards Lord Rama",
+  "note": null
+ },
+ {
+  "id": "ramakrishna/trained_in/advaita",
+  "person": "ramakrishna",
+  "tradition": "advaita",
+  "tie": "trained_in",
+  "year": 1865,
+  "source": "https://en.wikipedia.org/wiki/Ramakrishna",
+  "evidence": "In 1865, a Vedanta monk named Tota Puri, initiated Ramakrishna into sannyasa",
+  "note": "Vedanta, under Tota Puri"
+ },
+ {
+  "id": "ramakrishna/trained_in/hindu-other",
+  "person": "ramakrishna",
+  "tradition": "hindu-other",
+  "tie": "trained_in",
+  "year": 1861,
+  "source": "https://en.wikipedia.org/wiki/Ramakrishna",
+  "evidence": "In the year 1861, a female ascetic named Bhairavi Brahmani, initiated Ramakrishna into Tantra.",
+  "note": "Tantra"
+ },
+ {
+  "id": "ramakrishna/trained_in/sufi",
+  "person": "ramakrishna",
+  "tradition": "sufi",
+  "tie": "trained_in",
+  "year": 1866,
+  "source": "https://en.wikipedia.org/wiki/Ramakrishna",
+  "evidence": "In 1866, Govinda Roy, a Hindu guru who practised Sufism, initiated Ramakrishna into Islam",
+  "note": "a period of practice"
+ },
+ {
+  "id": "ramana-maharshi/teaches_in/advaita",
+  "person": "ramana-maharshi",
+  "tradition": "advaita",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Ramana_Maharshi",
+  "evidence": "Arvind Sharma qualifies Ramana Maharshi as the chief exponent of experiential Advaita",
+  "note": "he did not call his own insights advaita"
+ },
+ {
+  "id": "ramesh-balsekar/trained_in/advaita",
+  "person": "ramesh-balsekar",
+  "tradition": "advaita",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Ramesh_Balsekar",
+  "evidence": "He was disciple and principal translator of Nisargadatta Maharaj, a renowned Advaita master.",
+  "note": null
+ },
+ {
+  "id": "ramesh-balsekar/teaches_in/advaita",
+  "person": "ramesh-balsekar",
+  "tradition": "advaita",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Ramesh_Balsekar",
+  "evidence": "Balsekar taught from the tradition of Advaita Vedanta nondualism.",
+  "note": null
+ },
+ {
+  "id": "richard-lang/trained_in/theravada",
+  "person": "richard-lang",
+  "tradition": "theravada",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://tricycle.org/magazine/douglas-harding-zen/",
+  "evidence": "Later, Lang spent four years living at a Theravada practice center in Cambridgeshire, where he led ten-day meditation retreats.",
+  "note": null
+ },
+ {
+  "id": "rick-archer/trained_in/transcendental-meditation",
+  "person": "rick-archer",
+  "tradition": "transcendental-meditation",
+  "tie": "trained_in",
+  "year": 1970,
+  "source": "https://batgap.com/angelo-dilullo-transcript/",
+  "evidence": "I was a TM teacher myself. I became one in Estes Park, right up the road from you, in 1970.",
+  "note": null
+ },
+ {
+  "id": "rick-archer/left/transcendental-meditation",
+  "person": "rick-archer",
+  "tradition": "transcendental-meditation",
+  "tie": "left",
+  "year": null,
+  "source": "https://batgap.com/greg-goode-transcript/",
+  "evidence": "I was with Maharishi Mahesh Yogi for many years, and I felt a good deal of devotion for him, and eventually I left that movement.",
+  "note": "left the TM movement; still meditates"
+ },
+ {
+  "id": "rick-archer/teaches_in/transcendental-meditation",
+  "person": "rick-archer",
+  "tradition": "transcendental-meditation",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://batgap.com/rick-archer-richard-miller/",
+  "evidence": "I taught TM for 25 years and still meditate regularly but am not affiliated with any particular spiritual organization.",
+  "note": "former teacher"
+ },
+ {
+  "id": "robert-adams/teaches_in/advaita",
+  "person": "robert-adams",
+  "tradition": "advaita",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Robert_Adams_(spiritual_teacher)",
+  "evidence": "Robert Adams (January 21, 1928–March 2, 1997) was an American Advaita teacher.",
+  "note": null
+ },
+ {
+  "id": "rumi/raised_in/sufi",
+  "person": "rumi",
+  "tradition": "sufi",
+  "tie": "raised_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Rumi",
+  "evidence": "Although he was exposed to Sufi thought from his early childhood, he was expected to follow his father's footsteps as an Islamic scholar.",
+  "note": null
+ },
+ {
+  "id": "rumi/trained_in/sufi",
+  "person": "rumi",
+  "tradition": "sufi",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Rumi",
+  "evidence": "For nine years, Rumi practised Sufism as a disciple of Burhan ud-Din",
+  "note": null
+ },
+ {
+  "id": "rumi/teaches_in/sufi",
+  "person": "rumi",
+  "tradition": "sufi",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Rumi",
+  "evidence": "was a Persian Sufi mystic, poet, and founder of the Islamic brotherhood known as the Mevlevi Order.",
+  "note": "Mevlevi Order arose from him"
+ },
+ {
+  "id": "rupert-spira/trained_in/advaita",
+  "person": "rupert-spira",
+  "tradition": "advaita",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Rupert_Spira",
+  "evidence": "Spira thus began a twenty year period of study and meditation practice in the classical Advaita Vedanta tradition.",
+  "note": null
+ },
+ {
+  "id": "rupert-spira/trained_in/direct-path",
+  "person": "rupert-spira",
+  "tradition": "direct-path",
+  "tie": "trained_in",
+  "year": 1997,
+  "source": "https://en.wikipedia.org/wiki/Rupert_Spira",
+  "evidence": "In 1997, Spira met his main teacher Francis Lucille, who introduced him to the teachings of Atmananda Krishna Menon",
+  "note": null
+ },
+ {
+  "id": "rupert-spira/trained_in/kashmir-shaivism",
+  "person": "rupert-spira",
+  "tradition": "kashmir-shaivism",
+  "tie": "trained_in",
+  "year": 1997,
+  "source": "https://en.wikipedia.org/wiki/Rupert_Spira",
+  "evidence": "Francis Lucille, who introduced him to the teachings of Atmananda Krishna Menon and the Tantric tradition of Kashmir Shaivism",
+  "note": null
+ },
+ {
+  "id": "rupert-spira/trained_in/sufi",
+  "person": "rupert-spira",
+  "tradition": "sufi",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Rupert_Spira",
+  "evidence": "He also continued to investigate Sufism through the art of Mevlevi Turning, a form of sacred movement combining prayer and meditation.",
+  "note": null
+ },
+ {
+  "id": "rupert-spira/teaches_in/direct-path",
+  "person": "rupert-spira",
+  "tradition": "direct-path",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Rupert_Spira",
+  "evidence": "He is a proponent of nonduality and what he terms 'the Direct Path'.",
+  "note": null
+ },
+ {
+  "id": "ryan-burton/trained_in/chan-zen",
+  "person": "ryan-burton",
+  "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://www.afterawakening.com",
+  "evidence": "Most of my training and study was within the Dhammakaya tradition of Theravada Buddhism, Dzogchen, Vedanta and Zen.",
+  "note": null
+ },
+ {
+  "id": "ryan-burton/trained_in/theravada",
+  "person": "ryan-burton",
+  "tradition": "theravada",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://www.afterawakening.com",
+  "evidence": "Most of my training and study was within the Dhammakaya tradition of Theravada Buddhism, Dzogchen, Vedanta and Zen.",
+  "note": null
+ },
+ {
+  "id": "ryan-burton/trained_in/tibetan-buddhism",
+  "person": "ryan-burton",
+  "tradition": "tibetan-buddhism",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://www.afterawakening.com",
+  "evidence": "Most of my training and study was within the Dhammakaya tradition of Theravada Buddhism, Dzogchen, Vedanta and Zen.",
+  "note": null
+ },
+ {
+  "id": "sailor-bob-adamson/trained_in/advaita",
+  "person": "sailor-bob-adamson",
+  "tradition": "advaita",
+  "tie": "trained_in",
+  "year": 1976,
+  "source": "https://www.sailorbobadamson.com/",
+  "evidence": "In 1976/77 he spent twelve months with Sri Nisargadatta Maharaj in Bombay",
+  "note": "with Nisargadatta Maharaj"
+ },
+ {
+  "id": "sailor-bob-adamson/teaches_in/advaita",
+  "person": "sailor-bob-adamson",
+  "tradition": "advaita",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://www.sailorbobadamson.com/",
+  "evidence": "Nonduality meetings, in the lineage of Nisargadatta Maharaj",
+  "note": null
+ },
+ {
+  "id": "saja-fendel/trained_in/direct-path",
+  "person": "saja-fendel",
+  "tradition": "direct-path",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://www.youtube.com/watch?v=PGZN8taqDK8",
+  "evidence": "His approach extends and complements his teachers Rupert Spira & Francis Lucille alongside his early teacher Ram Dass.",
+  "note": "with Rupert Spira and Francis Lucille"
+ },
+ {
+  "id": "sam-harris/trained_in/theravada",
+  "person": "sam-harris",
+  "tradition": "theravada",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://podscripts.co/podcasts/making-sense-with-sam-harris/227-knowing-the-mind",
+  "evidence": "certainly mostly practicing what people in the West know as mindfulness now, but very much under a kind of Burmese Theravada Buddhist influence",
+  "note": "Vipassana retreats; auto transcript of his podcast"
+ },
+ {
+  "id": "sam-harris/trained_in/tibetan-buddhism",
+  "person": "sam-harris",
+  "tradition": "tibetan-buddhism",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Tulku_Urgyen_Rinpoche",
+  "evidence": "Author and neuroscientist Sam Harris was a student of Tulku Urgyen Rinpoche.",
+  "note": "Dzogchen"
+ },
+ {
+  "id": "sam-harris/teaches_outside/any",
+  "person": "sam-harris",
+  "tradition": "any",
+  "tie": "teaches_outside",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Sam_Harris",
+  "evidence": "He also launched a meditation app called Waking Up, promoting secular mindfulness practices.",
+  "note": "presented as secular"
+ },
+ {
+  "id": "satish-kumar/trained_in/jain",
+  "person": "satish-kumar",
+  "tradition": "jain",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Satish_Kumar",
+  "evidence": "At the age of 9, he left his family and became a Jain monk.",
+  "note": null
+ },
+ {
+  "id": "satish-kumar/left/jain",
+  "person": "satish-kumar",
+  "tradition": "jain",
+  "tie": "left",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Satish_Kumar",
+  "evidence": "he ran away from the mendicant order, to become a student of Vinoba Bhave",
+  "note": "at 18"
+ },
+ {
+  "id": "shams-tabrizi/trained_in/sufi",
+  "person": "shams-tabrizi",
+  "tradition": "sufi",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://minutemirror.com.pk/the-sun-behind-the-sun-576336/",
+  "evidence": "He also undertook Sufi training, his principal teachers being Baba Kemal al-Din Jumdi",
+  "note": null
+ },
+ {
+  "id": "shankara/trained_in/advaita",
+  "person": "shankara",
+  "tradition": "advaita",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Adi_Shankara",
+  "evidence": "It is with his teacher Govinda, that Shankara studied Gaudapadiya Karika, as Govinda was himself taught by Gaudapada.",
+  "note": "from hagiographical accounts"
+ },
+ {
+  "id": "shankara/teaches_in/advaita",
+  "person": "shankara",
+  "tradition": "advaita",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Adi_Shankara",
+  "evidence": "was an Indian Vedic scholar-monk, philosopher, and teacher (acharya) of Advaita Vedanta.",
+  "note": null
+ },
+ {
+  "id": "shinzen-young/trained_in/chan-zen",
+  "person": "shinzen-young",
+  "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Shinzen_Young",
+  "evidence": "He has studied and practiced extensively in other traditions, including Zen and Native American traditions.",
+  "note": null
+ },
+ {
+  "id": "shinzen-young/teaches_in/insight",
+  "person": "shinzen-young",
+  "tradition": "insight",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Shinzen_Young",
+  "evidence": "He leads residential and remote meditation retreats for students interested in learning the Vipassana (insight) tradition of Buddhism.",
+  "note": null
+ },
+ {
+  "id": "shodo-harada/trained_in/chan-zen",
+  "person": "shodo-harada",
+  "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": 1962,
+  "source": "https://en.wikipedia.org/wiki/Shodo_Harada",
+  "evidence": "After college he entered Shofukuji and began his training in 1962 under Rinzai Zen master and Japanese calligrapher Mumon Yamada",
+  "note": null
+ },
+ {
+  "id": "shodo-harada/teaches_in/chan-zen",
+  "person": "shodo-harada",
+  "tradition": "chan-zen",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Shodo_Harada",
+  "evidence": "is a Rinzai priest, author, calligrapher, and head abbot of Sōgen-ji",
+  "note": null
+ },
+ {
+  "id": "shunryu-suzuki/trained_in/chan-zen",
+  "person": "shunryu-suzuki",
+  "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": 1917,
+  "source": "https://en.wikipedia.org/wiki/Shunry%C5%AB_Suzuki",
+  "evidence": "When Suzuki turned 13, on May 18, 1917, So-on ordained him as a novice monk (unsui).",
+  "note": null
+ },
+ {
+  "id": "shunryu-suzuki/teaches_in/chan-zen",
+  "person": "shunryu-suzuki",
+  "tradition": "chan-zen",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Shunry%C5%AB_Suzuki",
+  "evidence": "was a Sōtō Zen monk and teacher who helped popularize Zen Buddhism in the United States",
+  "note": null
+ },
+ {
+  "id": "siddharameshwar-maharaj/trained_in/advaita",
+  "person": "siddharameshwar-maharaj",
+  "tradition": "advaita",
+  "tie": "trained_in",
+  "year": 1906,
+  "source": "https://en.wikipedia.org/wiki/Siddharameshwar_Maharaj",
+  "evidence": "in 1906, in Karnataka, he was initiated into Inchagiri by his guru Shri Bhausaheb Maharaj",
+  "note": "Inchagiri Sampradaya"
+ },
+ {
+  "id": "siddharameshwar-maharaj/teaches_in/advaita",
+  "person": "siddharameshwar-maharaj",
+  "tradition": "advaita",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Siddharameshwar_Maharaj",
+  "evidence": "Sri Siddharameshwar Maharaj (1888–1936) was a guru in the Inchagiri Sampradaya founded by his guru Bhausaheb Maharaj",
+  "note": "Inchagiri Sampradaya"
  },
  {
   "id": "suzanne-chang/trained_in/theravada",
@@ -190,53 +1990,293 @@
   "note": "and a three-month training in 2019"
  },
  {
-  "id": "bernadette-roberts/raised_in/christian",
-  "person": "bernadette-roberts",
-  "tradition": "christian",
+  "id": "swami-sarvapriyananda/raised_in/advaita",
+  "person": "swami-sarvapriyananda",
+  "tradition": "advaita",
   "tie": "raised_in",
   "year": null,
-  "source": "https://en.wikipedia.org/wiki/Bernadette_Roberts",
-  "evidence": "was born in 1931 in California to devout Catholic parents",
+  "source": "https://en.wikipedia.org/wiki/Swami_Sarvapriyananda",
+  "evidence": "His parents and grandparents were initiated devotees in the Ramakrishna Order tradition",
+  "note": "Ramakrishna Order family"
+ },
+ {
+  "id": "swami-sarvapriyananda/trained_in/advaita",
+  "person": "swami-sarvapriyananda",
+  "tradition": "advaita",
+  "tie": "trained_in",
+  "year": 1994,
+  "source": "https://www.vedantany.org/resident-minister",
+  "evidence": "He joined the Ramakrishna Math in 1994 and received sannyasa in 2004.",
+  "note": "Ramakrishna Order"
+ },
+ {
+  "id": "swami-sarvapriyananda/teaches_in/advaita",
+  "person": "swami-sarvapriyananda",
+  "tradition": "advaita",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://www.vedantany.org/resident-minister",
+  "evidence": "Swami Sarvapriyananda is a prolific writer and speaker whose works make the insights of Advaita Vedanta accessible to modern audiences.",
   "note": null
  },
  {
-  "id": "bernadette-roberts/trained_in/christian",
-  "person": "bernadette-roberts",
+  "id": "taizan-maezumi/trained_in/chan-zen",
+  "person": "taizan-maezumi",
+  "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Taizan_Maezumi",
+  "evidence": "He was ordained as a novice monk in the Sōtō lineage at age eleven, and in high school began studying koans under a lay Rinzai instructor, Koryū Osaka.",
+  "note": null
+ },
+ {
+  "id": "taizan-maezumi/teaches_in/chan-zen",
+  "person": "taizan-maezumi",
+  "tradition": "chan-zen",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Taizan_Maezumi",
+  "evidence": "was a Japanese Sōtō Zen Buddhist priest who substantially contributed to development of Zen in the United States.",
+  "note": null
+ },
+ {
+  "id": "teresa-of-avila/trained_in/christian",
+  "person": "teresa-of-avila",
   "tradition": "christian",
   "tie": "trained_in",
-  "year": 1949,
-  "source": "https://en.wikipedia.org/wiki/Bernadette_Roberts",
-  "evidence": "After nine years of monastic life, Roberts left the cloister.",
-  "note": "Discalced Carmelite; left the convent but stayed a Christian contemplative"
- },
- {
-  "id": "satish-kumar/trained_in/jain",
-  "person": "satish-kumar",
-  "tradition": "jain",
-  "tie": "trained_in",
-  "year": null,
-  "source": "https://en.wikipedia.org/wiki/Satish_Kumar",
-  "evidence": "At the age of 9, he left his family and became a Jain monk.",
+  "year": 1534,
+  "source": "https://en.wikipedia.org/wiki/Teresa_of_%C3%81vila",
+  "evidence": "she decided to enter the local, easy-going Carmelite Convent of the Incarnation",
   "note": null
  },
  {
-  "id": "satish-kumar/left/jain",
-  "person": "satish-kumar",
-  "tradition": "jain",
-  "tie": "left",
+  "id": "teresa-of-avila/teaches_in/christian",
+  "person": "teresa-of-avila",
+  "tradition": "christian",
+  "tie": "teaches_in",
   "year": null,
-  "source": "https://en.wikipedia.org/wiki/Satish_Kumar",
-  "evidence": "he ran away from the mendicant order, to become a student of Vinoba Bhave",
-  "note": "at 18"
+  "source": "https://en.wikipedia.org/wiki/Teresa_of_%C3%81vila",
+  "evidence": "religious name Teresa of Jesús, was a Carmelite nun, prominent Spanish mystic and spiritual reformer.",
+  "note": null
  },
  {
-  "id": "jeff-foster/left/neo-advaita",
-  "person": "jeff-foster",
-  "tradition": "neo-advaita",
+  "id": "thich-nhat-hanh/trained_in/chan-zen",
+  "person": "thich-nhat-hanh",
+  "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Th%C3%ADch_Nh%E1%BA%A5t_H%E1%BA%A1nh",
+  "evidence": "At age 16, Nhất Hạnh entered the monastery at Từ Hiếu Temple, where his primary teacher was Zen Master Thanh Quý Chân Thật",
+  "note": "entered at age 16"
+ },
+ {
+  "id": "thich-nhat-hanh/trained_in/mahayana",
+  "person": "thich-nhat-hanh",
+  "tradition": "mahayana",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Th%C3%ADch_Nh%E1%BA%A5t_H%E1%BA%A1nh",
+  "evidence": "He studied as a novice for three years and received training in Vietnamese traditions of Mahayana and Theravada Buddhism.",
+  "note": null
+ },
+ {
+  "id": "thich-nhat-hanh/trained_in/theravada",
+  "person": "thich-nhat-hanh",
+  "tradition": "theravada",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Th%C3%ADch_Nh%E1%BA%A5t_H%E1%BA%A1nh",
+  "evidence": "He studied as a novice for three years and received training in Vietnamese traditions of Mahayana and Theravada Buddhism.",
+  "note": null
+ },
+ {
+  "id": "thich-nhat-hanh/teaches_in/chan-zen",
+  "person": "thich-nhat-hanh",
+  "tradition": "chan-zen",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Th%C3%ADch_Nh%E1%BA%A5t_H%E1%BA%A1nh",
+  "evidence": "was a Vietnamese Thiền Buddhist monk, peace activist, prolific author, poet, and teacher, who founded the Plum Village Tradition",
+  "note": null
+ },
+ {
+  "id": "thomas-metzinger/trained_in/yoga",
+  "person": "thomas-metzinger",
+  "tradition": "yoga",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://psychologicalscience.org/?p=143650",
+  "evidence": "Thomas Metzinger had his first out-of-body experience when he was nineteen. He was on a ten-week meditation retreat in the Westerwald, a mountainous area near his home, in Frankfurt. After a long day of yoga and meditation",
+  "note": "ten-week yoga and meditation retreat at 19"
+ },
+ {
+  "id": "tilopa/teaches_in/tibetan-buddhism",
+  "person": "tilopa",
+  "tradition": "tibetan-buddhism",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://simple.wikipedia.org/wiki/Tilopa",
+  "evidence": "Tilopa is regarded as founder of Kagyu lineage of Vajrayana Buddhism.",
+  "note": "Indian master; counted as the source of the Kagyu lineage"
+ },
+ {
+  "id": "toni-packer/trained_in/chan-zen",
+  "person": "toni-packer",
+  "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": 1967,
+  "source": "https://www.springwatercenter.org/teachers/toni-packer/",
+  "evidence": "She began travelling to Rochester NY in 1967 to attend sesshin with Roshi Kapleau at the newly-formed Rochester Zen Center.",
+  "note": null
+ },
+ {
+  "id": "toni-packer/left/chan-zen",
+  "person": "toni-packer",
+  "tradition": "chan-zen",
   "tie": "left",
-  "year": 2011,
-  "source": "https://en.wikipedia.org/wiki/Jeff_Foster_(spiritual_teacher)",
-  "evidence": "Foster wrote an article explaining why he no longer considered himself to be an \"Advaita teacher\" or \"nonduality teacher,\"",
+  "year": 1981,
+  "source": "https://www.springwatercenter.org/teachers/toni-packer/",
+  "evidence": "Toni realized that she could no longer continue working within a traditional Buddhist context.",
+  "note": "founded what became Springwater Center"
+ },
+ {
+  "id": "toni-packer/teaches_in/chan-zen",
+  "person": "toni-packer",
+  "tradition": "chan-zen",
+  "tie": "teaches_in",
+  "year": 1976,
+  "source": "https://www.springwatercenter.org/teachers/toni-packer/",
+  "evidence": "She became a senior student and eventually a teacher, beginning to lead retreats in 1976.",
+  "note": "before leaving"
+ },
+ {
+  "id": "toni-packer/teaches_outside/any",
+  "person": "toni-packer",
+  "tradition": "any",
+  "tie": "teaches_outside",
+  "year": null,
+  "source": "https://www.springwatercenter.org/teachers/toni-packer/",
+  "evidence": "The emergence and blossoming of understanding, love and intelligence has nothing to do with any tradition, no matter how ancient or impressive",
+  "note": null
+ },
+ {
+  "id": "tony-parsons/teaches_in/radical-nonduality",
+  "person": "tony-parsons",
+  "tradition": "radical-nonduality",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://www.awakeningcollective.org/jim-newman-non-duality.html",
+  "evidence": "the radical non-duality school of thought from Tony Parsons",
+  "note": "regarded as its originator"
+ },
+ {
+  "id": "tony-parsons/teaches_outside/advaita",
+  "person": "tony-parsons",
+  "tradition": "advaita",
+  "tie": "teaches_outside",
+  "year": null,
+  "source": "https://www.advaita.org.uk/discourses/trad_neo/not_twoness_parsons.htm",
+  "evidence": "Traditional Advaita is a teaching of becoming, The Open Secret is not",
+  "note": "says The Open Secret is not traditional Advaita"
+ },
+ {
+  "id": "tulku-urgyen/trained_in/tibetan-buddhism",
+  "person": "tulku-urgyen",
+  "tradition": "tibetan-buddhism",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Tulku_Urgyen_Rinpoche",
+  "evidence": "As he grew older, he studied Dzogchen with Samten Gyatso.",
+  "note": null
+ },
+ {
+  "id": "tulku-urgyen/teaches_in/tibetan-buddhism",
+  "person": "tulku-urgyen",
+  "tradition": "tibetan-buddhism",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Tulku_Urgyen_Rinpoche",
+  "evidence": "was a Buddhist master of the Kagyü and Nyingma lineages who lived at Nagi Gompa hermitage in Nepal.",
+  "note": null
+ },
+ {
+  "id": "ug-krishnamurti/raised_in/theosophy",
+  "person": "ug-krishnamurti",
+  "tradition": "theosophy",
+  "tie": "raised_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/U._G._Krishnamurti",
+  "evidence": "U.G. also became a member of the Theosophical Society during his teenage years",
+  "note": "through his grandfather"
+ },
+ {
+  "id": "ug-krishnamurti/teaches_outside/any",
+  "person": "ug-krishnamurti",
+  "tradition": "any",
+  "tie": "teaches_outside",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/U._G._Krishnamurti",
+  "evidence": "the idea that anything could or should be taught in any spiritual context",
+  "note": "rejected this idea"
+ },
+ {
+  "id": "vivekananda/trained_in/hindu-other",
+  "person": "vivekananda",
+  "tradition": "hindu-other",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Swami_Vivekananda",
+  "evidence": "At the age of 18, he met Ramakrishna and became his devoted disciple, and later took up the vows of a sannyasin (renunciate).",
+  "note": "under Ramakrishna"
+ },
+ {
+  "id": "vivekananda/teaches_in/advaita",
+  "person": "vivekananda",
+  "tradition": "advaita",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Swami_Vivekananda",
+  "evidence": "He was a prominent philosopher, social reformer, and the most successful proponent of Vedanta philosophy abroad.",
+  "note": "Vedanta"
+ },
+ {
+  "id": "wayne-liquorman/trained_in/advaita",
+  "person": "wayne-liquorman",
+  "tradition": "advaita",
+  "tie": "trained_in",
+  "year": 1987,
+  "source": "https://batgap.com/wayne-liquorman/",
+  "evidence": "Wayne Liquorman was both a spiritual seeker and a family man with a successful export business, when he met his first and final guru, Ramesh Balsekar, in September 1987.",
+  "note": null
+ },
+ {
+  "id": "wayne-liquorman/teaches_in/advaita",
+  "person": "wayne-liquorman",
+  "tradition": "advaita",
+  "tie": "teaches_in",
+  "year": 1996,
+  "source": "https://batgap.com/wayne-liquorman/",
+  "evidence": "The teaching, as it happens through Wayne, is pure Advaita (non-duality)",
+  "note": null
+ },
+ {
+  "id": "yasutani-hakuun/trained_in/chan-zen",
+  "person": "yasutani-hakuun",
+  "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Hakuun_Yasutani",
+  "evidence": "He finished his koan study when he was in his early fifties, and received Dharma transmission in the Soto-tradition from Harada in 1943",
+  "note": null
+ },
+ {
+  "id": "yasutani-hakuun/teaches_in/chan-zen",
+  "person": "yasutani-hakuun",
+  "tradition": "chan-zen",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Hakuun_Yasutani",
+  "evidence": "was a Sōtō Zen priest and the founder of the Sanbo Kyodan, a lay Japanese Zen group.",
   "note": null
  }
 ]

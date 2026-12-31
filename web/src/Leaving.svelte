@@ -12,7 +12,7 @@
   function now(p: Person) {
     const teach = p.died === null ? 'teaches' : 'taught';
     if (of(p).some((t) => t.tie === 'teaches_outside' && t.tradition === 'any')) return `, and ${teach} outside any tradition`;
-    const within = of(p).filter((t) => t.tie === 'teaches_in').map((t) => traditionName(t.tradition));
+    const within = of(p).filter((t) => t.tie === 'teaches_in' && !of(p).some((x) => x.tie === 'left' && x.tradition === t.tradition)).map((t) => traditionName(t.tradition));
     return within.length ? `, and ${teach} within ${within.join(' and ')}` : '';
   }
 
@@ -31,7 +31,7 @@
       const left = people.filter((p) => of(p).some((t) => t.tie === 'left' && streamOf(t.tradition) === s.id));
       const outside = people.filter((p) => !left.includes(p) && of(p).some((t) => t.tie === 'teaches_outside' && (t.tradition === 'any' || streamOf(t.tradition) === s.id)));
       const rest = people.filter((p) => !left.includes(p) && !outside.includes(p));
-      return [{ id: s.id, name: s.id === 'open' ? 'Theosophy and others' : s.name, groups: [left, outside, rest] }];
+      return [{ id: s.id, name: s.id === 'open' ? 'Others, such as Theosophy' : s.name, groups: [left, outside, rest] }];
     }),
   );
 
@@ -102,7 +102,7 @@
         {#each inTeachers.out as x, i (i)}{i ? '; ' : ' '}{x.teacher.name} → {x.student.name}{/each}{/if}.
     </li>
   </ul>
-  <p class="muted">These are few pairs, chosen by what this map covers, so read them as stories and not as a rate.</p>
+  <p class="muted">These are few pairs, chosen by what this map covers, and someone with several teachers counts once for each. Read them as stories and not as a rate.</p>
 </section>
 
 <style>

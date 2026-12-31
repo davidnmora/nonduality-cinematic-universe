@@ -77,7 +77,7 @@
           {/each}
           {#each steps as s (`${s.id}/${s.from}`)}
             <path
-              class={['step', { left: s.left, lit: s.id === focus }]}
+              class={['step', { left: s.left, quiet: !s.left && home.get(s.id) !== 'open', lit: s.id === focus }]}
               d={s.d}
               style:stroke="var(--{s.from})"
             />
@@ -129,7 +129,8 @@
   .link.unverified { opacity: 0.12; }
   .step { fill: none; stroke-width: 1.4; stroke-dasharray: 2 4; opacity: 0.75; }
   .step.left { stroke-width: 2.6; stroke-dasharray: none; opacity: 1; }
-  .focused .link, .focused .step { opacity: 0.06; }
+  .step.quiet { opacity: 0; }
+  .focused .link, .focused .step:not(.quiet) { opacity: 0.06; }
   .focused .link.lit { opacity: 0.9; stroke: var(--accent); stroke-width: 1.5; }
   .focused .step.lit { opacity: 1; }
 

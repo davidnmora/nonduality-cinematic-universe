@@ -84,7 +84,7 @@
       {/if}
       {#if view === 'timeline'}
         <p><svg width="30" height="8" aria-hidden="true"><line class="left" x1="0" x2="30" y1="4" y2="4" /></svg> Left the tradition, on record.</p>
-        <p><svg width="30" height="8" aria-hidden="true"><line class="formed" x1="0" x2="30" y1="4" y2="4" /></svg> Formed by it and now elsewhere, with no break on record.</p>
+        <p><svg width="30" height="8" aria-hidden="true"><line class="formed" x1="0" x2="30" y1="4" y2="4" /></svg> Formed by it and now in open water, with no break on record. Choose a person to see every tradition that formed them.</p>
         <p>
           Each dot sits where the person began teaching, or in midlife when that year is not known. Time is stretched toward the
           present.

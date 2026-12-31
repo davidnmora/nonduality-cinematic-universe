@@ -19,7 +19,7 @@ export interface Band {
 export const WIDTH = 1120;
 export const GUTTER = 118;
 export const TODAY = 806;
-const UNDATED = [832, 976];
+const UNDATED = [832, 966];
 const ROW = 18;
 
 /** Room for the dot and the name to its right, at the label size the network uses. */

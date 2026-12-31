@@ -35,6 +35,7 @@
           "tibetan-buddhism",
           "mahayana",
           "insight",
+          "buddhist-other",
           "kashmir-shaivism",
           "bhakti",
           "hindu-other",
@@ -46,7 +47,7 @@
           "jain",
           "any"
         ],
-        "description": "'any' only with teaches_outside: outside every tradition"
+        "description": "'any' only with teaches_outside: outside every tradition; 'buddhist-other': Buddhist, but of no single school or none named"
       },
       "tie": {
         "enum": [

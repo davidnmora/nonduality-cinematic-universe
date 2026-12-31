@@ -7,8 +7,11 @@
   Every quoted source is checked word for word (`make sources`). The site lists everyone with their links, for review.
 - Early part of phase 4: `make appearances` credits people on 122 shared videos and interviews (Simply Always Awake, Zubin, Suzanne
   Chang, Chris West, Listen To Sleep, Buddha at the Gas Pump), going by titles. Most of those YouTube videos have no date yet.
+- Phase 3: four tabs on the site: constellation, timeline (each tradition a stream, with open water between them), leaving the tradition, and
+  everyone. A person panel is shared by all, and the address holds the view and person (`#timeline/toni-packer`).
+  `data/paths.json` has 228 sourced ties for 102 of 125 people: 10 left a tradition, 10 more teach outside theirs, 68 teach within one, 37 not on record.
 
-**Next:** David reviews the people and links. Then phase 3, the constellation and lineage view.
+**Next:** phase 4, media and quotes.
 
 ## Reviewed by David (2026-12-30)
 
@@ -35,6 +38,13 @@
   Ananta Kranti (Chris West), Anandi Ma and Paul Muller-Ortega (Michael Taft), Tangen Harada (Kogen), Eugene Gendlin (Ann Weiser
   Cornell), Mumon Yamada (Shodo Harada), Bill Hamilton (Daniel Ingram), Wei Wu Wei (Balsekar), Totapuri (Ramakrishna).
 
+- **Paths, left out for lack of a clear source:** Greg Goode leaving Pentecostal Christianity (only implied), Papaji and Sam Harris moving on from
+  a practice, Robert Adams training with Ramana. Adyashanti says "I didn't leave Buddhism", so there is no row for leaving Zen.
+- **Paths, weaker sources:** Neem Karoli Baba (devotional blog), Shams (newspaper essay), Gangaji's Zen and Vipassana (third-party blog),
+  Byron Katie (publisher's text), Tilopa (Simple English Wikipedia).
+- **Paths, nothing found:** among the full-depth people, Tim Cliss, Erik Ireland, Raven Rise, Chris West and Zubin.
+- **No value yet for** Judaism, Islam, Taoism and Osho's movement as formative traditions.
+
 ## Decisions
 
 - About 100 people in two tiers. Toni Packer (Joan Tollifson's teacher), Gangaji, Erik Ireland and Thomas Metzinger (*The Elephant and the Blind*) are in full depth, at David's request. `../pure-consciousness` (his interactive version of the book) has the full text and themes as JSON, useful in phases 4 and 6.
@@ -45,9 +55,12 @@
 - A fifth link type, *in the lineage of*, covers gaps where the teachers in between are not on the map, such as Hakuin and Linji.
 - Zubin and ZDoggMD are one person, `zubin-damania`.
 - Guests who only told their own story once are not listed.
-- A main theme, from David: people formed by a tradition who then leave it, or all of them. `data/paths.json` holds this, seeded with 24
-  sourced ties for 12 people; the rest is the first job of phase 3. Leaving always needs a source, never a guess.
+- A main theme, from David: people formed by a tradition who then leave it, or all of them. `data/paths.json` holds this. Leaving always needs a source, never a guess.
 - The Suzanne view uses only her own words, with no interpretation added.
+
+- The stream someone is drawn in follows their sourced ties first, then their `traditions` tags (`web/src/lib/streams.ts`).
+- `buddhist-other` is for Buddhist groups of no single school. It has no stream, so Lisa Cairns and Kevin Schanilec leaving theirs shows in
+  the panel and the leaving tab, not as a line on the timeline.
 
 ## Notes
 
@@ -56,5 +69,5 @@
 - Flat playlist listings now do include channel names (2026-12-30). Dates still need one request per video.
 - YouTube captions now download for some videos (4 of 6 tried on 2026-12-30), still with 429 errors for others.
 - Sites that refuse automated visits may be opened with Claude in Chrome; list them in `OPENED_BY_HAND` in `pipeline/check_sources.py`.
-- Bodhidharma, Gaudapada, Kabir, Laozi and Padmasambhava have no years, only `dates_note`; the timeline in phase 3 needs a rough place for them.
-- Research drafts are in `data/research/` (not committed). The brief given to the research agents is `pipeline/people_brief.md`.
+- Bodhidharma, Gaudapada, Kabir, Laozi and Padmasambhava have no years, only `dates_note`; `web/src/lib/layout.ts` gives them a rough place.
+- Research drafts are in `data/research/` (not committed). The brief given to the research agents is `pipeline/people_brief.md`, and for paths `pipeline/paths_brief.md`.
