@@ -92,6 +92,14 @@
    Ajahn Chah and Ajahn Mun, Michael Taft and Shinzen Young, Kogen's four, Adyashanti and Kwong, Lisa Cairns's two, Tony Parsons and Osho, Robert Adams (unverified).
    That Karuna calls Ram Dass her teacher is from David: captions of 29 of her 37 videos were searched (the rest did not download) and do not say it in those words.
 
+18. **Sam Harris kept, less prominent**, at David's request: no longer `major`, and three books on religion and ethics are out (`data/overrides/`). 15 talks added to
+   `data/media.json` by hand: 13 from the Waking Up app's public pages (`wakingup:`) and two *Making Sense* episodes, linking 13 people on the map.
+   All 415 teacher pages of the app and the public *Making Sense* feed were searched.
+
+19. **Nobody without a link** (David's rule, 2026-12-31: people are here because the network of teaching and influence reaches them). Laozi (Alan Watts), Satish Kumar
+   (Krishnamurti) and Geshe Dorji Damdul (the Dalai Lama) got sourced links; Culadasa a talk with Michael Taft. No link was found for Abhinavagupta, Anandamayi Ma, Ibn Arabi,
+   Julian of Norwich and Karl Renz: they are off the map by a `null` in `data/overrides/people.json`, and deleting that line brings one back.
+
 **Next:** nothing planned; David will bring the next round.
 
 ## Reviewed by David (2026-12-30)

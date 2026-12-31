@@ -1488,5 +1488,35 @@
   "source": "https://directory.lionsroar.com/?p=1361",
   "evidence": "Loch studied in Nepal with Mahamudra teacher, Tulku Urgyen Rinpoche, in US with Tsoknyi Rinpoche and Mingyur Rinpoche.",
   "note": null
+ },
+ {
+  "id": "alan-watts--influenced_by--laozi",
+  "from": "alan-watts",
+  "to": "laozi",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://www.hachette.co.uk/titles/alan-watts-2/tao-the-watercourse-way/9781806495719/",
+  "evidence": "Alan Watts draws on key thinkers such as Lao-Tzu",
+  "note": "In Tao: The Watercourse Way, the last book by Watts"
+ },
+ {
+  "id": "satish-kumar--influenced_by--jiddu-krishnamurti",
+  "from": "satish-kumar",
+  "to": "jiddu-krishnamurti",
+  "type": "influenced_by",
+  "confidence": "medium",
+  "source": "https://www.theportobellobookshop.com/9781903998182",
+  "evidence": "J. Krishnamurti, Bertrand Russell, Martin Luther King, and E. F. Schumacher. These five great activists and thinkers inspired him",
+  "note": "A conversation with Krishnamurti is a chapter of You Are, Therefore I Am"
+ },
+ {
+  "id": "geshe-dorji-damdul--spent_time_with--dalai-lama",
+  "from": "geshe-dorji-damdul",
+  "to": "dalai-lama",
+  "type": "spent_time_with",
+  "confidence": "high",
+  "source": "https://tushita.info/?p=56592",
+  "evidence": "Appointed as translator to H.H. the Dalai Lama since 2005",
+  "note": "The Dalai Lama's translator, and co-author of books with him"
  }
 ]

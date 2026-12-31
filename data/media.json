@@ -58505,5 +58505,325 @@
    }
   ],
   "views": 2300
+ },
+ {
+  "id": "wakingup:coc991b6d",
+  "type": "podcast",
+  "title": "Effort and Effortlessness: Adyashanti & Sam Harris",
+  "date": "2019-12-26",
+  "length_seconds": 4976,
+  "url": "https://www.wakingup.com/course/COC991B6D",
+  "publisher": "Waking Up",
+  "people": [
+   {
+    "person": "sam-harris",
+    "role": "host"
+   },
+   {
+    "person": "adyashanti",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "wakingup:co991b6d6",
+  "type": "podcast",
+  "title": "Nondual Mindfulness: Loch Kelly & Sam Harris",
+  "date": "2019-09-03",
+  "length_seconds": 5741,
+  "url": "https://www.wakingup.com/course/CO991B6D6",
+  "publisher": "Waking Up",
+  "people": [
+   {
+    "person": "sam-harris",
+    "role": "host"
+   },
+   {
+    "person": "loch-kelly",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "wakingup:co9a4a8",
+  "type": "podcast",
+  "title": "The Most Important Thing: Loch Kelly & Sam Harris",
+  "date": "2023-02-02",
+  "length_seconds": 4919,
+  "url": "https://www.wakingup.com/course/CO9A4A8",
+  "publisher": "Waking Up",
+  "people": [
+   {
+    "person": "sam-harris",
+    "role": "host"
+   },
+   {
+    "person": "loch-kelly",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "wakingup:cob451f8e",
+  "type": "podcast",
+  "title": "The Illusory Self: Richard Lang & Sam Harris",
+  "date": "2020-01-13",
+  "length_seconds": 4464,
+  "url": "https://www.wakingup.com/course/COB451F8E",
+  "publisher": "Waking Up",
+  "people": [
+   {
+    "person": "sam-harris",
+    "role": "host"
+   },
+   {
+    "person": "richard-lang",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "wakingup:coefb2960",
+  "type": "podcast",
+  "title": "The Nature of Awareness: Rupert Spira & Sam Harris",
+  "date": "2019-10-15",
+  "length_seconds": 5399,
+  "url": "https://www.wakingup.com/course/COEFB2960",
+  "publisher": "Waking Up",
+  "people": [
+   {
+    "person": "sam-harris",
+    "role": "host"
+   },
+   {
+    "person": "rupert-spira",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "wakingup:c2ed3f",
+  "type": "podcast",
+  "title": "Being Still: Gangaji & Sam Harris",
+  "date": "2022-03-29",
+  "length_seconds": 3485,
+  "url": "https://www.wakingup.com/course/C2ED3F",
+  "publisher": "Waking Up",
+  "people": [
+   {
+    "person": "sam-harris",
+    "role": "host"
+   },
+   {
+    "person": "gangaji",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "wakingup:c14587",
+  "type": "podcast",
+  "title": "Wrestling the Paradox: Jim Newman & Sam Harris",
+  "date": "2021-01-27",
+  "length_seconds": 6204,
+  "url": "https://www.wakingup.com/course/C14587",
+  "publisher": "Waking Up",
+  "people": [
+   {
+    "person": "sam-harris",
+    "role": "host"
+   },
+   {
+    "person": "jim-newman",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "wakingup:c7df66",
+  "type": "podcast",
+  "title": "The Pathless Path: Joan Tollifson & Sam Harris",
+  "date": "2022-07-27",
+  "length_seconds": 6242,
+  "url": "https://www.wakingup.com/course/C7DF66",
+  "publisher": "Waking Up",
+  "people": [
+   {
+    "person": "sam-harris",
+    "role": "host"
+   },
+   {
+    "person": "joan-tollifson",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "wakingup:coffd9b",
+  "type": "podcast",
+  "title": "The Ultimate Nature of Things: Swami Sarvapriyananda & Sam Harris",
+  "date": "2023-02-14",
+  "length_seconds": 5858,
+  "url": "https://www.wakingup.com/course/COFFD9B",
+  "publisher": "Waking Up",
+  "people": [
+   {
+    "person": "sam-harris",
+    "role": "host"
+   },
+   {
+    "person": "swami-sarvapriyananda",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "wakingup:cob989e",
+  "type": "podcast",
+  "title": "Dimensions of Practice: Shinzen Young & Sam Harris",
+  "date": "2024-02-27",
+  "length_seconds": 6305,
+  "url": "https://www.wakingup.com/course/COB989E",
+  "publisher": "Waking Up",
+  "people": [
+   {
+    "person": "sam-harris",
+    "role": "host"
+   },
+   {
+    "person": "shinzen-young",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "wakingup:coce7bb",
+  "type": "podcast",
+  "title": "Edges of Freedom: Shinzen Young & Sam Harris",
+  "date": "2024-09-24",
+  "length_seconds": 3523,
+  "url": "https://www.wakingup.com/course/COCE7BB",
+  "publisher": "Waking Up",
+  "people": [
+   {
+    "person": "sam-harris",
+    "role": "host"
+   },
+   {
+    "person": "shinzen-young",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "wakingup:co70656b6",
+  "type": "podcast",
+  "title": "Live at the Wiltern: Yongey Mingyur Rinpoche & Sam Harris",
+  "date": "2019-07-24",
+  "length_seconds": 5752,
+  "url": "https://www.wakingup.com/course/CO70656B6",
+  "publisher": "Waking Up",
+  "people": [
+   {
+    "person": "sam-harris",
+    "role": "host"
+   },
+   {
+    "person": "mingyur-rinpoche",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "wakingup:co7a8d5",
+  "type": "podcast",
+  "title": "The Fundamental Insight: Michael W. Taft & Sam Harris",
+  "date": "2024-12-04",
+  "length_seconds": 4047,
+  "url": "https://www.wakingup.com/course/CO7A8D5",
+  "publisher": "Waking Up",
+  "people": [
+   {
+    "person": "sam-harris",
+    "role": "host"
+   },
+   {
+    "person": "michael-taft",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "makingsense:178",
+  "type": "podcast",
+  "title": "#178 — The Reality Illusion, with Donald Hoffman",
+  "date": "2019-12-11",
+  "length_seconds": 4031,
+  "url": "https://wakingup.libsyn.com/178-the-reality-illusion",
+  "publisher": "Making Sense",
+  "people": [
+   {
+    "person": "sam-harris",
+    "role": "host"
+   },
+   {
+    "person": "donald-hoffman",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "makingsense:96",
+  "type": "podcast",
+  "title": "#96 — The Nature of Consciousness, with Thomas Metzinger",
+  "date": "2017-09-10",
+  "length_seconds": 3057,
+  "url": "https://wakingup.libsyn.com/96-the-nature-of-consciousness",
+  "publisher": "Making Sense",
+  "people": [
+   {
+    "person": "sam-harris",
+    "role": "host"
+   },
+   {
+    "person": "thomas-metzinger",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "dy:22",
+  "type": "podcast",
+  "title": "Culadasa on Stream Entry",
+  "date": "2018",
+  "length_seconds": null,
+  "url": "https://deconstructingyourself.com/culadasa-stream-entry.html",
+  "publisher": "Deconstructing Yourself",
+  "people": [
+   {
+    "person": "michael-taft",
+    "role": "host"
+   },
+   {
+    "person": "culadasa",
+    "role": "guest"
+   }
+  ],
+  "themes": []
  }
 ]
