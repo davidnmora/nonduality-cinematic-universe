@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One row per playlist entry.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "playlist",
+      "position",
+      "media"
+    ],
+    "properties": {
+      "playlist": {
+        "enum": [
+          "waking-up",
+          "awake"
+        ]
+      },
+      "position": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "media": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

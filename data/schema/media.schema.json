@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One row per video, book, talk or article.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "type",
+      "title",
+      "date",
+      "length_seconds",
+      "url",
+      "publisher",
+      "people",
+      "themes"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z]+:\\S+$"
+      },
+      "type": {
+        "enum": [
+          "video",
+          "short",
+          "stream",
+          "book",
+          "article",
+          "podcast",
+          "interview"
+        ]
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "date": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+      },
+      "length_seconds": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0
+      },
+      "url": {
+        "type": "string",
+        "pattern": "^https?://\\S+$"
+      },
+      "publisher": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "minLength": 1
+      },
+      "people": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "person",
+            "role"
+          ],
+          "properties": {
+            "person": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "role": {
+              "enum": [
+                "speaker",
+                "host",
+                "guest",
+                "author",
+                "subject"
+              ]
+            }
+          }
+        }
+      },
+      "themes": {
+        "type": "array",
+        "maxItems": 3,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "theme",
+            "evidence"
+          ],
+          "properties": {
+            "theme": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}
