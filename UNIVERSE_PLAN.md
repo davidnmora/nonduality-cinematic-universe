@@ -1,0 +1,135 @@
+# The Universe page: plan
+
+A second page beside the current site: one 3D canvas where everyone on the map is a stick-figure superhero with
+their own cutout face, flying between arrangements, quoting themselves and refusing to be solemn about it.
+
+The current site stays as it is. Both pages read the same `data/`.
+
+**The test for every idea:** does it loosen the grip a little? The joke is on seeking, on authority and on "me".
+It is never on someone's pain, and there is still room for a line that lands.
+
+## Decisions
+
+| Question | Decision | Why |
+|---|---|---|
+| Address | `/universe`, a second page in the same Vite project | Shares data, types and deploy; the current site's code and download do not grow |
+| 3D | Three.js for the world, Svelte for the text and controls over it | Real 3D flight, with text that stays sharp, selectable and readable by screen readers |
+| Current tabs covered | Constellation, Timeline, Vibes and Topics; no Suzanne tab | Topics is needed for the quote conversations |
+| Positions | Start from the existing layout code, then add depth | The two pages agree on who sits where |
+| New jokes and quotes | New files, not added to `quotes.json` | The current person cards show every row of `quotes.json`, so they would change |
+| Real words | A speech bubble holds only sourced words, one click from the source | Many of these people are alive; the real lines are funnier anyway |
+| Marvel | The feel only: our own logo, music and lettering | No borrowed logos, fanfares or characters |
+
+## The world
+
+**Figures.** An ink stick body, a big cutout head and simple hands. They breathe, sway, look at whoever is speaking
+and turn their face to the camera. Some have capes; everyone gets one while flying long distances.
+
+**The 46 without a photo** get a blank paper head: "No face on file. Which is, technically, the teaching."
+Douglas Harding ("I found I had no head") has none on purpose; it floats along behind.
+
+**Personas.** Everyone gets a hero title, a power and an idle habit. About 30 get a prop and a special move:
+
+| Who | Bit | Rests on |
+|---|---|---|
+| Kat van Oudheusden | Eating cake, always. The slice grows back | Quote on file |
+| Suzanne Chang | Title card "Spiritual Teacher" keeps falling off | Con-artist quote on file |
+| Ram Dass | Slips cookies into a bag; says "Boo!" when all turn to look | Both quotes on file |
+| Jiddu Krishnamurti | Walks away from his own followers | "Pathless land" quote on file |
+| Thich Nhat Hanh | Everyone flies; he walks, and arrives last | Quote on file |
+| Neem Karoli Baba | The cape is a blanket | To source |
+| Teresa of Avila | Levitates and looks annoyed about it | To source |
+| Bodhidharma | Faces the wall, even in group shots | To source |
+| John of the Cross | Own small dark cloud, own small lamp | "Night" quote on file |
+| Zubin, Angelo, Ajahn Brahm, Alan Watts, Karl Renz, Osho | From the humor research | Phase 1 |
+
+## One canvas, four arrangements
+
+Changing arrangement never changes page. Figures crouch, leap and fly in curved paths, staggered; the camera follows.
+
+1. **The Multiverse** (constellation). Each tradition is a floating island, and links between people are threads of
+   light. Choose someone and their teachers light up.
+2. **The Sacred Timeline** (timeline). A river running from the Buddha to today. Scroll to fly along it.
+3. **Power Levels** (vibes). The two chosen axes are the floor, and an optional third is height. Playful people bounce.
+4. **Assemble!** (topics). Pick a theme. Those who dwell on it land at the centre, closest first; the rest loiter at
+   the edges with tea.
+
+And one hidden filter, **"Show only separate selves"**: everyone vanishes. "0 results."
+
+**Speaking.** Choose a person and they speak. Choose a theme and the crowd starts talking about it. When someone
+speaks, a neighbour with a quote on the same theme answers, for up to four turns. At most three bubbles show at once.
+All of it is picked from tagged quotes in the data; nothing is generated live.
+
+**Media.** Choose a person and their works circle them: books with titled spines, small TVs with video thumbnails,
+microphones for podcasts. The top eight are titled, by the same "watch first" order as now, and the rest are a small swarm.
+With a theme chosen, works on that theme come forward. A click opens the work.
+
+**Search and links.** Type a name and the camera flies there. The address holds arrangement, person and theme, so any
+view can be shared.
+
+## The sacred secrets
+
+Two places glow faintly at the edge of the world. Opening one dims the sky; everyone flies in, forms rings and kneels.
+
+- **The Final Scripture.** A huge book, chained and lit from above, with three grave warnings to click through. It
+  opens on the [Key & Peele continental breakfast sketch](https://www.youtube.com/watch?v=yPhLlniGGVs), 2:40 to 3:05.
+- **The Unstruck Song.** "It holds the entire teaching. Few are ready." It plays
+  [I'm Mr. Meeseeks](https://www.youtube.com/watch?v=eKBbUdfvwrU).
+
+The crowd murmurs in awe ("It was never about the breakfast." "Lifetimes. Lifetimes I have waited."). These
+lines are ours, so they come in a different, wobbly thought bubble.
+
+Both videos allow embedding. They must play in a visible YouTube player, with no bubble over it, and YouTube may show
+an ad first. If one is ever removed, the book reads "The secret has been removed. This is also the secret."
+
+## The intro
+
+About 70 seconds. It opens on a "Begin" button, because browsers block sound until a click. Skip is always visible.
+
+| Beat | On screen |
+|---|---|
+| Dark | One point of light. "In the beginning, there was no beginning." |
+| Ages | Flight along the river past the Buddha, Laozi, Rumi, Teresa, Ramana. "For thousands of years, a few have pointed to the end of the separate self." |
+| Rising | Faces flicker by faster, music swelling. "They crossed deserts. They sat in caves. They gave up everything." |
+| The turn | Silence. "When you truly see that most spiritual teachers are no different than a con-artist, you're closer to freedom than most." |
+| Reveal | A hero landing: **SUZANNE CHANG**. A beat. Then, stamped below: *Spiritual Teacher* |
+| Again | Music rebuilds. "What drove you on this journey?" **KAT VAN OUDHEUSDEN**, back turned. "It never made sense... I'd just rather go eat a piece of cake." Turns round. Cake. |
+| Title | All 127 land in a group pose, and one arrives late, on foot. **NONDUALITY CINEMATIC UNIVERSE**, then "Starring: no one" |
+
+When it ends the address gains `?intro=off`, so reloads and bookmarks skip it. "Replay intro" stays in the menu.
+
+## New data
+
+| File | Holds |
+|---|---|
+| `data/personas.json` | hero title, power, prop, cape, idle habit, narrator joke, and a source for any factual claim |
+| `data/banter.json` | funny and extra quotes: the `quotes` fields plus a tone |
+| `data/quote_themes.json` | up to three themes for every quote in both quote files |
+
+All three get a schema and are checked by the build; the source checker covers banter and persona claims.
+
+**Humor research** covers the 19 full-depth and 27 widely known people first, then the most playful of the rest. It
+starts with Zubin (only two quotes on file, neither funny), Angelo and Kat. Video lines are cited to the second. Where
+someone has no joke on record, the seriousness is the joke, told by the narrator.
+
+## Phases
+
+Each ends in a commit and a deploy, and is recorded in `PROGRESS.md`. The page is linked from the current site only at the end.
+
+1. **Material.** Humor research, personas, quote themes, schemas. *Done when* every person has a persona, and the 46
+   above have a sourced funny line or a deadpan one.
+2. **World.** Page, figures, faces, camera, the Multiverse, flight. *Done when* all 127 fly smoothly on a laptop and a
+   phone. You judge the look here, before more is built on it.
+3. **Arrangements.** Timeline, Power Levels, Assemble, search, shareable addresses.
+4. **Voices and things.** Bubbles, conversations, media, props and special moves.
+5. **Secrets.** Both shrines, the gathering and the awe.
+6. **Intro.** Last, because it films the finished world. Includes the music.
+7. **Finish.** Phones, reduced motion, keyboard, speed, and the link between the pages.
+
+## Risks
+
+- **127 animated figures on a phone.** Bodies are drawn in batches and all faces share one image; phones get fewer effects. Tested in phase 2.
+- **Faces are 256 px**, soft in the intro's close-ups. Suzanne and Kat may need larger cutouts from better photos.
+- **Teasing living people.** Affectionate only, nothing about controversies, looks or illness. The existing "open an issue to be removed" note appears here too.
+- **Motion sickness.** With reduced motion set, people fade between places and the intro becomes still cards.
+- **No 3D support.** The page says so and links to the current site.
