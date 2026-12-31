@@ -31,7 +31,7 @@
    image), Huineng (his mummy), Dhammarato (too dim), Greg Goode and Taizan Maezumi (head tilted too far for the script).
 
 4. **Phase 6, character plots: built**, tab *Character* (`web/src/Character.svelte`, `web/src/lib/character.ts`). `data/scores.json` holds Claude's first
-   guesses for 117 people on the four axes, from their quotes and general knowledge. Not placed, for lack of material: Alma Campiani, Arvis Joen
+   guesses for 118 people on the four axes, from their quotes and general knowledge. Not placed, for lack of material: Arvis Joen
    Justi, Bhausaheb Maharaj, Eshwar, Harada Daiun, Lisette Larkins, Marpa and Michaela Carlin.
    **Waiting on David:** tick *Move people*, drag, *Export*, and save the file as `data/overrides/scores.json` (it replaces the old one and already
    holds earlier corrections). Then `make data`, commit and push. Unexported changes live only in that browser.
@@ -69,6 +69,9 @@
    panel is a 45% sheet with *Show more*, and whoever or whatever theme is chosen is scrolled into the part still visible (`web/src/lib/reveal.ts`, on
    desktop too, when out of view). Topics has a theme menu on phones. Stream names in the constellation keep clear of faces. Links once labelled "other" show their site's name.
    Performance needed no work (51 kB of script, gzipped). 3D was not built: nothing in 2D has called for it.
+
+11. **Alma Campiani's own channel** (`@AlmaonAwakening`, 8 videos, from March 2026) added on 2026-12-31: themes, two quotes, character guesses from three talks,
+   and a sourced link as Angelo's student. It is in `make channels` from now on.
 
 **Next:** nothing planned; David will bring the next round.
 

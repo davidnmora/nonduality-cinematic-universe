@@ -58325,5 +58325,185 @@
     "evidence": "everyday life"
    }
   ]
+ },
+ {
+  "id": "yt:LLmTF-5UEbg",
+  "type": "video",
+  "title": "How I practice \"Self Inquiry\"",
+  "date": "2026-12-21",
+  "length_seconds": 3148,
+  "url": "https://www.youtube.com/watch?v=LLmTF-5UEbg",
+  "publisher": "Alma on Awakening",
+  "people": [
+   {
+    "person": "alma-campiani",
+    "role": "speaker"
+   }
+  ],
+  "themes": [
+   {
+    "theme": "inquiry",
+    "evidence": "Self Inquiry"
+   }
+  ],
+  "views": 12000
+ },
+ {
+  "id": "yt:tZJlZC2J904",
+  "type": "video",
+  "title": "When it gets dark (alchemy)",
+  "date": "2026-08-23",
+  "length_seconds": 1388,
+  "url": "https://www.youtube.com/watch?v=tZJlZC2J904",
+  "publisher": "Alma on Awakening",
+  "people": [
+   {
+    "person": "alma-campiani",
+    "role": "speaker"
+   }
+  ],
+  "themes": [
+   {
+    "theme": "fear-loss",
+    "evidence": "When it gets dark"
+   }
+  ],
+  "views": 7100
+ },
+ {
+  "id": "yt:6kDMrL1Xjvg",
+  "type": "video",
+  "title": "Validation Seeking @Simply Always Awake",
+  "date": "2026-05-06",
+  "length_seconds": 1211,
+  "url": "https://www.youtube.com/watch?v=6kDMrL1Xjvg",
+  "publisher": "Alma on Awakening",
+  "people": [
+   {
+    "person": "alma-campiani",
+    "role": "speaker"
+   }
+  ],
+  "themes": [
+   {
+    "theme": "worth",
+    "evidence": "Validation Seeking"
+   }
+  ],
+  "views": 7000
+ },
+ {
+  "id": "yt:RFBDfH9rf7Q",
+  "type": "video",
+  "title": "Let's Get Clear on Consciousness (Retreat Talk)",
+  "date": "2026-03-14",
+  "length_seconds": 2101,
+  "url": "https://www.youtube.com/watch?v=RFBDfH9rf7Q",
+  "publisher": "Alma on Awakening",
+  "people": [
+   {
+    "person": "alma-campiani",
+    "role": "speaker"
+   }
+  ],
+  "themes": [
+   {
+    "theme": "awareness",
+    "evidence": "Get Clear on Consciousness"
+   }
+  ],
+  "views": 6200
+ },
+ {
+  "id": "yt:XVy_HcaYJaQ",
+  "type": "video",
+  "title": "On Love",
+  "date": "2026-04-13",
+  "length_seconds": 1078,
+  "url": "https://www.youtube.com/watch?v=XVy_HcaYJaQ",
+  "publisher": "Alma on Awakening",
+  "people": [
+   {
+    "person": "alma-campiani",
+    "role": "speaker"
+   }
+  ],
+  "themes": [
+   {
+    "theme": "love",
+    "evidence": "On Love"
+   }
+  ],
+  "views": 4500
+ },
+ {
+  "id": "yt:j6WLgR464PQ",
+  "type": "video",
+  "title": "Musings on Nāgārjuna's 'Inherency'",
+  "date": "2026-05-28",
+  "length_seconds": 1472,
+  "url": "https://www.youtube.com/watch?v=j6WLgR464PQ",
+  "publisher": "Alma on Awakening",
+  "people": [
+   {
+    "person": "alma-campiani",
+    "role": "speaker"
+   }
+  ],
+  "themes": [
+   {
+    "theme": "emptiness",
+    "evidence": "'Inherency'"
+   },
+   {
+    "theme": "teachers",
+    "evidence": "Nāgārjuna's"
+   }
+  ],
+  "views": 3800
+ },
+ {
+  "id": "yt:ZKTA8-2fXIQ",
+  "type": "video",
+  "title": "The Unknown",
+  "date": "2026-03-17",
+  "length_seconds": 600,
+  "url": "https://www.youtube.com/watch?v=ZKTA8-2fXIQ",
+  "publisher": "Alma on Awakening",
+  "people": [
+   {
+    "person": "alma-campiani",
+    "role": "speaker"
+   }
+  ],
+  "themes": [
+   {
+    "theme": "emptiness",
+    "evidence": "The Unknown"
+   }
+  ],
+  "views": 3800
+ },
+ {
+  "id": "yt:Yw_OLfSLu9Y",
+  "type": "video",
+  "title": "Passion for Truth",
+  "date": "2026-03-14",
+  "length_seconds": 839,
+  "url": "https://www.youtube.com/watch?v=Yw_OLfSLu9Y",
+  "publisher": "Alma on Awakening",
+  "people": [
+   {
+    "person": "alma-campiani",
+    "role": "speaker"
+   }
+  ],
+  "themes": [
+   {
+    "theme": "seeking",
+    "evidence": "Passion for Truth"
+   }
+  ],
+  "views": 2300
  }
 ]

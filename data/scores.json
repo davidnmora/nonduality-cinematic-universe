@@ -2806,5 +2806,29 @@
   "axis": "traditional-freeform",
   "value": 0.65,
   "set_by": "guess"
+ },
+ {
+  "person": "alma-campiani",
+  "axis": "serious-playful",
+  "value": -0.45,
+  "set_by": "guess"
+ },
+ {
+  "person": "alma-campiani",
+  "axis": "intellectual-visceral",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "alma-campiani",
+  "axis": "structured-intuitive",
+  "value": 0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "alma-campiani",
+  "axis": "traditional-freeform",
+  "value": 0.5,
+  "set_by": "guess"
  }
 ]

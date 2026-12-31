@@ -40,6 +40,7 @@ CHANNELS = {  # person: (channel, publisher, how many; None for all). Only chann
     "tim-cliss": ("@timclissnonduality", "Tim Cliss", FULL),
     "toni-packer": ("channel/UCj858IadPMS_JfC3DKn4-AA", "Toni Packer", FULL),
     "zubin-damania": ("@ZDoggMD", "Zubin", FULL),
+    "alma-campiani": ("@AlmaonAwakening", "Alma on Awakening", LIGHT),
     "francis-lucille": ("@FrancisLucille", "Francis Lucille", LIGHT),
     "jeff-foster": ("@LifeWithoutACentre", "Jeff Foster", LIGHT),
     "jiddu-krishnamurti": ("@KFoundation", "J. Krishnamurti - Official Channel", LIGHT),

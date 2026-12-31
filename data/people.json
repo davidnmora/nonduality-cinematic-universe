@@ -219,9 +219,14 @@
   ],
   "tier": "light",
   "major": false,
-  "bio": "A recurring co-host on Simply Always Awake, where Alma holds monthly live question-and-answer sessions on awakening and has appeared in a series on trauma and awakening with Angelo DiLullo.",
+  "bio": "A long-time student of Angelo DiLullo and recurring co-host on Simply Always Awake, where Alma holds monthly live question-and-answer sessions and has appeared in a series on trauma and awakening. In 2026 Alma began a channel of short talks, Alma on Awakening.",
   "bio_source": "https://www.youtube.com/watch?v=fdAirTc2vEE",
-  "links": [],
+  "links": [
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@AlmaonAwakening"
+   }
+  ],
   "controversy": null,
   "why_included": "recurring co-host on Simply Always Awake"
  },
