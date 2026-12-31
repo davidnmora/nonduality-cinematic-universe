@@ -39,8 +39,9 @@ Plain JSON in `data/`, checked against a schema on every build. The views read o
 
 Relation types are kept apart, because they are different claims:
 
-- **studied with:** a direct teacher
-- **authorized by:** formal transmission or permission to teach
+- **student of:** they call them their teacher, or studied with them for years
+- **spent time with:** retreats, talks, visits, or study of unclear depth
+- **authorized by:** asked to teach, permission or formal transmission; drawn as a mark on either of the two above
 - **influenced by:** stated by the person, no direct study needed
 - **in the lineage of:** a tradition names the descent, but the teachers in between are not on the map
 - **companion:** friends who say they went through it together, neither teaching the other

@@ -75,10 +75,26 @@ export function crossings(ties: Path[], home: StreamId): Crossing[] {
 }
 
 export const LINK_GROUPS: { id: string; name: string; types: RelationType[] }[] = [
-  { id: 'taught', name: 'Studied with, authorized by', types: ['studied_with', 'authorized_by'] },
+  { id: 'teacher', name: 'Their teacher', types: ['student_of'] },
+  // Being asked to teach is a mark on the tie; where no other tie is on record, it counts as time spent together.
+  { id: 'time', name: 'Spent time with', types: ['spent_time_with', 'authorized_by'] },
   { id: 'influence', name: 'Influenced by', types: ['influenced_by'] },
   { id: 'lineage', name: 'In the lineage of', types: ['in_lineage_of'] },
   { id: 'company', name: 'Appeared together, companions', types: ['appeared_with', 'companion'] },
 ];
 
 export const groupOf = (r: Relation) => LINK_GROUPS.find((g) => g.types.includes(r.type))!.id;
+
+/** A link as drawn: one per pair for teaching, `asked` when the teacher asked or authorized them to teach. */
+export interface Tie extends Relation {
+  asked: boolean;
+}
+
+export function drawn(relations: Relation[]): Tie[] {
+  const pair = (r: Relation) => `${r.from}>${r.to}`;
+  const pairs = (...types: RelationType[]) => new Set(relations.filter((r) => types.includes(r.type)).map(pair));
+  const [asked, met] = [pairs('authorized_by'), pairs('student_of', 'spent_time_with')];
+  return relations
+    .filter((r) => r.type !== 'authorized_by' || !met.has(pair(r)))
+    .map((r) => ({ ...r, asked: ['student_of', 'spent_time_with', 'authorized_by'].includes(r.type) && asked.has(pair(r)) }));
+}

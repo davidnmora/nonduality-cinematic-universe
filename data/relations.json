@@ -10,20 +10,20 @@
   "note": null
  },
  {
-  "id": "adyashanti--studied_with--arvis-joen-justi",
+  "id": "adyashanti--student_of--arvis-joen-justi",
   "from": "adyashanti",
   "to": "arvis-joen-justi",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://en.wikipedia.org/wiki/Adyashanti",
   "evidence": "Gray studied Zen Buddhism under the guidance of Arvis Joen Justi for fourteen years.",
   "note": null
  },
  {
-  "id": "adyashanti--studied_with--jakusho-kwong",
+  "id": "adyashanti--spent_time_with--jakusho-kwong",
   "from": "adyashanti",
   "to": "jakusho-kwong",
-  "type": "studied_with",
+  "type": "spent_time_with",
   "confidence": "high",
   "source": "https://en.wikipedia.org/wiki/Adyashanti",
   "evidence": "Gray also studied with Jakusho Kwong Roshi of the Sonoma Mountain Zen Center.",
@@ -40,20 +40,20 @@
   "note": "removed from the Ajahn Chah monastic lineage in 2009 over bhikkhuni ordination"
  },
  {
-  "id": "ajahn-brahm--studied_with--ajahn-chah",
+  "id": "ajahn-brahm--student_of--ajahn-chah",
   "from": "ajahn-brahm",
   "to": "ajahn-chah",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://en.wikipedia.org/wiki/Ajahn_Brahm",
   "evidence": "he trained in the Thai Forest Tradition of Theravada Buddhism under his teacher Ajahn Chah.",
   "note": null
  },
  {
-  "id": "ajahn-chah--studied_with--ajahn-mun",
+  "id": "ajahn-chah--spent_time_with--ajahn-mun",
   "from": "ajahn-chah",
   "to": "ajahn-mun",
-  "type": "studied_with",
+  "type": "spent_time_with",
   "confidence": "high",
   "source": "https://en.wikipedia.org/wiki/Ajahn_Chah",
   "evidence": "studying under various renowned teachers, including Ajahn Mun Bhuridatta",
@@ -100,10 +100,10 @@
   "note": "asked to teach; Adyashanti's own account"
  },
  {
-  "id": "arvis-joen-justi--studied_with--taizan-maezumi",
+  "id": "arvis-joen-justi--student_of--taizan-maezumi",
   "from": "arvis-joen-justi",
   "to": "taizan-maezumi",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://www.commongroundmag.com/adyashantis-personal-path-to-enlightenment/",
   "evidence": "Her name is Arvis [Justi] and was a lay teacher who was asked to teach by her teacher, Taizan Maezumi.",
@@ -230,10 +230,10 @@
   "note": null
  },
  {
-  "id": "dhammarato--studied_with--buddhadasa",
+  "id": "dhammarato--student_of--buddhadasa",
   "from": "dhammarato",
   "to": "buddhadasa",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://opensanghafoundation.org/teachers/dhammarato/index.html",
   "evidence": "Dhammarato is a lineaged teacher who studied under Bhikku Buddhadasa and Achan Pho at Wat Suan Mokh",
@@ -290,10 +290,10 @@
   "note": null
  },
  {
-  "id": "eli-jaxon-bear--studied_with--papaji",
+  "id": "eli-jaxon-bear--student_of--papaji",
   "from": "eli-jaxon-bear",
   "to": "papaji",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://leela.org/biography/",
   "evidence": "he met his final teacher, Sri H.W.L Poonja, lovingly known as Papaji",
@@ -330,10 +330,10 @@
   "note": null
  },
  {
-  "id": "francis-lucille--studied_with--jean-klein",
+  "id": "francis-lucille--student_of--jean-klein",
   "from": "francis-lucille",
   "to": "jean-klein",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://francislucille.com/",
   "evidence": "As a longtime friend and student of Jean Klein, whom he met in 1975",
@@ -360,10 +360,10 @@
   "note": null
  },
  {
-  "id": "gangaji--studied_with--papaji",
+  "id": "gangaji--student_of--papaji",
   "from": "gangaji",
   "to": "papaji",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://gangaji.org/about-gangaji",
   "evidence": "In 1990, Gangaji met her teacher, Sri H.W.L. Poonja, known as Papaji.",
@@ -440,10 +440,10 @@
   "note": "his centre's own profile"
  },
  {
-  "id": "jakusho-kwong--studied_with--shunryu-suzuki",
+  "id": "jakusho-kwong--student_of--shunryu-suzuki",
   "from": "jakusho-kwong",
   "to": "shunryu-suzuki",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://en.wikipedia.org/wiki/Jakusho_Kwong",
   "evidence": "In 1960, he began studying Soto Zen with Shunryu Suzuki in San Francisco",
@@ -520,40 +520,40 @@
   "note": null
  },
  {
-  "id": "joan-tollifson--studied_with--adyashanti",
+  "id": "joan-tollifson--spent_time_with--adyashanti",
   "from": "joan-tollifson",
   "to": "adyashanti",
-  "type": "studied_with",
+  "type": "spent_time_with",
   "confidence": "high",
   "source": "https://www.joantollifson.com/recommend.html",
   "evidence": "I attended a one-day retreat with him many years ago and he was very helpful to me on this very question.",
   "note": "brief: one-day retreat"
  },
  {
-  "id": "joan-tollifson--studied_with--francis-lucille",
+  "id": "joan-tollifson--spent_time_with--francis-lucille",
   "from": "joan-tollifson",
   "to": "francis-lucille",
-  "type": "studied_with",
+  "type": "spent_time_with",
   "confidence": "high",
   "source": "https://www.joantollifson.com/recommend.html",
   "evidence": "I attended a retreat with him many years ago, and that retreat, a few videos and his first book Eternity Now touched me deeply",
   "note": null
  },
  {
-  "id": "joan-tollifson--studied_with--jean-klein",
+  "id": "joan-tollifson--spent_time_with--jean-klein",
   "from": "joan-tollifson",
   "to": "jean-klein",
-  "type": "studied_with",
+  "type": "spent_time_with",
   "confidence": "high",
   "source": "https://www.joantollifson.com/recommend.html",
   "evidence": "I had the good fortune to attend several retreats with him toward the end of his life and was deeply touched by him.",
   "note": null
  },
  {
-  "id": "joan-tollifson--studied_with--toni-packer",
+  "id": "joan-tollifson--student_of--toni-packer",
   "from": "joan-tollifson",
   "to": "toni-packer",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://www.joantollifson.com/joan.html",
   "evidence": "Joan spent time with many different teachers and was especially close with Toni Packer, a former Zen teacher",
@@ -610,30 +610,30 @@
   "note": "Opens a series on healing with this saying, credited to Krishnamurti; the influence itself is according to David, who runs this map. Automatic captions garble the name."
  },
  {
-  "id": "karuna--studied_with--ram-dass",
+  "id": "karuna--student_of--ram-dass",
   "from": "karuna",
   "to": "ram-dass",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://www.youtube.com/watch?v=qWEfjqN32Zw",
   "evidence": "as well as my beloved ramdas I would sit with rondas and suddenly all my insecurities and my judgments would just melt",
-  "note": "From automatic captions, which spell the name 'ramdas' and 'rondas'."
+  "note": "From automatic captions, which spell the name 'ramdas' and 'rondas'. She calls him her teacher, according to David, who runs this map."
  },
  {
-  "id": "karuna--studied_with--rupert-spira",
+  "id": "karuna--spent_time_with--rupert-spira",
   "from": "karuna",
   "to": "rupert-spira",
-  "type": "studied_with",
+  "type": "spent_time_with",
   "confidence": "high",
   "source": "https://www.youtube.com/watch?v=qWEfjqN32Zw&t=218s",
   "evidence": "these beautiful teachers like Rupert whom I've also spent time with",
-  "note": "David, who runs this map, confirms she sat with him as a student."
+  "note": "Attended retreats with him, according to David, who runs this map."
  },
  {
-  "id": "karuna--studied_with--sri-vasudeva",
+  "id": "karuna--spent_time_with--sri-vasudeva",
   "from": "karuna",
   "to": "sri-vasudeva",
-  "type": "studied_with",
+  "type": "spent_time_with",
   "confidence": "high",
   "source": "https://www.youtube.com/watch?v=qWEfjqN32Zw",
   "evidence": "I have been so fortunate to spend time with Joan Halifax Jack cornfield Rana Swami of the Krishna tradition tantric scholar Paul Mello Ortega Kundalini meditation Master Shiva sodeva",
@@ -650,40 +650,40 @@
   "note": null
  },
  {
-  "id": "kogen--studied_with--adyashanti",
+  "id": "kogen--spent_time_with--adyashanti",
   "from": "kogen",
   "to": "adyashanti",
-  "type": "studied_with",
+  "type": "spent_time_with",
   "confidence": "high",
   "source": "https://seeyournature.org/about",
   "evidence": "and have worked directly in the retreat setting and one-on-one with teachers such as my root monastic teacher, Tangen Harada Roshi, as well as with Jakusho Kwong Roshi, Shodo Harada Roshi, Wu Bong Sunim, Adyashanti and Angelo Dilullo.",
   "note": null
  },
  {
-  "id": "kogen--studied_with--angelo-dilullo",
+  "id": "kogen--spent_time_with--angelo-dilullo",
   "from": "kogen",
   "to": "angelo-dilullo",
-  "type": "studied_with",
+  "type": "spent_time_with",
   "confidence": "high",
   "source": "https://seeyournature.org/about",
   "evidence": "and have worked directly in the retreat setting and one-on-one with teachers such as my root monastic teacher, Tangen Harada Roshi, as well as with Jakusho Kwong Roshi, Shodo Harada Roshi, Wu Bong Sunim, Adyashanti and Angelo Dilullo.",
   "note": null
  },
  {
-  "id": "kogen--studied_with--jakusho-kwong",
+  "id": "kogen--spent_time_with--jakusho-kwong",
   "from": "kogen",
   "to": "jakusho-kwong",
-  "type": "studied_with",
+  "type": "spent_time_with",
   "confidence": "high",
   "source": "https://seeyournature.org/about",
   "evidence": "and have worked directly in the retreat setting and one-on-one with teachers such as my root monastic teacher, Tangen Harada Roshi, as well as with Jakusho Kwong Roshi, Shodo Harada Roshi, Wu Bong Sunim, Adyashanti and Angelo Dilullo.",
   "note": null
  },
  {
-  "id": "kogen--studied_with--shodo-harada",
+  "id": "kogen--spent_time_with--shodo-harada",
   "from": "kogen",
   "to": "shodo-harada",
-  "type": "studied_with",
+  "type": "spent_time_with",
   "confidence": "high",
   "source": "https://seeyournature.org/about",
   "evidence": "and have worked directly in the retreat setting and one-on-one with teachers such as my root monastic teacher, Tangen Harada Roshi, as well as with Jakusho Kwong Roshi, Shodo Harada Roshi, Wu Bong Sunim, Adyashanti and Angelo Dilullo.",
@@ -720,20 +720,20 @@
   "note": null
  },
  {
-  "id": "lisa-cairns--studied_with--ramesh-balsekar",
+  "id": "lisa-cairns--spent_time_with--ramesh-balsekar",
   "from": "lisa-cairns",
   "to": "ramesh-balsekar",
-  "type": "studied_with",
+  "type": "spent_time_with",
   "confidence": "high",
   "source": "https://batgap.com/lisa-cairns-interview-transcript/",
   "evidence": "that’s when I went and met Ramesh, and then met Roger and ended up over here.",
   "note": null
  },
  {
-  "id": "lisa-cairns--studied_with--tony-parsons",
+  "id": "lisa-cairns--spent_time_with--tony-parsons",
   "from": "lisa-cairns",
   "to": "tony-parsons",
-  "type": "studied_with",
+  "type": "spent_time_with",
   "confidence": "high",
   "source": "https://batgap.com/lisa-cairns-interview-transcript/",
   "evidence": "And then I hung around with Tony for a year, a year-and-half.",
@@ -760,13 +760,13 @@
   "note": null
  },
  {
-  "id": "loch-kelly--studied_with--tulku-urgyen",
+  "id": "loch-kelly--student_of--tulku-urgyen",
   "from": "loch-kelly",
   "to": "tulku-urgyen",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
-  "source": "https://thus.org/?p=43126",
-  "evidence": "He has also studied the non-dual traditions of Dzogchen with Tulku Urgyen Rinpoche in Nepal",
+  "source": "https://lochkelly.org/about",
+  "evidence": "He met one of his primary teachers of Dzogchen and Sutra Mahamudra Tulku Urgyen Rinpoche",
   "note": null
  },
  {
@@ -810,20 +810,20 @@
   "note": "traditional; some accounts say Marpa never studied with Naropa directly"
  },
  {
-  "id": "marpa--studied_with--naropa",
+  "id": "marpa--student_of--naropa",
   "from": "marpa",
   "to": "naropa",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "medium",
   "source": "https://en.wikipedia.org/wiki/Marpa_Lotsawa",
   "evidence": "Marpa spent twelve years studying with Naropa and other great Indian gurus, most prominently Maitripada.",
   "note": "traditional; some accounts say the link ran through intermediary disciples"
  },
  {
-  "id": "michael-taft--studied_with--shinzen-young",
+  "id": "michael-taft--spent_time_with--shinzen-young",
   "from": "michael-taft",
   "to": "shinzen-young",
-  "type": "studied_with",
+  "type": "spent_time_with",
   "confidence": "medium",
   "source": "https://www.spiritualteachers.org/?p=949",
   "evidence": "Some of the favorite teachers Michael Taft has worked with are Anandi Ma and Shinzen Young.",
@@ -840,10 +840,10 @@
   "note": "traditional biography"
  },
  {
-  "id": "milarepa--studied_with--marpa",
+  "id": "milarepa--student_of--marpa",
   "from": "milarepa",
   "to": "marpa",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://en.wikipedia.org/wiki/Milarepa",
   "evidence": "He was a student of Marpa Lotsawa, and a major figure in the history of the Kagyu school of Tibetan Buddhism.",
@@ -860,23 +860,23 @@
   "note": "source names the Karma Kagyu lineage, not Milarepa"
  },
  {
-  "id": "mingyur-rinpoche--studied_with--tulku-urgyen",
+  "id": "mingyur-rinpoche--student_of--tulku-urgyen",
   "from": "mingyur-rinpoche",
   "to": "tulku-urgyen",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://en.wikipedia.org/wiki/Yongey_Mingyur_Rinpoche",
   "evidence": "From the age of nine,[1] his father, Tulku Urgyen Rinpoche,[1] taught him meditation",
   "note": null
  },
  {
-  "id": "mooji--studied_with--papaji",
+  "id": "mooji--student_of--papaji",
   "from": "mooji",
   "to": "papaji",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://mooji.org/mooji",
-  "evidence": "Mooji spent a few months in Lucknow in Papaji’s gracious presence.",
+  "evidence": "In 1997, Mooji was to return to India to be with Papaji once again. Unbeknown to him, this would be his final time physically sitting at his Master’s feet.",
   "note": "Attended satsang from 1993; no source found for formal authorization to teach."
  },
  {
@@ -900,43 +900,43 @@
   "note": "traditional hagiographic account"
  },
  {
-  "id": "naropa--studied_with--tilopa",
+  "id": "naropa--student_of--tilopa",
   "from": "naropa",
   "to": "tilopa",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://en.wikipedia.org/wiki/Naropa",
   "evidence": "Naropa spent a total of twelve years with Tilopa.",
   "note": "traditional hagiographic account"
  },
  {
-  "id": "nisargadatta-maharaj--studied_with--siddharameshwar-maharaj",
+  "id": "nisargadatta-maharaj--student_of--siddharameshwar-maharaj",
   "from": "nisargadatta-maharaj",
   "to": "siddharameshwar-maharaj",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://en.wikipedia.org/wiki/Nisargadatta_Maharaj",
   "evidence": "In 1933, he was introduced to his guru, Siddharameshwar Maharaj",
   "note": "Godman reports Siddharameshwar did not allow him to appoint a successor."
  },
  {
-  "id": "papaji--studied_with--ramana-maharshi",
+  "id": "papaji--student_of--ramana-maharshi",
   "from": "papaji",
   "to": "ramana-maharshi",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://en.wikipedia.org/wiki/H._W._L._Poonja",
   "evidence": "Like his teacher Sri Ramana, his message was always that the Self is already realised and always free.",
   "note": "No formal authorization; David Godman says Ramana gave no one permission to teach."
  },
  {
-  "id": "pema-chodron--studied_with--chogyam-trungpa",
+  "id": "pema-chodron--student_of--chogyam-trungpa",
   "from": "pema-chodron",
   "to": "chogyam-trungpa",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://en.wikipedia.org/wiki/Pema_Ch%C3%B6dr%C3%B6n",
-  "evidence": "While in the United States she studied with Trungpa Rinpoche in San Francisco.",
+  "evidence": "disciple of Chögyam Trungpa Rinpoche",
   "note": null
  },
  {
@@ -950,30 +950,30 @@
   "note": "permission to teach, not Dharma transmission; 'he' is Yasutani"
  },
  {
-  "id": "philip-kapleau--studied_with--harada-daiun",
+  "id": "philip-kapleau--student_of--harada-daiun",
   "from": "philip-kapleau",
   "to": "harada-daiun",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://en.wikipedia.org/wiki/Philip_Kapleau",
   "evidence": "then rigorously with Daiun Harada at the temple Hosshin-ji",
   "note": null
  },
  {
-  "id": "philip-kapleau--studied_with--yasutani-hakuun",
+  "id": "philip-kapleau--student_of--yasutani-hakuun",
   "from": "philip-kapleau",
   "to": "yasutani-hakuun",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://en.wikipedia.org/wiki/Philip_Kapleau",
   "evidence": "Later he became a disciple of Hakuun Yasutani, a dharma heir of Harada.",
   "note": null
  },
  {
-  "id": "ram-dass--studied_with--neem-karoli-baba",
+  "id": "ram-dass--student_of--neem-karoli-baba",
   "from": "ram-dass",
   "to": "neem-karoli-baba",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://en.wikipedia.org/wiki/Ram_Dass",
   "evidence": "In 1967, Alpert traveled to India and became a disciple of Hindu guru Neem Karoli Baba",
@@ -1010,10 +1010,10 @@
   "note": null
  },
  {
-  "id": "ramesh-balsekar--studied_with--nisargadatta-maharaj",
+  "id": "ramesh-balsekar--student_of--nisargadatta-maharaj",
   "from": "ramesh-balsekar",
   "to": "nisargadatta-maharaj",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://en.wikipedia.org/wiki/Ramesh_Balsekar",
   "evidence": "He was disciple and principal translator of Nisargadatta Maharaj",
@@ -1050,13 +1050,13 @@
   "note": "said to Angelo on Simply Always Awake; later also draws on how Eckhart talks about the now"
  },
  {
-  "id": "richard-lang--studied_with--douglas-harding",
+  "id": "richard-lang--student_of--douglas-harding",
   "from": "richard-lang",
   "to": "douglas-harding",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
-  "source": "https://headless.org/contact/richard-lang.htm",
-  "evidence": "He first saw who he really was when he attended a workshop with Douglas Harding in 1970.",
+  "source": "https://batgap.com/richard-lang-transcript/",
+  "evidence": "I came across this when I was 17 and I used to visit Douglas a lot.",
   "note": null
  },
  {
@@ -1070,20 +1070,20 @@
   "note": "The visit itself is disputed."
  },
  {
-  "id": "robert-adams--studied_with--ramana-maharshi",
+  "id": "robert-adams--spent_time_with--ramana-maharshi",
   "from": "robert-adams",
   "to": "ramana-maharshi",
-  "type": "studied_with",
+  "type": "spent_time_with",
   "confidence": "unverified",
   "source": null,
   "evidence": null,
   "note": "Claimed by Adams; never verified, and Ramana Ashram's The Mountain Path concluded he was not there. His institute cites an account by V. Ganesan supporting the visit."
  },
  {
-  "id": "rumi--studied_with--shams-tabrizi",
+  "id": "rumi--student_of--shams-tabrizi",
   "from": "rumi",
   "to": "shams-tabrizi",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://en.wikipedia.org/wiki/Shams_Tabrizi",
   "evidence": "Tradition holds that Shams taught Rumi in seclusion in Konya for a period of forty days",
@@ -1130,20 +1130,20 @@
   "note": null
  },
  {
-  "id": "rupert-spira--studied_with--francis-lucille",
+  "id": "rupert-spira--student_of--francis-lucille",
   "from": "rupert-spira",
   "to": "francis-lucille",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://en.wikipedia.org/wiki/Rupert_Spira",
   "evidence": "In 1997, Spira met his main teacher Francis Lucille",
   "note": null
  },
  {
-  "id": "rupert-spira--studied_with--jiddu-krishnamurti",
+  "id": "rupert-spira--spent_time_with--jiddu-krishnamurti",
   "from": "rupert-spira",
   "to": "jiddu-krishnamurti",
-  "type": "studied_with",
+  "type": "spent_time_with",
   "confidence": "high",
   "source": "https://en.wikipedia.org/wiki/Rupert_Spira",
   "evidence": "in the late 1970s, he attended the last teachings Jiddu Krishnamurti gave at Brockwood Park.",
@@ -1160,30 +1160,30 @@
   "note": null
  },
  {
-  "id": "sailor-bob-adamson--studied_with--nisargadatta-maharaj",
+  "id": "sailor-bob-adamson--student_of--nisargadatta-maharaj",
   "from": "sailor-bob-adamson",
   "to": "nisargadatta-maharaj",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://www.sailorbobadamson.com/",
   "evidence": "In 1976/77 he spent twelve months with Sri Nisargadatta Maharaj in Bombay",
   "note": null
  },
  {
-  "id": "sam-harris--studied_with--papaji",
+  "id": "sam-harris--spent_time_with--papaji",
   "from": "sam-harris",
   "to": "papaji",
-  "type": "studied_with",
+  "type": "spent_time_with",
   "confidence": "medium",
   "source": "https://en.wikipedia.org/wiki/H._W._L._Poonja",
   "evidence": "Sam Harris also visited Poonjaji several times in the early 1990s.",
   "note": "visits"
  },
  {
-  "id": "sam-harris--studied_with--tulku-urgyen",
+  "id": "sam-harris--student_of--tulku-urgyen",
   "from": "sam-harris",
   "to": "tulku-urgyen",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://en.wikipedia.org/wiki/Tulku_Urgyen_Rinpoche",
   "evidence": "Author and neuroscientist Sam Harris was a student of Tulku Urgyen Rinpoche.",
@@ -1220,10 +1220,10 @@
   "note": "lineage stated in the profile of his student's centre"
  },
  {
-  "id": "siddharameshwar-maharaj--studied_with--bhausaheb-maharaj",
+  "id": "siddharameshwar-maharaj--student_of--bhausaheb-maharaj",
   "from": "siddharameshwar-maharaj",
   "to": "bhausaheb-maharaj",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://en.wikipedia.org/wiki/Siddharameshwar_Maharaj",
   "evidence": "he was initiated into Inchagiri by his guru Shri Bhausaheb Maharaj",
@@ -1270,10 +1270,10 @@
   "note": "'him' is Yasutani; Maezumi also received inka from Koryu Osaka"
  },
  {
-  "id": "taizan-maezumi--studied_with--yasutani-hakuun",
+  "id": "taizan-maezumi--student_of--yasutani-hakuun",
   "from": "taizan-maezumi",
   "to": "yasutani-hakuun",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://en.wikipedia.org/wiki/Taizan_Maezumi",
   "evidence": "Also in 1967, Maezumi began the study of the Takuju koan-curriculum with Hakuun Yasutani, who had left the Soto-sect, completing kōan study under him",
@@ -1340,20 +1340,20 @@
   "note": null
  },
  {
-  "id": "toni-packer--studied_with--philip-kapleau",
+  "id": "toni-packer--student_of--philip-kapleau",
   "from": "toni-packer",
   "to": "philip-kapleau",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://www.springwatercenter.org/teachers/toni-packer/",
   "evidence": "She began travelling to Rochester NY in 1967 to attend sesshin with Roshi Kapleau at the newly-formed Rochester Zen Center.",
   "note": null
  },
  {
-  "id": "tony-parsons--studied_with--osho",
+  "id": "tony-parsons--spent_time_with--osho",
   "from": "tony-parsons",
   "to": "osho",
-  "type": "studied_with",
+  "type": "spent_time_with",
   "confidence": "high",
   "source": "https://batgap.com/transcript-of-interview-with-tony-parsons/",
   "evidence": "You did spend a few years with Osho, didn’t you? Tony: Yeah, yeah, that was great.",
@@ -1370,10 +1370,10 @@
   "note": "source names the Kagyu lineage, not Milarepa"
  },
  {
-  "id": "ug-krishnamurti--studied_with--jiddu-krishnamurti",
+  "id": "ug-krishnamurti--spent_time_with--jiddu-krishnamurti",
   "from": "ug-krishnamurti",
   "to": "jiddu-krishnamurti",
-  "type": "studied_with",
+  "type": "spent_time_with",
   "confidence": "high",
   "source": "https://en.wikipedia.org/wiki/U._G._Krishnamurti",
   "evidence": "From 1947 to 1953, U.G. regularly attended talks given by Jiddu Krishnamurti in Madras",
@@ -1390,10 +1390,10 @@
   "note": null
  },
  {
-  "id": "vivekananda--studied_with--ramakrishna",
+  "id": "vivekananda--student_of--ramakrishna",
   "from": "vivekananda",
   "to": "ramakrishna",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://en.wikipedia.org/wiki/Swami_Vivekananda",
   "evidence": "At the age of 18, he met Ramakrishna and became his devoted disciple",
@@ -1410,10 +1410,10 @@
   "note": null
  },
  {
-  "id": "wayne-liquorman--studied_with--ramesh-balsekar",
+  "id": "wayne-liquorman--student_of--ramesh-balsekar",
   "from": "wayne-liquorman",
   "to": "ramesh-balsekar",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://batgap.com/wayne-liquorman/",
   "evidence": "when he met his first and final guru, Ramesh Balsekar, in September 1987",
@@ -1440,10 +1440,10 @@
   "note": "Yasutani's own claim on leaving the Soto school"
  },
  {
-  "id": "yasutani-hakuun--studied_with--harada-daiun",
+  "id": "yasutani-hakuun--student_of--harada-daiun",
   "from": "yasutani-hakuun",
   "to": "harada-daiun",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://en.wikipedia.org/wiki/Hakuun_Yasutani",
   "evidence": "under Harada Daiun Sogaku, a Sōtō Rōshi who had also completed a Rinzai koan-curriculum",
@@ -1470,13 +1470,23 @@
   "note": null
  },
  {
-  "id": "alma-campiani--studied_with--angelo-dilullo",
+  "id": "alma-campiani--student_of--angelo-dilullo",
   "from": "alma-campiani",
   "to": "angelo-dilullo",
-  "type": "studied_with",
+  "type": "student_of",
   "confidence": "high",
   "source": "https://www.youtube.com/@AlmaonAwakening",
   "evidence": "I’m a long-time student of Angelo Dilullo at @SimplyAlwaysAwake.",
+  "note": null
+ },
+ {
+  "id": "loch-kelly--spent_time_with--mingyur-rinpoche",
+  "from": "loch-kelly",
+  "to": "mingyur-rinpoche",
+  "type": "spent_time_with",
+  "confidence": "medium",
+  "source": "https://directory.lionsroar.com/?p=1361",
+  "evidence": "Loch studied in Nepal with Mahamudra teacher, Tulku Urgyen Rinpoche, in US with Tsoknyi Rinpoche and Mingyur Rinpoche.",
   "note": null
  }
 ]

@@ -128,7 +128,7 @@ def check_references(t):
             f"relations[{rid}]: a link has a source, or is marked unverified, never both or neither",
         )
         student, teacher = people.get(r["from"]), people.get(r["to"])
-        if student and teacher and r["type"] in ("studied_with", "authorized_by"):
+        if student and teacher and r["type"] in ("student_of", "spent_time_with", "authorized_by"):
             if teacher["died"] is not None and student["born"] is not None:
                 need(student["born"] <= teacher["died"], f"relations[{rid}]: student born after the teacher died")
     for m in t["media"]:

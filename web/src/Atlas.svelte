@@ -166,11 +166,15 @@
           {#each LINK_GROUPS as g (g.id)}
             <label>
               <input type="checkbox" value={g.id} bind:group={groups} />
-              <svg width="30" height="8" aria-hidden="true">{#if g.id === 'taught'}<path d="M0,1L30,3.6V4.4L0,7Z" />{:else}<line class={g.id} x1="0" x2="30" y1="4" y2="4" />{/if}</svg>
+              <svg width="30" height="8" aria-hidden="true">{#if g.id === 'teacher'}<path d="M0,1L30,3.6V4.4L0,7Z" />{:else if g.id === 'time'}<path d="M0,3L30,3.7V4.3L0,5Z" />{:else}<line class={g.id} x1="0" x2="30" y1="4" y2="4" />{/if}</svg>
               {g.name}
             </label>
           {/each}
-          <p>Teaching is the closest tie: its line is wide at the teacher, in the colour of the teacher's stream, and narrows to the student.{view === 'constellation' ? ' It also draws the two together.' : ''}</p>
+          <p>
+            <em>Their teacher</em> is someone they call their teacher or studied with for years. <em>Spent time with</em> covers retreats, talks and visits, and
+            study whose depth is not on record. Both lines are widest at the teacher, in the colour of the teacher's stream.{view === 'constellation' ? ' A teacher and student are also drawn together.' : ''}
+          </p>
+          <p><svg width="30" height="8" aria-hidden="true"><path d="M0,3L30,3.7V4.3L0,5ZM9.5,4L15,0L20.5,4L15,8Z" /></svg> Asked or authorized to teach by that teacher</p>
         </fieldset>
       {/if}
       {#if drawn}<label class="faces"><input type="checkbox" bind:checked={showFaces} /> Show faces</label>{/if}

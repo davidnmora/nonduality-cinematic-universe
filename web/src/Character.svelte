@@ -14,7 +14,7 @@
   import { faceUrl, type Dataset } from './lib/data';
   import { DISC, inferred, placedAt, scaleOf, shortName, type Point } from './lib/layout';
   import { reveal } from './lib/reveal';
-  import { groupOf, STREAMS, type StreamId } from './lib/streams';
+  import { drawn, groupOf, STREAMS, type StreamId } from './lib/streams';
 
   interface Props {
     data: Dataset;
@@ -69,7 +69,7 @@
   const focused = $derived(placed.find((p) => p.id === (drag?.id ?? hovered ?? pointed ?? (matching ? null : selected))));
   const focus = $derived(focused?.id ?? null);
   // Lines from the person in focus to those they are connected to, where both are drawn.
-  const links = $derived(data.relations.filter((r) => (r.from === focus || r.to === focus) && at.has(r.from) && at.has(r.to)));
+  const links = $derived(drawn(data.relations).filter((r) => (r.from === focus || r.to === focus) && at.has(r.from) && at.has(r.to)));
   const near = $derived(new Set(focus ? [focus, ...links.flatMap((r) => [r.from, r.to])] : []));
   // Every match and connection gets a name, placed as if the others were not there.
   const called = $derived(new Set([...(matching ?? []), ...near]));
@@ -307,7 +307,7 @@
   .person, .name { text-decoration: none; transition: transform 0.7s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.15s; }
   .person.dragging { transition: none; }
   .link { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: 0.9; pointer-events: none; }
-  .link.taught { fill: var(--accent); stroke: none; }
+  .link:is(.teacher, .time) { fill: var(--accent); stroke: none; }
   .link.influence { stroke-dasharray: 5 3; }
   .link.lineage { stroke-dasharray: 1 3; }
   .link.unverified { opacity: 0.35; }

@@ -1,7 +1,8 @@
 /** Types and loading for the tables pipeline/build.py writes. Schemas: data/schema/. */
 
 export type RelationType =
-  | 'studied_with'
+  | 'student_of'
+  | 'spent_time_with'
   | 'authorized_by'
   | 'influenced_by'
   | 'in_lineage_of'

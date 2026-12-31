@@ -9,16 +9,18 @@
 
   // How each link type reads from the student's side and from the teacher's side.
   const OUT: Record<RelationType, string> = {
-    studied_with: 'Studied with',
-    authorized_by: 'Authorized by',
+    student_of: 'Their teacher',
+    spent_time_with: 'Spent time with',
+    authorized_by: 'Asked or authorized to teach by',
     influenced_by: 'Influenced by',
     in_lineage_of: 'In the lineage of',
     companion: 'Companion of',
     appeared_with: 'Appeared with',
   };
   const IN: Record<RelationType, string> = {
-    studied_with: 'Taught',
-    authorized_by: 'Authorized',
+    student_of: 'Teacher of',
+    spent_time_with: 'Spent time with them',
+    authorized_by: 'Asked or authorized to teach',
     influenced_by: 'Influenced',
     in_lineage_of: 'Lineage leads to',
     companion: 'Companion of',
@@ -52,7 +54,7 @@
       data.relations
         .filter((r) => r.from === p.id || r.to === p.id)
         .map((r) => ({ r, other: r.from === p.id ? r.to : r.from, label: (r.from === p.id ? OUT : IN)[r.type] }))
-        .sort((a, b) => Number(both.includes(a.r.type)) - Number(both.includes(b.r.type)) || Number(a.r.from !== p.id) - Number(b.r.from !== p.id)),
+        .sort((a, b) => Number(both.includes(a.r.type)) - Number(both.includes(b.r.type)) || Number(a.r.from !== p.id) - Number(b.r.from !== p.id) || Object.keys(OUT).indexOf(a.r.type) - Object.keys(OUT).indexOf(b.r.type)),
       (x) => x.label,
     ),
   ]);

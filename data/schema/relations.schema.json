@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "One row per claimed link. 'from' is the student or the one influenced; 'to' is the teacher or the influence. For companion (friends who say they went through it together, neither teaching the other) and appeared_with, the order means nothing.",
+  "description": "One row per claimed link. 'from' is the student or the one influenced; 'to' is the teacher or the influence. For companion (friends who say they went through it together, neither teaching the other) and appeared_with, the order means nothing. student_of: they call them their teacher or guru, or studied with them for years. spent_time_with: retreats, talks, visits, or study of unclear depth. authorized_by: asked or given leave to teach, in a row beside either.",
   "type": "array",
   "items": {
     "type": "object",
@@ -30,7 +30,8 @@
       },
       "type": {
         "enum": [
-          "studied_with",
+          "student_of",
+          "spent_time_with",
           "authorized_by",
           "influenced_by",
           "in_lineage_of",

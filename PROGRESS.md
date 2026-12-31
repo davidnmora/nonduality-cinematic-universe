@@ -73,9 +73,6 @@
 11. **Alma Campiani's own channel** (`@AlmaonAwakening`, 8 videos, from March 2026) added on 2026-12-31: themes, two quotes, character guesses from three talks,
    and a sourced link as Angelo's student. It is in `make channels` from now on.
 
-12. **Topics tab tightened** at David's request: faces beside names, rows that glide when sorted, slanted theme names, prominent group titles, and a tooltip with
-   the row and column names lit when pointing at a square. Where the table fits the window (about 1440 px and up) its head stays in view while scrolling.
-
 12. **The *Leaving the tradition* tab is gone**, at David's request (2026-12-31). The timeline's legend has a box that highlights the 10 who left; old addresses
    open the timeline. The table of origins and the comparison of families went with it (`web/src/Leaving.svelte` in git, if wanted back).
 
@@ -86,6 +83,14 @@
    lightly tidied from the captions). The captions of that episode did download on 2026-12-31, but a keyword search finds no teacher named by Kat, only by Zubin.
 
 15. **The *Everyone* tab is gone**, at David's request (2026-12-31). Search finds anyone; old `#people` addresses open the constellation.
+
+16. **Topics tab tightened** at David's request: faces beside names, rows that glide when sorted, slanted theme names, prominent group titles, and a tooltip with
+   the row and column names lit when pointing at a square. Where the table fits the window (about 1440 px and up) its head stays in view while scrolling.
+
+17. **Teaching ties are two bonds and a mark**, chosen by David: `student_of` (*Their teacher*: called so, or years of study), `spent_time_with` (retreats, talks, visits)
+   and `authorized_by`, now a diamond on the ribbon (`drawn` in `streams.ts`). They replace `studied_with`. Sorted by the quoted sources; unclear ones are *spent time with*:
+   Ajahn Chah and Ajahn Mun, Michael Taft and Shinzen Young, Kogen's four, Adyashanti and Kwong, Lisa Cairns's two, Tony Parsons and Osho, Robert Adams (unverified).
+   That Karuna calls Ram Dass her teacher is from David: captions of 29 of her 37 videos were searched (the rest did not download) and do not say it in those words.
 
 **Next:** nothing planned; David will bring the next round.
 

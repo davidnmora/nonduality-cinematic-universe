@@ -4,7 +4,7 @@
   import { faceUrl, type Dataset, type Path, type Relation } from './lib/data';
   import { constellation, DISC, GUTTER, inferred, scaleOf, shortName, TICKS, timeline, WIDTH } from './lib/layout';
   import { reveal } from './lib/reveal';
-  import { crossings, groupOf, type StreamId } from './lib/streams';
+  import { crossings, drawn, groupOf, type StreamId } from './lib/streams';
 
   interface Props {
     data: Dataset;
@@ -35,7 +35,7 @@
   let hovered = $state<string | null>(null);
   const focus = $derived(hovered ?? [pointed, searching ? null : selected].find((id) => id && shown.has(id)) ?? null);
 
-  const links = $derived(data.relations.filter((r) => groups.includes(groupOf(r)) && shown.has(r.from) && shown.has(r.to)));
+  const links = $derived(drawn(data.relations).filter((r) => groups.includes(groupOf(r)) && shown.has(r.from) && shown.has(r.to)));
   // When some are hidden, the timeline closes up and the constellation keeps everyone in place.
   const people = $derived(data.people.filter((p) => shown.has(p.id)));
   const near = $derived(
@@ -156,8 +156,8 @@
   .link.influence { stroke-dasharray: 5 3; }
   .link.lineage { stroke-dasharray: 1 3; }
   .link.company { stroke-width: 0.6; }
-  .link.taught { fill: var(--c); stroke: none; opacity: 0.8; }
-  .link.taught:where(.timeline) { opacity: 0.45; }
+  .link:is(.teacher, .time) { fill: var(--c); stroke: none; opacity: 0.8; }
+  .link:is(.teacher, .time):where(.timeline) { opacity: 0.45; }
   .link.unverified { opacity: 0.12; }
   .step { fill: none; stroke-width: 1.4; stroke-dasharray: 2 4; opacity: 0.75; }
   .step.left { stroke-width: 2.6; stroke-dasharray: none; opacity: 1; }
@@ -166,7 +166,7 @@
   .focused .link.kept { opacity: 0.6; }
   .focused .step.kept:not(.quiet) { opacity: 0.9; }
   .focused .link.lit { opacity: 0.9; stroke: var(--accent); stroke-width: 1.5; }
-  .focused .link.taught.lit { fill: var(--accent); stroke: none; }
+  .focused .link:is(.teacher, .time).lit { fill: var(--accent); stroke: none; }
   .focused .step.lit { opacity: 1; }
 
   .person { transition: transform 0.9s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.15s; text-decoration: none; }

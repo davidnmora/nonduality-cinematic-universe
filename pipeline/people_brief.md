@@ -35,9 +35,10 @@ Before finishing, load your file and validate both arrays with jsonschema using 
   a line to `dropped` with reason "MISSING TEACHER: name, of whom, source".
 - `id` is `from--type--to`.
 - Types:
-  - `studied_with`: direct personal study, attending retreats or satsang with them.
+  - `student_of`: the person calls them their teacher or guru, or a good source says they were a student or disciple, or studied for years.
+  - `spent_time_with`: retreats, talks, satsang, visits, or study of unclear depth. When in doubt, use this one. Never both for one pair.
   - `authorized_by`: formal transmission, ordination as teacher, or being asked to teach. Add it as well as
-    `studied_with` when both are true.
+    one of the two above when both are true.
   - `influenced_by`: the person says so (books, talks, a meeting), or for historical figures a standard reference does.
   - `in_lineage_of`: a tradition names them as descendant with unlisted people in between (e.g. Hakuin and Linji).
     Only for gaps where no listed person sits between.
