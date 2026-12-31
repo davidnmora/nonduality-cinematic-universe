@@ -21,6 +21,7 @@ KEYS = {
     "themes": lambda r: r["id"],
     "quotes": lambda r: r["id"],
     "banter": lambda r: r["id"],
+    "quote_themes": lambda r: r["quote"],
     "personas": lambda r: r["person"],
     "paths": lambda r: r["id"],
     "faces": lambda r: r["person"],
@@ -56,6 +57,7 @@ def apply_overrides(tables, overrides):
     out["relations"] = [r for r in out["relations"] if not gone & {r.get("from"), r.get("to")}]
     for name in ("scores", "quotes", "banter", "personas", "paths", "faces"):
         out[name] = [row for row in out[name] if row.get("person") not in gone]
+    out["quote_themes"] = [x for x in out["quote_themes"] if x["quote"].split("/")[0] not in gone]
     out["media"] = [
         {**m, "people": [p for p in m.get("people", []) if p["person"] not in gone]} for m in out["media"]
     ]
@@ -148,6 +150,12 @@ def check_references(t):
         for q in t[name]:
             need(q["person"] in people, f"{name}[{q['id']}]: unknown person {q['person']}")
             need(q["id"].startswith(q["person"] + "/"), f"{name}[{q['id']}]: id does not match its person")
+    lines = {q["id"] for name in ("quotes", "banter") for q in t[name]}
+    groups = {x["id"] for x in t["themes"] if x["parent"] is None}
+    for x in t["quote_themes"]:
+        need(x["quote"] in lines, f"quote_themes: unknown quote {x['quote']}")
+        for theme in x["themes"]:
+            need(theme in themes - groups, f"quote_themes[{x['quote']}]: unknown theme, or a group: {theme}")
     for x in t["personas"]:
         need(x["person"] in people, f"personas: unknown person {x['person']}")
     for f in t["faces"]:
@@ -184,6 +192,9 @@ def main():
     plain = {p["id"] for p in tables["people"]} - {x["person"] for x in tables["personas"]}
     if plain:
         print(f"no persona yet: {', '.join(sorted(plain))}")
+    untagged = {q["id"] for name in ("quotes", "banter") for q in tables[name]} - {x["quote"] for x in tables["quote_themes"]}
+    if untagged:
+        print(f"quotes with no themes yet: {len(untagged)}")
 
 
 if __name__ == "__main__":

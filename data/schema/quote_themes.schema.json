@@ -1,0 +1,24 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "description": "What each line in quotes.json and banter.json is about, so that a neighbour can answer on the same theme.",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["quote", "themes"],
+  "properties": {
+   "quote": {
+    "type": "string",
+    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*/b?[1-9][0-9]*$",
+    "description": "id of a row in quotes.json or banter.json"
+   },
+   "themes": {
+    "type": "array",
+    "maxItems": 3,
+    "uniqueItems": true,
+    "items": {"type": "string"},
+    "description": "Most central first; empty when the line fits none"
+   }
+  }
+ }
+}
