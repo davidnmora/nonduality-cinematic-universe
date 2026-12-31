@@ -11,10 +11,10 @@
 
 About 100 people in two tiers.
 
-- **Full depth (~15):** every video, book and interview we can find. Starting list: Angelo DiLullo,
-  Suzanne Chang, Adyashanti, Raven Rise, Chris West, Joan Tollifson, Zubin, Eckhart Tolle, Rupert Spira,
+- **Full depth (~16):** every video, book and interview we can find. Starting list: Angelo DiLullo,
+  Suzanne Chang, Adyashanti, Raven Rise, Chris West, Joan Tollifson, Toni Packer, Zubin, Eckhart Tolle, Rupert Spira,
   Ram Dass, Saja Fendél, Michael Taft, Lisa Cairns, Tim Cliss, Kevin Schanilec.
-- **Light (~85):** short bio, links and key works. Drawn from the teachers of the first group, the
+- **Light (~90):** short bio, links and key works. Drawn from the teachers of the first group, the
   historical roots (Advaita, Zen, Theravada, Tibetan, Christian and Sufi mystics), guests on Simply Always Awake,
   and the other people in the two playlists.
 

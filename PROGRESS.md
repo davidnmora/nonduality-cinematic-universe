@@ -6,7 +6,7 @@
 
 ## Decisions
 
-- About 100 people in two tiers.
+- About 100 people in two tiers. Toni Packer (Joan Tollifson's teacher) is in full depth, at David's request.
 - All four views are in the first version.
 - Themes come from titles and descriptions first; captions later if YouTube allows it.
 - The Suzanne view uses only her own words, with no interpretation added.
