@@ -52,7 +52,7 @@
    tagged works for the topics table.
 
 **Next: phase 8** (search: a real menu, and the page highlighting matches as you type; planned in PLAN.md under *Search*, at David's request),
-then 9 (polish, phone layout, performance, 3D if wanted). On a phone the topics table scrolls sideways, and the open panel covers much of it. Small thing seen: in the constellation a face can cover part of
+then 9 (infer missing start years from first publications and mentions; PLAN.md, *Start years, inferred*, also David's request), then 10 (polish, phone layout, performance, 3D if wanted). On a phone the topics table scrolls sideways, and the open panel covers much of it. Small thing seen: in the constellation a face can cover part of
 a stream's name (Karuna over "Advaita and Hindu").
 
 ## Reviewed by David (2026-12-30)

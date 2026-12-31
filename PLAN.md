@@ -89,6 +89,25 @@ most relevant videos first. Raw downloads and transcripts are git-ignored; the p
 
 A shared person panel and search connect the four views.
 
+## Start years, inferred
+
+34 living people sit in the timeline's "Teaching now, start year not known" column, and others stand at 35 years old for lack of anything better
+(Eckhart Tolle at 1983). David: just infer it, from when their work began to be published or mentioned online. A rough place beats none.
+
+- **Clues, best first:** their own or a host's words ("teaching since 2009"); the oldest upload on their own channel; their first book, talk,
+  retreat or interview; the first capture of their site in the Wayback Machine, or its domain's registration; the earliest dated mention online.
+  Take the earliest clue that shows them teaching or publishing, not the earliest trace of the name: many had another career first (Zubin's medical
+  videos, Donald Hoffman's papers), and many names are shared.
+- **What we already have is not enough:** `data/media.json` holds a dated work for 20 of the 34, but often a recent one, because the lists favour what is
+  popular (Chris West's is 2025). Read each channel's oldest upload instead; it is quick, since the listings are saved and a video's page gives its date.
+- **Kept apart from facts:** a new `active_from_guess` in `people`, with the year, the kind of clue and its link. `active_from` stays for sourced years and
+  always wins. Corrections go in `data/overrides/people.json` as usual.
+- **Order on the timeline:** sourced year, then inferred year, then midlife, then the rough list in `layout.ts`. For anyone who died before the web, use only
+  works from their lifetime, never reprints or translations; the ancient and medieval stay as they are.
+- **Shown honestly:** an inferred place gets a hollow dot or a dashed ring around the face, and the panel says, for example, "Teaching since about 2016,
+  going by a first video". The legend explains the mark. The undated column goes away if it empties, giving its room to the crowded recent years.
+- **Check:** compare the method with people whose start year is sourced, to see how late the clues tend to run, and read every inferred year by eye.
+
 ## Search
 
 Finding a person is a key feature. Today the box is the browser's own suggestion list: it looks different in every browser, shows
@@ -155,4 +174,5 @@ Each ends with a commit, a push and an updated PROGRESS.md.
 6. **Character plots** live, with first-guess scores to correct.
 7. **Themes, topics view and Suzanne view** live.
 8. **Search:** a real menu, and the page highlighting matches as you type. See *Search* above.
-9. **Polish:** phone layout, performance, 3D if wanted.
+9. **Start years:** infer them from first publications and mentions, and place everyone on the timeline. See *Start years, inferred* above.
+10. **Polish:** phone layout, performance, 3D if wanted.
