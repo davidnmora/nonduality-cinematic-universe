@@ -1,0 +1,30 @@
+PY := .venv/bin/python
+
+.PHONY: setup playlists data sources dev site check
+
+## Python environment and web packages (Python 3.12, Node 26).
+setup:
+	/opt/homebrew/opt/python@3.12/bin/python3.12 -m venv .venv && .venv/bin/pip install -q -r requirements.txt
+	cd web && npm ci
+
+## Refresh the two YouTube playlists (slow the first time: one request per video).
+playlists:
+	$(PY) pipeline/fetch_playlists.py
+
+## Apply the hand corrections, validate everything and write the site's data (web/public/data/, not committed).
+data:
+	$(PY) pipeline/build.py
+
+## Check that every quoted link source still says what we quote, and that links open.
+sources:
+	$(PY) pipeline/check_sources.py
+
+dev: data
+	cd web && npm run dev
+
+site: data
+	cd web && npm run build
+
+## Type-check the site.
+check:
+	cd web && npm run check

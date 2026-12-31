@@ -1,2 +1,0 @@
-jsonschema>=4.23
-yt-dlp>=2026.12.12

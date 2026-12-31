@@ -1,6 +1,15 @@
 {
   "extends": "@tsconfig/svelte/tsconfig.json",
-  "compilerOptions": { "strict": true, "lib": ["ES2024", "DOM", "DOM.Iterable"], "noUnusedLocals": true, "types": ["vite/client"], "skipLibCheck": true },
-  "include": ["src"],
-  "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }]
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "verbatimModuleSyntax": true,
+    "lib": ["ES2024", "DOM", "DOM.Iterable"]
+  },
+  "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
+  "include": ["src/**/*.ts", "src/**/*.svelte"]
 }

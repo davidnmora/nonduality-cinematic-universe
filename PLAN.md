@@ -90,8 +90,9 @@ A shared person panel and search connect the four views.
 
 ## Stack
 
-- **Pipeline:** Python 3.12 and the current yt-dlp in `pipeline/`, one script per source.
-- **Site:** Svelte 5, Vite and d3 in `web/`, deployed to GitHub Pages from `main`.
+- **Pipeline:** Python 3.12 with pinned packages in `requirements.txt`, one script per source in `pipeline/`.
+- **Site:** Svelte 5, Vite 8, TypeScript 7 and d3 in `web/`, on Node 26, deployed to GitHub Pages from `main`.
+- Versions and config follow the most recent of David's pop-music repos, `pop-music-lyric-map`.
 
 ## Phases
 
