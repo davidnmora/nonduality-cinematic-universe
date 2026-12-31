@@ -1,96 +1,12 @@
 /** The seven islands: painted paper ground, hatched rock below, and one landmark each. */
 import {
-  BackSide, BoxGeometry, BufferAttribute, BufferGeometry, Color, ConeGeometry, CylinderGeometry, DoubleSide, Group, IcosahedronGeometry, LatheGeometry,
-  Mesh, PlaneGeometry, ShaderMaterial, SphereGeometry, TorusGeometry, Vector2, Vector3,
+  BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, Group, IcosahedronGeometry, LatheGeometry, PlaneGeometry, SphereGeometry, TorusGeometry, Vector2,
+  type Vector3,
 } from 'three';
-import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { StreamId } from '../lib/streams';
-import { banner } from './atlas';
-import { chance, clock, HASH, INK, PAINT, PAPER } from './look';
+import { cutout, plate, tint } from './cutout';
+import { chance, INK, PAINT, PAPER } from './look';
 import { groundAt, type Island } from './multiverse';
-
-/** The sun is behind the islands, so as on a stage, a lamp in front lights what we see. */
-const LAMP = new Vector3(26, 38, 48);
-
-const paint = new ShaderMaterial({
-  side: DoubleSide,
-  uniforms: { ...clock, uInk: { value: INK }, uLight: { value: LAMP } },
-  vertexShader: /* glsl */ `
-    attribute vec3 color; attribute float grain; varying vec3 vColor, vNormal2, vWorld; varying float vGrain;
-    void main() {
-      vColor = color; vGrain = grain; vNormal2 = normalize(mat3(modelMatrix) * normal);
-      vec4 w = modelMatrix * vec4(position, 1.); vWorld = w.xyz;
-      gl_Position = projectionMatrix * viewMatrix * w;
-    }`,
-  fragmentShader: /* glsl */ `
-    uniform vec3 uInk, uLight; varying vec3 vColor, vNormal2, vWorld; varying float vGrain; ${HASH}
-    void main() {
-      vec3 n = normalize(vNormal2);
-      vec3 l = normalize(uLight - vWorld);
-      float lit = dot(n, l) * .5 + .5 + (noise(vWorld.xz * 1.3 + vWorld.y) - .5) * mix(.04, .16, vGrain);
-      // Three washes of paint, then pen strokes where it is dark.
-      float wash = .42 + .3 * smoothstep(.40, .43, lit) + .36 * smoothstep(.66, .69, lit);
-      float line = abs(fract((vWorld.x * .55 + vWorld.y * 1.5 - vWorld.z * .4) * 2.1 + noise(vWorld.xy * 1.5) * .7) - .5) * 2.;
-      float dark = 1. - smoothstep(.2, .58, lit);
-      float hatch = smoothstep(1. - dark * .5 - .05, 1. - dark * .5 + .05, line) * step(.02, dark) * vGrain;
-      vec3 color = vColor * mix(vec3(.62, .66, 1.02), vec3(1.1, 1.02, .9), smoothstep(.3, .8, lit)) * wash;
-      gl_FragColor = vec4(mix(min(color, vec3(.93)), uInk, hatch * .8), 1.);
-      #include <colorspace_fragment>
-    }`,
-});
-
-const edge = (color: Color, width: number, push: number) =>
-  new ShaderMaterial({
-    side: BackSide,
-    uniforms: { ...clock, uColor: { value: color }, uWidth: { value: width } },
-    polygonOffset: true,
-    polygonOffsetFactor: push,
-    polygonOffsetUnits: push,
-    vertexShader: /* glsl */ `
-      uniform float uWidth, uBoil; ${HASH}
-      void main() {
-        float shake = .8 + .5 * noise(position.xy * 2.3 + position.z + uBoil * 5.1);
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position + normal * uWidth * shake, 1.);
-      }`,
-    fragmentShader: /* glsl */ `
-      uniform vec3 uColor;
-      void main() {
-        gl_FragColor = vec4(uColor, 1.);
-        #include <colorspace_fragment>
-      }`,
-  });
-const inkEdge = edge(INK, 0.075, 1);
-const paperEdge = edge(PAPER, 0.17, 3);
-
-/** Give a shape one colour, or one per corner, and drop what the merged picture does not need. */
-function tint(g: BufferGeometry, color: Color | ((v: Vector3) => Color), grain = 1) {
-  const out = g.index ? g.toNonIndexed() : g;
-  const at = out.attributes.position;
-  const colors = new Float32Array(at.count * 3);
-  const v = new Vector3();
-  for (let i = 0; i < at.count; i++) (color instanceof Color ? color : color(v.fromBufferAttribute(at, i))).toArray(colors, i * 3);
-  out.deleteAttribute('uv');
-  out.setAttribute('color', new BufferAttribute(colors, 3));
-  out.setAttribute('grain', new BufferAttribute(new Float32Array(at.count).fill(grain), 1));
-  out.computeVertexNormals();
-  return out;
-}
-
-/** Paint, an ink line around it, and the cream edge the scissors left. */
-function cutout(parts: BufferGeometry[]) {
-  const group = new Group();
-  group.add(new Mesh(mergeGeometries(parts), paint));
-  const hulls = parts.map((p) => {
-    const bare = new BufferGeometry();
-    bare.setAttribute('position', p.attributes.position);
-    const hull = mergeVertices(bare, 0.001);
-    hull.computeVertexNormals();
-    return hull;
-  });
-  const hull = mergeGeometries(hulls);
-  group.add(new Mesh(hull, inkEdge), new Mesh(hull, paperEdge));
-  return group;
-}
 
 const at = (g: BufferGeometry, x: number, y: number, z: number, turn = 0) => g.rotateY(turn).translate(x, y, z);
 
@@ -237,25 +153,9 @@ export async function buildIslands(islands: Island[]) {
     const g = new Group();
     g.position.copy(island.center);
     g.add(ground(island), cutout(landmark(island.id, island.radius)));
-    const sign = await banner(island.name, `#${PAINT[island.id].clone().lerp(PAPER, 0.5).getHexString()}`);
-    const high = 1.8;
-    const plate = new Mesh(
-      new PlaneGeometry(high * sign.ratio, high),
-      new ShaderMaterial({
-        transparent: true,
-        depthWrite: false,
-        uniforms: { uMap: { value: sign.texture } },
-        vertexShader: `varying vec2 vUv; varying float vFar; void main() { vUv = uv; vec4 v = modelViewMatrix * vec4(0., 0., 0., 1.); vFar = smoothstep(22., 38., -v.z); v.xy += position.xy; gl_Position = projectionMatrix * v; }`,
-        fragmentShader: `uniform sampler2D uMap; varying vec2 vUv; varying float vFar;
-          void main() {
-            gl_FragColor = texture2D(uMap, vUv) * vec4(1., 1., 1., vFar); // out of the way from close by
-            #include <colorspace_fragment>
-          }`,
-      }),
-    );
-    plate.position.set(0, -2, island.radius + 1.2);
-    plate.renderOrder = 5;
-    g.add(plate);
+    const sign = await plate(island.name, PAINT[island.id].clone().lerp(PAPER, 0.5), 1.8);
+    sign.position.set(0, -2, island.radius + 1.2);
+    g.add(sign);
     group.add(g);
   }
   return group;

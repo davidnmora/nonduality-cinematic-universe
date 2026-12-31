@@ -96,7 +96,6 @@ export function stars(count: number, ratio: number) {
 /** The one light: a disc with engraved rays, like the sun in an old print. */
 export function light() {
   const group = new Group();
-  group.position.copy(LIGHT);
   const rays = new Mesh(
     new PlaneGeometry(110, 110),
     new ShaderMaterial({

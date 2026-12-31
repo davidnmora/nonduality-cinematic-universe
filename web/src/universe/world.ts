@@ -1,5 +1,5 @@
 /** The scene, the camera and the loop. Svelte tells it what is chosen; it tells Svelte what is pointed at. */
-import { HalfFloatType, MathUtils, MOUSE, PerspectiveCamera, Scene, TOUCH, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget } from 'three';
+import { Group, HalfFloatType, MathUtils, MOUSE, PerspectiveCamera, Scene as Stage3D, TOUCH, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
@@ -7,18 +7,35 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import type { Dataset } from '../lib/data';
 import { shortName } from '../lib/layout';
+import type { StreamId } from '../lib/streams';
+import type { Arrangement, Scenery, View } from './arrangement';
 import { headAtlas, nameAtlas } from './atlas';
+import { Board, type Axes } from './board';
 import { Crowd, type Persona } from './figures';
 import { buildIslands } from './islands';
 import { chance, clock } from './look';
 import { groupPose, multiverse } from './multiverse';
-import { light, paintSky, stars } from './sky';
+import { heading, onRiver, river, STOPS, type River } from './river';
+import { LIGHT, light, paintSky, stars } from './sky';
+import { Stage, type Dwellers } from './stage';
 import { Threads } from './threads';
 
 export interface Report {
   /** Who is under the pointer, and where on the screen. */
   point(person: string | null): void;
   choose(person: string | null): void;
+  /** The year the traveller on the timeline has reached, and how far along that is, from 0 to 1. */
+  travel(year: number, along: number): void;
+}
+
+export type Place = 'multiverse' | 'timeline' | 'power' | 'assemble' | 'together';
+
+/** What the address asks for. */
+export interface Scene {
+  place: Place;
+  person: string | null;
+  theme: string | null;
+  axes: Axes;
 }
 
 interface Shot {
@@ -32,16 +49,26 @@ const FOV = 35;
 
 export class World {
   private renderer: WebGLRenderer;
-  private scene = new Scene();
+  private scene = new Stage3D();
   private camera = new PerspectiveCamera(FOV, 1, 0.5, 600);
   private controls: OrbitControls;
   private composer: EffectComposer | null = null;
   private bloom: UnrealBloomPass | null = null;
   private crowd: Crowd | null = null;
   private threads: Threads | null = null;
-  private homes = new Map<string, Vector3>();
-  private poster = new Map<string, Vector3>();
-  private gathered = false;
+  private data: Dataset | null = null;
+  private islands: Arrangement | null = null;
+  private poster: Arrangement | null = null;
+  private river: River | null = null;
+  private board: Board | null = null;
+  private stage: Stage | null = null;
+  private current: Arrangement | null = null;
+  private key = '';
+  /** Every set built so far, how much of it is up, and whether it should be. */
+  private sets = new Map<Scenery, { t: number; up: boolean }>();
+  /** The camera's place on the river: where it is and where it is going. */
+  private rail = { s: 0, goal: 0, side: 0, sideGoal: 0 };
+  private backdrop = { sun: new Group(), stars: new Group() };
   private shot: Shot | null = null;
   private chosen: string | null = null;
   private frame = 0;
@@ -68,16 +95,41 @@ export class World {
     this.listen();
   }
 
-  async load(data: Dataset, personas: Persona[]) {
+  async load(data: Dataset, personas: Persona[], dwellers: Dwellers) {
     const { renderer, scene } = this;
+    this.data = data;
     const { home, at, islands } = multiverse(data);
-    this.homes = at;
-    this.poster = groupPose(data, home);
-    const [heads, names, land] = await Promise.all([headAtlas(data.people, data.faces), nameAtlas(data.people.map(shortName)), buildIslands(islands)]);
+    const [heads, names, land, water] = await Promise.all([
+      headAtlas(data.people, data.faces), nameAtlas(data.people.map(shortName)), buildIslands(islands), river(data, home),
+    ]);
+    const scenery: Scenery = {
+      group: land,
+      show(t) {
+        land.children.forEach((island, i) => {
+          const e = 1 - (1 - MathUtils.clamp(t * 1.6 - i * 0.1, 0, 1)) ** 3;
+          island.scale.setScalar(Math.max(0.001, e));
+          island.position.copy(islands[i].center).y -= (1 - e) * 30;
+        });
+      },
+    };
+    const manner = new Map();
+    this.islands = {
+      at, manner, scenery,
+      view: { target: new Vector3(0, 1.6, -3), wide: 42, high: 26, rise: 0.2 },
+      bounds: { low: new Vector3(-45, -14, -34), high: new Vector3(45, 24, 26), far: 125 },
+    };
+    this.poster = { ...this.islands, at: groupPose(data, home), view: { target: new Vector3(0, 10, 4), wide: 27, high: 14, rise: 0.02 } };
+    this.river = water;
+    this.board = new Board(data, home as Map<string, StreamId>);
+    this.stage = new Stage(data, dwellers, this.small ? 0.4 : 1);
+
     scene.background = paintSky(renderer, this.small ? 768 : 1536);
     this.crowd = new Crowd(data, personas, home, heads, names);
     this.threads = new Threads(data.relations, home, this.small ? 0.4 : 1);
-    scene.add(stars(this.small ? 1800 : 3600, this.ratio), light(), land, this.crowd.group, this.threads.mesh);
+    this.backdrop.sun.add(light());
+    this.backdrop.sun.position.copy(LIGHT);
+    this.backdrop.stars.add(stars(this.small ? 1800 : 3600, this.ratio));
+    scene.add(this.backdrop.sun, this.backdrop.stars, this.crowd.group, this.threads.mesh);
     if (!this.small) {
       const target = new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: 4 });
       this.composer = new EffectComposer(renderer, target);
@@ -88,39 +140,128 @@ export class World {
       this.composer.addPass(new OutputPass());
     }
     this.resize();
-    this.arrive(data);
-    this.last = performance.now();
-    this.frame = requestAnimationFrame(this.tick);
+  }
+
+  private arrangement({ place, theme, axes }: Scene): Arrangement {
+    switch (place) {
+      case 'multiverse': return this.islands!;
+      case 'together': return this.poster!;
+      case 'timeline': return this.river!;
+      case 'power': return this.board!.arrange(axes);
+      case 'assemble': return this.stage!.arrange(this.data!.themes.find((t) => t.id === theme) ?? null);
+    }
+  }
+
+  /** Make the world what the address says it is. */
+  show(scene: Scene) {
+    if (!this.crowd || !this.threads) return;
+    const key = [scene.place, scene.place === 'assemble' && scene.theme, scene.place === 'power' && Object.values(scene.axes)].join();
+    const first = !this.current;
+    const moved = key !== this.key;
+    if (moved) {
+      this.key = key;
+      const next = this.arrangement(scene);
+      this.current = next;
+      if (!this.sets.has(next.scenery)) {
+        // The board and the stage come back changed, as the same group of things: keep how far up they are.
+        const same = [...this.sets].find(([s]) => s.group === next.scenery.group);
+        if (same) this.sets.delete(same[0]);
+        this.sets.set(next.scenery, { t: same?.[1].t ?? 0, up: true });
+        this.scene.add(next.scenery.group);
+      }
+      for (const [scenery, set] of this.sets) {
+        set.up = scenery === next.scenery;
+        if (this.still || (first && set.up)) set.t = Number(set.up);
+        this.raise(scenery, set.t);
+      }
+      this.threads.ambient = scene.place === 'multiverse' || scene.place === 'together';
+      this.crowd.setManner(next.manner);
+      this.crowd.clearance = next === this.river ? 14 : 0;
+      Object.assign(this.controls, { maxDistance: next.bounds.far, enabled: next !== this.river });
+      if (next === this.river) this.rail = { s: STOPS[0], goal: STOPS[0], side: this.bank, sideGoal: this.bank };
+      if (first) this.arrive();
+      else if (this.still) this.crowd.place(next.at);
+      else this.crowd.flyTo(next.at, this.now, 2.2);
+    }
+    const { person } = scene;
+    if (person !== this.chosen) {
+      this.chosen = person;
+      this.threads.choose(person);
+      this.light(null);
+      if (person) this.vanish(false);
+    } else if (!moved) return;
+    if (person) this.meet(person);
+    else if (moved && !first) this.aim(this.view(), 3.4);
+  }
+
+  private raise(scenery: Scenery, t: number) {
+    scenery.group.visible = t > 0;
+    if (t > 0) scenery.show(t);
   }
 
   /** Everyone comes in from the deep; the one who walks starts near, and is still last. */
-  private arrive(data: Dataset) {
-    const home = this.view();
+  private arrive() {
+    const { at } = this.current!;
+    const view = this.view();
+    if (!this.frame) {
+      this.last = performance.now();
+      this.frame = requestAnimationFrame(this.tick);
+    }
     if (this.still) {
-      this.crowd!.place(this.homes);
-      this.cut(home);
+      this.crowd!.place(at);
+      this.cut(view);
       return;
     }
-    const away = new Map(data.people.map((p) => {
-      const to = this.homes.get(p.id)!;
-      const angle = chance(p.id, 21) * Math.PI * 2;
-      const start = new Vector3(Math.cos(angle) * 95, 14 + chance(p.id, 22) * 55, -70 + Math.sin(angle) * 35);
-      return [p.id, p.id === 'thich-nhat-hanh' ? to.clone().add(new Vector3(-13, 0, 7)) : start];
+    const away = new Map([...at].map(([id, to]) => {
+      const angle = chance(id, 21) * Math.PI * 2;
+      const start = new Vector3(Math.cos(angle) * 95, 14 + chance(id, 22) * 55, -70 + Math.sin(angle) * 35);
+      return [id, id === 'thich-nhat-hanh' ? to.clone().add(new Vector3(-13, 0, 7)) : start];
     }));
     this.crowd!.place(away);
-    this.crowd!.flyTo(this.homes, this.now + 0.3, 3.2);
-    this.cut({ target: home.target.clone().add(new Vector3(0, 7, 0)), offset: home.offset.clone().multiplyScalar(1.45).add(new Vector3(18, -8, 0)) });
-    this.aim(home, 5.5);
+    this.crowd!.flyTo(at, this.now + 0.3, 3.2);
+    this.cut({ target: view.target.clone().add(new Vector3(0, 7, 0)), offset: view.offset.clone().multiplyScalar(1.45).add(new Vector3(18, -8, 0)) });
+    this.aim(view, 5.5);
+  }
+
+  private get narrow() {
+    return this.size.width < 720;
+  }
+
+  /** Where across the river the journey starts: a narrow window keeps to the Buddha's side. */
+  private get bank() {
+    return this.narrow ? -6 : 0;
   }
 
   /** The whole arrangement, as far away as the window's shape asks for. */
   private view() {
-    const aspect = this.camera.aspect;
+    if (this.current === this.river) return this.railView(this.rail.goal, this.rail.sideGoal);
+    const { target, wide, high, rise } = this.current!.view as View;
     const half = Math.tan(MathUtils.degToRad(FOV / 2));
-    const [wide, high] = this.gathered ? [27, 14] : [42, 26];
-    const distance = Math.min(112, Math.max(wide / (half * aspect), high / half));
-    const target = this.gathered ? new Vector3(0, 10, 4) : new Vector3(0, 1.6, -3);
-    return { target, offset: new Vector3(0, this.gathered ? 0.02 : 0.2, 1).normalize().multiplyScalar(distance) };
+    const distance = Math.min(112, Math.max(wide / (half * this.camera.aspect), high / half));
+    return { target: target.clone(), offset: new Vector3(0, rise, 1).normalize().multiplyScalar(distance) };
+  }
+
+  /** Behind and above a stop on the river, looking toward today. */
+  private railView(s: number, side: number) {
+    const target = onRiver(s + 9, side);
+    target.y += 1.6;
+    const back = heading(s).negate();
+    back.y = 0;
+    back.normalize().y = 0.27;
+    return { target, offset: back.normalize().multiplyScalar(this.narrow ? 36 : 25) };
+  }
+
+  /** Move along the river. Whoever was being looked at is let go. */
+  private travel(by: number, side = 0) {
+    this.shot = null;
+    this.rail.goal = MathUtils.clamp(this.rail.goal + by, ...STOPS);
+    this.rail.sideGoal = MathUtils.clamp(this.rail.sideGoal + side, -11, 11);
+    if (this.chosen) this.report.choose(null);
+  }
+
+  /** Go to a place on the river, from 0 for its springs to 1 for today. */
+  travelTo(along: number) {
+    this.travel(MathUtils.lerp(...STOPS, along) - this.rail.goal);
   }
 
   private cut(view: { target: Vector3; offset: Vector3 }) {
@@ -141,37 +282,43 @@ export class World {
   }
 
   overview() {
-    this.aim(this.view(), 1.8);
+    if (this.current === this.river) Object.assign(this.rail, { goal: STOPS[0], sideGoal: this.bank });
+    else this.aim(this.view(), 1.8);
   }
 
-  gather(together: boolean) {
-    if (!this.crowd) return;
-    this.gathered = together;
-    const spots = together ? this.poster : this.homes;
-    if (this.still) this.crowd.place(spots);
-    else this.crowd.flyTo(spots, this.now, 2.2);
-    if (this.chosen) this.report.choose(null);
-    this.aim(this.view(), 3.4);
+  /** Light some people and dim the rest; null goes back to the chosen person's circle, or everyone. */
+  light(people: Set<string> | null) {
+    const circle = this.chosen ? new Set([this.chosen, ...this.threads!.around(this.chosen)]) : null;
+    this.crowd?.setFocus(people ?? circle, this.chosen);
   }
 
-  choose(person: string | null) {
-    if (!this.crowd || !this.threads || person === this.chosen) return;
-    this.chosen = person;
-    this.threads.choose(person);
-    this.crowd.setFocus(person ? new Set([person, ...this.threads.around(person)]) : null, person);
-    if (!person) return;
-    const f = this.crowd.figures[this.crowd.index.get(person)!];
-    const spot = (f.trip?.to ?? f.at).clone();
+  /** Show only separate selves. */
+  vanish(gone: boolean) {
+    if (!this.crowd || !this.threads) return;
+    this.crowd.vanished = gone;
+    this.threads.hidden = gone;
+  }
+
+  /** Bring the camera to someone, or to where they are about to land. */
+  private meet(person: string) {
+    const f = this.crowd!.figures[this.crowd!.index.get(person)!];
+    const spot = this.current!.at.get(person)!.clone();
     const target = spot.add(new Vector3(0, 1.15 * f.scale, 0));
     // Keep the angle, come close, and leave room for the card beside or below.
     const offset = this.camera.position.clone().sub(this.controls.target).normalize();
+    if (this.current === this.river) {
+      const { s, across } = this.river!.place.get(person)!;
+      Object.assign(this.rail, { goal: MathUtils.clamp(s - 6, ...STOPS), sideGoal: MathUtils.clamp(across * 0.6, -11, 11) });
+      offset.copy(heading(s)).negate();
+    }
     offset.y = MathUtils.clamp(offset.y, 0.2, 0.34);
-    const distance = this.small || this.size.width < 720 ? 15 : 13;
+    const distance = this.small || this.narrow ? 15 : 13;
     offset.normalize().multiplyScalar(distance);
     const half = Math.tan(MathUtils.degToRad(FOV / 2)) * distance;
-    if (this.size.width >= 720) target.add(new Vector3(half * this.camera.aspect * 0.28, 0, 0));
+    const right = new Vector3(0, 1, 0).cross(offset).normalize();
+    if (!this.narrow) target.addScaledVector(right, half * this.camera.aspect * 0.28);
     else target.y -= half * 0.42;
-    this.aim({ target, offset }, 1.7);
+    this.aim({ target, offset }, this.crowd!.flying > 60 ? 3.4 : 1.7);
   }
 
   point(person: string | null) {
@@ -205,8 +352,16 @@ export class World {
       this.camera.position.copy(this.controls.target).addScaledVector(offset, a * (b / a) ** e + over);
       if (t === 1) this.shot = null;
     }
-    this.controls.target.clamp(new Vector3(-45, -14, -34), new Vector3(45, 24, 26));
+    if (this.current === this.river) this.ride(dt);
+    else if (!this.shot && this.current) this.controls.target.clamp(this.current.bounds.low, this.current.bounds.high);
     this.controls.update();
+    for (const [scenery, set] of this.sets) {
+      const goal = Number(set.up);
+      if (set.t === goal) continue;
+      set.t = MathUtils.clamp(set.t + (set.up ? dt / 2.4 : -dt / 1.1), 0, 1);
+      this.raise(scenery, set.t);
+    }
+    this.follow(dt);
     this.camera.updateMatrixWorld();
     this.crowd?.update(this.now, dt, this.camera, this.size, this.still);
     if (this.crowd) this.threads?.update(dt, this.crowd);
@@ -222,6 +377,31 @@ export class World {
     }
   };
 
+  /** The camera glides after its place on the river. */
+  private ride(dt: number) {
+    const { rail } = this;
+    const k = this.still ? 1 : 1 - Math.exp(-dt * 4.5);
+    rail.s += (rail.goal - rail.s) * k;
+    rail.side += (rail.sideGoal - rail.side) * k;
+    const [from, to] = STOPS;
+    this.report.travel(this.river!.ages.year(rail.s + 8), (rail.goal - from) / (to - from));
+    if (this.shot || this.chosen) return;
+    const { target, offset } = this.railView(rail.s, rail.side);
+    const near = this.camera.position.clone().sub(this.controls.target).lerp(offset, k);
+    this.controls.target.lerp(target, k);
+    this.camera.position.copy(this.controls.target).add(near);
+  }
+
+  /** On the river the sun waits at the far end and the stars come along, a little slower. */
+  private follow(dt: number) {
+    const riding = this.current === this.river;
+    const k = this.still ? 1 : 1 - Math.exp(-dt * 2.5);
+    const { target } = this.controls;
+    const sun = riding ? target.clone().addScaledVector(heading(this.rail.s), 120).add(new Vector3(9, 13, 0)) : LIGHT;
+    this.backdrop.sun.position.lerp(sun, k);
+    this.backdrop.stars.position.lerp(riding ? target.clone().multiplyScalar(0.86) : new Vector3(), k);
+  }
+
   private resize = () => {
     const { clientWidth: width, clientHeight: height } = this.canvas.parentElement!;
     this.size = { width, height };
@@ -230,6 +410,13 @@ export class World {
     this.renderer.setSize(width, height, false);
     this.composer?.setSize(width, height);
     this.bloom?.resolution.set(width / 2, height / 2);
+  };
+
+  private wheel = (e: WheelEvent) => {
+    if (this.current !== this.river || !this.river) return;
+    e.preventDefault();
+    const pixels = e.deltaY * (e.deltaMode === 1 ? 30 : 1);
+    this.travel(MathUtils.clamp(pixels, -240, 240) * 0.035);
   };
 
   private listen() {
@@ -241,16 +428,30 @@ export class World {
       const box = this.canvas.getBoundingClientRect();
       return this.crowd?.pick(e.clientX - box.left, e.clientY - box.top, this.camera, this.size) ?? null;
     };
+    const riding = () => this.current !== null && this.current === this.river;
+    this.canvas.addEventListener('wheel', this.wheel, { passive: false });
+    this.stop.push(() => this.canvas.removeEventListener('wheel', this.wheel));
+    let last = { x: 0, y: 0 };
     let down: { x: number; y: number } | null = null;
-    on('pointerdown', (e) => (down = { x: e.clientX, y: e.clientY }));
+    on('pointerdown', (e) => {
+      if (!e.isPrimary) return;
+      down = last = { x: e.clientX, y: e.clientY };
+      if (riding()) this.canvas.setPointerCapture(e.pointerId);
+    });
     on('pointermove', (e) => {
       if (e.pointerType === 'mouse' && !e.buttons) this.report.point(under(e));
+      if (!riding() || !down || !e.isPrimary || Math.hypot(e.clientX - down.x, e.clientY - down.y) < 7) return;
+      // As if pulling the river toward you.
+      const scale = this.narrow ? 0.1 : 0.07;
+      this.travel((e.clientY - last.y) * scale, (last.x - e.clientX) * scale * 0.4);
+      last = { x: e.clientX, y: e.clientY };
     });
     on('pointerleave', () => this.report.point(null));
     on('pointerup', (e) => {
       if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 7) this.report.choose(under(e));
       down = null;
     });
+    on('pointercancel', () => (down = null));
     const observer = new ResizeObserver(this.resize);
     observer.observe(this.canvas.parentElement!);
     this.stop.push(() => observer.disconnect());

@@ -12,6 +12,9 @@ export class Threads {
   private geometry: InstancedBufferGeometry;
   private glow: Float32Array;
   private chosen: string | null = null;
+  /** Whether teaching ties show while nobody is chosen. */
+  ambient = true;
+  hidden = false;
 
   /** `strength`: light adds up faster where the picture is not drawn in linear colour. */
   constructor(relations: Relation[], home: Map<string, StreamId>, private strength: number) {
@@ -65,11 +68,13 @@ export class Threads {
   }
 
   private goal(t: Tie) {
+    if (this.hidden) return 0;
     const group = groupOf(t);
     if (this.chosen) {
       if (t.from !== this.chosen && t.to !== this.chosen) return 0;
       return group === 'teacher' ? 0.75 : group === 'company' ? 0.22 : 0.45;
     }
+    if (!this.ambient) return 0;
     return group === 'teacher' ? 0.3 : group === 'time' ? 0.17 : 0;
   }
 
@@ -85,7 +90,7 @@ export class Threads {
       a.copy(teacher.at).setY(teacher.at.y + 1.1 * teacher.scale);
       c.copy(student.at).setY(student.at.y + 1.1 * student.scale);
       b.lerpVectors(a, c, 0.5);
-      b.y += 1.5 + a.distanceTo(c) * 0.42;
+      b.y += 1.5 + Math.min(26, a.distanceTo(c) * 0.42);
       a.toArray(iA.array, i * 3);
       b.toArray(iB.array, i * 3);
       c.toArray(iC.array, i * 3);

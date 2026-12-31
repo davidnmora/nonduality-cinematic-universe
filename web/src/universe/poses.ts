@@ -19,6 +19,8 @@ export const POSES = {
   hero: pose({ hip: [0, 0.72], neck: [0, 1.32], elbowL: [-0.58, 1.02], handL: [-0.17, 0.74], elbowR: [0.58, 1.02], handR: [0.17, 0.74], kneeL: [-0.22, 0.36], footL: [-0.3, 0], kneeR: [0.22, 0.36], footR: [0.3, 0] }, 1.14, 1.15),
   folded: pose({ hip: [0, 0.7], neck: [0, 1.28], elbowL: [-0.4, 0.92], handL: [0.02, 0.9], elbowR: [0.4, 0.92], handR: [-0.02, 0.94], ...legs }, 1.1, 1),
   wave: pose({ hip: [0, 0.7], neck: [0, 1.28], elbowL: [-0.34, 0.98], handL: [-0.4, 0.66], elbowR: [0.55, 1.1], handR: [0.66, 1.62], ...legs }, 1.1, 1),
+  tea: pose({ hip: [0, 0.7], neck: [0, 1.28], elbowL: [-0.34, 0.98], handL: [-0.4, 0.66], elbowR: [0.46, 0.86], handR: [0.5, 1.1], ...legs }, 1.1, 1),
+  leap: pose({ hip: [0, 0.74], neck: [0, 1.34], elbowL: [-0.46, 1.36], handL: [-0.6, 1.78], elbowR: [0.46, 1.36], handR: [0.6, 1.78], kneeL: [-0.34, 0.42], footL: [-0.24, 0.12], kneeR: [0.34, 0.42], footR: [0.24, 0.12] }, 1.1, 1.3),
   sit: pose({ hip: [0, 0.16], neck: [0, 0.78], elbowL: [-0.4, 0.46], handL: [-0.5, 0.22], elbowR: [0.4, 0.46], handR: [0.5, 0.22], kneeL: [-0.72, 0.2], footL: [0.14, 0.05], kneeR: [0.72, 0.2], footR: [-0.14, 0.03] }, 0.7, 1.7),
   crouch: pose({ hip: [0, 0.36], neck: [0, 0.86], elbowL: [-0.42, 0.62], handL: [-0.56, 0.3], elbowR: [0.42, 0.62], handR: [0.56, 0.3], kneeL: [-0.42, 0.42], footL: [-0.2, 0], kneeR: [0.42, 0.42], footR: [0.2, 0] }, 0.78, 1.35),
   fly: pose({ hip: [0, 0.7], neck: [0, 1.28], elbowL: [-0.3, 0.98], handL: [-0.22, 0.6], elbowR: [0.42, 1.55], handR: [0.4, 2.2], kneeL: [-0.12, 0.3], footL: [-0.08, -0.1], kneeR: [0.26, 0.42], footR: [0.12, 0.08] }, 1.15, 0.85),

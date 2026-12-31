@@ -1,20 +1,64 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import ExternalLink from '../ExternalLink.svelte';
-  import { faceUrl, lifespan, loadDataset, table, type Dataset } from '../lib/data';
-  import { drawn, groupOf } from '../lib/streams';
+  import Search from '../Search.svelte';
+  import { AXES, keyOf, loadDrafts, type AxisId } from '../lib/character';
+  import { faceUrl, lifespan, loadDataset, table, type Dataset, type Quote } from '../lib/data';
+  import { search } from '../lib/search';
+  import { drawn, groupOf, homeStream } from '../lib/streams';
+  import { groups } from '../lib/topics';
+  import type { Axes } from './board';
   import type { Persona } from './figures';
-  import type { World } from './world';
+  import type { Dwellers, QuoteTheme } from './stage';
+  import type { Place, World } from './world';
+
+  const PLACES: { id: Place; name: string; hint: string }[] = [
+    { id: 'multiverse', name: 'The Multiverse', hint: 'Drag to travel, scroll or pinch to come closer, choose anyone to meet them' },
+    { id: 'timeline', name: 'The Sacred Timeline', hint: 'Scroll or drag to travel down the river, from the Buddha to today' },
+    { id: 'power', name: 'Power Levels', hint: 'Choose what the axes stand for. The playful cannot keep still' },
+    { id: 'assemble', name: 'Assemble!', hint: 'Pick a theme, and those who dwell on it take the stage' },
+  ];
+  const USUAL: Axes = { x: 'traditional-freeform', y: 'serious-playful', z: null };
 
   let canvas: HTMLCanvasElement;
-  let world: World | null = null;
+  let nav = $state<HTMLElement>();
+  let world = $state.raw<World | null>(null);
   let data = $state.raw<Dataset | null>(null);
   let personas = $state.raw(new Map<string, Persona>());
+  let dwellers = $state.raw<Dwellers | null>(null);
   let status = $state<'loading' | 'ready' | 'no3d' | 'failed'>('loading');
-  let chosen = $state<string | null>(null);
   let pointed = $state<string | null>(null);
-  let together = $state(false);
+  let query = $state('');
   let touched = $state(false);
+  let picking = $state(false);
+  let selfless = $state(false);
+  let journey = $state({ year: -500, along: 0 });
+
+  // The address holds the arrangement, the person (- for none) and then the theme or the axes, so any view can be shared:
+  // #timeline/kabir, #assemble/-/death, #power/-/time.serious-playful
+  let hash = $state(location.hash);
+  const parts = $derived(hash.slice(1).split('/'));
+  const place = $derived<Place>(parts[0] === 'together' ? 'together' : (PLACES.find((p) => p.id === parts[0])?.id ?? 'multiverse'));
+  const chosen = $derived(data?.people.some((p) => p.id === parts[1]) ? parts[1] : null);
+  const theme = $derived(place === 'assemble' ? (data?.themes.find((t) => t.parent !== null && t.id === parts[2]) ?? null) : null);
+  const axes = $derived.by((): Axes => {
+    const [x, y, z] = place === 'power' ? (parts[2] ?? '').split('.').map((id) => AXES.find((a) => a.id === id)?.id) : [];
+    return x && y && x !== y ? { x, y, z: z && z !== x && z !== y ? z : null } : USUAL;
+  });
+  const extra = $derived(place === 'power' ? (axes === USUAL ? '' : [axes.x, axes.y, axes.z].filter(Boolean).join('.')) : (theme?.id ?? ''));
+
+  function go(to: { place?: Place; person?: string | null; extra?: string }) {
+    const next = to.place ?? place;
+    const person = to.person === undefined ? chosen : to.person;
+    const more = to.extra ?? (next === place ? extra : '');
+    location.hash = [next, person ?? (more ? '-' : ''), more].filter(Boolean).join('/');
+    touched = true;
+  }
+  const choose = (id: string | null) => {
+    if (id === chosen) return;
+    if (id) bringBack();
+    go({ person: id });
+  };
 
   const people = $derived(new Map(data?.people.map((p) => [p.id, p])));
   const person = $derived(chosen ? people.get(chosen) : null);
@@ -23,24 +67,60 @@
   const ties = $derived(data ? drawn(data.relations) : []);
   const teachers = $derived(ties.filter((t) => t.from === chosen && ['teacher', 'time'].includes(groupOf(t))).map((t) => people.get(t.to)!));
   const students = $derived(ties.filter((t) => t.to === chosen && ['teacher', 'time'].includes(groupOf(t))).map((t) => people.get(t.from)!));
+  const home = $derived(new Map(data?.people.map((p) => [p.id, homeStream(p, data!.paths.filter((t) => t.person === p.id))])));
+  const everyone = $derived(new Set(people.keys()));
+  const results = $derived(data ? search(data.people, query) : []);
+  const themes = $derived(data ? groups(data.themes) : []);
+  const scores = $derived(new Map(data ? [...data.scores.map((s) => [keyOf(s.person, s.axis), s.value] as const), ...Object.entries(loadDrafts(data.scores))] : []));
+  const stats = $derived(chosen && place === 'power' ? AXES.flatMap((a) => {
+    const value = scores.get(keyOf(chosen, a.id));
+    return value === undefined ? [] : [{ ...a, value }];
+  }) : []);
+  const claim = $derived(chosen && theme ? dwellers?.claim(chosen, theme.id) : null);
+  /** The same person on the map, in the view that matches this one. */
+  const onMap = $derived(`../#${{ multiverse: 'constellation', together: 'constellation', timeline: 'timeline', power: 'vibes', assemble: 'topics' }[place]}/${chosen}${theme ? `/${theme.id}` : ''}`);
+  const yearName = $derived(journey.along > 0.99 ? 'Today. It was always today.' : journey.year < 0 ? `${-journey.year} BCE` : `${journey.year}`);
 
-  function choose(id: string | null) {
-    chosen = id;
-    touched = true;
-    world?.choose(id);
+  $effect(() => world?.show({ place, person: chosen, theme: theme?.id ?? null, axes }));
+  // While a name is typed, those who match stay lit.
+  $effect(() => world?.light(query.trim() && results.length ? new Set(results.map((r) => r.person.id)) : null));
+  $effect(() => world?.point(pointed));
+  $effect(() => world?.vanish(selfless));
+
+  // On a phone the row of arrangements scrolls sideways: keep the current one in view.
+  $effect(() => {
+    const tab = place && nav?.querySelector<HTMLElement>('[aria-current]');
+    if (tab) nav!.scrollLeft = tab.offsetLeft - (nav!.clientWidth - tab.offsetWidth) / 2;
+  });
+
+  function bringBack() {
+    selfless = false;
   }
-  function point(id: string | null) {
-    if (pointed === id) return;
-    pointed = id;
-    world?.point(id);
+  function vanish(on: boolean) {
+    if (on && chosen) go({ person: null });
+    selfless = on;
+    if (on) (document.activeElement as HTMLElement | null)?.blur();
   }
-  function gather() {
-    together = !together;
-    world?.gather(together);
+  function pickAxis(which: keyof Axes, id: AxisId | null) {
+    // Choosing an axis already in use elsewhere swaps the two; the floor always has both of its own.
+    const next: Axes = { ...axes };
+    const other = (['x', 'y', 'z'] as const).find((k) => k !== which && id && next[k] === id);
+    if (other === 'z') next.z = next[which];
+    else if (other) next[other] = next[which] ?? AXES.find((a) => ![next.x, next.y, id].includes(a.id))!.id;
+    if (which === 'z') next.z = id;
+    else next[which] = id!;
+    go({ extra: [next.x, next.y, next.z].filter(Boolean).join('.') });
+  }
+  function key(e: KeyboardEvent) {
+    if (e.key !== 'Escape') return;
+    if (picking) picking = false;
+    else if (selfless) bringBack();
+    else if (chosen) choose(null);
   }
 
   onMount(() => {
     let gone = false;
+    let made: World | null = null;
     const probe = document.createElement('canvas').getContext('webgl2');
     if (!probe) {
       status = 'no3d';
@@ -50,13 +130,27 @@
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const small = matchMedia('(pointer: coarse)').matches;
     (async () => {
-      const [dataset, cast, { World }] = await Promise.all([loadDataset(), table('personas') as Promise<Persona[]>, import('./world')]);
+      const [dataset, cast, banter, tags, { World }, { Dwellers }] = await Promise.all([
+        loadDataset(), table('personas') as Promise<Persona[]>, table('banter') as Promise<Quote[]>, table('quote_themes') as Promise<QuoteTheme[]>,
+        import('./world'), import('./stage'),
+      ]);
       if (gone) return;
       data = dataset;
       personas = new Map(cast.map((p) => [p.person, p]));
-      world = new World(canvas, { point, choose }, still, small);
-      await world.load(dataset, cast);
-      if (import.meta.env.DEV) Object.assign(window, { world });
+      dwellers = new Dwellers(dataset, banter, tags);
+      const report = {
+        point: (id: string | null) => (pointed = id),
+        choose,
+        travel: (year: number, along: number) => {
+          if (year !== journey.year || Math.abs(along - journey.along) > 0.0005) journey = { year, along };
+          if (along > 0.02) touched = true;
+        },
+      };
+      made = new World(canvas, report, still, small);
+      await made.load(dataset, cast, dwellers);
+      if (gone) return made.dispose();
+      if (import.meta.env.DEV) Object.assign(window, { world: made });
+      world = made;
       status = 'ready';
     })().catch((error) => {
       console.error(error);
@@ -64,15 +158,15 @@
     });
     return () => {
       gone = true;
-      world?.dispose();
+      made?.dispose();
     };
   });
 </script>
 
-<svelte:window onkeydown={(e) => e.key === 'Escape' && chosen && choose(null)} />
+<svelte:window onkeydown={key} onhashchange={() => { hash = location.hash; if (chosen) selfless = false; }} />
 
 <main class={{ pointing: pointed }}>
-  <canvas bind:this={canvas} aria-label="Everyone on the map as paper superheroes on seven floating islands, one for each tradition"></canvas>
+  <canvas bind:this={canvas} aria-label="Everyone on the map as paper superheroes, in space. The search and the buttons lead to the same people."></canvas>
   <div class="vignette"></div>
 
   <header>
@@ -88,11 +182,66 @@
       <p><a href="../">See everyone on the map instead</a></p>
     </div>
   {:else}
-    <nav aria-label="World">
-      <button onclick={gather}>{together ? 'Send everyone home' : 'Gather everyone'}</button>
-      <button onclick={() => { choose(null); world?.overview(); }}>See it all</button>
-    </nav>
-    {#if !touched}<p class="hint">Drag to travel, scroll or pinch to come closer, choose anyone to meet them</p>{/if}
+    <div class="find">
+      <Search data={data!} {home} {results} shown={everyone} bind:query bind:pointed onchoose={choose}>
+        {#snippet foot()}
+          <label class="filter"><input type="checkbox" bind:checked={() => selfless, vanish} /> Show only separate selves</label>
+        {/snippet}
+      </Search>
+    </div>
+
+    {#if selfless}
+      <div class="nobody" role="status">
+        <p>0 results</p>
+        <button onclick={bringBack}>Show everyone anyway</button>
+      </div>
+    {/if}
+
+    <div class="dock">
+      {#if !touched && place !== 'assemble' && !person}<p class="hint">{PLACES.find((p) => p.id === place)?.hint}</p>{/if}
+      {#if place === 'timeline'}
+        <div class="panel river">
+          <output>{yearName}</output>
+          <input type="range" min="0" max="1000" aria-label="Travel along the river" aria-valuetext={yearName} value={journey.along * 1000} oninput={(e) => world?.travelTo(e.currentTarget.valueAsNumber / 1000)} />
+        </div>
+      {:else if place === 'power'}
+        <div class="panel axes">
+          {#each [['x', 'Across'], ['y', 'Back'], ['z', 'Height']] as const as [which, name] (which)}
+            <label>{name}
+              <select value={axes[which] ?? ''} onchange={(e) => pickAxis(which, (e.currentTarget.value || null) as AxisId | null)}>
+                {#if which === 'z'}<option value="">None</option>{/if}
+                {#each AXES as a (a.id)}<option value={a.id}>{a.low} to {a.high.toLowerCase()}</option>{/each}
+              </select>
+            </label>
+          {/each}
+          <p>First guesses by an AI, Claude, at a manner of teaching. They say nothing about how deep or true it is.</p>
+        </div>
+      {:else if place === 'assemble'}
+        <div class={['panel', 'themes', { open: picking }]}>
+          <button class="pick" aria-expanded={picking} onclick={() => (picking = !picking)}>{theme ? theme.name : 'Pick a theme'} <span aria-hidden="true">{picking ? '▾' : '▴'}</span></button>
+          {#if theme && !picking}
+            <p>{theme.description}</p>
+            <p class="fine">Closest to the top: the largest part of their videos, books and posts, as tagged by an AI, Claude. Then those with few works on file, by their quotes.</p>
+          {/if}
+          {#if picking}
+            {#each themes as g (g.id)}
+              <h3>{g.name}</h3>
+              <p class="chips">
+                {#each g.themes as t (t.id)}<button aria-pressed={t.id === theme?.id} onclick={() => { picking = false; go({ person: null, extra: t.id }); }}>{t.name}</button>{/each}
+              </p>
+            {/each}
+          {/if}
+        </div>
+      {/if}
+      <nav aria-label="Arrangements" bind:this={nav}>
+        {#each PLACES as p (p.id)}
+          <button aria-current={place === p.id ? 'page' : undefined} onclick={() => { picking = p.id === 'assemble' && !theme; go({ place: p.id }); }}>{p.name}</button>
+        {/each}
+        <span></span>
+        <button class="minor" onclick={() => go({ place: place === 'together' ? 'multiverse' : 'together', person: null })}>{place === 'together' ? 'Send everyone home' : 'Gather everyone'}</button>
+        <button class="minor" onclick={() => { choose(null); world?.overview(); }}>{place === 'timeline' ? 'Back to the start' : 'See it all'}</button>
+      </nav>
+    </div>
   {/if}
 
   {#if person && persona}
@@ -110,6 +259,18 @@
         </div>
         <p class="power"><b>Power</b> {persona.power}</p>
         <p class="narrator">{persona.narrator}</p>
+        {#if stats.length}
+          <dl class="stats">
+            {#each stats as a (a.id)}
+              <div><dt>{a.low}</dt><dd><i style:left="{(a.value + 1) * 50}%"></i><span>{Math.round((a.value + 1) * 50)} of 100 toward {a.high.toLowerCase()}</span></dd><dt>{a.high}</dt></div>
+            {/each}
+          </dl>
+        {/if}
+        {#if claim && theme}
+          <p><b>{theme.name}</b>
+            {#if claim.works}{claim.works.on} of {claim.works.of} tagged works{claim.works.on ? '' : '. Here for the tea'}{:else if claim.lines}{claim.lines} {claim.lines === 1 ? 'quote' : 'quotes'} on file{:else}Nothing on file. Here for the tea{/if}
+          </p>
+        {/if}
         {#each [['Teachers', teachers], ['Students', students]] as const as [title, list] (title)}
           {#if list.length}
             <p class="ties"><b>{title}</b>
@@ -117,7 +278,7 @@
             </p>
           {/if}
         {/each}
-        <p class="more"><a href="../#constellation/{person.id}">Bio, quotes and works on the map</a> · <ExternalLink href={person.bio_source}>Source</ExternalLink></p>
+        <p class="more"><a href={onMap}>Bio, quotes and works on the map</a> · <ExternalLink href={person.bio_source}>Source</ExternalLink></p>
       </article>
     {/key}
   {/if}
@@ -139,17 +300,63 @@
   h1 { font-size: clamp(1.25rem, 2.2vw, 1.8rem); letter-spacing: 0.04em; text-shadow: 0 0 18px #05040f; }
   h1 span { display: block; font-size: 1.62em; color: var(--gold); }
   header p { margin: 0.25rem 0 0; opacity: 0.85; text-shadow: 0 0 8px #05040f; }
-  nav { position: absolute; bottom: max(1.2rem, env(safe-area-inset-bottom)); left: 1.4rem; display: flex; gap: 0.6rem; }
-  nav button {
-    padding: 0.55rem 1rem 0.6rem; font: 400 1.12rem/1 'Londrina Solid', sans-serif; letter-spacing: 0.03em; color: var(--ink); background: var(--paper); cursor: pointer;
+  .find {
+    --bg: var(--paper); --text: var(--ink); --muted: #6b6170; --line: var(--ink); --accent: #8a4d10;
+    --theravada: #e8b02f; --tibetan: #a8501f; --mystics: #2b93cf; --zen: #d2792a; --open: #4f8f97; --modern: #8257d6; --advaita: #dd5f98;
+    position: absolute; z-index: 3; top: 1.2rem; right: 1.6rem; color: var(--ink); color-scheme: light;
+  }
+  .find :global(input[type='search']) {
+    display: block; width: 100%; box-sizing: border-box; padding: 0.45rem 0.8rem; font: inherit; color: inherit; background: var(--paper);
     border: 2.5px solid var(--ink); box-shadow: 0 0 0 3px var(--paper); border-radius: 9px 12px 8px 13px / 12px 8px 13px 9px;
   }
-  nav button:hover { background: var(--gold); }
-  .hint { position: absolute; bottom: 5rem; left: 1.4rem; margin: 0; max-width: 20rem; text-shadow: 0 0 8px #05040f, 0 0 3px #05040f; }
+  .filter { display: flex; gap: 0.6rem; align-items: center; margin-top: 0.3rem; padding: 0.6rem; border-top: 1.5px dashed var(--ink); cursor: pointer; }
+  .nobody { position: absolute; z-index: 1; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1rem; pointer-events: none; animation: late 0.8s 1.5s backwards; }
+  .nobody p { margin: 0; font: 900 clamp(3rem, 9vw, 7rem)/1 'Londrina Solid', sans-serif; text-shadow: 0 0 30px #05040f; }
+  .nobody button { pointer-events: auto; }
+  @keyframes late { from { opacity: 0; } }
+  .dock { position: absolute; z-index: 1; left: 1.4rem; right: 1.4rem; bottom: max(1.2rem, env(safe-area-inset-bottom)); display: grid; justify-items: start; gap: 0.9rem; pointer-events: none; }
+  .dock > :global(*) { pointer-events: auto; }
+  nav { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  nav span { width: 0.4rem; }
+  nav button, .nobody button, .pick {
+    padding: 0.55rem 1rem 0.6rem; font: 400 1.12rem/1 'Londrina Solid', sans-serif; letter-spacing: 0.03em; color: var(--ink); background: var(--paper); cursor: pointer; white-space: nowrap;
+    border: 2.5px solid var(--ink); box-shadow: 0 0 0 3px var(--paper); border-radius: 9px 12px 8px 13px / 12px 8px 13px 9px;
+  }
+  nav button:hover, .nobody button:hover, nav button[aria-current] { background: var(--gold); }
+  nav button[aria-current] { box-shadow: 0 0 0 3px var(--gold); }
+  nav .minor { color: var(--paper); background: #1c1826cc; border-color: var(--paper); box-shadow: none; }
+  nav .minor:hover { color: var(--ink); }
+  .hint { margin: 0; text-shadow: 0 0 8px #05040f, 0 0 3px #05040f; pointer-events: none; }
+  .panel {
+    box-sizing: border-box; padding: 0.7rem 0.9rem; color: var(--ink); background: var(--paper); border: 2.5px solid var(--ink); box-shadow: 0 0 0 3px var(--paper), 0 12px 40px #05040f99;
+    border-radius: 13px 9px 14px 10px / 10px 14px 9px 13px; color-scheme: light;
+  }
+  .panel p { margin: 0.4rem 0 0; text-wrap: pretty; }
+  .river { display: grid; gap: 0.2rem; width: min(34rem, 100%); }
+  .river output { font: 900 1.7rem/1 'Londrina Solid', sans-serif; }
+  .river input { width: 100%; margin: 0; accent-color: #8a4d10; }
+  .axes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.2rem 0.8rem; width: min(42rem, 100%); }
+  .axes label { display: grid; gap: 0.15rem; }
+  .axes p { grid-column: 1 / -1; }
+  select { min-width: 0; padding: 0.3rem 0.4rem; font: inherit; color: inherit; background: #fffaf0; border: 1.5px solid var(--ink); border-radius: 6px; }
+  .axes p, .fine { font-size: 0.9rem; line-height: 1.25; color: #6b6170; }
+  .themes { width: min(21rem, 100%); max-height: calc(100dvh - 13rem); overflow: auto; }
+  .themes.open { width: min(44rem, 100%); }
+  .pick { padding: 0.2rem 0; background: none; border: 0; box-shadow: none; font-size: 1.4rem; }
+  h3 { margin: 0.7rem 0 0; font: 400 1rem/1 'Londrina Solid', sans-serif; letter-spacing: 0.04em; color: #8a4d10; }
+  .panel .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.35rem; }
+  .chips button { padding: 0.25rem 0.7rem; font: inherit; color: inherit; background: #fffaf0; border: 1.5px solid var(--ink); border-radius: 9px 12px 8px 13px / 12px 8px 13px 9px; cursor: pointer; }
+  .chips button:hover, .chips [aria-pressed='true'] { background: var(--gold); }
+  .stats { display: grid; gap: 0.35rem; margin: 0.8rem 0 0; font-size: 0.95rem; }
+  .stats div { display: grid; grid-template-columns: 5.2rem 1fr 5rem; gap: 0.5rem; align-items: center; }
+  .stats dt:first-child { text-align: right; }
+  .stats dd { position: relative; height: 0.5rem; margin: 0; border: 2px solid var(--ink); border-radius: 5px; }
+  .stats i { position: absolute; top: 50%; width: 0.95rem; height: 0.95rem; transform: translate(-50%, -50%); background: var(--gold); border: 2px solid var(--ink); border-radius: 50%; box-sizing: border-box; }
+  .stats span { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); }
   .notice { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; text-align: center; font-size: 1.3rem; padding: 1rem; pointer-events: none; }
   .notice a { color: var(--gold); pointer-events: auto; }
   article {
-    position: absolute; right: 1.6rem; top: 50%; transform: translateY(-50%) rotate(-0.6deg); width: min(23rem, 38vw); box-sizing: border-box; max-height: calc(100% - 3rem); overflow: auto;
+    position: absolute; z-index: 2; right: 1.6rem; top: 50%; transform: translateY(-50%) rotate(-0.6deg); width: min(23rem, 38vw); box-sizing: border-box; max-height: calc(100% - 9.5rem); overflow: auto;
     padding: 1.3rem 1.4rem 1.1rem; color: var(--ink); background: var(--paper); border: 3px solid var(--ink); outline: 5px solid var(--paper); box-shadow: 0 18px 60px #05040fcc;
     border-radius: 16px 10px 18px 11px / 11px 17px 10px 15px; animation: in 0.45s 0.35s cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
   }
@@ -173,13 +380,19 @@
   article :focus-visible { outline-color: #8a4d10; }
   @media (max-width: 45rem) {
     header { top: 0.9rem; left: 1rem; }
-    nav { left: 1rem; }
-    .hint { left: 1rem; right: 1rem; }
+    header p { display: none; }
+    .find { top: 4.9rem; left: 1rem; right: 1rem; }
+    .dock { left: 1rem; right: 1rem; }
+    nav { flex-wrap: nowrap; width: calc(100% + 2rem); box-sizing: border-box; margin: -5px -1rem; padding: 5px 1rem; overflow-x: auto; scrollbar-width: none; }
+    .axes { grid-template-columns: 1fr; gap: 0.4rem; }
+    .axes label { grid-template-columns: 4rem 1fr; align-items: center; }
+    .themes { max-height: 55dvh; }
+    select { font-size: 16px; }
     article { inset: auto 0.8rem 0.9rem; top: auto; width: auto; max-height: 52%; transform: rotate(-0.4deg); padding: 1rem 1.1rem 0.9rem; }
     .head { width: 4.4rem; height: 5rem; }
     .head img { width: 9rem; }
     h2 { font-size: 1.45rem; }
     @keyframes in { from { opacity: 0; transform: translateY(2rem); } }
   }
-  @media (prefers-reduced-motion: reduce) { article { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { article, .nobody { animation: none; } }
 </style>

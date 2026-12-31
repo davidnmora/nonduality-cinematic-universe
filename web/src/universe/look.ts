@@ -4,6 +4,7 @@ import type { StreamId } from '../lib/streams';
 
 export const INK = new Color('#1c1826');
 export const PAPER = new Color('#f7efdd');
+export const GOLD = new Color('#ffcf6b');
 
 /** The map's stream colours, a little richer for paint on paper. */
 export const PAINT: Record<StreamId, Color> = {

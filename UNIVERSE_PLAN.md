@@ -157,11 +157,20 @@ someone has no joke on record, the seriousness is the joke, told by the narrator
 
 Now: phase 1 is done. David approved the personas and the 207 funny lines on 2026-12-31 (`python pipeline/cast.py` writes a page to read them on), and
 all 607 lines have themes (`data/quote_themes.json`, brief in `pipeline/quote_themes_brief.md`). Phase 2 is built and live at `/universe/`, unlinked and hidden from search engines. David approved the look on
-2026-12-31. **Next: phase 3.** Measured at 60 frames a second on David's laptop, also at phone size; not yet tried on a real phone.
+2026-12-31. Phase 3 is built and live: all four arrangements, search, shareable addresses and "Show only separate selves" (at the foot of the search menu).
+**Next: phase 4.** Measured at 60 frames a second in every arrangement on David's laptop; phone size checked in a desktop browser only, not yet on a real phone.
 
 **Where things are** (`web/src/universe/`): `Universe.svelte` the page and card; `world.ts` camera, loop and pointer; `multiverse.ts` who stands where, and the group
 pose; `figures.ts` everyone's bodies, flight, names and pointing; `poses.ts` the poses; `ribbon.ts` the pen line that limbs and threads share; `atlas.ts` heads and
-lettering; `islands.ts`, `sky.ts`, `threads.ts`, `look.ts` colours. To add an arrangement, make a map from person to position and call `crowd.flyTo`.
+lettering; `islands.ts`, `sky.ts`, `threads.ts`, `look.ts` colours; `cutout.ts` painted paper and signs; `river.ts` the timeline; `board.ts` Power Levels; `stage.ts` Assemble and who
+dwells on a theme. An arrangement (`arrangement.ts`) is places, manners (bouncing, tea), scenery that folds in and out, and a view; `World.show` moves between them.
+
+**Addresses:** `#multiverse/rumi`, `#timeline/kabir`, `#assemble/-/death`, `#power/-/time.serious-playful.structured-intuitive` (across, back, height), `#together`. The `-` stands for no person.
+
+**Decided in phase 3:** the river flows away from the camera toward the light, one current per stream, wider for more people, and time stretches where the crowd is. The camera
+rides a rail there (scroll, drag or the slider), and whoever is right in front of it steps aside. On the stage come first those with 8 or more tagged works, by the share on the
+theme (at least 2 works, up to 17 people), then those with fewer works, by their quotes on it; 31 places in all. Links show only for the chosen person outside the
+Multiverse. The card shows the four scores on Power Levels, and works on the theme in Assemble.
 
 **Decided while building:** cape or robe follows the persona, in the stream's colour; faces are printed as one warm black and white; threads show teaching ties, and all
 of a person's links when chosen; whoever blocks the view of the chosen person steps aside; *Gather everyone* flies all to a group pose, ready for the title and

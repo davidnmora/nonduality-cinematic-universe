@@ -3,6 +3,7 @@ import { Vector3 } from 'three';
 import type { Dataset } from '../lib/data';
 import { constellation } from '../lib/layout';
 import { homeStream, STREAMS, type StreamId } from '../lib/streams';
+import { settle } from './arrangement';
 import { chance } from './look';
 
 export interface Island {
@@ -47,26 +48,11 @@ export function multiverse(data: Dataset) {
       gap: p.major ? 2.35 : 2,
     }));
     // Apart from each other, and further apart in depth, because the camera looks from the front.
-    for (let round = 0; round < 400; round++) {
-      for (let i = 0; i < spots.length; i++) {
-        for (let j = i + 1; j < spots.length; j++) {
-          const [a, b] = [spots[i], spots[j]];
-          const [dx, dz] = [b.x - a.x, (b.z - a.z) * 0.95];
-          const d = Math.hypot(dx, dz) || 0.01;
-          const push = ((a.gap + b.gap) / 2 - d) / 2;
-          if (push <= 0) continue;
-          a.x -= (dx / d) * push * 0.5;
-          b.x += (dx / d) * push * 0.5;
-          a.z -= (dz / d) * push * 0.5;
-          b.z += (dz / d) * push * 0.5;
-        }
-      }
-      for (const s of spots) {
-        const r = Math.hypot(s.x, s.z);
-        if (r > room) [s.x, s.z] = [(s.x / r) * room, (s.z / r) * room];
-        s.z = Math.max(s.z, -island.radius * 0.4); // the landmark stands behind them
-      }
-    }
+    settle(spots, (s) => {
+      const r = Math.hypot(s.x, s.z);
+      if (r > room) [s.x, s.z] = [(s.x / r) * room, (s.z / r) * room];
+      s.z = Math.max(s.z, -island.radius * 0.4); // the landmark stands behind them
+    });
     members.forEach((p, i) => {
       const [x, z] = [island.center.x + spots[i].x, island.center.z + spots[i].z];
       at.set(p.id, new Vector3(x, island.center.y + groundAt(island, x, z), z));

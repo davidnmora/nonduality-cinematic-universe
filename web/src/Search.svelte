@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Snippet } from 'svelte';
   import Face from './Face.svelte';
   import { lifespan, type Dataset } from './lib/data';
   import type { Match, Part } from './lib/search';
@@ -14,8 +15,10 @@
     /** The person under the pointer or the arrow keys. */
     pointed: string | null;
     onchoose: (id: string) => void;
+    /** Anything more at the foot of the menu. */
+    foot?: Snippet;
   }
-  let { data, home, results, shown, query = $bindable(), pointed = $bindable(), onchoose }: Props = $props();
+  let { data, home, results, shown, query = $bindable(), pointed = $bindable(), onchoose, foot }: Props = $props();
 
   const uid = $props.id();
   const faces = $derived(new Map(data.faces.map((f) => [f.person, f])));
@@ -168,6 +171,7 @@
       {:else}
         <p>No one here matches “{query.trim()}”.</p>
       {/if}
+      {@render foot?.()}
     </div>
   {/if}
 </div>

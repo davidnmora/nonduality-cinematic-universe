@@ -4,6 +4,7 @@ import {
 } from 'three';
 import type { Dataset, Person } from '../lib/data';
 import type { StreamId } from '../lib/streams';
+import type { Manner } from './arrangement';
 import { LABEL, type Atlas } from './atlas';
 import { chance, clock, HASH, INK, PAINT, PAPER } from './look';
 import { blend, CLOTH, J, POSES, SIZE, stride, type Pose } from './poses';
@@ -36,6 +37,11 @@ export interface Figure {
   /** 1 when in view, 0 when stepped aside for someone else to be seen. */
   present: number;
   idle: Pose;
+  manner: Manner;
+  /** How far a bounce has them off the ground right now. */
+  lift: number;
+  /** 1 with a cup in hand. */
+  cup: number;
   trip: Trip | null;
   velocity: Vector3;
   wind: Vector3;
@@ -53,6 +59,8 @@ const RISE = 0.45;
 /** Drawing order within one figure, as steps toward the camera. */
 const LAYER = 0.03;
 const HEAD_SIZE = 2.5;
+/** The furthest the one who walks will walk. */
+const STROLL = 26;
 
 const ease = (t: number) => t * t * (3 - 2 * t);
 const clamp = (t: number) => Math.min(1, Math.max(0, t));
@@ -72,6 +80,7 @@ export class Crowd {
   private cloth: InstancedBufferGeometry;
   private heads: InstancedBufferGeometry;
   private labels: InstancedBufferGeometry;
+  private cups: InstancedBufferGeometry;
   private labelGoal: Float32Array;
   private lastLabels = -1;
   private widths: number[];
@@ -93,6 +102,9 @@ export class Crowd {
         tone: 1,
         present: 1,
         idle: idles[Math.floor(chance(person.id, 3) * idles.length)],
+        manner: {},
+        lift: 0,
+        cup: 0,
         trip: null,
         velocity: new Vector3(),
         wind: new Vector3(),
@@ -112,6 +124,9 @@ export class Crowd {
 
     this.heads = instanced(new PlaneGeometry(1, 1), n, { iCenter: 3, iTurn: 4 });
     this.add(this.heads, headMaterial(heads), 1);
+
+    this.cups = instanced(new PlaneGeometry(1, 1), n, { iCenter: 3, iCup: 3 });
+    this.add(this.cups, cupMaterial(), 3);
 
     this.labels = instanced(new PlaneGeometry(1, 1), n, { iCenter: 3, iName: 4 });
     this.labelGoal = new Float32Array(n);
@@ -137,8 +152,10 @@ export class Crowd {
   flyTo(spots: Map<string, Vector3>, now: number, spread = 3) {
     for (const f of this.figures) {
       const to = spots.get(f.person.id)!;
-      const far = f.at.distanceTo(to);
-      if (far < 0.05) continue;
+      if (f.walks && f.at.distanceTo(to) > STROLL * 1.6) f.at.sub(to).setLength(STROLL).setY(0).add(to);
+      const whole = f.at.distanceTo(to);
+      if (whole < 0.05) continue;
+      const far = Math.min(whole, 90);
       const luck = chance(f.person.id, 11);
       const bend = f.at.clone().lerp(to, 0.5);
       bend.y += f.walks ? 0 : 3 + far * (0.22 + luck * 0.2);
@@ -152,6 +169,18 @@ export class Crowd {
       };
     }
   }
+
+  /** How everyone behaves once they are there. */
+  setManner(manner: Map<string, Manner>) {
+    for (const f of this.figures) f.manner = manner.get(f.person.id) ?? {};
+  }
+
+  /** Those closer to the camera than this step aside. */
+  clearance = 0;
+
+  /** Show only separate selves: there are none. */
+  vanished = false;
+  private vanishedAt = 0;
 
   get flying() {
     return this.figures.filter((f) => f.trip).length;
@@ -174,13 +203,15 @@ export class Crowd {
     const t = trip ? now - trip.start : 0;
     f.velocity.set(0, 0, 0);
     let flat = 0;
-    if (!trip || t < 0) pose.set(f.idle);
+    const idle = f.manner.tea ? POSES.tea : f.idle;
+    f.lift = 0;
+    if (!trip || t < 0) pose.set(idle);
     else if (f.walks) {
       const u = clamp(t / trip.seconds);
       f.at.lerpVectors(trip.from, trip.to, u);
-      blend(pose, f.idle, stride(this.walk, t * 5), Math.min(1, t * 2, (1 - u) * trip.seconds * 2));
+      blend(pose, idle, stride(this.walk, t * 5), Math.min(1, t * 2, (1 - u) * trip.seconds * 2));
       if (u === 1) f.trip = null;
-    } else if (t < CROUCH) blend(pose, f.idle, POSES.crouch, ease(t / CROUCH));
+    } else if (t < CROUCH) blend(pose, idle, POSES.crouch, ease(t / CROUCH));
     else if (t < CROUCH + trip.seconds) {
       const u = (t - CROUCH) / trip.seconds;
       const e = u * 0.35 + ease(u) * 0.65;
@@ -197,7 +228,7 @@ export class Crowd {
     } else {
       const u = (t - CROUCH - trip.seconds - LAND) / RISE;
       f.at.copy(trip.to);
-      blend(pose, POSES.land, f.idle, ease(clamp(u)));
+      blend(pose, POSES.land, idle, ease(clamp(u)));
       if (u >= 1) f.trip = null;
     }
     if (!still && !f.trip) {
@@ -206,7 +237,17 @@ export class Crowd {
       pose[J.neck + 1] += breath;
       pose[J.neck] += Math.sin(beat * 0.47) * 0.035;
       for (const j of [J.elbowL, J.elbowR, J.handL, J.handR]) pose[j + 1] += breath * 0.8;
-      if (f.idle === POSES.wave) pose[J.handR] += Math.sin(now * 5 + i) * 0.13 * clamp(Math.sin(now * 0.5 + i * 1.7) * 3);
+      if (idle === POSES.wave) pose[J.handR] += Math.sin(now * 5 + i) * 0.13 * clamp(Math.sin(now * 0.5 + i * 1.7) * 3);
+    }
+    if (!still && !f.trip && f.manner.hop) {
+      const u = (now * (1.25 - f.manner.hop * 0.28) + chance(f.person.id, 8) * 7) % 1;
+      const ground = 0.3;
+      if (u < ground) blend(pose, idle, POSES.crouch, Math.sin((u / ground) * Math.PI) * 0.75);
+      else {
+        const air = (u - ground) / (1 - ground);
+        f.lift = 4 * air * (1 - air) * f.manner.hop;
+        blend(pose, idle, POSES.leap, Math.sin(air * Math.PI) * clamp(f.manner.hop * 1.3));
+      }
     }
     return flat;
   }
@@ -215,6 +256,7 @@ export class Crowd {
   private right = new Vector3();
   private toCamera = new Vector3();
   private p = new Vector3();
+  private base = new Vector3();
 
   update(now: number, dt: number, camera: PerspectiveCamera, viewport: { width: number; height: number }, still: boolean) {
     this.viewport.value = [viewport.width, viewport.height];
@@ -224,13 +266,17 @@ export class Crowd {
     const l = this.labels.attributes;
     const cameraRight = new Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
     const cameraUp = new Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
-    const { axis, right, toCamera, p, pose } = this;
+    const { axis, right, toCamera, p, base, pose } = this;
+    const cups = this.cups.attributes;
+    if (!this.vanished) this.vanishedAt = now;
 
     // The line of sight to whoever is chosen.
     const sight = new Vector3();
     const reach = this.chosen ? sight.subVectors(this.chosen.at, camera.position).length() : 0;
     sight.normalize();
     const inTheWay = (f: Figure) => {
+      if (this.vanished && now > this.vanishedAt + chance(f.person.id, 9) * 1.1) return true;
+      if (f !== this.chosen && this.clearance && f.at.distanceTo(camera.position) < this.clearance) return true;
       if (!this.chosen || f === this.chosen) return false;
       const along = p.subVectors(f.at, camera.position).dot(sight);
       if (along > reach - 0.4 || reach > 30) return false;
@@ -247,13 +293,14 @@ export class Crowd {
       axis.copy(WORLD_UP);
       const speed = f.velocity.length();
       if (speed > 0.1) axis.addScaledVector(f.velocity, (flat * 2.2) / speed).normalize();
+      base.copy(f.at).addScaledVector(WORLD_UP, f.lift * f.scale);
       toCamera.subVectors(camera.position, f.at).normalize();
       right.crossVectors(axis, toCamera).addScaledVector(cameraRight, 0.15).normalize();
 
       // Flying turns the body about its middle, standing leaves the feet where they are.
       const mid = 0.9;
       const point = (joint: number, dx = 0, dy = 0) =>
-        p.copy(f.at).addScaledVector(right, (pose[joint] + dx) * s).addScaledVector(axis, (pose[joint + 1] + dy - mid) * s).addScaledVector(WORLD_UP, mid * s);
+        p.copy(base).addScaledVector(right, (pose[joint] + dx) * s).addScaledVector(axis, (pose[joint + 1] + dy - mid) * s).addScaledVector(WORLD_UP, mid * s);
       let limb = i * LIMBS;
       const line = (a: number, b: number | null, z: number, width: number, layer: number, tip: number, dyA = 0) => {
         point(a, 0, dyA).toArray(iA.array, limb * 3);
@@ -296,6 +343,10 @@ export class Crowd {
       c.iSize.array.set([pose[CLOTH] * (robe ? 1.04 : 0.98) * s * grown, flare * s * Math.min(1, grown * 2), (robe ? 3 : -4) * LAYER * s, robe ? 1 : 0], i * 4);
       c.iTone.array[i] = f.tone;
 
+      f.cup += ((f.manner.tea && !f.trip ? 1 : 0) - f.cup) * (1 - Math.exp(-dt * 6));
+      point(J.handR, 0.13, 0.12).toArray(cups.iCenter.array, i * 3);
+      cups.iCup.array.set([f.cup * s, f.tone, 11 * LAYER * s], i * 3);
+
       const [ax, ay] = [axis.dot(cameraRight), axis.dot(cameraUp)];
       const tilt = Math.atan2(-ax, Math.max(0.25, ay)) * 0.7 + (still ? 0 : Math.sin(now * 0.8 + i * 2.1) * 0.035);
       point(J.neck, 0, 0.29);
@@ -315,7 +366,7 @@ export class Crowd {
       const shown = l.iName.array[i * 4];
       l.iName.array.set([shown + (this.labelGoal[i] - shown) * (1 - Math.exp(-dt * 10)), this.widths[i] / LABEL.width, f.person.major ? 21 : 17.5, 0], i * 4);
     });
-    for (const g of [this.limbs, this.cloth, this.heads, this.labels])
+    for (const g of [this.limbs, this.cloth, this.heads, this.cups, this.labels])
       for (const a of Object.values(g.attributes)) if ('isInstancedBufferAttribute' in a) a.needsUpdate = true;
   }
 
@@ -493,6 +544,42 @@ const headMaterial = (atlas: Atlas) =>
         float light = dot(c.rgb, vec3(.333));
         vec3 color = mix(uInk, vec3(.93, .885, .8), smoothstep(-.02, .8, light));
         gl_FragColor = vec4(toned(color, vTone), a);
+        #include <colorspace_fragment>
+      }`,
+  });
+
+/** A cup of tea with an ear and a curl of steam. */
+const cupMaterial = () =>
+  new ShaderMaterial({
+    transparent: true,
+    uniforms: { ...clock, uInk: { value: INK }, uPaper: { value: PAPER } },
+    vertexShader: /* glsl */ `
+      attribute vec3 iCenter, iCup; varying vec2 vAt; varying float vTone, vSeed;
+      void main() {
+        vAt = position.xy * 2.; vTone = iCup.y; vSeed = float(gl_InstanceID) * 2.3;
+        vec4 view = viewMatrix * vec4(iCenter, 1.);
+        view.xy += position.xy * iCup.x * 1.1;
+        view.z += iCup.z;
+        gl_Position = projectionMatrix * view;
+        if (iCup.x < .02) gl_Position = vec4(2., 2., 2., 1.);
+      }`,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uInk, uPaper; uniform float uTime; varying vec2 vAt; varying float vTone, vSeed; ${shade}
+      void main() {
+        vec2 p = vAt + vec2(0., .25);
+        float half_ = mix(.2, .33, smoothstep(-.28, .1, p.y));
+        float bowl = max(abs(p.x) - half_, abs(p.y + .08) - .22);
+        float ear = abs(length((p - vec2(.36, -.04)) * vec2(1., 1.1)) - .12) - .015;
+        float cup = min(bowl, ear);
+        float body = 1. - smoothstep(.07, .09, cup);
+        vec3 color = mix(uPaper, uInk, smoothstep(-.02, .0, cup));
+        color = mix(color, uPaper, smoothstep(.04, .055, cup));
+        float up = (p.y - .2) / .9;
+        float curl = p.x - .07 * sin(up * 9. - uTime * 2.2 + vSeed) * (.4 + up);
+        float steam = (1. - smoothstep(.02, .05, abs(curl))) * smoothstep(.0, .2, up) * (1. - smoothstep(.4, .95, up)) * .7;
+        float a = max(body, steam);
+        if (a < .02) discard;
+        gl_FragColor = vec4(toned(mix(uPaper, color, body), vTone), a);
         #include <colorspace_fragment>
       }`,
   });
