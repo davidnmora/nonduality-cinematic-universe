@@ -11,7 +11,7 @@
       "kind": { "enum": ["photo", "painting", "statue"] },
       "author": { "type": ["string", "null"], "minLength": 1 },
       "license": { "type": "string", "minLength": 1 },
-      "source": { "type": "string", "pattern": "^https?://\\S+$", "description": "The page the image is on" }
+      "source": { "type": ["string", "null"], "pattern": "^https?://\\S+$", "description": "The page the image is on; null when David supplied it and the page is not known" }
     }
   }
 }

@@ -177,8 +177,7 @@
 
   {#if face}
     <p class="note">
-      {face.kind === 'photo' ? 'Photo' : `Face from a ${face.kind}, not a likeness from life`}: {face.author ?? 'author not named'}, {face.license}
-      <ExternalLink quiet href={face.source}>source</ExternalLink>. Cut out and made grey for this site.
+      {face.kind === 'photo' ? 'Photo' : `Face from a ${face.kind}, not a likeness from life`}: {face.author ?? 'author not named'}, {face.license}{#if face.source}{' '}<ExternalLink quiet href={face.source}>source</ExternalLink>{/if}. Cut out and made grey for this site.
     </p>
   {/if}
 </article>

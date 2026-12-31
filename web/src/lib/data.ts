@@ -104,7 +104,8 @@ export interface Face {
   kind: 'photo' | 'painting' | 'statue';
   author: string | null;
   license: string;
-  source: string;
+  /** Null when the page the image came from is not known. */
+  source: string | null;
 }
 
 export type ScoreAxis = 'serious-playful' | 'intellectual-visceral' | 'structured-intuitive' | 'traditional-freeform';

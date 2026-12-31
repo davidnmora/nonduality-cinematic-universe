@@ -110,8 +110,8 @@
 21. **Angelo and Zubin are close friends**, from David (2026-12-31): a *close friend* link (type `close_friend`, called *companion* until David found that confusing) beside Zubin's *influenced by*. Zubin's chapter title "Gratitude for Spiritual Friends"
    (`KqaODTDq_l0`) is the source; that they are close is David's word.
 
-22. **Faces for 118 of 119 people** (2026-12-31). What the face detector cannot read (statues, ink paintings, thangkas) is traced by hand in `pipeline/face_outlines.json`,
-   which `make faces` uses by itself. No photo was found of Arvis Joen Justi. Doubtful: Meister Eckhart is the picture Wikipedia uses, from
+22. **Faces for all 119 people** (2026-12-31). What the face detector cannot read (statues, ink paintings, thangkas) is traced by hand in `pipeline/face_outlines.json`,
+   which `make faces` uses by itself. Arvis Joen Justi's photo is from David, lightly sharpened, its page not known. Doubtful: Meister Eckhart is the picture Wikipedia uses, from
    a fresco painted after Eckhart's death; U. G. Krishnamurti is from a captioned YouTube thumbnail. This replaces the gaps listed in item 3.
 
 **Next:** the Universe page; its plan and state are in `UNIVERSE_PLAN.md`.

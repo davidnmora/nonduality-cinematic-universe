@@ -26,7 +26,7 @@ It is never on someone's pain, and there is still room for a line that lands.
 **Figures.** An ink stick body, a big cutout head and simple hands. They breathe, sway, look at whoever is speaking
 and turn their face to the camera. Some have capes; everyone gets one while flying long distances.
 
-**The one without a photo** (Arvis Joen Justi) gets a blank paper head: "No face on file. Which is, technically, the teaching."
+**Everyone has a face** since 2026-12-31. Should someone new come without one, a blank paper head: "No face on file. Which is, technically, the teaching."
 Douglas Harding ("I found I had no head") has none on purpose; it floats along behind.
 
 **Personas.** Everyone gets a hero title, a power and an idle habit. About 30 get a prop and a special move:
