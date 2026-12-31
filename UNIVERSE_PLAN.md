@@ -83,6 +83,26 @@ lines are ours, so they come in a different, wobbly thought bubble.
 Both videos allow embedding. They must play in a visible YouTube player, with no bubble over it, and YouTube may show
 an ad first. If one is ever removed, the book reads "The secret has been removed. This is also the secret."
 
+## Post-credits scenes
+
+Real footage of people cracking up, picked by David (2026-12-31). As in Marvel films, they come after the end: one plays
+after the intro's title card if you wait, and all of them live in a small paper cinema where the figures sit with popcorn.
+All allow embedding. Lines are from automatic captions, so check them by ear before they go on screen.
+
+| Clip | Plays | The bit |
+|---|---|---|
+| [Where are All the Cool Things??](https://www.youtube.com/watch?v=NIWQAUP0G_A&t=20s), a guest at Angelo's retreat | 0:20 to about 1:40 | "It's so boring. All the cool things I expected, they aren't here." Someone on stage had just asked to use it as an advertisement (0:14), so we do |
+| [Zubin and Suzanne](https://www.youtube.com/watch?v=0-SagRrj-1U&t=4920s) | 1:22:00 to about 1:23:55 | "we should have done this all with puppets", then helpless laughter. Their figures get sock puppets |
+| [Chris Guimond and Angelo](https://www.youtube.com/watch?v=kuqmDYYnLSA&t=5376s) | 1:29:36 to 1:31:50 | After years of seeking exactly this: "I've taken this process too far." Angelo cannot stop giggling |
+
+**The advert.** The boring clip gets a glossy trailer inside the world: "Years of practice. Total dedication. And at the end
+of it all..." "It's so boring." Then the stamp: *Nonduality. All the cool things you expected aren't here.*
+A "Why explore nonduality?" button opens it.
+
+The retreat guest stays unnamed, and Chris Guimond appears as a guest star with a link to
+[christinaguimond.com](https://christinaguimond.com/), not as a new person on the map. Chris's clip also mentions thoughts of
+death amid the laughter, so it is introduced as an awakening story, not as a gag.
+
 ## The intro
 
 About 70 seconds. It opens on a "Begin" button, because browsers block sound until a click. Skip is always visible.
@@ -125,7 +145,7 @@ Each ends in a commit and a deploy, and is recorded in `PROGRESS.md`. The page i
    phone. You judge the look here, before more is built on it.
 3. **Arrangements.** Timeline, Power Levels, Assemble, search, shareable addresses.
 4. **Voices and things.** Bubbles, conversations, media, props and special moves.
-5. **Secrets.** Both shrines, the gathering and the awe.
+5. **Secrets.** Both shrines, the gathering and the awe, the paper cinema and the advert.
 6. **Intro.** Last, because it films the finished world. Includes the music.
 7. **Finish.** Phones, reduced motion, keyboard, speed, and the link between the pages.
 
