@@ -61,6 +61,11 @@
       .filter((m) => m.people.some((x) => x.person === p.id))
       .sort(watchFirst(data).compare),
   );
+  /** Everything two people are credited on together, newest first: the same rule as `appearances` in pipeline/build.py. */
+  const together = (other: string) =>
+    media
+      .filter((m) => [p.id, other].every((id) => m.people.some((x) => x.person === id && ['speaker', 'host', 'guest'].includes(x.role))))
+      .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
   const tagged = $derived(media.filter((m) => m.themes.length));
   const themes = $derived(
     data.themes
@@ -70,6 +75,7 @@
       .slice(0, 5),
   );
   const FEW = 6;
+  const SHARED = 3;
 
   const face = $derived(data.faces.find((f) => f.person === p.id));
   const quotes = $derived(data.quotes.filter((q) => q.person === p.id).sort((a, b) => a.id.localeCompare(b.id)));
@@ -138,7 +144,24 @@
     <h3>{label}</h3>
     <ul>
       {#each rows as { r, other } (r.id)}
-        <li><a href="#{view}/{other}">{names.get(other)}</a> {@render source(r)}</li>
+        <li>
+          <a href="#{view}/{other}">{names.get(other)}</a>
+          {#if r.type === 'appeared_with'}
+            {const items = $derived(together(other))}
+            {#if items.length > 1}
+              <span class="note">{items.length} times</span>
+              <ul class="shared">
+                {#each items.slice(0, SHARED) as m (m.id)}{@render item(m)}{/each}
+              </ul>
+              {#if items.length > SHARED}
+                <details class="shared">
+                  <summary>{items.length - SHARED} more</summary>
+                  <ul>{#each items.slice(SHARED) as m (m.id)}{@render item(m)}{/each}</ul>
+                </details>
+              {/if}
+            {:else}{@render source(r)}{/if}
+          {:else}{@render source(r)}{/if}
+        </li>
       {/each}
     </ul>
   {/each}
@@ -178,5 +201,6 @@
   ul, ol { margin: 0; padding: 0; list-style: none; }
   li { margin: 0.2rem 0; }
   .muted, .note, .source { color: var(--muted); font-size: 0.82rem; }
+  .shared { margin-left: 0.9rem; font-size: 0.86rem; }
   .links { display: flex; flex-wrap: wrap; gap: 0 1rem; }
 </style>
