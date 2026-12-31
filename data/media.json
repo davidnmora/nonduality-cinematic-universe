@@ -3888,5 +3888,1413 @@
    }
   ],
   "themes": []
+ },
+ {
+  "id": "book:the-end-of-your-world",
+  "type": "book",
+  "title": "The End of Your World",
+  "date": "2008",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL5859372W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "adyashanti",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:emptiness-dancing",
+  "type": "book",
+  "title": "Emptiness Dancing",
+  "date": "2004",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL5859371W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "adyashanti",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:falling-into-grace",
+  "type": "book",
+  "title": "Falling into Grace",
+  "date": "2011",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL16139906W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "adyashanti",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:true-meditation",
+  "type": "book",
+  "title": "True Meditation",
+  "date": "2006",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL5859374W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "adyashanti",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-impact-of-awakening",
+  "type": "book",
+  "title": "The Impact of Awakening",
+  "date": "2000",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL5859373W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "adyashanti",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:mindfulness-bliss-and-beyond",
+  "type": "book",
+  "title": "Mindfulness, Bliss, and Beyond",
+  "date": "2006",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL8666067W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ajahn-brahm",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:who-ordered-this-truckload-of-dung",
+  "type": "book",
+  "title": "Who Ordered This Truckload of Dung?",
+  "date": "2005",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL8666068W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ajahn-brahm",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-art-of-disappearing",
+  "type": "book",
+  "title": "The Art of Disappearing",
+  "date": "2011",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL16461572W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ajahn-brahm",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:kindfulness",
+  "type": "book",
+  "title": "Kindfulness",
+  "date": "2016",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL20018487W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ajahn-brahm",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:a-still-forest-pool",
+  "type": "book",
+  "title": "A Still Forest Pool",
+  "date": "1985",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL8666096W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ajahn-chah",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:food-for-the-heart",
+  "type": "book",
+  "title": "Food for the Heart",
+  "date": "1992",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL9826065W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ajahn-chah",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:being-dharma",
+  "type": "book",
+  "title": "Being Dharma",
+  "date": "2001",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL13856004W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ajahn-chah",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:everything-arises-everything-falls-away",
+  "type": "book",
+  "title": "Everything Arises, Everything Falls Away",
+  "date": "2005",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL8666094W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "ajahn-chah",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-zen-teaching-of-bodhidharma",
+  "type": "book",
+  "title": "The Zen Teaching of Bodhidharma",
+  "date": "1989",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL1876089W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "bodhidharma",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:heartwood-of-the-bodhi-tree",
+  "type": "book",
+  "title": "Heartwood of the Bodhi Tree",
+  "date": "1994",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL8666012W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "buddhadasa",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:handbook-for-mankind",
+  "type": "book",
+  "title": "Handbook for Mankind",
+  "date": "1989",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL10237991W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "buddhadasa",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:mindfulness-with-breathing",
+  "type": "book",
+  "title": "Mindfulness with Breathing",
+  "date": "1996",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL380576W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "buddhadasa",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:me-and-mine",
+  "type": "book",
+  "title": "Me and Mine",
+  "date": "1991",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL9086951W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "buddhadasa",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:cutting-through-spiritual-materialism",
+  "type": "book",
+  "title": "Cutting Through Spiritual Materialism",
+  "date": "1973",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL2558066W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "chogyam-trungpa",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:shambhala-the-sacred-path-of-the-warrior",
+  "type": "book",
+  "title": "Shambhala: The Sacred Path of the Warrior",
+  "date": "1984",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL2558069W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "chogyam-trungpa",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-myth-of-freedom-and-the-way-of-meditation",
+  "type": "book",
+  "title": "The Myth of Freedom and the Way of Meditation",
+  "date": "1976",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL2558058W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "chogyam-trungpa",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:meditation-in-action",
+  "type": "book",
+  "title": "Meditation in Action",
+  "date": "1969",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL2558068W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "chogyam-trungpa",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-mind-illuminated",
+  "type": "book",
+  "title": "The Mind Illuminated",
+  "date": "2015",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL19719691W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "culadasa",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-art-of-happiness",
+  "type": "book",
+  "title": "The Art of Happiness",
+  "date": "1998",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL318761W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "dalai-lama",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:ethics-for-the-new-millennium",
+  "type": "book",
+  "title": "Ethics for the New Millennium",
+  "date": "1999",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL318758W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "dalai-lama",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:freedom-in-exile",
+  "type": "book",
+  "title": "Freedom in Exile",
+  "date": "1990",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL83715W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "dalai-lama",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-universe-in-a-single-atom",
+  "type": "book",
+  "title": "The Universe in a Single Atom",
+  "date": "2005",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL263071W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "dalai-lama",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:mastering-the-core-teachings-of-the-buddha",
+  "type": "book",
+  "title": "Mastering the Core Teachings of the Buddha",
+  "date": "2008",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL13817377W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "daniel-ingram",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:moon-in-a-dewdrop",
+  "type": "book",
+  "title": "Moon in a Dewdrop",
+  "date": "1985",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL1963432W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "dogen",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:shobogenzo",
+  "type": "book",
+  "title": "Shobogenzo",
+  "date": "1996",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL13500123W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "dogen",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-zen-master-hakuin-selected-writings",
+  "type": "book",
+  "title": "The Zen Master Hakuin: Selected Writings",
+  "date": "1971",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL1963501W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "hakuin",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:wild-ivy",
+  "type": "book",
+  "title": "Wild Ivy",
+  "date": "2001",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL8900226W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "hakuin",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-platform-sutra-of-the-sixth-patriarch",
+  "type": "book",
+  "title": "The Platform Sutra of the Sixth Patriarch",
+  "date": "1967",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL10749704W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "huineng",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:no-beginning-no-end",
+  "type": "book",
+  "title": "No Beginning, No End",
+  "date": "2003",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL18166862W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "jakusho-kwong",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:breath-sweeps-mind",
+  "type": "book",
+  "title": "Breath Sweeps Mind",
+  "date": "2003",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL8198374W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "jakusho-kwong",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:mind-sky",
+  "type": "book",
+  "title": "Mind Sky",
+  "date": "2022",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL25491559W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "jakusho-kwong",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-record-of-linji",
+  "type": "book",
+  "title": "The Record of Linji",
+  "date": "2008",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL11984011W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "linji",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:shift-into-freedom",
+  "type": "book",
+  "title": "Shift into Freedom",
+  "date": "2015",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL20011755W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "loch-kelly",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-way-of-effortless-mindfulness",
+  "type": "book",
+  "title": "The Way of Effortless Mindfulness",
+  "date": "2019",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL21192493W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "loch-kelly",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:finding-rest-in-the-nature-of-the-mind",
+  "type": "book",
+  "title": "Finding Rest in the Nature of the Mind",
+  "date": "2020",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL20855771W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "longchenpa",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-precious-treasury-of-the-basic-space-of-phenomena",
+  "type": "book",
+  "title": "The Precious Treasury of the Basic Space of Phenomena",
+  "date": "2001",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL9844177W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "longchenpa",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-precious-treasury-of-pith-instructions",
+  "type": "book",
+  "title": "The Precious Treasury of Pith Instructions",
+  "date": "2006",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL8857645W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "longchenpa",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:you-are-the-eyes-of-the-world",
+  "type": "book",
+  "title": "You Are the Eyes of the World",
+  "date": "2000",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL8555209W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "longchenpa",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:manual-of-insight",
+  "type": "book",
+  "title": "Manual of Insight",
+  "date": "2016",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL25862752W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "mahasi-sayadaw",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:practical-insight-meditation",
+  "type": "book",
+  "title": "Practical Insight Meditation",
+  "date": "1971",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL9126473W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "mahasi-sayadaw",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-progress-of-insight",
+  "type": "book",
+  "title": "The Progress of Insight",
+  "date": "1994",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL9126468W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "mahasi-sayadaw",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-mindful-geek",
+  "type": "book",
+  "title": "The Mindful Geek",
+  "date": "2015",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL20017325W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "michael-taft",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:nondualism-a-brief-history-of-a-timeless-concept",
+  "type": "book",
+  "title": "Nondualism: A Brief History of a Timeless Concept",
+  "date": "2014",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL20353119W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "michael-taft",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-hundred-thousand-songs-of-milarepa",
+  "type": "book",
+  "title": "The Hundred Thousand Songs of Milarepa",
+  "date": "1962",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL43228502W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "milarepa",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-joy-of-living",
+  "type": "book",
+  "title": "The Joy of Living",
+  "date": "2007",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL12284284W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "mingyur-rinpoche",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:joyful-wisdom",
+  "type": "book",
+  "title": "Joyful Wisdom",
+  "date": "2009",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL12284283W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "mingyur-rinpoche",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:turning-confusion-into-clarity",
+  "type": "book",
+  "title": "Turning Confusion into Clarity",
+  "date": "2014",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL19982164W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "mingyur-rinpoche",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:in-love-with-the-world",
+  "type": "book",
+  "title": "In Love with the World",
+  "date": "2019",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL20161812W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "mingyur-rinpoche",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-fundamental-wisdom-of-the-middle-way",
+  "type": "book",
+  "title": "The Fundamental Wisdom of the Middle Way",
+  "date": "1995",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL12584312W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "nagarjuna",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-precious-garland",
+  "type": "book",
+  "title": "The Precious Garland",
+  "date": "1975",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL13013486W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "nagarjuna",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:advice-from-the-lotus-born",
+  "type": "book",
+  "title": "Advice from the Lotus-Born",
+  "date": "2004",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL8555214W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "padmasambhava",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:dakini-teachings",
+  "type": "book",
+  "title": "Dakini Teachings",
+  "date": "2004",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL20998483W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "padmasambhava",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:when-things-fall-apart",
+  "type": "book",
+  "title": "When Things Fall Apart",
+  "date": "1997",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL263676W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "pema-chodron",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-places-that-scare-you",
+  "type": "book",
+  "title": "The Places That Scare You",
+  "date": "2001",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL263677W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "pema-chodron",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:start-where-you-are",
+  "type": "book",
+  "title": "Start Where You Are",
+  "date": "1994",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL263674W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "pema-chodron",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-wisdom-of-no-escape",
+  "type": "book",
+  "title": "The Wisdom of No Escape",
+  "date": "1991",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL9064767W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "pema-chodron",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-three-pillars-of-zen",
+  "type": "book",
+  "title": "The Three Pillars of Zen",
+  "date": "1965",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL15154251W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "philip-kapleau",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-wheel-of-life-and-death",
+  "type": "book",
+  "title": "The Wheel of Life and Death",
+  "date": "1989",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL2728166W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "philip-kapleau",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:awakening-to-zen",
+  "type": "book",
+  "title": "Awakening to Zen",
+  "date": "1997",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL2728169W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "philip-kapleau",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:zen-merging-of-east-and-west",
+  "type": "book",
+  "title": "Zen: Merging of East and West",
+  "date": "1979",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL2728173W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "philip-kapleau",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-science-of-enlightenment",
+  "type": "book",
+  "title": "The Science of Enlightenment",
+  "date": "1998",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL8624284W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "shinzen-young",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:natural-pain-relief",
+  "type": "book",
+  "title": "Natural Pain Relief",
+  "date": "2011",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL19948151W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "shinzen-young",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-path-to-bodhidharma",
+  "type": "book",
+  "title": "The Path to Bodhidharma",
+  "date": "2000",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL18653412W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "shodo-harada",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:morning-dewdrops-of-the-mind",
+  "type": "book",
+  "title": "Morning Dewdrops of the Mind",
+  "date": "1993",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL3910714W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "shodo-harada",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:moon-by-the-window",
+  "type": "book",
+  "title": "Moon by the Window",
+  "date": "2011",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL27435506W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "shodo-harada",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:zen-mind-beginners-mind",
+  "type": "book",
+  "title": "Zen Mind, Beginner's Mind",
+  "date": "1970",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL464662W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "shunryu-suzuki",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:branching-streams-flow-in-the-darkness",
+  "type": "book",
+  "title": "Branching Streams Flow in the Darkness",
+  "date": "1999",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL464661W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "shunryu-suzuki",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:appreciate-your-life",
+  "type": "book",
+  "title": "Appreciate Your Life",
+  "date": "2001",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL8900183W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "taizan-maezumi",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:on-zen-practice",
+  "type": "book",
+  "title": "On Zen Practice",
+  "date": "1976",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL16042424W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "taizan-maezumi",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-hazy-moon-of-enlightenment",
+  "type": "book",
+  "title": "The Hazy Moon of Enlightenment",
+  "date": "1977",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL5962183W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "taizan-maezumi",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-way-of-everyday-life",
+  "type": "book",
+  "title": "The Way of Everyday Life",
+  "date": "1978",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL8444801W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "taizan-maezumi",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-miracle-of-mindfulness",
+  "type": "book",
+  "title": "The Miracle of Mindfulness",
+  "date": "1975",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL12381026W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "thich-nhat-hanh",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:peace-is-every-step",
+  "type": "book",
+  "title": "Peace Is Every Step",
+  "date": "1990",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL15373819W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "thich-nhat-hanh",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-heart-of-the-buddhas-teaching",
+  "type": "book",
+  "title": "The Heart of the Buddha's Teaching",
+  "date": "1998",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL115690W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "thich-nhat-hanh",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:old-path-white-clouds",
+  "type": "book",
+  "title": "Old Path White Clouds",
+  "date": "1990",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL263633W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "thich-nhat-hanh",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-work-of-this-moment",
+  "type": "book",
+  "title": "The Work of This Moment",
+  "date": "1988",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL34640231W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "toni-packer",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-light-of-discovery",
+  "type": "book",
+  "title": "The Light of Discovery",
+  "date": "1995",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL2933996W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "toni-packer",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-wonder-of-presence",
+  "type": "book",
+  "title": "The Wonder of Presence",
+  "date": "2002",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL2933995W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "toni-packer",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-silent-question",
+  "type": "book",
+  "title": "The Silent Question",
+  "date": "2007",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL2933994W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "toni-packer",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:rainbow-painting",
+  "type": "book",
+  "title": "Rainbow Painting",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL9132017W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "tulku-urgyen",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:as-it-is",
+  "type": "book",
+  "title": "As It Is",
+  "date": "1999",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL11607576W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "tulku-urgyen",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:repeating-the-words-of-the-buddha",
+  "type": "book",
+  "title": "Repeating the Words of the Buddha",
+  "date": "1992",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL11607577W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "tulku-urgyen",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:flowers-fall",
+  "type": "book",
+  "title": "Flowers Fall",
+  "date": "1996",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL3265376W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "yasutani-hakuun",
+    "role": "author"
+   }
+  ],
+  "themes": []
  }
 ]

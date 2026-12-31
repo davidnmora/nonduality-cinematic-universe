@@ -1,5 +1,509 @@
 [
  {
+  "id": "adyashanti/2",
+  "person": "adyashanti",
+  "text": "Enlightenment is the crumbling away of untruth. It's seeing through the facade of pretense. It's the complete eradication of everything we imagined to be true.",
+  "attribution": "own_words",
+  "work": "The End of Your World",
+  "date": "2008",
+  "source": "https://en.wikiquote.org/wiki/Adyashanti"
+ },
+ {
+  "id": "adyashanti/3",
+  "person": "adyashanti",
+  "text": "The unknown, our own true nature, has the capacity to wake itself up when you start to fall in love with letting go of all the mental structures you hold onto.",
+  "attribution": "own_words",
+  "work": "Emptiness Dancing",
+  "date": "2006",
+  "source": "https://en.wikiquote.org/wiki/Adyashanti"
+ },
+ {
+  "id": "ajahn-brahm/1",
+  "person": "ajahn-brahm",
+  "text": "Meditation is the way to achieve letting go. In meditation one lets go of the complex world outside in order to reach the serene world inside.",
+  "attribution": "own_words",
+  "work": "The Basic Method of Meditation",
+  "date": null,
+  "source": "https://bswa.org/teaching/basic-method-meditation-ajahn-brahm/"
+ },
+ {
+  "id": "ajahn-brahm/2",
+  "person": "ajahn-brahm",
+  "text": "During meditation, we should not develop a mind which accumulates and holds on to things, but instead we develop a mind which is willing to let go of things, to let go of burdens.",
+  "attribution": "own_words",
+  "work": "The Basic Method of Meditation",
+  "date": null,
+  "source": "https://bswa.org/teaching/basic-method-meditation-ajahn-brahm/"
+ },
+ {
+  "id": "ajahn-brahm/3",
+  "person": "ajahn-brahm",
+  "text": "There are two kinds of freedom to be found in our world: the freedom of desires, and the freedom from desires.",
+  "attribution": "own_words",
+  "work": "Who Ordered This Truckload of Dung?",
+  "date": "2005",
+  "source": "https://en.wikiquote.org/wiki/Ajahn_Brahm"
+ },
+ {
+  "id": "ajahn-chah/1",
+  "person": "ajahn-chah",
+  "text": "About this mind... In truth there is nothing really wrong with it. It is intrinsically pure. Within itself it's already peaceful.",
+  "attribution": "translated",
+  "work": "A Taste of Freedom",
+  "date": null,
+  "source": "https://www.accesstoinsight.org/lib/thai/chah/atasteof.html"
+ },
+ {
+  "id": "ajahn-chah/2",
+  "person": "ajahn-chah",
+  "text": "No one can do your practice for you, nor can you do practice for anyone else. Just be mindful of your own doings. This is the way to practice.",
+  "attribution": "translated",
+  "work": "Bodhinyana: A Collection of Dhamma Talks",
+  "date": null,
+  "source": "https://en.wikiquote.org/wiki/Ajahn_Chah"
+ },
+ {
+  "id": "ajahn-chah/3",
+  "person": "ajahn-chah",
+  "text": "In regard to peacefulness, if you want to become peaceful, then accept it; if you don't become peaceful, then accept that also.",
+  "attribution": "translated",
+  "work": "Bodhinyana: A Collection of Dhamma Talks",
+  "date": null,
+  "source": "https://en.wikiquote.org/wiki/Ajahn_Chah"
+ },
+ {
+  "id": "ajahn-chah/4",
+  "person": "ajahn-chah",
+  "text": "This mind is an uncertain thing. This body is uncertain. Together they are impermanent. Together they are a source of suffering. Together they are devoid of self.",
+  "attribution": "translated",
+  "work": "Bodhinyana: A Collection of Dhamma Talks",
+  "date": null,
+  "source": "https://en.wikiquote.org/wiki/Ajahn_Chah"
+ },
+ {
+  "id": "ajahn-mun/1",
+  "person": "ajahn-mun",
+  "text": "The mind is something more radiant than anything else can be, but because counterfeits — passing defilements — come and obscure it, it loses its radiance, like the sun when obscured by clouds.",
+  "attribution": "translated",
+  "work": "A Heart Released (Muttodaya), translated by Thanissaro Bhikkhu",
+  "date": null,
+  "source": "https://www.accesstoinsight.org/lib/thai/mun/released.html"
+ },
+ {
+  "id": "ajahn-mun/2",
+  "person": "ajahn-mun",
+  "text": "Mano, the heart, is primal, the great foundation. Everything we do or say comes from the heart",
+  "attribution": "translated",
+  "work": "A Heart Released (Muttodaya), translated by Thanissaro Bhikkhu",
+  "date": null,
+  "source": "https://www.accesstoinsight.org/lib/thai/mun/released.html"
+ },
+ {
+  "id": "ajahn-mun/3",
+  "person": "ajahn-mun",
+  "text": "So as long as we are devoting ourselves merely to the theoretical study of the Dhamma, it can't serve us well.",
+  "attribution": "translated",
+  "work": "A Heart Released (Muttodaya), translated by Thanissaro Bhikkhu",
+  "date": null,
+  "source": "https://www.accesstoinsight.org/lib/thai/mun/released.html"
+ },
+ {
+  "id": "bodhidharma/1",
+  "person": "bodhidharma",
+  "text": "Beyond this mind you'll never see a buddha. The buddha is a product of your mind. Why look for a buddha beyond this mind?",
+  "attribution": "attributed",
+  "work": "The Zen Teaching of Bodhidharma, translated by Red Pine",
+  "date": null,
+  "source": "https://en.wikiquote.org/wiki/Bodhidharma"
+ },
+ {
+  "id": "bodhidharma/2",
+  "person": "bodhidharma",
+  "text": "To find a buddha, you have to see your nature. Whoever sees his nature is a buddha.",
+  "attribution": "attributed",
+  "work": "The Zen Teaching of Bodhidharma, translated by Red Pine",
+  "date": null,
+  "source": "https://en.wikiquote.org/wiki/Bodhidharma"
+ },
+ {
+  "id": "bodhidharma/3",
+  "person": "bodhidharma",
+  "text": "The essence of the Way is detachment. And the goal of those who practice is freedom from appearances.",
+  "attribution": "attributed",
+  "work": "The Zen Teaching of Bodhidharma, translated by Red Pine",
+  "date": null,
+  "source": "https://en.wikiquote.org/wiki/Bodhidharma"
+ },
+ {
+  "id": "buddha/1",
+  "person": "buddha",
+  "text": "In reference to the seen, there will be only the seen. In reference to the heard, only the heard. In reference to the sensed, only the sensed. In reference to the cognized, only the cognized.",
+  "attribution": "attributed",
+  "work": "Bahiya Sutta (Udana 1.10), translated by Thanissaro Bhikkhu",
+  "date": null,
+  "source": "https://www.accesstoinsight.org/tipitaka/kn/ud/ud.1.10.than.html"
+ },
+ {
+  "id": "buddha/2",
+  "person": "buddha",
+  "text": "Both formerly and now, monks, I declare only stress and the cessation of stress.",
+  "attribution": "attributed",
+  "work": "Alagaddupama Sutta (Majjhima Nikaya 22), translated by Thanissaro Bhikkhu",
+  "date": null,
+  "source": "https://www.accesstoinsight.org/tipitaka/mn/mn.022.than.html"
+ },
+ {
+  "id": "buddha/3",
+  "person": "buddha",
+  "text": "Bhikkhus, consciousness is not self. Were consciousness self, then this consciousness would not lead to affliction, and one could have it of consciousness: 'Let my consciousness be thus, let my consciousness be not thus.'",
+  "attribution": "attributed",
+  "work": "Anatta-lakkhana Sutta (Samyutta Nikaya 22.59), translated by Nanamoli Thera",
+  "date": null,
+  "source": "https://www.accesstoinsight.org/tipitaka/sn/sn22/sn22.059.nymo.html"
+ },
+ {
+  "id": "buddha/4",
+  "person": "buddha",
+  "text": "Hostilities aren't stilled through hostility, regardless. Hostilities are stilled through non-hostility: this, an unending truth.",
+  "attribution": "attributed",
+  "work": "Dhammapada 5, translated by Thanissaro Bhikkhu",
+  "date": null,
+  "source": "https://www.accesstoinsight.org/tipitaka/kn/dhp/dhp.01.than.html"
+ },
+ {
+  "id": "buddha/5",
+  "person": "buddha",
+  "text": "Therefore, Ananda, be islands unto yourselves, refuges unto yourselves, seeking no external refuge; with the Dhamma as your island, the Dhamma as your refuge, seeking no other refuge.",
+  "attribution": "attributed",
+  "work": "Maha-parinibbana Sutta (Digha Nikaya 16), translated by Sister Vajira and Francis Story",
+  "date": null,
+  "source": "https://www.accesstoinsight.org/tipitaka/dn/dn.16.1-6.vaji.html"
+ },
+ {
+  "id": "buddhadasa/1",
+  "person": "buddhadasa",
+  "text": "In Dhamma language, the word ‘birth’ refers to the birth of the idea ‘I’ or ‘ego’ that arises in the mind throughout each day.",
+  "attribution": "translated",
+  "work": "Two Kinds of Language (talk at Suan Mokkh)",
+  "date": "1966",
+  "source": "https://en.wikiquote.org/wiki/Buddhadasa"
+ },
+ {
+  "id": "buddhadasa/2",
+  "person": "buddhadasa",
+  "text": "This coolness of heart and peace of mind that everyone desires is the meaning of Nibbāna.",
+  "attribution": "translated",
+  "work": "Nibbana for Everyone, translated by Santikaro Bhikkhu",
+  "date": null,
+  "source": "https://main.bia.or.th/wp-content/uploads/2025/02/Nibbana-for-Everyone.pdf"
+ },
+ {
+  "id": "buddhadasa/3",
+  "person": "buddhadasa",
+  "text": "It is the coolness that remains when the defilements – greed, anger, fear, delusion – have ended.",
+  "attribution": "translated",
+  "work": "Nibbana for Everyone, translated by Santikaro Bhikkhu",
+  "date": null,
+  "source": "https://main.bia.or.th/wp-content/uploads/2025/02/Nibbana-for-Everyone.pdf"
+ },
+ {
+  "id": "buddhadasa/4",
+  "person": "buddhadasa",
+  "text": "Although it may be a temporary quenching, merely a temporary coolness, it is still Nibbāna, even if only temporarily.",
+  "attribution": "translated",
+  "work": "Nibbana for Everyone, translated by Santikaro Bhikkhu",
+  "date": null,
+  "source": "https://main.bia.or.th/wp-content/uploads/2025/02/Nibbana-for-Everyone.pdf"
+ },
+ {
+  "id": "chogyam-trungpa/1",
+  "person": "chogyam-trungpa",
+  "text": "So it is not a matter of building up the awakened state of mind, but rather of burning out the confusions which obstruct it.",
+  "attribution": "own_words",
+  "work": "Cutting Through Spiritual Materialism",
+  "date": "1973",
+  "source": "https://en.wikiquote.org/wiki/Ch%C3%B6gyam_Trungpa"
+ },
+ {
+  "id": "chogyam-trungpa/2",
+  "person": "chogyam-trungpa",
+  "text": "Enlightenment is permanent because we have not produced it; we have merely discovered it.",
+  "attribution": "own_words",
+  "work": "Cutting Through Spiritual Materialism",
+  "date": "1973",
+  "source": "https://en.wikiquote.org/wiki/Ch%C3%B6gyam_Trungpa"
+ },
+ {
+  "id": "chogyam-trungpa/3",
+  "person": "chogyam-trungpa",
+  "text": "According to the Buddhist tradition, the spiritual path is the process of cutting through our confusion, of uncovering the awakened state of mind.",
+  "attribution": "own_words",
+  "work": "Cutting Through Spiritual Materialism",
+  "date": "1973",
+  "source": "https://en.wikiquote.org/wiki/Ch%C3%B6gyam_Trungpa"
+ },
+ {
+  "id": "culadasa/2",
+  "person": "culadasa",
+  "text": "But the whole point is that you want to train your mind so that your attention will do whatever you want it to; it will move when you want it to and it will stay still when you want it to.",
+  "attribution": "own_words",
+  "work": "Buddha at the Gas Pump interview",
+  "date": null,
+  "source": "https://batgap.com/culadasa-john-yates-interview-transcript/"
+ },
+ {
+  "id": "culadasa/4",
+  "person": "culadasa",
+  "text": "actually at one point, eventually it does become completely effortless, because you don’t have different parts of your mind in conflict",
+  "attribution": "own_words",
+  "work": "Buddha at the Gas Pump interview",
+  "date": null,
+  "source": "https://batgap.com/culadasa-john-yates-interview-transcript/"
+ },
+ {
+  "id": "dalai-lama/1",
+  "person": "dalai-lama",
+  "text": "The more we care for the happiness of others, the greater our own sense of well-being becomes.",
+  "attribution": "own_words",
+  "work": "Compassion and the Individual (dalailama.com)",
+  "date": null,
+  "source": "https://www.dalailama.com/messages/compassion-and-human-values/compassion"
+ },
+ {
+  "id": "dalai-lama/2",
+  "person": "dalai-lama",
+  "text": "I believe that the purpose of life is to be happy. From the moment of birth, every human being wants happiness and does not want suffering.",
+  "attribution": "own_words",
+  "work": "Compassion and the Individual (dalailama.com)",
+  "date": null,
+  "source": "https://www.dalailama.com/messages/compassion-and-human-values/compassion"
+ },
+ {
+  "id": "dalai-lama/3",
+  "person": "dalai-lama",
+  "text": "Ultimately, the reason why love and compassion bring the greatest happiness is simply that our nature cherishes them above all else.",
+  "attribution": "own_words",
+  "work": "Compassion and the Individual (dalailama.com)",
+  "date": null,
+  "source": "https://www.dalailama.com/messages/compassion-and-human-values/compassion"
+ },
+ {
+  "id": "dalai-lama/4",
+  "person": "dalai-lama",
+  "text": "From my own limited experience I have found that the greatest degree of inner tranquility comes from the development of love and compassion.",
+  "attribution": "own_words",
+  "work": "Compassion and the Individual (dalailama.com)",
+  "date": null,
+  "source": "https://www.dalailama.com/messages/compassion-and-human-values/compassion"
+ },
+ {
+  "id": "daniel-ingram/1",
+  "person": "daniel-ingram",
+  "text": "The whole trick to this training is to understand some specific aspects of the sensations that make up our present experience.",
+  "attribution": "own_words",
+  "work": "Mastering the Core Teachings of the Buddha, 2nd edition",
+  "date": "2018",
+  "source": "https://www.mctb.org/mctb2/table-of-contents/part-i-the-fundamentals/4-wisdom-the-third-training/"
+ },
+ {
+  "id": "daniel-ingram/2",
+  "person": "daniel-ingram",
+  "text": "Thus, the gold standard for reality when doing insight practices is the sensations that make up your reality in that instant.",
+  "attribution": "own_words",
+  "work": "Mastering the Core Teachings of the Buddha, 2nd edition",
+  "date": "2018",
+  "source": "https://www.mctb.org/mctb2/table-of-contents/part-i-the-fundamentals/5-the-three-characteristics/"
+ },
+ {
+  "id": "daniel-ingram/3",
+  "person": "daniel-ingram",
+  "text": "All experienced phenomena, whether physical or mental, inner or outer, are impermanent.",
+  "attribution": "own_words",
+  "work": "Mastering the Core Teachings of the Buddha, 2nd edition",
+  "date": "2018",
+  "source": "https://www.mctb.org/mctb2/table-of-contents/part-i-the-fundamentals/5-the-three-characteristics/"
+ },
+ {
+  "id": "dhammarato/1",
+  "person": "dhammarato",
+  "text": "we have to practice to stop wanting things to just be happy you're already okay just the way you are and that is the teaching of the Buddha.",
+  "attribution": "own_words",
+  "work": "Dhammarato: Don't Worry, Be Happy - Buddha's Direct Path (video, automatic captions)",
+  "date": null,
+  "source": "https://www.youtube.com/watch?v=EO4By-5Hm7g"
+ },
+ {
+  "id": "dhammarato/2",
+  "person": "dhammarato",
+  "text": "We don't take an object of meditation at all. What we do is we start watching what the mind is doing. We remember to watch the mind, investigate the mind, examine the mind and then change the mind to change it into the wholesome.",
+  "attribution": "own_words",
+  "work": "Dhammarato: Don't Worry, Be Happy - Buddha's Direct Path (video, automatic captions)",
+  "date": null,
+  "source": "https://www.youtube.com/watch?v=EO4By-5Hm7g"
+ },
+ {
+  "id": "dogen/1",
+  "person": "dogen",
+  "text": "To study the Buddha way is to study oneself. To study oneself is to forget oneself. To forget oneself is to be enlightened by the myriad dharmas.",
+  "attribution": "translated",
+  "work": "Genjokoan (Shobogenzo), translated by Paul Jaffe",
+  "date": null,
+  "source": "https://en.wikiquote.org/wiki/D%C5%8Dgen"
+ },
+ {
+  "id": "dogen/2",
+  "person": "dogen",
+  "text": "Think of not-thinking. How do you think of not-thinking? Be Before Thinking. These are the basics of zazen.",
+  "attribution": "translated",
+  "work": "Fukanzazengi, translated by Yasuda Joshu Dainen and Anzan Hoshin",
+  "date": null,
+  "source": "https://wwzc.org/dharma-text/fukanzazengi-how-everyone-can-sit"
+ },
+ {
+  "id": "dogen/3",
+  "person": "dogen",
+  "text": "You've got what you need, the treasure of this body and birth, so don't waste your time.",
+  "attribution": "translated",
+  "work": "Fukanzazengi, translated by Yasuda Joshu Dainen and Anzan Hoshin",
+  "date": null,
+  "source": "https://wwzc.org/dharma-text/fukanzazengi-how-everyone-can-sit"
+ },
+ {
+  "id": "dogen/4",
+  "person": "dogen",
+  "text": "Practice and realization are the deportment of this very bodymind, beyond sight and sound, before thinking and analyzing.",
+  "attribution": "translated",
+  "work": "Fukanzazengi, translated by Yasuda Joshu Dainen and Anzan Hoshin",
+  "date": null,
+  "source": "https://wwzc.org/dharma-text/fukanzazengi-how-everyone-can-sit"
+ },
+ {
+  "id": "geshe-dorji-damdul/1",
+  "person": "geshe-dorji-damdul",
+  "text": "What you're thinking, which you have the direct experience of, which neuroscientists have no clue about, that is your mind.",
+  "attribution": "own_words",
+  "work": "Interview with Geshe Dorji Damdul (Study Buddhism)",
+  "date": null,
+  "source": "https://studybuddhism.com/en/essentials/interviews/interview-with-geshe-dorji-damdul"
+ },
+ {
+  "id": "geshe-dorji-damdul/2",
+  "person": "geshe-dorji-damdul",
+  "text": "The exact same object can trigger three very different emotional states. The question, then, is, \"What is really there from the side of the object?\"",
+  "attribution": "own_words",
+  "work": "Interview with Geshe Dorji Damdul (Study Buddhism)",
+  "date": null,
+  "source": "https://studybuddhism.com/en/essentials/interviews/interview-with-geshe-dorji-damdul"
+ },
+ {
+  "id": "geshe-dorji-damdul/3",
+  "person": "geshe-dorji-damdul",
+  "text": "Both modern science and Buddhist philosophy are looking for objective reality; they are looking for the truth, independent of what you think, independent of what you’ve learned.",
+  "attribution": "own_words",
+  "work": "Interview with Geshe Dorji Damdul (Study Buddhism)",
+  "date": null,
+  "source": "https://studybuddhism.com/en/essentials/interviews/interview-with-geshe-dorji-damdul"
+ },
+ {
+  "id": "hakuin/1",
+  "person": "hakuin",
+  "text": "All beings by nature are Buddha, as ice by nature is water; apart from water there is no ice, apart from beings no Buddha.",
+  "attribution": "translated",
+  "work": "Song of Zazen, translated by Robert Aitken",
+  "date": null,
+  "source": "https://villagezendo.org/practice/suggested-readings/zazen-wasan/"
+ },
+ {
+  "id": "hakuin/2",
+  "person": "hakuin",
+  "text": "How sad that people ignore the near and search for truth afar, like someone in the midst of water crying out in thirst, like a child of a wealthy home wandering among the poor.",
+  "attribution": "translated",
+  "work": "Song of Zazen, translated by Robert Aitken",
+  "date": null,
+  "source": "https://villagezendo.org/practice/suggested-readings/zazen-wasan/"
+ },
+ {
+  "id": "hakuin/3",
+  "person": "hakuin",
+  "text": "Nirvana is here, before your eyes, this very place is the Lotus Land, this very body the Buddha.",
+  "attribution": "translated",
+  "work": "Song of Zazen, translated by Robert Aitken",
+  "date": null,
+  "source": "https://villagezendo.org/practice/suggested-readings/zazen-wasan/"
+ },
+ {
+  "id": "huineng/1",
+  "person": "huineng",
+  "text": "Bodhi is fundamentally without any tree; The bright mirror is also not a stand. Fundamentally there is not a single thing— Where could any dust be attracted?",
+  "attribution": "attributed",
+  "work": "Platform Sutra, translated by John R. McRae",
+  "date": null,
+  "source": "https://en.wikiquote.org/wiki/Huineng"
+ },
+ {
+  "id": "huineng/2",
+  "person": "huineng",
+  "text": "Our very nature is Buddha, and apart from this nature there is no other Buddha.",
+  "attribution": "attributed",
+  "work": "Platform Sutra, translated by A. F. Price and Wong Mou-Lam",
+  "date": null,
+  "source": "https://en.wikiquote.org/wiki/Huineng"
+ },
+ {
+  "id": "huineng/3",
+  "person": "huineng",
+  "text": "The wisdom of enlightenment is inherent in every one of us. It is because of the delusion under which our mind works that we fail to realize it ourselves, and that we have to seek the advice and the guidance of enlightened ones before we can know our own Essence of Mind.",
+  "attribution": "attributed",
+  "work": "Platform Sutra, translated by A. F. Price and Wong Mou-Lam",
+  "date": null,
+  "source": "https://en.wikiquote.org/wiki/Huineng"
+ },
+ {
+  "id": "huineng/4",
+  "person": "huineng",
+  "text": "A foolish passing thought makes one an ordinary man, while an enlightened second thought makes one a Buddha.",
+  "attribution": "attributed",
+  "work": "Platform Sutra, translated by A. F. Price and Wong Mou-Lam",
+  "date": null,
+  "source": "https://en.wikiquote.org/wiki/Huineng"
+ },
+ {
+  "id": "jakusho-kwong/1",
+  "person": "jakusho-kwong",
+  "text": "The heart of meditation is basically an expression of who you truly are.",
+  "attribution": "own_words",
+  "work": "No Beginning, No End, quoted by Sonoma Mountain Zen Center",
+  "date": null,
+  "source": "https://www.smzc.org/what-is-zen"
+ },
+ {
+  "id": "jakusho-kwong/2",
+  "person": "jakusho-kwong",
+  "text": "In traditional Zen spirit we don’t emphasize the stages in meditation practice or have any gaining idea from zazen. We emphasize having strong confidence in our original nature.",
+  "attribution": "own_words",
+  "work": "No Beginning, No End, quoted by Sonoma Mountain Zen Center",
+  "date": null,
+  "source": "https://www.smzc.org/what-is-zen"
+ },
+ {
+  "id": "jakusho-kwong/3",
+  "person": "jakusho-kwong",
+  "text": "When the sun first comes up and shines on you, your shadow is big behind you. But as you continue to sit, your shadow gets smaller and smaller, until finally it’s just Buddha sitting there.",
+  "attribution": "own_words",
+  "work": "Quoted by Sonoma Mountain Zen Center",
+  "date": null,
+  "source": "https://www.smzc.org/what-is-zen"
+ },
+ {
+  "id": "jakusho-kwong/4",
+  "person": "jakusho-kwong",
+  "text": "You begin to be aware of the inherent harmony of all things. Everything is simple and direct, and everything feels much more spacious within our lives.",
+  "attribution": "own_words",
+  "work": "No Beginning, No End, quoted by Sonoma Mountain Zen Center",
+  "date": null,
+  "source": "https://www.smzc.org/what-is-zen"
+ },
+ {
   "id": "kat-van-oudheusden/1",
   "person": "kat-van-oudheusden",
   "text": "Freedom is not something to achieve. It is what remains when you stop believing that you are the one who isn’t free.",
@@ -34,5 +538,626 @@
   "work": "Website",
   "date": null,
   "source": "https://katoudheusden.com"
+ },
+ {
+  "id": "kevin-schanilec/1",
+  "person": "kevin-schanilec",
+  "text": "If suffering no longer arises, that is the indicator that awakening is complete: whatever you did, it worked.",
+  "attribution": "own_words",
+  "work": "What Is Awakening? (simplytheseen.com)",
+  "date": null,
+  "source": "https://simplytheseen.com/what-is-awakening.html"
+ },
+ {
+  "id": "kevin-schanilec/2",
+  "person": "kevin-schanilec",
+  "text": "Subjectively, awakening is realizing that there is no “me” whatsoever whose needs must be catered to, by which there is no longer anything wrong (or right) with what is happening here and now.",
+  "attribution": "own_words",
+  "work": "What Is Awakening? (simplytheseen.com)",
+  "date": null,
+  "source": "https://simplytheseen.com/what-is-awakening.html"
+ },
+ {
+  "id": "kevin-schanilec/3",
+  "person": "kevin-schanilec",
+  "text": "And in order to drop each belief, I simply looked for what I believed I had or was and, among all that was seen, conclusively saw that a particular form of “me” or “mine” wasn’t actually there.",
+  "attribution": "own_words",
+  "work": "What Is Awakening? (simplytheseen.com)",
+  "date": null,
+  "source": "https://simplytheseen.com/what-is-awakening.html"
+ },
+ {
+  "id": "kogen/1",
+  "person": "kogen",
+  "text": "So what's being liberated is reality itself. It's not me that gets to be liberated one. It's the reality that gets liberated from the me.",
+  "attribution": "own_words",
+  "work": "What is Spiritual Liberation? (video, automatic captions)",
+  "date": null,
+  "source": "https://www.youtube.com/watch?v=fEcszS-BvH8"
+ },
+ {
+  "id": "kogen/2",
+  "person": "kogen",
+  "text": "The colors are perfectly themselves. The pink is pink. The sounds are sounding. Sensations are feeling. Everything is perfectly itself and in the midst of that there is no center no subject to which to whom it all appears.",
+  "attribution": "own_words",
+  "work": "What is Spiritual Liberation? (video, automatic captions)",
+  "date": null,
+  "source": "https://www.youtube.com/watch?v=fEcszS-BvH8"
+ },
+ {
+  "id": "linji/1",
+  "person": "linji",
+  "text": "Outside of mind there is nothing, and what is within mind is also unattainable. What are you looking for?",
+  "attribution": "attributed",
+  "work": "The Recorded Sayings of Linji, translated by J. C. Cleary",
+  "date": null,
+  "source": "https://en.wikiquote.org/wiki/Linji_Yixuan"
+ },
+ {
+  "id": "linji/2",
+  "person": "linji",
+  "text": "If you want to get the freedom to go or stay, to take off or put on birth and death, then right now try to recognize the person who is listening to the Dharma.",
+  "attribution": "attributed",
+  "work": "The Recorded Sayings of Linji, translated by J. C. Cleary",
+  "date": null,
+  "source": "https://en.wikiquote.org/wiki/Linji_Yixuan"
+ },
+ {
+  "id": "linji/3",
+  "person": "linji",
+  "text": "If you master any situation you are in, wherever you stand, all becomes true.",
+  "attribution": "attributed",
+  "work": "The Zen Teaching of Rinzai, translated by Irmgard Schloegl",
+  "date": null,
+  "source": "https://en.wikiquote.org/wiki/Linji_Yixuan"
+ },
+ {
+  "id": "linji/4",
+  "person": "linji",
+  "text": "What is lacking in your present functioning? Where will you cultivate and repair it?",
+  "attribution": "attributed",
+  "work": "The Recorded Sayings of Linji, translated by J. C. Cleary",
+  "date": null,
+  "source": "https://en.wikiquote.org/wiki/Linji_Yixuan"
+ },
+ {
+  "id": "loch-kelly/1",
+  "person": "loch-kelly",
+  "text": "Because Awake Awareness is so close, we can’t see it. Our habit of knowing through thinking, effort, and attention keeps us from seeing it.",
+  "attribution": "own_words",
+  "work": "The Three Realizations of Awakening (lochkelly.org)",
+  "date": null,
+  "source": "https://lochkelly.org/the-three-realizations-of-awakening/"
+ },
+ {
+  "id": "loch-kelly/2",
+  "person": "loch-kelly",
+  "text": "What if awake flow isn’t something you achieve, but something you remember?",
+  "attribution": "own_words",
+  "work": "You Already Know What Awake Flow Feels Like (lochkelly.org)",
+  "date": null,
+  "source": "https://lochkelly.org/what-awake-flow-feels-like/"
+ },
+ {
+  "id": "longchenpa/1",
+  "person": "longchenpa",
+  "text": "In the expanse in which self-knowing rigpa arises spontaneously, free of all grasping, rest and relax, without contrivance or fabrication. Whatever thoughts arise, recognizing their essence, allow them all to be liberated as the display of your own intrinsic nature.",
+  "attribution": "translated",
+  "work": "The ultimate meaning (advice), translated by Adam Pearcey",
+  "date": null,
+  "source": "https://www.lotsawahouse.org/tibetan-masters/longchen-rabjam/ultimate-meaning"
+ },
+ {
+  "id": "longchenpa/2",
+  "person": "longchenpa",
+  "text": "When conceptual thoughts arise, the direct view is crucial; Having examined the mind, to settle it is crucial; Even as there is nothing to meditate on, to meditate is crucial.",
+  "attribution": "translated",
+  "work": "Thirty Pieces of Heart Advice, translated by Daniela Hartmann",
+  "date": null,
+  "source": "https://www.lotsawahouse.org/tibetan-masters/longchen-rabjam/30-stanzas-of-advice"
+ },
+ {
+  "id": "longchenpa/3",
+  "person": "longchenpa",
+  "text": "To put it simply, unless we blend our own mind with the Dharma, it is pointless merely to adopt the guise of a practitioner.",
+  "attribution": "translated",
+  "work": "The ultimate meaning (advice), translated by Adam Pearcey",
+  "date": null,
+  "source": "https://www.lotsawahouse.org/tibetan-masters/longchen-rabjam/ultimate-meaning"
+ },
+ {
+  "id": "mahasi-sayadaw/1",
+  "person": "mahasi-sayadaw",
+  "text": "It should be noted as \"seeing, seeing\" on every occasion of seeing. By the terms \"note\" or \"observe\" or \"contemplate\" is meant the act of keeping the mind fixedly on the object with a view to knowing it clearly.",
+  "attribution": "translated",
+  "work": "Satipatthana Vipassana (Practical Insight Meditation)",
+  "date": null,
+  "source": "https://www.accesstoinsight.org/lib/authors/mahasi/wheel370.html"
+ },
+ {
+  "id": "mahasi-sayadaw/2",
+  "person": "mahasi-sayadaw",
+  "text": "This wandering mind should not be let alone. It should be noted as \"wandering, wandering, wandering\" as soon as it is noticed that it is wandering.",
+  "attribution": "translated",
+  "work": "Satipatthana Vipassana (Practical Insight Meditation)",
+  "date": null,
+  "source": "https://www.accesstoinsight.org/lib/authors/mahasi/wheel370.html"
+ },
+ {
+  "id": "mahasi-sayadaw/3",
+  "person": "mahasi-sayadaw",
+  "text": "The real purport is to note every mental activity as it occurs.",
+  "attribution": "translated",
+  "work": "Satipatthana Vipassana (Practical Insight Meditation)",
+  "date": null,
+  "source": "https://www.accesstoinsight.org/lib/authors/mahasi/wheel370.html"
+ },
+ {
+  "id": "mahasi-sayadaw/4",
+  "person": "mahasi-sayadaw",
+  "text": "Thus the process of arising and passing away goes on, which clearly shows that nothing is permanent.",
+  "attribution": "translated",
+  "work": "Satipatthana Vipassana (Practical Insight Meditation)",
+  "date": null,
+  "source": "https://www.accesstoinsight.org/lib/authors/mahasi/wheel370.html"
+ },
+ {
+  "id": "michael-taft/1",
+  "person": "michael-taft",
+  "text": "Nonduality is the experience of intimacy with all things; a sense of identity with the entire universe.",
+  "attribution": "own_words",
+  "work": "Nonduality: Defining the Undefinable (deconstructingyourself.com)",
+  "date": null,
+  "source": "https://deconstructingyourself.com/nonduality"
+ },
+ {
+  "id": "michael-taft/2",
+  "person": "michael-taft",
+  "text": "Experience itself, without a subject or an object, without a seer or a seen, is the essence of nonduality.",
+  "attribution": "own_words",
+  "work": "Nonduality: Defining the Undefinable (deconstructingyourself.com)",
+  "date": null,
+  "source": "https://deconstructingyourself.com/nonduality"
+ },
+ {
+  "id": "michael-taft/3",
+  "person": "michael-taft",
+  "text": "You don’t see the mountain, you are the mountain. You don’t hear a bird, you are birdsong.",
+  "attribution": "own_words",
+  "work": "Nonduality: Defining the Undefinable (deconstructingyourself.com)",
+  "date": null,
+  "source": "https://deconstructingyourself.com/nonduality"
+ },
+ {
+  "id": "michael-taft/4",
+  "person": "michael-taft",
+  "text": "Instead, the experience of nondual awareness is an essentially human one, and one that is readily available—at least to some degree—to any interested person.",
+  "attribution": "own_words",
+  "work": "Nonduality: Defining the Undefinable (deconstructingyourself.com)",
+  "date": null,
+  "source": "https://deconstructingyourself.com/nonduality"
+ },
+ {
+  "id": "milarepa/1",
+  "person": "milarepa",
+  "text": "In horror of death, I took to the mountains— Again and again I meditated on the uncertainty of the hour of death, Capturing the fortress of the deathless unending nature of mind. Now all fear of death is over and done.",
+  "attribution": "attributed",
+  "work": "Verse attributed to Milarepa, translated by Rigpa Translations",
+  "date": null,
+  "source": "https://www.lotsawahouse.org/tibetan-masters/milarepa/in-horror-of-death"
+ },
+ {
+  "id": "milarepa/2",
+  "person": "milarepa",
+  "text": "Between the hermit meditating in a rocky cave And the sponsor who provides his sustenance Is a connection that will bring both to buddhahood. The heart of that connection is dedication of merit.",
+  "attribution": "attributed",
+  "work": "Translated by Adam Pearcey",
+  "date": null,
+  "source": "https://www.lotsawahouse.org/tibetan-masters/milarepa/hermit-sponsor-connection"
+ },
+ {
+  "id": "mingyur-rinpoche/1",
+  "person": "mingyur-rinpoche",
+  "text": "While many Buddhist meditation practices are helpful, none surpasses recognizing and resting in awareness itself.",
+  "attribution": "own_words",
+  "work": "Rest in Your Buddhanature (Lion's Roar)",
+  "date": null,
+  "source": "https://lionsroar.com/rest-in-your-buddhanature/"
+ },
+ {
+  "id": "mingyur-rinpoche/2",
+  "person": "mingyur-rinpoche",
+  "text": "Awareness is beyond conditions like pain and pleasure, suffering and ease.",
+  "attribution": "own_words",
+  "work": "Rest in Your Buddhanature (Lion's Roar)",
+  "date": null,
+  "source": "https://lionsroar.com/rest-in-your-buddhanature/"
+ },
+ {
+  "id": "mingyur-rinpoche/3",
+  "person": "mingyur-rinpoche",
+  "text": "That is the key: resting in the knowing quality of awareness itself.",
+  "attribution": "own_words",
+  "work": "How to Experience the True Nature of Mind (Lion's Roar)",
+  "date": null,
+  "source": "https://www.lionsroar.com/how-to-experience-the-true-nature-of-mind/"
+ },
+ {
+  "id": "nagarjuna/1",
+  "person": "nagarjuna",
+  "text": "Whatever is dependently co-arisen That is explained to be emptiness. That, being a dependent designation, Is itself the middle way.",
+  "attribution": "translated",
+  "work": "Mulamadhyamakakarika 24.18, translated by Jay Garfield",
+  "date": null,
+  "source": "https://en.wikipedia.org/wiki/M%C5%ABlamadhyamakak%C4%81rik%C4%81"
+ },
+ {
+  "id": "nagarjuna/2",
+  "person": "nagarjuna",
+  "text": "\"I, without grasping will pass beyond sorrow, And I will attain nirvāṇa,\" one says. Whoever grasps like this Has great grasping.",
+  "attribution": "translated",
+  "work": "Mulamadhyamakakarika 16.9, translated by Jay Garfield",
+  "date": null,
+  "source": "https://en.wikiquote.org/wiki/Nagarjuna"
+ },
+ {
+  "id": "nagarjuna/3",
+  "person": "nagarjuna",
+  "text": "There is pleasure when a sore is scratched, But to be without sores is more pleasurable still. Just so, there are pleasures in worldly desires, But to be without desires is more pleasurable still.",
+  "attribution": "translated",
+  "work": "The Precious Garland, translated by Jeffrey Hopkins",
+  "date": null,
+  "source": "https://en.wikiquote.org/wiki/Nagarjuna"
+ },
+ {
+  "id": "naropa/1",
+  "person": "naropa",
+  "text": "When you discover the taste of co-emergence, Saṃsāra is overwhelmed, transformed into great bliss.",
+  "attribution": "translated",
+  "work": "A Spiritual Song on the Eight Supreme Difficulties, translated by Sean Ross",
+  "date": null,
+  "source": "https://www.lotsawahouse.org/indian-masters/naropa/eight-difficulties-song"
+ },
+ {
+  "id": "naropa/2",
+  "person": "naropa",
+  "text": "Just as iron is transformed into gold By the process of alchemy, Through the power of precious empowerment, Afflictions become non-dual wisdom.",
+  "attribution": "translated",
+  "work": "A Spiritual Song on the Eight Supreme Difficulties, translated by Sean Ross",
+  "date": null,
+  "source": "https://www.lotsawahouse.org/indian-masters/naropa/eight-difficulties-song"
+ },
+ {
+  "id": "padmasambhava/1",
+  "person": "padmasambhava",
+  "text": "Unstained by objects of perception, Unspoilt by apprehending thought, Sustaining naked, empty awareness— This is the wisdom of all the buddhas!",
+  "attribution": "attributed",
+  "work": "Translated by Adam Pearcey",
+  "date": null,
+  "source": "https://www.lotsawahouse.org/indian-masters/padmasambhava/unstained-by-objects"
+ },
+ {
+  "id": "padmasambhava/2",
+  "person": "padmasambhava",
+  "text": "My view is higher than the sky, My attention to the karmic process finer than grains of flour.",
+  "attribution": "attributed",
+  "work": "Translated by Adam Pearcey",
+  "date": null,
+  "source": "https://www.lotsawahouse.org/indian-masters/padmasambhava/view-is-higher"
+ },
+ {
+  "id": "pema-chodron/1",
+  "person": "pema-chodron",
+  "text": "When things fall apart and we’re on the verge of we know not what, the test of each of us is to stay on that brink and not concretize.",
+  "attribution": "own_words",
+  "work": "When Things Fall Apart",
+  "date": "1997",
+  "source": "https://en.wikiquote.org/wiki/Pema_Ch%C3%B6dr%C3%B6n"
+ },
+ {
+  "id": "pema-chodron/2",
+  "person": "pema-chodron",
+  "text": "We all need to be reminded and encouraged to relax with whatever arises and bring whatever we encounter to the path.",
+  "attribution": "own_words",
+  "work": "When Things Fall Apart",
+  "date": "1997",
+  "source": "https://en.wikiquote.org/wiki/Pema_Ch%C3%B6dr%C3%B6n"
+ },
+ {
+  "id": "pema-chodron/3",
+  "person": "pema-chodron",
+  "text": "Fear is a natural reaction to moving closer to the truth.",
+  "attribution": "own_words",
+  "work": "When Things Fall Apart",
+  "date": "1997",
+  "source": "https://en.wikiquote.org/wiki/Pema_Ch%C3%B6dr%C3%B6n"
+ },
+ {
+  "id": "pema-chodron/4",
+  "person": "pema-chodron",
+  "text": "The spiritual journey is not about heaven and finally getting to a place that’s really swell. In fact, that way of looking at things is what keeps us miserable.",
+  "attribution": "own_words",
+  "work": "When Things Fall Apart",
+  "date": "1997",
+  "source": "https://en.wikiquote.org/wiki/Pema_Ch%C3%B6dr%C3%B6n"
+ },
+ {
+  "id": "philip-kapleau/1",
+  "person": "philip-kapleau",
+  "text": "Everybody already has everything that they need. All that they need to do is to disabuse themselves of their mistaken notions, their wrong attitudes, so that their inborn purity and wisdom and compassion can function freely.",
+  "attribution": "own_words",
+  "work": "The Speechless Speech of Roshi Philip Kapleau, 1979 radio interview (Tricycle)",
+  "date": "1979",
+  "source": "https://tricycle.org/magazine/philip-kapleau-zen-master-speech/"
+ },
+ {
+  "id": "philip-kapleau/2",
+  "person": "philip-kapleau",
+  "text": "Zen doesn’t teach us to be bound to anything. The teaching is to experience our innate freedom.",
+  "attribution": "own_words",
+  "work": "The Speechless Speech of Roshi Philip Kapleau, 1979 radio interview (Tricycle)",
+  "date": "1979",
+  "source": "https://tricycle.org/magazine/philip-kapleau-zen-master-speech/"
+ },
+ {
+  "id": "philip-kapleau/3",
+  "person": "philip-kapleau",
+  "text": "There is a reality beyond the senses and the intellect, and yet not apart from them, that is real, and Buddhism teaches that one must experience this reality for oneself.",
+  "attribution": "own_words",
+  "work": "The Speechless Speech of Roshi Philip Kapleau, 1979 radio interview (Tricycle)",
+  "date": "1979",
+  "source": "https://tricycle.org/magazine/philip-kapleau-zen-master-speech/"
+ },
+ {
+  "id": "shinzen-young/1",
+  "person": "shinzen-young",
+  "text": "That sense that there is a solid particle or entity called self goes away at enlightenment.",
+  "attribution": "own_words",
+  "work": "On Enlightenment, interview (Lion's Roar)",
+  "date": "2009",
+  "source": "https://www.lionsroar.com/on-enlightenment-an-interview-with-shinzen-young/"
+ },
+ {
+  "id": "shinzen-young/3",
+  "person": "shinzen-young",
+  "text": "The subtle side is a deep conviction that I have that everyone is capable of classical enlightenment. Either in the sudden dramatic form or in a more gradual form.",
+  "attribution": "own_words",
+  "work": "On Enlightenment, interview (Lion's Roar)",
+  "date": "2009",
+  "source": "https://www.lionsroar.com/on-enlightenment-an-interview-with-shinzen-young/"
+ },
+ {
+  "id": "shodo-harada/1",
+  "person": "shodo-harada",
+  "text": "This clear human character, which is like a mirror, can accept and receive everything, but nothing that is reflected can get stuck to this mirror.",
+  "attribution": "own_words",
+  "work": "Original Mind (One Drop Zen)",
+  "date": null,
+  "source": "https://onedropzen.net/uploads/originalmind.pdf"
+ },
+ {
+  "id": "shodo-harada/2",
+  "person": "shodo-harada",
+  "text": "At that true base, there actually is no differentiation between self and others.",
+  "attribution": "own_words",
+  "work": "Original Mind (One Drop Zen)",
+  "date": null,
+  "source": "https://onedropzen.net/uploads/originalmind.pdf"
+ },
+ {
+  "id": "shodo-harada/3",
+  "person": "shodo-harada",
+  "text": "From there arises the functioning of the human Mind that naturally feels another’s pain as one’s own pain, feels another’s joy as one’s own joy.",
+  "attribution": "own_words",
+  "work": "Original Mind (One Drop Zen)",
+  "date": null,
+  "source": "https://onedropzen.net/uploads/originalmind.pdf"
+ },
+ {
+  "id": "shunryu-suzuki/1",
+  "person": "shunryu-suzuki",
+  "text": "In the beginner’s mind there are many possibilities, in the expert’s mind there are few.",
+  "attribution": "own_words",
+  "work": "Zen Mind, Beginner's Mind",
+  "date": "1970",
+  "source": "https://blogs.sfzc.org/blog/2021/10/13/beginners-mind-awakening-the-archive-tape-1/"
+ },
+ {
+  "id": "shunryu-suzuki/2",
+  "person": "shunryu-suzuki",
+  "text": "Even though you read Zen literature you have to keep this beginner’s mind. You have to read it with fresh mind.",
+  "attribution": "own_words",
+  "work": "Talk at Sokoji, quoted by San Francisco Zen Center",
+  "date": null,
+  "source": "https://blogs.sfzc.org/blog/2021/10/13/beginners-mind-awakening-the-archive-tape-1/"
+ },
+ {
+  "id": "taizan-maezumi/1",
+  "person": "taizan-maezumi",
+  "text": "This very body and mind is the Way. You are complete to begin with. There is no gap, but you think there is.",
+  "attribution": "own_words",
+  "work": "Appreciate Your Life (Lion's Roar)",
+  "date": null,
+  "source": "https://www.lionsroar.com/appreciate-your-life/"
+ },
+ {
+  "id": "taizan-maezumi/2",
+  "person": "taizan-maezumi",
+  "text": "When we forget the self all we are is the ten thousand dharmas, all we are is life itself.",
+  "attribution": "own_words",
+  "work": "Appreciate Your Life (Lion's Roar)",
+  "date": null,
+  "source": "https://www.lionsroar.com/appreciate-your-life/"
+ },
+ {
+  "id": "taizan-maezumi/3",
+  "person": "taizan-maezumi",
+  "text": "So when you practice shikantaza, just sit. This is the condition of openness.",
+  "attribution": "own_words",
+  "work": "Appreciate Your Life (Lion's Roar)",
+  "date": null,
+  "source": "https://www.lionsroar.com/appreciate-your-life/"
+ },
+ {
+  "id": "taizan-maezumi/4",
+  "person": "taizan-maezumi",
+  "text": "To practice the Buddha Way is to practice oneself, or just live life.",
+  "attribution": "own_words",
+  "work": "Appreciate Your Life (Lion's Roar)",
+  "date": null,
+  "source": "https://www.lionsroar.com/appreciate-your-life/"
+ },
+ {
+  "id": "thich-nhat-hanh/1",
+  "person": "thich-nhat-hanh",
+  "text": "The miracle is not to walk on water. The miracle is to walk on the green earth in the present moment, to appreciate the peace and beauty that are available now.",
+  "attribution": "own_words",
+  "work": "Touching Peace",
+  "date": "1992",
+  "source": "https://en.wikiquote.org/wiki/Th%C3%ADch_Nh%E1%BA%A5t_H%E1%BA%A1nh"
+ },
+ {
+  "id": "thich-nhat-hanh/2",
+  "person": "thich-nhat-hanh",
+  "text": "Mindfulness must be engaged. Once there is seeing, there must be acting.",
+  "attribution": "own_words",
+  "work": "Peace Is Every Step",
+  "date": "1991",
+  "source": "https://en.wikiquote.org/wiki/Th%C3%ADch_Nh%E1%BA%A5t_H%E1%BA%A1nh"
+ },
+ {
+  "id": "thich-nhat-hanh/3",
+  "person": "thich-nhat-hanh",
+  "text": "Mindfulness allows you to live deeply every moment that is given you to live.",
+  "attribution": "own_words",
+  "work": "Plum Village, Key Teachings",
+  "date": null,
+  "source": "https://plumvillage.org/about/thich-nhat-hanh/key-teachings"
+ },
+ {
+  "id": "thich-nhat-hanh/4",
+  "person": "thich-nhat-hanh",
+  "text": "we cannot separate human beings from the environment. The environment is in human beings and human beings are part of the environment",
+  "attribution": "own_words",
+  "work": "Plum Village, Key Teachings",
+  "date": null,
+  "source": "https://plumvillage.org/about/thich-nhat-hanh/key-teachings"
+ },
+ {
+  "id": "tilopa/1",
+  "person": "tilopa",
+  "text": "When mist and clouds disperse into the sky, They neither go nor remain anywhere. Likewise, the waves of thoughts arising in the mind Subside when mind sees itself.",
+  "attribution": "translated",
+  "work": "The Ganges Mahamudra Instructions, translated by Ina Bieler",
+  "date": null,
+  "source": "https://www.lotsawahouse.org/indian-masters/tilopa/ganges-mahamudra-instruction"
+ },
+ {
+  "id": "tilopa/2",
+  "person": "tilopa",
+  "text": "Abandon all physical activities and rest at ease. Be silent and let words be like an echo. Without a single thought, look at the definitive experience that lies beyond the mind.",
+  "attribution": "translated",
+  "work": "The Ganges Mahamudra Instructions, translated by Ina Bieler",
+  "date": null,
+  "source": "https://www.lotsawahouse.org/indian-masters/tilopa/ganges-mahamudra-instruction"
+ },
+ {
+  "id": "tilopa/3",
+  "person": "tilopa",
+  "text": "Transcending every dualistic notion of perceiver and perceived is the king of views. Being undistracted is the king of meditation. Making no deliberate effort is the king of conduct.",
+  "attribution": "translated",
+  "work": "The Ganges Mahamudra Instructions, translated by Ina Bieler",
+  "date": null,
+  "source": "https://www.lotsawahouse.org/indian-masters/tilopa/ganges-mahamudra-instruction"
+ },
+ {
+  "id": "tilopa/4",
+  "person": "tilopa",
+  "text": "The intellect cannot see the truth that transcends the intellect. You will not discover the truth beyond action by means of deliberate action.",
+  "attribution": "translated",
+  "work": "The Ganges Mahamudra Instructions, translated by Ina Bieler",
+  "date": null,
+  "source": "https://www.lotsawahouse.org/indian-masters/tilopa/ganges-mahamudra-instruction"
+ },
+ {
+  "id": "toni-packer/1",
+  "person": "toni-packer",
+  "text": "Awareness cannot be taught, and when it is present it has no context. All contexts are created by thought and are therefore corruptible by thought. Awareness simply throws light on what is, without any separation whatsoever.",
+  "attribution": "own_words",
+  "work": "Springwater Center, teacher page",
+  "date": null,
+  "source": "https://www.springwatercenter.org/teachers/toni-packer/"
+ },
+ {
+  "id": "toni-packer/3",
+  "person": "toni-packer",
+  "text": "Don’t take my word for the truth but test it out for yourself.",
+  "attribution": "own_words",
+  "work": "Interview, End of the Story (Tricycle)",
+  "date": null,
+  "source": "https://tricycle.org/magazine/end-story/"
+ },
+ {
+  "id": "toni-packer/4",
+  "person": "toni-packer",
+  "text": "When self concern is quiet, in abeyance, heaven and earth are open. The mystery, the essence of all life is not separate from the silent openness of simple listening.",
+  "attribution": "own_words",
+  "work": "Springwater Center, teacher page",
+  "date": null,
+  "source": "https://www.springwatercenter.org/teachers/toni-packer/"
+ },
+ {
+  "id": "tulku-urgyen/1",
+  "person": "tulku-urgyen",
+  "text": "What we are missing is the recognition that our natural state is the indivisible unity of emptiness and cognizance.",
+  "attribution": "translated",
+  "work": "Without Center or Limit (Lion's Roar)",
+  "date": null,
+  "source": "https://www.lionsroar.com/without-center-or-limit/"
+ },
+ {
+  "id": "tulku-urgyen/2",
+  "person": "tulku-urgyen",
+  "text": "Mind is empty, and while being empty, it still knows and experiences.",
+  "attribution": "translated",
+  "work": "Existence and Nonexistence: Teachings on Dzogchen (Lion's Roar)",
+  "date": null,
+  "source": "https://lionsroar.com/existence-nonexistence-teachings-on-dzogchen/"
+ },
+ {
+  "id": "tulku-urgyen/4",
+  "person": "tulku-urgyen",
+  "text": "Mind is not a thing that has physical form, sound, smell, taste or texture.",
+  "attribution": "translated",
+  "work": "Without Center or Limit (Lion's Roar)",
+  "date": null,
+  "source": "https://www.lionsroar.com/without-center-or-limit/"
+ },
+ {
+  "id": "yasutani-hakuun/1",
+  "person": "yasutani-hakuun",
+  "text": "A wise teacher, however, will point out from the onset that zazen is in fact the actualization of the innate Buddha-nature and not merely a technique for achieving enlightenment.",
+  "attribution": "translated",
+  "work": "Introductory Lectures on Zen Training (from The Three Pillars of Zen, translated by Philip Kapleau)",
+  "date": null,
+  "source": "https://www.themathesontrust.org/papers/fareasternreligions/Introductory%20Lectures%20on%20Zen%20Training.pdf"
+ },
+ {
+  "id": "yasutani-hakuun/2",
+  "person": "yasutani-hakuun",
+  "text": "So it can be said that a Zen which ignores or denies or belittles enlightenment is not true daijo Buddhist Zen.",
+  "attribution": "translated",
+  "work": "Introductory Lectures on Zen Training (from The Three Pillars of Zen, translated by Philip Kapleau)",
+  "date": null,
+  "source": "https://www.themathesontrust.org/papers/fareasternreligions/Introductory%20Lectures%20on%20Zen%20Training.pdf"
+ },
+ {
+  "id": "yasutani-hakuun/3",
+  "person": "yasutani-hakuun",
+  "text": "In the same way, after enlightenment we realize that from the very first we were never without Buddha-nature.",
+  "attribution": "translated",
+  "work": "Introductory Lectures on Zen Training (from The Three Pillars of Zen, translated by Philip Kapleau)",
+  "date": null,
+  "source": "https://www.themathesontrust.org/papers/fareasternreligions/Introductory%20Lectures%20on%20Zen%20Training.pdf"
  }
 ]
