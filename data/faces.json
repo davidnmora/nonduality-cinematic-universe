@@ -56,11 +56,25 @@
   "source": "https://www.epoojastore.com/devotional-articles/sri-atmananda"
  },
  {
+  "person": "bernadette-roberts",
+  "kind": "photo",
+  "author": null,
+  "license": "used with permission or fair use",
+  "source": "https://o-meditation.com/2009/10/16/from-the-unitive-state-to-no-self-bernadette-roberts/"
+ },
+ {
   "person": "bhausaheb-maharaj",
   "kind": "painting",
   "author": "unknown",
   "license": "Public domain (per English Wikipedia)",
   "source": "https://en.wikipedia.org/wiki/File:Sri_Bhausaheb_Maharaj.JPG"
+ },
+ {
+  "person": "bodhidharma",
+  "kind": "painting",
+  "author": "Hakuin Ekaku",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Hakuin_Ekaku_-_Half-length_Portrait_of_Bodhidharma_-_2018.66.1_-_Minneapolis_Institute_of_Art.jpg"
  },
  {
   "person": "buddha",
@@ -126,6 +140,27 @@
   "source": "https://batgap.com/daniel-ingram/"
  },
  {
+  "person": "dhammarato",
+  "kind": "photo",
+  "author": "Guru Viking",
+  "license": "used with permission or fair use",
+  "source": "https://www.youtube.com/watch?v=uhbc5suOwlY"
+ },
+ {
+  "person": "dogen",
+  "kind": "painting",
+  "author": "Shii",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Dogen.jpg"
+ },
+ {
+  "person": "donald-hoffman",
+  "kind": "photo",
+  "author": null,
+  "license": "used with permission or fair use",
+  "source": "https://commons.wikimedia.org/wiki/File:Donald_Hoffman.jpg"
+ },
+ {
   "person": "douglas-harding",
   "kind": "photo",
   "author": null,
@@ -175,6 +210,48 @@
   "source": "https://commons.wikimedia.org/wiki/File:Shri_Gaudapadacharya_Statue.jpg"
  },
  {
+  "person": "geshe-dorji-damdul",
+  "kind": "photo",
+  "author": null,
+  "license": "used with permission or fair use",
+  "source": "https://brand.84000.co/about/person/ven-geshe-dorji-damdul"
+ },
+ {
+  "person": "greg-goode",
+  "kind": "photo",
+  "author": "Roger Ingraham Vanoro",
+  "license": "used with permission or fair use",
+  "source": "https://www.youtube.com/watch?v=ZYjI6gh9RxE"
+ },
+ {
+  "person": "hafez",
+  "kind": "painting",
+  "author": "1570 author, Shiraz",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Hafiz_at_a_party_(detail)._Divan_of_Hafez,_1570,_Shiraz_(BNF_Suppl._persan_1477).jpg"
+ },
+ {
+  "person": "hakuin",
+  "kind": "painting",
+  "author": "Hakuin Ekaku (self-portrait)",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Zen-Master-Hakuin-Ekaku-Self-Portrait-1767.png"
+ },
+ {
+  "person": "harada-daiun",
+  "kind": "photo",
+  "author": null,
+  "license": "used with permission or fair use",
+  "source": "https://terebess.hu/zen/mesterek/harada.html"
+ },
+ {
+  "person": "huineng",
+  "kind": "painting",
+  "author": "Anonymous, Kamakura period",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Daikan_Zenji_(Shōfukuji).jpg"
+ },
+ {
   "person": "jakusho-kwong",
   "kind": "photo",
   "author": "Sounds True",
@@ -201,6 +278,13 @@
   "author": "Unknown authorUnknown author",
   "license": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Jiddu_Krishnamurti_01.jpg"
+ },
+ {
+  "person": "jill-bolte-taylor",
+  "kind": "photo",
+  "author": "Buddha at the Gas Pump",
+  "license": "used with permission or fair use",
+  "source": "https://batgap.com/jill-bolte-taylor/"
  },
  {
   "person": "jim-newman",
@@ -231,6 +315,13 @@
   "source": "https://www.soawake.org"
  },
  {
+  "person": "kabir",
+  "kind": "painting",
+  "author": "India Post, Government of India",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Kabir_(postage_stamp).jpg"
+ },
+ {
   "person": "karuna",
   "kind": "photo",
   "author": "Evan Bordessa and Sarah Anderson (site credit)",
@@ -259,6 +350,13 @@
   "source": "https://seeyournature.org/about"
  },
  {
+  "person": "laozi",
+  "kind": "statue",
+  "author": "N509FZ",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Stone_statue_of_Lao_Tzu_at_Qingyuanshan_(20200930154018).jpg"
+ },
+ {
   "person": "linji",
   "kind": "painting",
   "author": "曾我蛇足 Soga Jasoku (fl. c. 1300)",
@@ -280,6 +378,13 @@
   "source": "https://www.youtube.com/@LochKelly"
  },
  {
+  "person": "longchenpa",
+  "kind": "statue",
+  "author": "Nobody60",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Longchenpa.JPG"
+ },
+ {
   "person": "mahasi-sayadaw",
   "kind": "photo",
   "author": "Unknown authorUnknown author",
@@ -287,11 +392,32 @@
   "source": "https://commons.wikimedia.org/wiki/File:Mahasi_Sayadaw.jpg"
  },
  {
+  "person": "marpa",
+  "kind": "painting",
+  "author": "Karshu Gonpo Dorje",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Lotsawa_Marpa_Chokyi_Lodro.jpg"
+ },
+ {
+  "person": "meister-eckhart",
+  "kind": "painting",
+  "author": "Andrea di Bonaiuto",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Meister_Eckhart_base_copie.jpg"
+ },
+ {
   "person": "michael-taft",
   "kind": "photo",
   "author": "Michael W. Taft",
   "license": "used with permission or fair use",
   "source": "https://www.youtube.com/channel/UCnKdQDH10tUQNhdyXhAy0Tw"
+ },
+ {
+  "person": "milarepa",
+  "kind": "painting",
+  "author": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Bhutanese_painted_thanka_of_Milarepa_(1052-1135),_Late_19th-early_20th_Century,_Dhodeydrag_Gonpa,_Thimphu,_Bhutan.jpg"
  },
  {
   "person": "mingyur-rinpoche",
@@ -322,6 +448,13 @@
   "source": "https://commons.wikimedia.org/wiki/File:Nagarjuna_with_84_mahasiddha_cropped.jpg"
  },
  {
+  "person": "naropa",
+  "kind": "painting",
+  "author": "Unknown authorUnknown author",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mahasiddha_Naropa.jpg"
+ },
+ {
   "person": "neem-karoli-baba",
   "kind": "photo",
   "author": "Prabhard",
@@ -341,6 +474,13 @@
   "author": "Sjakkelien Vollebregt",
   "license": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Bhagwan_beweging_gekwetst_door_reclame-affiche_van_het_NRC_met_de_tekst_profeet,_Bestanddeelnr_933-0734-cropped.jpg"
+ },
+ {
+  "person": "padmasambhava",
+  "kind": "statue",
+  "author": "Christopher J. Fynn",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Guru_-_Boudha.jpg"
  },
  {
   "person": "papaji",
@@ -413,6 +553,13 @@
   "source": "https://commons.wikimedia.org/wiki/File:Robert_Adams_-_Los_Angeles_-_early_1990s.jpg"
  },
  {
+  "person": "rumi",
+  "kind": "painting",
+  "author": "Hossein Behzad",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:%D9%85%D9%88%D9%84%D8%A7%D9%86%D8%A7_%D8%A7%D8%AB%D8%B1_%D8%AD%D8%B3%DB%8C%D9%86_%D8%A8%D9%87%D8%B2%D8%A7%D8%AF_(cropped).jpg"
+ },
+ {
   "person": "rupert-spira",
   "kind": "photo",
   "author": "Rupert Spira",
@@ -441,11 +588,32 @@
   "source": "https://commons.wikimedia.org/wiki/File:Sam_Harris_2016_(cropped).jpg"
  },
  {
+  "person": "satish-kumar",
+  "kind": "photo",
+  "author": "Dartington Trust",
+  "license": "used with permission or fair use",
+  "source": "https://www.youtube.com/watch?v=OGtdJ8S-mLY"
+ },
+ {
   "person": "seung-sahn",
   "kind": "photo",
   "author": null,
   "license": "used with permission or fair use",
   "source": "https://tricycle.org/magazine/zen-master-seung-sahn-only-go-straight/"
+ },
+ {
+  "person": "shams-tabrizi",
+  "kind": "painting",
+  "author": "Hossein Behzad",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Miniature_of_Shams_Tabrizi_by_Hossein_Behzad,_dated_1963.jpg"
+ },
+ {
+  "person": "shankara",
+  "kind": "painting",
+  "author": "Raja Ravi Varma",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma_-_Sankaracharya.jpg"
  },
  {
   "person": "shinzen-young",
@@ -497,6 +665,13 @@
   "source": "https://www.youtube.com/watch?v=SUpmltSJPoc"
  },
  {
+  "person": "taizan-maezumi",
+  "kind": "photo",
+  "author": null,
+  "license": "used with permission or fair use",
+  "source": "https://whiteplum.org/?p=317"
+ },
+ {
   "person": "teresa-of-avila",
   "kind": "painting",
   "author": "Peter Paul Rubens",
@@ -516,6 +691,13 @@
   "author": "Jumpilo",
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Thomas_Metzinger_2023_free.jpg"
+ },
+ {
+  "person": "tilopa",
+  "kind": "painting",
+  "author": null,
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Saint_Tilopa.jpg"
  },
  {
   "person": "tim-cliss",
@@ -546,6 +728,13 @@
   "source": "https://commons.wikimedia.org/wiki/File:Tulku_Urgyan_at_Nagi_Gompa.jpg"
  },
  {
+  "person": "ug-krishnamurti",
+  "kind": "photo",
+  "author": "Wisdom From Beyond",
+  "license": "used with permission or fair use",
+  "source": "https://www.youtube.com/watch?v=geNGNBS1SBM"
+ },
+ {
   "person": "vivekananda",
   "kind": "photo",
   "author": "The original uploader was Dziewa at English Wikipedia.",
@@ -565,6 +754,13 @@
   "author": "Unknown, assumed Mind meal~commonswiki",
   "license": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Haku%27un_Yasutani_and_Phillip_Kapleau.jpg"
+ },
+ {
+  "person": "zhuangzi",
+  "kind": "painting",
+  "author": "Hua Zuli",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:玄門十子圖_莊子.jpg"
  },
  {
   "person": "zubin-damania",
