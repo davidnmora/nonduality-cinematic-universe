@@ -1,7 +1,11 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import ExternalLink from '../ExternalLink.svelte';
+  import Advert from './Advert.svelte';
   import Bubble from './Bubble.svelte';
+  import Clip from './Clip.svelte';
+  import Murmur from './Murmur.svelte';
+  import Ritual from './Ritual.svelte';
   import Search from '../Search.svelte';
   import { AXES, keyOf, loadDrafts, type AxisId } from '../lib/character';
   import { faceUrl, lifespan, loadDataset, table, type Dataset, type Media, type Quote } from '../lib/data';
@@ -9,10 +13,13 @@
   import { drawn, groupOf, homeStream } from '../lib/streams';
   import { groups } from '../lib/topics';
   import type { Axes } from './board';
+  import type { Phase } from './convergence';
   import type { Persona } from './figures';
+  import { FILMS } from './films';
+  import { QUESTIONS, type QuestionId } from './questions';
   import type { Dwellers, QuoteTheme } from './stage';
   import type { Turn } from './voices';
-  import type { Journey, Place, World } from './world';
+  import type { Journey, Murmur as Thought, Place, World } from './world';
 
   const PLACES: { id: Place; name: string; hint: string }[] = [
     { id: 'multiverse', name: 'The Multiverse', hint: 'Drag to travel, scroll or pinch to come closer, choose anyone to meet them' },
@@ -20,6 +27,9 @@
     { id: 'power', name: 'Power Levels', hint: 'Choose what the axes stand for. The playful cannot keep still' },
     { id: 'assemble', name: '(There’s no one to) Assemble!', hint: 'Pick a theme, and those who dwell on it take the stage' },
   ];
+  /** Places that are not arrangements of the map, and have a way in of their own. */
+  const ELSEWHERE: Place[] = ['together', 'convergence', 'cinema', 'advert'];
+  const ANSWERS = 'universe-answers';
   /** On a first visit the joke on the loading screen gets at least this long, in milliseconds, however fast the page is. */
   const NOTHING_TO_LOAD = 2000;
   const JOKE_SEEN = 'universe-joke-seen';
@@ -52,14 +62,55 @@
   // #timeline/kabir, #assemble/-/death, #power/-/time.serious-playful
   let hash = $state(location.hash);
   const parts = $derived(hash.slice(1).split('/'));
-  const place = $derived<Place>(parts[0] === 'together' ? 'together' : (PLACES.find((p) => p.id === parts[0])?.id ?? 'multiverse'));
-  const chosen = $derived(data?.people.some((p) => p.id === parts[1]) ? parts[1] : null);
+  const place = $derived<Place>(ELSEWHERE.find((p) => p === parts[0]) ?? PLACES.find((p) => p.id === parts[0])?.id ?? 'multiverse');
+  const chosen = $derived(!['convergence', 'cinema', 'advert'].includes(place) && data?.people.some((p) => p.id === parts[1]) ? parts[1] : null);
   const theme = $derived(place === 'assemble' ? (data?.themes.find((t) => t.parent !== null && t.id === parts[2]) ?? null) : null);
   const axes = $derived.by((): Axes => {
     const [x, y, z] = place === 'power' ? (parts[2] ?? '').split('.').map((id) => AXES.find((a) => a.id === id)?.id) : [];
     return x && y && x !== y ? { x, y, z: z && z !== x && z !== y ? z : null } : USUAL;
   });
-  const extra = $derived(place === 'power' ? (axes === USUAL ? '' : [axes.x, axes.y, axes.z].filter(Boolean).join('.')) : (theme?.id ?? ''));
+  const extra = $derived(place === 'power' ? (axes === USUAL ? '' : [axes.x, axes.y, axes.z].filter(Boolean).join('.')) : place === 'assemble' ? (theme?.id ?? '') : (parts[2] ?? ''));
+
+  /** The great question, from #convergence/-/self; with `.again` its artefact is there at once. */
+  const question = $derived(place === 'convergence' ? (QUESTIONS.find((q) => q.id === parts[2]?.split('.')[0]) ?? null) : null);
+  const again = $derived(!!question && !!parts[2]?.endsWith('.again'));
+  /** Someone has asked here, on this page. A link alone does not start the ritual: browsers allow no sound before a click. */
+  let asked = $state(false);
+  const ritual = $derived(question && (asked || again) ? question : null);
+  let phase = $state<Phase>('question');
+  let answered = $state.raw<QuestionId[]>(recall());
+  let murmurs = $state.raw<Thought[]>([]);
+  let near = $state(false);
+  let film = $state<HTMLElement>();
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reel = $derived(place === 'cinema' ? (FILMS.find((f) => f.id === parts[2]) ?? null) : null);
+  /** Nothing but the show. */
+  const showtime = $derived(place === 'advert' || !!ritual);
+
+  function recall(): QuestionId[] {
+    try {
+      return QUESTIONS.map((q) => q.id).filter((id) => localStorage.getItem(ANSWERS)?.split(' ').includes(id));
+    } catch {
+      return [];
+    }
+  }
+  function ask(id: QuestionId, once: boolean) {
+    asked = true;
+    go({ place: 'convergence', person: null, extra: once ? `${id}.again` : id });
+  }
+  function proceed(to?: Phase) {
+    world?.proceed(to);
+  }
+  function enter(to: Phase) {
+    phase = to;
+    if (to !== 'after' || !question || answered.includes(question.id)) return;
+    answered = [...answered, question.id];
+    try {
+      localStorage.setItem(ANSWERS, answered.join(' '));
+    } catch {
+      // Then the pedestals stay until the page is closed.
+    }
+  }
 
   function go(to: { place?: Place; person?: string | null; extra?: string }) {
     const next = to.place ?? place;
@@ -73,6 +124,14 @@
     if (id) bringBack();
     go({ person: id });
   };
+
+  /** Go to an arrangement; from within it, back out to the whole of it, or to the start of the timeline. */
+  function visit(to: Place) {
+    picking = to === 'assemble' && !theme;
+    if (to !== place) return go({ place: to });
+    choose(null);
+    world?.overview();
+  }
 
   const people = $derived(new Map(data?.people.map((p) => [p.id, p])));
   const person = $derived(chosen ? people.get(chosen) : null);
@@ -93,7 +152,7 @@
   const claim = $derived(chosen && theme ? dwellers?.claim(chosen, theme.id) : null);
   const works = $derived(chosen && data && worksOf ? worksOf(data, chosen, theme?.id ?? null) : []);
   /** The same person on the map, in the view that matches this one. */
-  const onMap = $derived(`../#${{ multiverse: 'constellation', together: 'constellation', timeline: 'timeline', power: 'vibes', assemble: 'topics' }[place]}/${chosen}${theme ? `/${theme.id}` : ''}`);
+  const onMap = $derived(`../#${{ multiverse: 'constellation', together: 'constellation', convergence: 'constellation', cinema: 'constellation', advert: 'constellation', timeline: 'timeline', power: 'vibes', assemble: 'topics' }[place]}/${chosen}${theme ? `/${theme.id}` : ''}`);
   const yearName = $derived(
     journey.beyond < 0 ? 'Before the beginning' : journey.beyond > 0 ? 'The future' : journey.year >= 2026 ? 'Today' : journey.year < 0 ? `${-journey.year} BCE` : `${journey.year}`,
   );
@@ -101,12 +160,18 @@
     journey.beyond < 0 ? 'It was also today.' : journey.beyond > 0 ? 'Not available. It never has been.' : journey.year >= 2026 ? 'It was always today.' : (journey.era ?? 'No one on this map'),
   );
 
-  $effect(() => world?.show({ place, person: chosen, theme: theme?.id ?? null, axes }));
+  // While the question is being chosen, everyone waits at the stage.
+  $effect(() => world?.show({ place: place === 'convergence' && !ritual ? 'assemble' : place, person: chosen, theme: theme?.id ?? null, axes, question: ritual?.id ?? null, again }));
+  $effect(() => world?.screen(!!reel));
+  $effect(() => world?.found(answered));
+  $effect(() => {
+    if (place !== 'convergence') asked = false;
+  });
   // While a name is typed, those who match stay lit.
   $effect(() => world?.light(query.trim() && results.length ? new Set(results.map((r) => r.person.id)) : null));
   $effect(() => world?.point(pointed));
   $effect(() => world?.vanish(selfless));
-  $effect(() => world?.hush(silent));
+  $effect(() => world?.hush(silent || (place === 'convergence' && !ritual)));
 
   // On a phone the row of arrangements scrolls sideways: keep the current one in view.
   $effect(() => {
@@ -159,6 +224,7 @@
   function key(e: KeyboardEvent) {
     if (e.key !== 'Escape') return;
     if (picking) picking = false;
+    else if (['convergence', 'cinema', 'advert'].includes(place)) go({ place: place === 'convergence' ? 'assemble' : 'multiverse' });
     else if (selfless) bringBack();
     else if (chosen) choose(null);
   }
@@ -173,7 +239,6 @@
     }
     probe.getExtension('WEBGL_lose_context')?.loseContext();
     const began = performance.now();
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const small = matchMedia('(pointer: coarse)').matches;
     (async () => {
       const [dataset, cast, banter, tags, { World, PARTS }, { Dwellers }, made3d] = await Promise.all([
@@ -195,6 +260,11 @@
           turns = said;
           if (!said.length && made) made.held = false;
         },
+        ritual: enter,
+        touch: (id: QuestionId | null) => (id ? ask(id, true) : proceed('truth')),
+        near: (is: boolean) => (near = is),
+        murmur: (list: Thought[]) => (murmurs = list),
+        film: () => film?.getBoundingClientRect() ?? null,
         travel: (to: Journey) => {
           if (to.year !== journey.year || to.era !== journey.era || to.beyond !== journey.beyond || Math.abs(to.along - journey.along) > 0.0005) journey = to;
           if (to.along > 0.02) touched = true;
@@ -220,11 +290,11 @@
 
 <svelte:window onkeydown={key} onhashchange={() => { hash = location.hash; if (chosen) selfless = false; }} />
 
-<main class={{ pointing: pointed || hovered }}>
+<main class={{ pointing: pointed || hovered || near }}>
   <canvas bind:this={canvas} aria-label="Everyone on the map as paper superheroes, in space. The search and the buttons lead to the same people."></canvas>
   <div class="vignette"></div>
 
-  <header>
+  <header class={{ away: showtime }}>
     <h1><span>Nonduality</span> Cinematic Universe</h1>
     <p>Starring: no one</p>
   </header>
@@ -237,13 +307,13 @@
       <p><a href="../">See everyone on the map instead</a></p>
     </div>
   {:else}
-    <div class="find">
+    {#if !showtime && place !== 'convergence'}<div class="find">
       <Search data={data!} {home} {results} shown={everyone} placeholder="There is no one to search for" bind:query bind:pointed onchoose={choose}>
         {#snippet foot()}
           <label class="filter"><input type="checkbox" bind:checked={() => selfless, vanish} /> Show only separate selves</label>
         {/snippet}
       </Search>
-    </div>
+    </div>{/if}
 
     {#if selfless}
       <div class="nobody" role="status">
@@ -263,14 +333,48 @@
           onpointerleave={() => (world!.held = false)}
           onfocusin={() => (world!.held = true)}
           onfocusout={() => (world!.held = false)}
-          {@attach (el) => world!.hang(turn, el)}
+          {@attach (el) => world!.hang(turn.id, turn.line.person, el)}
         >
           <Bubble line={turn.line} name={people.get(turn.line.person)?.name ?? ''} />
         </div>
       {/each}
+      {#each murmurs as m (m.id)}
+        <div class="bubble" role="note" aria-label="Someone in the crowd, in awe" {@attach (el) => world!.hang(m.id, m.person, el)}><Murmur text={m.text} /></div>
+      {/each}
     </div>
 
-    <div class="dock" bind:this={dock}>
+    {#if ritual}
+      {#key ritual.id}
+        <Ritual
+          question={ritual} {phase} {still} {answered} count={people.size} insight={again ? [] : (phase === 'after' ? world!.insight : [])} name={(id) => people.get(id)?.name ?? ''}
+          bind:silent bind:film onnext={proceed} onskip={() => world?.skip()} onask={ask} onleave={() => go({ place: 'multiverse' })}
+        />
+      {/key}
+    {:else if place === 'convergence'}
+      <div class="ask">
+        <h2>The Convergence</h2>
+        <p>Everyone combines everything they have seen into one artefact. It can answer one great question.</p>
+        <div>
+          {#each question ? [question] : QUESTIONS as q (q.id)}
+            <div class="choice">
+              <button onclick={() => ask(q.id, false)}><span>{q.text}</span> <b>Combine their powers</b></button>
+              {#if answered.includes(q.id)}<button class="minor" onclick={() => ask(q.id, true)}>Skip the ritual, open {q.artefact}</button>{/if}
+            </div>
+          {/each}
+        </div>
+        <button class="minor" onclick={() => go({ place: 'assemble' })}>Some other time</button>
+      </div>
+    {:else if place === 'advert'}
+      <Advert oncinema={() => go({ place: 'cinema' })} onleave={() => go({ place: 'multiverse' })} />
+    {:else if place === 'cinema'}
+      <div class="screen" bind:this={film} {@attach (el) => world!.pin(el)}>
+        {#if reel}
+          {#key reel.id}<Clip video={reel.video} title={reel.title} from={reel.from} to={reel.to} onend={() => go({ extra: '' })} />{/key}
+        {/if}
+      </div>
+    {/if}
+
+    {#if !showtime && place !== 'convergence'}<div class="dock" bind:this={dock}>
       {#if !touched && place !== 'assemble' && !person}<p class="hint">{PLACES.find((p) => p.id === place)?.hint}</p>{/if}
       {#if place === 'timeline'}
         <div class="panel river">
@@ -290,7 +394,15 @@
           {/each}
           <p>First guesses by an AI, Claude, at a manner of teaching. They say nothing about how deep or true it is.</p>
         </div>
+      {:else if place === 'cinema'}
+        <div class="panel films">
+          {#each FILMS as f (f.id)}
+            <button aria-pressed={reel?.id === f.id} onclick={() => go({ extra: f.id })}><b>{f.title}</b> {f.note}</button>
+          {/each}
+          <p class="fine">{#if reel}From <ExternalLink href="https://www.youtube.com/watch?v={reel.video}&t={reel.from}s">{reel.credit} on YouTube</ExternalLink>.{:else}Everyone faces the wrong way. They say the show is whoever is watching.{/if}</p>
+        </div>
       {:else if place === 'assemble'}
+        <div class="beside">
         <div class={['panel', 'themes', { open: picking }]}>
           <button class="pick" aria-expanded={picking} onclick={() => (picking = !picking)}>{theme ? theme.name : 'Pick a theme'} <span aria-hidden="true">{picking ? '▾' : '▴'}</span></button>
           {#if theme && !picking}
@@ -306,18 +418,21 @@
             {/each}
           {/if}
         </div>
+        <button class="combine" onclick={() => { picking = false; go({ place: 'convergence', person: null }); }}>Combine their powers</button>
+        </div>
       {/if}
       <nav aria-label="Arrangements" bind:this={nav}>
         {#each PLACES as p (p.id)}
-          <button aria-current={place === p.id ? 'page' : undefined} onclick={() => { picking = p.id === 'assemble' && !theme; go({ place: p.id }); }}>{p.name}</button>
+          <button aria-current={place === p.id ? 'page' : undefined} title={place === p.id ? (p.id === 'timeline' ? 'Back to the start' : 'See it all') : undefined} onclick={() => visit(p.id)}>{p.name}</button>
         {/each}
         <span></span>
         <button class="minor" aria-pressed={silent} title="Nobody says anything" onclick={() => (silent = !silent)}>
           <svg viewBox="0 0 24 22" aria-hidden="true"><path d="M4 2.5h16q2 0 2 2v8.5q0 2-2 2h-8l-5 5v-5H4q-2 0-2-2V4.5q0-2 2-2z" />{#if silent}<path d="M2 21 22 1" />{:else}<path d="M7.5 8.8h.01M12 8.8h.01M16.5 8.8h.01" />{/if}</svg>
           Noble silence</button>
-        <button class="minor" onclick={() => { choose(null); world?.overview(); }}>{place === 'timeline' ? 'Back to the start' : 'See it all'}</button>
+        <button class="minor" aria-current={place === 'cinema' ? 'page' : undefined} onclick={() => go({ place: 'cinema', person: null })}>Post-credits</button>
+        <button class="minor" onclick={() => go({ place: 'advert', person: null })}>Why explore nonduality?</button>
       </nav>
-    </div>
+    </div>{/if}
   {/if}
 
   {#if person && persona}
@@ -404,15 +519,42 @@
   .dock > :global(*) { pointer-events: auto; }
   nav { display: flex; flex-wrap: wrap; gap: 0.7rem; }
   nav span { width: 0.4rem; }
-  nav button, .nobody button, .pick {
+  nav button, .nobody button, .pick, .ask .minor {
     padding: 0.55rem 1rem 0.6rem; font: 400 1.12rem/1 'Londrina Solid', sans-serif; letter-spacing: 0.03em; color: var(--ink); background: var(--paper); cursor: pointer; white-space: nowrap;
     border: 2.5px solid var(--ink); box-shadow: 0 0 0 3px var(--paper); border-radius: 9px 12px 8px 13px / 12px 8px 13px 9px;
   }
   nav button:hover, .nobody button:hover, nav button[aria-current] { background: var(--gold); }
   nav button[aria-current] { box-shadow: 0 0 0 3px var(--gold); }
-  nav .minor { color: var(--paper); background: #1c1826cc; border-color: var(--paper); box-shadow: none; }
-  nav .minor:hover, nav .minor[aria-pressed='true'] { color: var(--ink); background: var(--gold); }
+  .minor { color: var(--paper); background: #1c1826cc; border-color: var(--paper); box-shadow: none; }
+  .minor:hover, .minor[aria-pressed='true'], nav .minor[aria-current] { color: var(--ink); background: var(--gold); }
   nav svg { width: 1.2em; height: 1.1em; margin: -0.2em 0.3em -0.2em -0.1em; vertical-align: baseline; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .away { opacity: 0; }
+  header { transition: opacity 0.6s; }
+  .beside { display: flex; flex-wrap: wrap; align-items: end; gap: 1.1rem; width: 100%; pointer-events: none; }
+  .beside > * { pointer-events: auto; }
+  .combine {
+    padding: 0.75rem 1.3rem 0.85rem; font: 900 1.45rem/1 'Londrina Solid', sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); cursor: pointer;
+    background: radial-gradient(circle at 50% 30%, #fff6d8, var(--gold) 70%); border: 2.5px solid var(--ink); border-radius: 13px 9px 14px 10px / 10px 14px 9px 13px; animation: glow 2.6s ease-in-out infinite;
+  }
+  @keyframes glow { 0%, 100% { box-shadow: 0 0 0 3px var(--gold), 0 0 18px 4px #ffb84d80; } 50% { box-shadow: 0 0 0 3px #fff6d8, 0 0 70px 16px #ffb84dcc; } }
+  .ask { position: absolute; z-index: 2; inset: 0; display: grid; align-content: center; justify-items: center; gap: 1.2rem; padding: 1rem; overflow: auto; text-align: center; background: radial-gradient(ellipse at 50% 50%, #05040fee, #05040fa0); }
+  .ask h2 { font-size: clamp(2.6rem, 7vw, 5.4rem); color: var(--gold); text-shadow: 0 0 50px #ff9c3a80; }
+  .ask p { margin: 0; max-width: 34rem; font-size: 1.3rem; text-wrap: balance; }
+  .ask > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4rem; margin: 0.6rem 0; }
+  .choice { display: grid; align-content: start; gap: 0.8rem; justify-items: center; width: min(22rem, 100%); }
+  .choice button:first-child {
+    width: 100%; padding: 1.4rem 1.2rem 1.2rem; font: 900 1.85rem/1.02 'Londrina Solid', sans-serif; text-wrap: balance; color: var(--ink); background: var(--paper); cursor: pointer;
+    border: 3px solid var(--ink); box-shadow: 0 0 0 4px var(--paper); border-radius: 16px 10px 18px 11px / 11px 17px 10px 15px;
+  }
+  .choice button:first-child:hover { background: var(--gold); box-shadow: 0 0 0 4px var(--gold), 0 0 60px #ffb84daa; }
+  .choice b { display: block; margin: 0.8rem 0 0; font-size: 1.1rem; }
+  .screen { position: absolute; z-index: 1; }
+  .films { display: grid; gap: 0.5rem; width: min(16.5rem, 100%); font-size: 1rem; line-height: 1.25; }
+  .films button { padding: 0.5rem 0.7rem; font: inherit; line-height: 1.2; text-align: left; color: inherit; background: #fffaf0; border: 1.5px dashed var(--ink); border-radius: 6px; cursor: pointer; }
+  .films button:hover, .films [aria-pressed='true'] { background: var(--gold); }
+  .films b { display: block; margin: 0; font-size: 1.1rem; color: inherit; }
+  .films p { margin: 0; }
+  .films :global(a) { color: #8a4d10; }
   .hint { margin: 0; text-shadow: 0 0 8px #05040f, 0 0 3px #05040f; pointer-events: none; }
   .panel {
     box-sizing: border-box; padding: 0.7rem 0.9rem; color: var(--ink); background: var(--paper); border: 2.5px solid var(--ink); box-shadow: 0 0 0 3px var(--paper), 0 12px 40px #05040f99;
@@ -487,6 +629,9 @@
     .axes { grid-template-columns: 1fr; gap: 0.4rem; }
     .axes label { grid-template-columns: 4rem 1fr; align-items: center; }
     .themes { max-height: 55dvh; }
+    .films { gap: 0.35rem; width: 100%; font-size: 0.95rem; }
+    .ask { gap: 0.8rem; }
+    .choice button:first-child { font-size: 1.5rem; padding: 1rem; }
     select { font-size: 16px; }
     article { inset: auto 0.8rem 0.9rem; top: auto; width: auto; max-height: 52%; transform: rotate(-0.4deg); padding: 1rem 1.1rem 0.9rem; }
     .head { width: 4.4rem; height: 5rem; }
@@ -494,5 +639,5 @@
     h2 { font-size: 1.45rem; }
     @keyframes in { from { opacity: 0; transform: translateY(2rem); } }
   }
-  @media (prefers-reduced-motion: reduce) { article, .nobody { animation: none; } .nothing span { opacity: 1; animation: none; } }
+  @media (prefers-reduced-motion: reduce) { article, .nobody, .combine { animation: none; } .nothing span { opacity: 1; animation: none; } }
 </style>

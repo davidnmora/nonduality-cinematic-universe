@@ -13,12 +13,16 @@ import { headAtlas, nameAtlas, propAtlas } from './atlas';
 import { Board, type Axes } from './board';
 import { Crowd, type Persona } from './figures';
 import { buildIslands } from './islands';
+import { Cinema } from './cinema';
+import { Convergence, type Phase } from './convergence';
 import { chance, clock } from './look';
 import { groupPose, multiverse } from './multiverse';
 import { ERAS, FUTURE, heading, overRiver, river, STOPS, type River } from './river';
 import { LIGHT, light, paintSky, stars } from './sky';
 import { Stage, type Dwellers, type QuoteTheme } from './stage';
 import { PROPS } from './propArt';
+import { HUSHED, offered, QUESTIONS, type QuestionId } from './questions';
+import { Relics } from './relics';
 import { Threads } from './threads';
 import { linesOf, Voices, type Turn } from './voices';
 import { TITLED, Works, worksOf } from './works';
@@ -60,6 +64,22 @@ export interface Report {
   room(): Box;
   /** Where the traveller on the timeline is. */
   travel(journey: Journey): void;
+  /** How far the ritual is. */
+  ritual(phase: Phase): void;
+  /** The visitor reaches for the artefact, or for one on its pedestal. */
+  touch(question: QuestionId | null): void;
+  /** The artefact under the pointer. */
+  near(is: boolean): void;
+  /** What the crowd murmurs. Not anyone's words. */
+  murmur(murmurs: Murmur[]): void;
+  /** Part of the screen that nothing may cover. */
+  film(): Box | null;
+}
+
+export interface Murmur {
+  id: string;
+  person: string;
+  text: string;
 }
 
 export interface Box {
@@ -77,7 +97,7 @@ interface Bubble {
   goal: { x: number; y: number };
 }
 
-export type Place = 'multiverse' | 'timeline' | 'power' | 'assemble' | 'together';
+export type Place = 'multiverse' | 'timeline' | 'power' | 'assemble' | 'together' | 'convergence' | 'cinema' | 'advert';
 
 /** What the address asks for. */
 export interface Scene {
@@ -85,6 +105,9 @@ export interface Scene {
   person: string | null;
   theme: string | null;
   axes: Axes;
+  /** For the Convergence: what is asked, and whether the answer is already known. */
+  question: QuestionId | null;
+  again: boolean;
 }
 
 interface Shot {
@@ -106,6 +129,21 @@ function tail(x: number, y: number, r: number, w: number, h: number) {
   return below ? `M${from.x - 11} ${from.y} L${tip} L${from.x + 11} ${from.y}` : `M${from.x} ${from.y - 11} L${tip} L${from.x} ${from.y + 11}`;
 }
 
+/** Three circles that lead to a head: this one is only thinking. */
+function puffs(x: number, y: number, r: number, w: number, h: number) {
+  const from = { x: MathUtils.clamp(x, 24, w - 24), y: y > h ? h : y < 0 ? 0 : MathUtils.clamp(y, 12, h - 12) };
+  const away = Math.hypot(x - from.x, y - from.y);
+  if (away < r + 10) return '';
+  const k = Math.min(1 - r / away, 64 / away);
+  return [[0.22, 6.5], [0.58, 4.5], [0.9, 3]].map(([t, size]) => {
+    const [cx, cy] = [from.x + (x - from.x) * k * t, from.y + (y - from.y) * k * t];
+    return `M${(cx - size).toFixed(1)} ${cy.toFixed(1)}a${size} ${size} 0 1 0 ${size * 2} 0a${size} ${size} 0 1 0 ${-size * 2} 0`;
+  }).join('');
+}
+
+/** Two who once said it should all have been done with puppets. */
+const PUPPETS = { 'zubin-damania': '_sockA', 'suzanne-chang': '_sockB' };
+
 export class World {
   private renderer: WebGLRenderer;
   private scene = new Stage3D();
@@ -121,11 +159,25 @@ export class World {
   private river: River | null = null;
   private board: Board | null = null;
   private stage: Stage | null = null;
+  private hall: Convergence | null = null;
+  private cinema: Cinema | null = null;
+  private relics = new Relics();
+  private banter: Quote[] = [];
+  private tags: QuoteTheme[] = [];
+  /** A film is on in the cinema. */
+  private showing = false;
+  private pinned: HTMLElement | null = null;
+  private murmurs: (Murmur & { until: number })[] = [];
+  private nextMurmur = 0;
+  private murmured = 0;
+  private question: QuestionId | null = null;
+  private silent = false;
+  private dark = { value: 1 };
   private current: Arrangement | null = null;
   private key = '';
   private voices: Voices | null = null;
   private works: Works | null = null;
-  private bubbles = new Map<number, Bubble>();
+  private bubbles = new Map<number | string, Bubble>();
   private room: Box = { left: 0, top: 0, right: 1, bottom: 1 };
   private present = new Set<string>();
   private looked = -1;
@@ -174,13 +226,18 @@ export class World {
   async load(data: Dataset, personas: Persona[], dwellers: Dwellers, banter: Quote[], tags: QuoteTheme[]) {
     const { renderer, scene } = this;
     this.data = data;
+    this.banter = banter;
+    this.tags = tags;
     const { home, at, islands } = multiverse(data);
     const [heads, names, props, land, water] = await Promise.all([
       headAtlas(data.people, data.faces), nameAtlas(data.people.map(shortName)), propAtlas(PROPS, this.small), buildIslands(islands), river(data, home, this.canvas.clientWidth < 720),
     ]);
+    const ground = new Group().add(land, this.relics.group);
+    const { relics } = this;
     const scenery: Scenery = {
-      group: land,
+      group: ground,
       show(t) {
+        relics.group.scale.setScalar(Math.max(0.001, t));
         land.children.forEach((island, i) => {
           const e = 1 - (1 - MathUtils.clamp(t * 1.6 - i * 0.1, 0, 1)) ** 3;
           island.scale.setScalar(Math.max(0.001, e));
@@ -198,13 +255,16 @@ export class World {
     this.river = water;
     this.board = new Board(data, home as Map<string, StreamId>);
     this.stage = new Stage(data, dwellers, this.small ? 0.4 : 1);
+    this.hall = new Convergence(data, home, this.small ? 0.5 : 1, this.small, (phase) => this.enter(phase));
+    this.hall.names = new Map(data.people.map((p) => [p.id, p.name]));
+    this.cinema = new Cinema(data);
 
     scene.background = paintSky(renderer, this.small ? 768 : 1536);
     this.crowd = new Crowd(data, personas, home, heads, names, props, PROPS);
     this.works = new Works(props);
     this.voices = new Voices(linesOf(data.quotes, banter, tags), data.relations, (turns) => this.report.talk(turns));
     this.threads = new Threads(data.relations, home, this.small ? 0.4 : 1);
-    this.backdrop.sun.add(light());
+    this.backdrop.sun.add(light(this.dark));
     this.backdrop.sun.position.copy(LIGHT);
     this.backdrop.stars.add(stars(this.small ? 1800 : 3600, this.ratio));
     scene.add(this.backdrop.sun, this.backdrop.stars, this.crowd.group, this.threads.mesh, this.works.group);
@@ -223,7 +283,9 @@ export class World {
   private arrangement({ place, theme, axes }: Scene): Arrangement {
     switch (place) {
       case 'multiverse': return this.islands!;
-      case 'together': return this.poster!;
+      case 'together': case 'advert': return this.poster!;
+      case 'convergence': return this.hall!.arrangement;
+      case 'cinema': return this.cinema!.arrangement;
       case 'timeline': return this.river!;
       case 'power': return this.board!.arrange(axes);
       case 'assemble': return this.stage!.arrange(this.data!.themes.find((t) => t.id === theme) ?? null);
@@ -233,12 +295,18 @@ export class World {
   /** Make the world what the address says it is. */
   show(scene: Scene) {
     if (!this.crowd || !this.threads) return;
-    const key = [scene.place, scene.place === 'assemble' && scene.theme, scene.place === 'power' && Object.values(scene.axes)].join();
+    const key = [scene.place, scene.place === 'assemble' && scene.theme, scene.place === 'power' && Object.values(scene.axes), scene.place === 'convergence' && [scene.question, scene.again]].join();
     const first = !this.current;
     const moved = key !== this.key;
     if (moved) {
       this.key = key;
       const next = this.arrangement(scene);
+      const gathered = next === this.current;
+      this.hall!.end(this.crowd);
+      this.quiet = ['convergence', 'cinema', 'advert'].includes(scene.place);
+      this.crowd.nameless = this.quiet;
+      this.showing = false;
+      this.say([]);
       this.current = next;
       if (!this.sets.has(next.scenery)) {
         // The board and the stage come back changed, as the same group of things: keep how far up they are.
@@ -252,14 +320,23 @@ export class World {
         if (this.still || (first && set.up)) set.t = Number(set.up);
         this.raise(scenery, set.t);
       }
-      this.threads.ambient = scene.place === 'multiverse' || scene.place === 'together';
+      this.threads.ambient = ['multiverse', 'together', 'advert'].includes(scene.place);
       this.crowd.setManner(next.manner);
       this.crowd.clearance = next === this.river ? 14 : 0;
-      Object.assign(this.controls, { maxDistance: next.bounds.far, enabled: next !== this.river });
+      Object.assign(this.controls, { maxDistance: next.bounds.far, enabled: next !== this.river && !this.quiet });
       if (next === this.river) this.rail = { s: STOPS[0], goal: STOPS[0], side: this.bank, sideGoal: this.bank };
+      for (const [person, cell] of Object.entries(PUPPETS)) this.crowd.hand(person, scene.place === 'cinema' ? { prop: PROPS[cell], cell } : null);
+      const ritual = scene.place === 'convergence' && scene.question;
       if (first) this.arrive();
       else if (this.still) this.crowd.place(next.at);
+      else if (ritual) this.crowd.flyTo(next.at, this.now + (scene.again ? 0 : 1.6), 2.4, 9);
       else this.crowd.flyTo(next.at, this.now, 2.2);
+      if (ritual) {
+        this.question = scene.question;
+        this.hall!.narrow = this.narrow;
+        this.hall!.begin(ritual, offered(QUESTIONS.find((q) => q.id === ritual)!, this.data!.quotes, this.tags), scene.again);
+        if (gathered && !scene.again) this.nextMurmur = Infinity;
+      }
     }
     const { person } = scene;
     const theme = scene.place === 'assemble' ? scene.theme : null;
@@ -280,7 +357,107 @@ export class World {
       if (person) this.vanish(false);
     } else if (!moved) return;
     if (person) this.meet(person);
-    else if (moved && !first) this.aim(this.view(), 3.4);
+    else if (moved && !first && scene.place !== 'convergence') this.aim(this.view(), 3.4);
+    if (moved && scene.place === 'advert' && !this.still) this.sweep();
+  }
+
+  /** A trailer's slow push toward the light. */
+  private sweep() {
+    const { target, offset } = this.view();
+    this.cut({ target: target.clone().add(new Vector3(-13, -4, 0)), offset: offset.clone().multiplyScalar(0.42) });
+    this.aim({ target: target.clone().add(new Vector3(2, 0, 0)), offset: offset.clone().multiplyScalar(0.95) }, 11);
+  }
+
+  private quietly = false;
+  /** While something is being shown nobody else talks, shows off or can be chosen. */
+  private get quiet() {
+    return this.quietly;
+  }
+  private set quiet(on: boolean) {
+    this.quietly = on;
+    this.voices?.hush(on || this.silent);
+    if (on) this.report.point(null), (this.under = null);
+  }
+
+  /** The ritual moves on: the camera and the page go with it. */
+  private enter(phase: Phase) {
+    const view = this.hall!.view;
+    if (view.seconds) this.aim(this.frameOf(view), view.seconds);
+    else this.cut(this.frameOf(view));
+    if (phase === 'descent' || phase === 'ready' || phase === 'truth') this.nextMurmur = this.now + (phase === 'truth' ? 6 : phase === 'descent' ? 3 : 1);
+    if (phase === 'silence' || phase === 'after' || phase === 'question') this.nextMurmur = Infinity;
+    if (phase === 'after') this.say([]);
+    this.report.ritual(phase);
+  }
+
+  /** Straight to the artefact: everyone who is still on the way is there. */
+  skip() {
+    if (!this.hall?.running) return;
+    this.crowd!.place(this.hall.arrangement.at);
+    this.hall.enter('ready');
+  }
+
+  /** The next step of the ritual, or the one given. */
+  proceed(phase?: Phase) {
+    if (!this.hall?.running) return;
+    if (phase) this.hall.enter(phase);
+    else this.hall.next();
+  }
+
+  /** The lines that went into the artefact. */
+  get insight() {
+    return this.hall?.lines ?? [];
+  }
+
+  /** Put the artefacts found so far on their pedestals. */
+  found(ids: QuestionId[]) {
+    this.relics.show(ids);
+  }
+
+  /** Open or close the curtains of the cinema. */
+  screen(on: boolean) {
+    this.showing = on;
+  }
+
+  /** Keep a part of the page on the cinema's screen for as long as it exists. */
+  pin(el: HTMLElement) {
+    this.pinned = el;
+    return () => void (this.pinned = null);
+  }
+
+  private say(murmurs: (Murmur & { until: number })[]) {
+    if (!murmurs.length && !this.murmurs.length) return;
+    this.murmurs = murmurs;
+    this.report.murmur(murmurs);
+  }
+
+  /** What no bubble may cover: the film, or the artefact before that. */
+  private kept(): Box | null {
+    const film = this.report.film();
+    if (film || !this.hall?.running || !['descent', 'ready'].includes(this.hall.phase)) return film;
+    const { width, height } = this.size;
+    const half = Math.min(width * 0.3, height * 0.27);
+    return { left: width / 2 - half, right: width / 2 + half, top: height * 0.5 - half, bottom: height * 0.5 + half };
+  }
+
+  /** The crowd, in awe. */
+  private murmur() {
+    if (!this.hall?.running) return;
+    const left = this.murmurs.filter((m) => this.now < m.until);
+    if (left.length !== this.murmurs.length) this.say(left);
+    if (this.now < this.nextMurmur || this.silent) return;
+    this.nextMurmur = this.now + 1.7 + Math.random() * 1.2;
+    const lines = this.hall.phase === 'truth' ? QUESTIONS.find((q) => q.id === this.question)!.awe : HUSHED;
+    const film = this.kept();
+    const free = [...this.present].filter((id) => {
+      if (this.murmurs.some((m) => m.person === id)) return false;
+      const { x, y, r } = this.headOf(id);
+      return r > 7 && (!film || x < film.left - 20 || x > film.right + 20 || y < film.top - 20 || y > film.bottom + 30);
+    });
+    const person = free[Math.floor(Math.random() * free.length)];
+    if (!person || this.murmurs.length >= (this.narrow ? 2 : 4)) return;
+    const text = lines[this.murmured++ % lines.length];
+    this.say([...this.murmurs, { id: `murmur-${this.murmured}`, person, text, until: this.now + 4.6 }]);
   }
 
   private raise(scenery: Scenery, t: number) {
@@ -324,7 +501,10 @@ export class World {
   /** The whole arrangement, as far away as the window's shape asks for. */
   private view() {
     if (this.current === this.river) return this.railView(this.rail.goal, this.rail.sideGoal);
-    const { target, wide, high, rise } = this.current!.view as View;
+    return this.frameOf(this.current!.view);
+  }
+
+  private frameOf({ target, wide, high, rise }: View) {
     const half = Math.tan(MathUtils.degToRad(FOV / 2));
     const distance = Math.min(112, Math.max(wide / (half * this.camera.aspect), high / half));
     return { target: target.clone(), offset: new Vector3(0, rise, 1).normalize().multiplyScalar(distance) };
@@ -419,7 +599,7 @@ export class World {
 
   /** With nobody chosen, a few works appear for whoever is pointed at, or stood close to, for a while. */
   private linger() {
-    if (!this.works || !this.crowd || this.chosen || this.works.pointed) return;
+    if (!this.works || !this.crowd || this.chosen || this.quiet || this.works.pointed) return;
     const person = this.shot || this.crowd.vanished ? null : (this.under ?? this.closest());
     if (person !== this.attention.person) this.attention = { person, since: this.now };
     if (person === this.works.owner) return;
@@ -442,15 +622,16 @@ export class World {
   }
 
   /** Put a bubble of the page under the world's care, for as long as it exists. */
-  hang(turn: Turn, el: HTMLElement) {
-    this.bubbles.set(turn.id, { el, person: turn.line.person, at: null, goal: { x: 0, y: 0 } });
+  hang(id: number | string, person: string, el: HTMLElement) {
+    this.bubbles.set(id, { el, person, at: null, goal: { x: 0, y: 0 } });
     this.looked = -1;
-    return () => void this.bubbles.delete(turn.id);
+    return () => void this.bubbles.delete(id);
   }
 
   /** Noble silence, or not. */
   hush(on: boolean) {
-    this.voices?.hush(on);
+    this.silent = on;
+    this.voices?.hush(on || this.quiet);
   }
 
   /** Let the chosen person say something else. */
@@ -490,7 +671,8 @@ export class World {
     crowd.voiced = new Set(voices.turns.map((t) => t.line.person));
     crowd.speaker = speaker ? crowd.figures[crowd.index.get(speaker)!] : null;
     if (speaks && (speaks === 'zhuangzi' || (speaks !== this.chosen && Math.random() < 0.4))) crowd.perform(speaks, this.now + 0.8);
-    if (this.now > this.nextAct && this.present.size) {
+    this.murmur();
+    if (this.now > this.nextAct && this.present.size && !this.hall?.running) {
       const someone = [...this.present][Math.floor(Math.random() * this.present.size)];
       const own = this.chosen && this.present.has(this.chosen) && Math.random() < 0.45;
       crowd.perform(own || this.firstAct ? this.chosen! : someone, this.now);
@@ -510,12 +692,14 @@ export class World {
       b.el.style.transform = `translate(${b.at.x.toFixed(1)}px, ${b.at.y.toFixed(1)}px)`;
       b.el.style.visibility = 'visible';
       b.el.querySelector('.tail')?.setAttribute('d', tail(x - b.at.x, y - b.at.y, r, w, h));
+      b.el.querySelector('.puffs')?.setAttribute('d', puffs(x - b.at.x, y - b.at.y, r, w, h));
     }
   }
 
   /** Find each bubble the nearest place where it covers no speaker and no other bubble, the oldest first. */
   private arrangeBubbles() {
     const { room } = this;
+    const film = this.quiet ? this.kept() : null;
     const taken: Box[] = [];
     const heads = [...this.bubbles.values()].map((b) => ({ b, ...this.headOf(b.person) }));
     const overlap = (a: Box, b: Box) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
@@ -528,6 +712,7 @@ export class World {
           const top = MathUtils.clamp(y - up - h, room.top, Math.max(room.top, room.bottom - h));
           const at = { left, top, right: left + w, bottom: top + h };
           let cost = Math.hypot(left + w / 2 - x, top + h - (y - r)) * 1.1 + (b.at ? Math.hypot(left - b.goal.x, top - b.goal.y) * 0.25 : 0);
+          if (film) cost += overlap(at, film) * 9;
           for (const t of taken) cost += overlap(at, t) * 0.6;
           for (const [l, r2, t, b2] of this.works?.boxes ?? []) cost += overlap(at, { left: l, right: r2, top: t, bottom: b2 }) * 0.12;
           for (const o of heads) cost += overlap(at, { left: o.x - o.r, right: o.x + o.r, top: o.y - o.r, bottom: o.y + o.r * 1.1 }) * 0.5;
@@ -579,6 +764,16 @@ export class World {
       this.raise(scenery, set.t);
     }
     this.follow(dt);
+    if (this.crowd) this.hall?.update(dt, this.crowd, this.still);
+    this.relics.update(this.now);
+    if (this.current === this.cinema?.arrangement) this.cinema!.update(dt, this.showing, this.still);
+    // The sky goes dark for the great question.
+    const dark = this.hall?.dim ? 0.16 : this.showing ? 0.35 : 1;
+    this.dark.value += (dark - this.dark.value) * (this.still ? 1 : 1 - Math.exp(-dt * 1.6));
+    this.scene.backgroundIntensity = this.dark.value;
+    const steady = this.camera.position.clone();
+    const shake = this.still ? 0 : (this.hall?.shake ?? 0) * 0.42;
+    if (shake) this.camera.position.add(new Vector3(Math.sin(this.now * 61), Math.sin(this.now * 73 + 2), Math.sin(this.now * 47 + 4)).multiplyScalar(shake));
     this.camera.updateMatrixWorld();
     this.crowd?.update(this.now, dt, this.camera, this.size, this.still);
     if (this.crowd) this.threads?.update(dt, this.crowd);
@@ -588,6 +783,8 @@ export class World {
     this.mind(dt);
     if (this.composer) this.composer.render();
     else this.renderer.render(this.scene, this.camera);
+    this.fit();
+    this.camera.position.copy(steady);
 
     this.slow = gap > 0.028 && gap < 0.2 ? this.slow + 1 : Math.max(0, this.slow - 2);
     if (this.slow > 45 && this.ratio > 1) {
@@ -597,6 +794,21 @@ export class World {
       this.composer?.setPixelRatio(this.ratio);
     }
   };
+
+  /** Lay the pinned part of the page over the cinema's screen. */
+  private fit() {
+    if (!this.pinned || !this.cinema) return;
+    const { center, wide, high } = this.cinema.screen;
+    const [a, b] = [new Vector3(-wide, high, 0), new Vector3(wide, -high, 0)].map((v) => v.add(center).project(this.camera));
+    const { width, height } = this.size;
+    const box = { left: (a.x * 0.5 + 0.5) * width, top: (0.5 - a.y * 0.5) * height, width: ((b.x - a.x) / 2) * width, height: ((a.y - b.y) / 2) * height };
+    // Whole pixels, a little over the edge, and only when they change: a player does not like to be moved.
+    const whole = [Math.floor(box.left) - 1, Math.floor(box.top) - 1, Math.ceil(box.width) + 3, Math.ceil(box.height) + 3].map((v) => `${v}px`).join(' ');
+    if (this.pinned.dataset.at === whole) return;
+    this.pinned.dataset.at = whole;
+    const [left, top, w, h] = whole.split(' ');
+    Object.assign(this.pinned.style, { left, top, width: w, height: h });
+  }
 
   /** The camera glides after its place on the river. */
   private ride(dt: number) {
@@ -664,6 +876,18 @@ export class World {
     const riding = () => this.current !== null && this.current === this.river;
     this.canvas.addEventListener('wheel', this.wheel, { passive: false });
     this.stop.push(() => this.canvas.removeEventListener('wheel', this.wheel));
+    /** True when the pointer is on an artefact that can be touched; nobody else can be chosen meanwhile. */
+    const relic = (e: PointerEvent): QuestionId | 'here' | null => {
+      const box = this.canvas.getBoundingClientRect();
+      const [x, y] = [e.clientX - box.left, e.clientY - box.top];
+      const at = this.hall?.running ? this.hall.touchable : null;
+      if (at) {
+        const r = (3.4 * this.size.height) / 2 / Math.tan(MathUtils.degToRad(FOV / 2)) / at.distanceTo(this.camera.position);
+        const v = at.project(this.camera);
+        return Math.hypot((v.x * 0.5 + 0.5) * this.size.width - x, (0.5 - v.y * 0.5) * this.size.height - y) < r ? 'here' : null;
+      }
+      return this.current === this.islands ? this.relics.pick(x, y, this.camera, this.size) : null;
+    };
     let last = { x: 0, y: 0 };
     let down: { x: number; y: number } | null = null;
     on('pointerdown', (e) => {
@@ -673,6 +897,9 @@ export class World {
     });
     on('pointermove', (e) => {
       if (e.pointerType === 'mouse' && !e.buttons) {
+        const near = relic(e);
+        this.report.near(near !== null);
+        if (near || this.quiet) return;
         const work = workUnder(e);
         if (this.works) this.works.pointed = work;
         this.report.hover(work);
@@ -693,8 +920,11 @@ export class World {
     });
     on('pointerup', (e) => {
       if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 7) {
-        const work = workUnder(e);
-        if (work) window.open(work.url, '_blank', 'noopener');
+        const near = relic(e);
+        const work = near || this.quiet ? null : workUnder(e);
+        if (near) this.report.touch(near === 'here' ? null : near);
+        else if (this.quiet) return void (down = null);
+        else if (work) window.open(work.url, '_blank', 'noopener');
         else this.report.choose(under(e));
       }
       down = null;

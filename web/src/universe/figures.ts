@@ -53,6 +53,10 @@ export interface Figure {
   /** Looks at the wall, not at us. */
   away: boolean;
   carries: Prop | null;
+  /** Something else in the hand for now, and its place on the sheet. */
+  swap: { prop: Prop; cell: string } | null;
+  /** The pose they are easing toward or resting in. */
+  stance: Pose;
   /** How much of what they carry is out, from 0 to 1 or a little more. */
   shown: number;
   /** The act they are in the middle of. */
@@ -76,6 +80,10 @@ const LAYER = 0.03;
 const HEAD_SIZE = 2.5;
 /** The furthest the one who walks will walk. */
 const STROLL = 26;
+
+/** What a crowd can do as one. */
+export type Mood = 'offer' | 'strain' | 'kneel' | 'nod';
+const MOODS: Record<Mood, Pose> = { offer: POSES.offer, strain: POSES.strain, kneel: POSES.kneel, nod: POSES.stand };
 
 const ease = (t: number) => t * t * (3 - 2 * t);
 const clamp = (t: number) => Math.min(1, Math.max(0, t));
@@ -134,6 +142,8 @@ export class Crowd {
         head: new Vector3(),
         away: person.id === 'bodhidharma',
         carries,
+        swap: null,
+        stance: POSES.stand.slice(),
         shown: 0,
         act: null,
         fx: plain(),
@@ -151,7 +161,7 @@ export class Crowd {
     this.heads = instanced(new PlaneGeometry(1, 1), n, { iCenter: 3, iTurn: 4, iSpin: 1 });
     this.add(this.heads, headMaterial(heads), 1);
 
-    this.cups = instanced(new PlaneGeometry(1, 1), n, { iCenter: 3, iCup: 3 });
+    this.cups = instanced(new PlaneGeometry(1, 1), n, { iCenter: 3, iCup: 4 });
     this.add(this.cups, cupMaterial(), 3);
 
     this.cells = props.cells;
@@ -179,10 +189,10 @@ export class Crowd {
   }
 
   /** Send everyone to new places, one after another. One of them walks. */
-  flyTo(spots: Map<string, Vector3>, now: number, spread = 3) {
+  flyTo(spots: Map<string, Vector3>, now: number, spread = 3, stroll = STROLL) {
     for (const f of this.figures) {
       const to = spots.get(f.person.id)!;
-      if (f.walks && f.at.distanceTo(to) > STROLL * 1.6) f.at.sub(to).setLength(STROLL).setY(0).add(to);
+      if (f.walks && f.at.distanceTo(to) > stroll * 1.6) f.at.sub(to).setLength(stroll).setY(0).add(to);
       const whole = f.at.distanceTo(to);
       if (whole < 0.05) continue;
       const far = Math.min(whole, 90);
@@ -227,6 +237,22 @@ export class Crowd {
     if (!f.trip && !f.act) f.act = { move: moveOf(person), start: now };
   }
 
+  /** No names over anyone. */
+  nameless = false;
+
+  /** What everyone does together, whatever they would do alone. */
+  mood: Mood | null = null;
+  /** A wind that comes from the middle, from 0 to 1. */
+  gale = 0;
+  /** Things on their way into the light: whose, where to, and how far along from 0 to 1. */
+  offering: { to: Vector3; along: Map<string, number> } = { to: new Vector3(), along: new Map() };
+
+  /** Put something else in someone's hand, or give back what they carry. */
+  hand(person: string, swap: Figure['swap']) {
+    const i = this.index.get(person);
+    if (i !== undefined) this.figures[i].swap = swap;
+  }
+
   get flying() {
     return this.figures.filter((f) => f.trip).length;
   }
@@ -248,7 +274,8 @@ export class Crowd {
     const t = trip ? now - trip.start : 0;
     f.velocity.set(0, 0, 0);
     let flat = 0;
-    const idle = f.manner.tea ? POSES.tea : f.idle;
+    const wanted = this.mood ? MOODS[this.mood] : f.manner.tea ? POSES.tea : f.manner.popcorn ? POSES.sitHold : f.idle;
+    const idle = blend(f.stance, f.stance, wanted, still ? 1 : 1 - Math.exp(-dt * (3 + chance(f.person.id, 14) * 4)));
     f.lift = 0;
     if (!trip || t < 0) pose.set(idle);
     else if (f.walks) {
@@ -282,7 +309,7 @@ export class Crowd {
       pose[J.neck + 1] += breath;
       pose[J.neck] += Math.sin(beat * 0.47) * 0.035;
       for (const j of [J.elbowL, J.elbowR, J.handL, J.handR]) pose[j + 1] += breath * 0.8;
-      if (idle === POSES.wave) pose[J.handR] += Math.sin(now * 5 + i) * 0.13 * clamp(Math.sin(now * 0.5 + i * 1.7) * 3);
+      if (wanted === POSES.wave) pose[J.handR] += Math.sin(now * 5 + i) * 0.13 * clamp(Math.sin(now * 0.5 + i * 1.7) * 3);
     }
     if (!still && !f.trip && f.manner.hop) {
       const u = (now * (1.25 - f.manner.hop * 0.28) + chance(f.person.id, 8) * 7) % 1;
@@ -293,6 +320,11 @@ export class Crowd {
         f.lift = 4 * air * (1 - air) * f.manner.hop;
         blend(pose, idle, POSES.leap, Math.sin(air * Math.PI) * clamp(f.manner.hop * 1.3));
       }
+    }
+    if (this.mood && !still && !f.trip) {
+      const beat = now + chance(f.person.id, 15) * 9;
+      if (this.mood === 'strain') for (let j = 0; j < J.kneeL; j += 2) (pose[j] += Math.sin(beat * 47 + j) * 0.022), (pose[j + 1] += Math.sin(beat * 53 + j) * 0.016);
+      if (this.mood === 'nod') pose[J.neck + 1] -= Math.max(0, Math.sin(beat * 2.6)) ** 2 * 0.12;
     }
     reset(f.fx);
     if (f.away) f.fx.spin = -1;
@@ -319,6 +351,7 @@ export class Crowd {
   private toCamera = new Vector3();
   private p = new Vector3();
   private base = new Vector3();
+  private gust = new Vector3();
 
   update(now: number, dt: number, camera: PerspectiveCamera, viewport: { width: number; height: number }, still: boolean) {
     this.viewport.value = [viewport.width, viewport.height];
@@ -329,6 +362,7 @@ export class Crowd {
     const cameraRight = new Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
     const cameraUp = new Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
     const { axis, right, toCamera, p, base, pose } = this;
+    const p2 = this.gust;
     const cups = this.cups.attributes;
     const props = this.props.attributes;
     if (!this.vanished) this.vanishedAt = now;
@@ -399,6 +433,7 @@ export class Crowd {
       const lag = p.copy(f.velocity).multiplyScalar(-0.045);
       if (lag.length() > 0.9) lag.setLength(0.9);
       if (!still) lag.addScaledVector(cameraRight, 0.03 + 0.02 * Math.sin(now * 0.4 + f.at.x * 0.2));
+      if (this.gale) lag.add(p2.copy(f.at).setY(0).normalize().multiplyScalar(this.gale * (0.75 + 0.35 * Math.sin(now * 9 + i * 1.9)))).addScaledVector(WORLD_UP, this.gale * (0.35 + 0.3 * Math.sin(now * 13 + i)));
       f.wind.lerp(lag, 1 - Math.exp(-dt * 6));
       point(J.neck, 0, -0.02).toArray(c.iNeck.array, i * 3);
       right.toArray(c.iRight.array, i * 3);
@@ -410,9 +445,9 @@ export class Crowd {
       c.iSize.array.set([pose[CLOTH] * (robe ? 1.04 : 0.98) * s * grown, flare * s * Math.min(1, grown * 2), (robe ? 3 : -4) * LAYER * s, robe ? 1 : 0], i * 4);
       c.iTone.array[i] = f.tone;
 
-      f.cup += ((f.manner.tea && !f.trip ? 1 : 0) - f.cup) * (1 - Math.exp(-dt * 6));
+      f.cup += (((f.manner.tea || f.manner.popcorn) && !f.trip && !f.swap ? 1 : 0) - f.cup) * (1 - Math.exp(-dt * 6));
       point(J.handR, 0.13, 0.12).toArray(cups.iCenter.array, i * 3);
-      cups.iCup.array.set([f.cup * s, f.tone, 11 * LAYER * s], i * 3);
+      cups.iCup.array.set([f.cup * s, f.tone, 11 * LAYER * s, f.manner.popcorn ? 1 : 0], i * 4);
 
       const [ax, ay] = [axis.dot(cameraRight), axis.dot(cameraUp)];
       const tilt = Math.atan2(-ax, Math.max(0.25, ay)) * 0.7 + (still ? 0 : Math.sin(now * 0.8 + i * 2.1) * 0.035);
@@ -420,9 +455,12 @@ export class Crowd {
       const lean = listening ? -Math.sign(p.subVectors(this.speaker!.at, f.at).dot(cameraRight)) * 0.16 * listening : 0;
       point(J.neck, 0, 0.29);
       if (f.headless) p.addScaledVector(cameraRight, 1.05 * s).addScaledVector(WORLD_UP, (0.35 + (still ? 0 : Math.sin(now * 1.3) * 0.12)) * s).addScaledVector(f.velocity, -0.05);
+      const given = this.offering.along.get(f.person.id);
+      const head = f.headless && given ? 1 - given * 0.9 : 1;
+      if (f.headless && given) p.lerp(this.offering.to, given);
       f.head.copy(p);
       p.toArray(h.iCenter.array, i * 3);
-      h.iTurn.array.set([HEAD_SIZE * s * fx.head, tilt + fx.tilt + lean, f.tone, 9 * LAYER * s], i * 4);
+      h.iTurn.array.set([HEAD_SIZE * s * fx.head * head, tilt + fx.tilt + lean, f.tone, 9 * LAYER * s], i * 4);
       h.iSpin.array[i] = fx.spin;
 
       this.carry(f, i, whole, tilt, dt, cameraRight, cameraUp, point, props);
@@ -444,12 +482,13 @@ export class Crowd {
 
   /** Put what someone carries in their hand, beside them, above or behind them. */
   private carry(f: Figure, i: number, whole: number, tilt: number, dt: number, cameraRight: Vector3, cameraUp: Vector3, point: (joint: number) => Vector3, props: InstancedBufferGeometry['attributes']) {
-    const { fx, carries } = f;
+    const { fx } = f;
+    const carries = f.swap?.prop ?? f.carries;
     const { p } = this;
     if (!carries) return void (props.iProp.array[i * 4] = 0);
     const held = carries.hold === 'hand';
     // Tea takes a hand; big things stay behind on a flight, and grow a little for whoever is chosen.
-    const goal = f.trip ? (held ? 1 : 0) : f.manner.tea && held ? 0 : f.manner.bare && !held ? 0 : held || carries.hold === 'over' ? 1 : f === this.chosen ? 1 : 0.8;
+    const goal = f.trip ? (held ? 1 : 0) : f.swap ? 1 : (f.manner.tea || f.manner.popcorn) && held ? 0 : f.manner.bare && !held ? 0 : held || carries.hold === 'over' ? 1 : f === this.chosen ? 1 : 0.8;
     f.shown += (goal - f.shown) * (1 - Math.exp(-dt * 7));
     const other = fx.prop.cell !== null;
     const size = (other ? 1.7 : carries.size) * whole * f.shown * fx.prop.size;
@@ -471,10 +510,12 @@ export class Crowd {
       layer = carries.hold === 'floor' ? 7 : -9;
     }
     p.addScaledVector(cameraRight, fx.prop.x * whole).addScaledVector(WORLD_UP, fx.prop.y * whole);
+    const given = f.headless ? 0 : (this.offering.along.get(f.person.id) ?? 0);
+    if (given) p.lerp(this.offering.to, given);
     // A bubble hangs over whatever they are by now.
     if (other) f.head.copy(p).addScaledVector(WORLD_UP, 0.3 * whole);
     p.toArray(props.iCenter.array, i * 3);
-    props.iProp.array.set([size, turn, f.tone, this.cells.get(fx.prop.cell ?? f.person.id) ?? 0], i * 4);
+    props.iProp.array.set([size * (1 - given * 0.85), turn + given * 9, f.tone, this.cells.get(fx.prop.cell ?? f.swap?.cell ?? f.person.id) ?? 0], i * 4);
     props.iLayer.array[i] = layer * LAYER * whole;
   }
 
@@ -506,7 +547,7 @@ export class Crowd {
       const clear = first || faces.every((o, k) => k === i || (f.person.major && !o.major) || box[1] < o.x - o.r || box[0] > o.x + o.r || box[3] < o.y - o.r * 1.1 || box[2] > o.y + o.r * 1.1);
       const free = v.z < 1 && f.present > 0.5 && clear && taken.every(([l, r, t, b]) => box[1] < l || box[0] > r || box[3] < t || box[2] > b);
       const show = free && lit && near && !(f.trip && f.velocity.lengthSq() > 4);
-      this.labelGoal[i] = show ? 1 : 0;
+      this.labelGoal[i] = show && !this.nameless ? 1 : 0;
       if (show) taken.push(box);
     }
   }
@@ -693,9 +734,9 @@ const cupMaterial = () =>
     transparent: true,
     uniforms: { ...clock, uInk: { value: INK }, uPaper: { value: PAPER } },
     vertexShader: /* glsl */ `
-      attribute vec3 iCenter, iCup; varying vec2 vAt; varying float vTone, vSeed;
+      attribute vec3 iCenter; attribute vec4 iCup; varying vec2 vAt; varying float vTone, vSeed, vCorn;
       void main() {
-        vAt = position.xy * 2.; vTone = iCup.y; vSeed = float(gl_InstanceID) * 2.3;
+        vAt = position.xy * 2.; vTone = iCup.y; vCorn = iCup.w; vSeed = float(gl_InstanceID) * 2.3;
         vec4 view = viewMatrix * vec4(iCenter, 1.);
         view.xy += position.xy * iCup.x * 1.1;
         view.z += iCup.z;
@@ -703,8 +744,25 @@ const cupMaterial = () =>
         if (iCup.x < .02) gl_Position = vec4(2., 2., 2., 1.);
       }`,
     fragmentShader: /* glsl */ `
-      uniform vec3 uInk, uPaper; uniform float uTime; varying vec2 vAt; varying float vTone, vSeed; ${shade}
+      uniform vec3 uInk, uPaper; uniform float uTime; varying vec2 vAt; varying float vTone, vSeed, vCorn; ${shade}
       void main() {
+        if (vCorn > .5) {
+          // A striped bucket, and what sticks out of it.
+          vec2 q = vAt + vec2(0., .3);
+          float bucket = max(abs(q.x) - mix(.24, .38, smoothstep(-.4, .3, q.y)), abs(q.y + .05) - .35);
+          float corn = 9.;
+          for (int k = 0; k < 6; k++) { float a = float(k); corn = min(corn, length(q - vec2(-.3 + a * .12, .36 + .09 * sin(a * 2.4 + vSeed))) - .11); }
+          float d = min(bucket, corn);
+          float solid = 1. - smoothstep(.07, .09, d);
+          if (solid < .02) discard;
+          vec3 stripes = mix(vec3(.6, .06, .05), uPaper, step(.5, fract(q.x / mix(.24, .38, smoothstep(-.4, .3, q.y)) * 2. + .25)));
+          vec3 c = bucket < 0. ? stripes : vec3(1., .82, .42);
+          c = mix(c, uInk, smoothstep(-.025, -.005, bucket < .03 ? bucket : corn));
+          c = mix(c, uPaper, smoothstep(.04, .055, d));
+          gl_FragColor = vec4(toned(c, vTone), solid);
+          #include <colorspace_fragment>
+          return;
+        }
         vec2 p = vAt + vec2(0., .25);
         float half_ = mix(.2, .33, smoothstep(-.28, .1, p.y));
         float bowl = max(abs(p.x) - half_, abs(p.y + .08) - .22);

@@ -116,6 +116,9 @@
 
 23. **Universe page, phase 4 done** (2026-12-31): speech bubbles, conversations, props, moves and circling works. Phase 5 is next.
 
+24. **Universe page, phase 5 done** (2026-12-31): the Convergence with three questions, the paper cinema and the advert. To check by ear and eye in a normal browser: the ritual's sound, and that
+   the two long cinema clips start (YouTube would not play deep into a video in headless Chrome, with or without our code). Phase 6, the intro, is next.
+
 **Next:** the Universe page; its plan and state are in `UNIVERSE_PLAN.md`.
 
 ## Reviewed by David (2026-12-30)

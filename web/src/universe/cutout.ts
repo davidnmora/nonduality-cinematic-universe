@@ -7,9 +7,10 @@ import { clock, HASH, INK, PAPER } from './look';
 /** The sun is behind the islands, so as on a stage, a lamp in front lights what we see. */
 const LAMP = new Vector3(26, 38, 48);
 
-const paint = new ShaderMaterial({
+/** Paint, lit by the lamp. `dusk` turns the lamp down, from 1 to nearly nothing. */
+const painted = (dusk: { value: number }) => new ShaderMaterial({
   side: DoubleSide,
-  uniforms: { ...clock, uInk: { value: INK }, uLight: { value: LAMP } },
+  uniforms: { ...clock, uInk: { value: INK }, uLight: { value: LAMP }, uDusk: dusk },
   vertexShader: /* glsl */ `
     attribute vec3 color; attribute float grain; varying vec3 vColor, vNormal2, vWorld; varying float vGrain;
     void main() {
@@ -18,7 +19,7 @@ const paint = new ShaderMaterial({
       gl_Position = projectionMatrix * viewMatrix * w;
     }`,
   fragmentShader: /* glsl */ `
-    uniform vec3 uInk, uLight; varying vec3 vColor, vNormal2, vWorld; varying float vGrain; ${HASH}
+    uniform vec3 uInk, uLight; uniform float uDusk; varying vec3 vColor, vNormal2, vWorld; varying float vGrain; ${HASH}
     void main() {
       vec3 n = normalize(vNormal2);
       vec3 l = normalize(uLight - vWorld);
@@ -29,10 +30,11 @@ const paint = new ShaderMaterial({
       float dark = 1. - smoothstep(.2, .58, lit);
       float hatch = smoothstep(1. - dark * .5 - .05, 1. - dark * .5 + .05, line) * step(.02, dark) * vGrain;
       vec3 color = vColor * mix(vec3(.62, .66, 1.02), vec3(1.1, 1.02, .9), smoothstep(.3, .8, lit)) * wash;
-      gl_FragColor = vec4(mix(min(color, vec3(.93)), uInk, hatch * .8), 1.);
+      gl_FragColor = vec4(mix(min(color, vec3(.93)), uInk, hatch * .8) * mix(vec3(.05, .06, .2), vec3(1.), uDusk), 1.);
       #include <colorspace_fragment>
     }`,
 });
+const paint = painted({ value: 1 });
 
 const edge = (color: Color, width: number, push: number) =>
   new ShaderMaterial({
@@ -72,9 +74,9 @@ export function tint(g: BufferGeometry, color: Color | ((v: Vector3) => Color), 
 }
 
 /** Paint, an ink line around it, and the cream edge the scissors left. */
-export function cutout(parts: BufferGeometry[]) {
+export function cutout(parts: BufferGeometry[], dusk?: { value: number }) {
   const group = new Group();
-  group.add(new Mesh(mergeGeometries(parts), paint));
+  group.add(new Mesh(mergeGeometries(parts), dusk ? painted(dusk) : paint));
   const hulls = parts.map((p) => {
     const bare = new BufferGeometry();
     bare.setAttribute('position', p.attributes.position);

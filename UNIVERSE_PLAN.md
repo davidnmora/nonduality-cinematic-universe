@@ -74,7 +74,7 @@ view can be shared.
 David's idea (2026-12-31): everyone combines their spiritual energy to distill all their insight into a single artefact, which answers one great question.
 It replaces the two hidden shrines. A button that glows a little too seriously, **"Combine their powers"**, starts it. It lives in *(There's no one to) Assemble!*, beside the themes (David, 2026-12-31).
 
-1. **The question.** The visitor picks one of the two great questions (table below). The sky dims and the question hangs
+1. **The question.** The visitor picks one of the three great questions (table below). The sky dims and the question hangs
    there in huge letters. The narrator: "Twenty-five centuries of insight. One hundred and twenty masters. What if they
    combined it all... into a single answer?"
 2. **The gathering.** All fly in and form rings by tradition. One arrives on foot; everyone waits.
@@ -88,19 +88,20 @@ It replaces the two hidden shrines. A button that glows a little too seriously, 
 |---|---|---|
 | **What is the secret to direct enlightenment?** | **The Final Scripture**, a huge book bound in chains | [Key & Peele, continental breakfast](https://www.youtube.com/watch?v=yPhLlniGGVs), 2:40 to 3:05 |
 | **What is the nature of self and suffering?** | **The Unstruck Song**, a humming golden orb | [I'm Mr. Meeseeks](https://www.youtube.com/watch?v=eKBbUdfvwrU) |
+| **If awakening is so wonderful, why isn't everyone awake?** (David, 2026-12-31) | **The Borrowed Glasses**, huge, golden, and folded until touched | [Trying on a friend's glasses](https://www.youtube.com/watch?v=TDse7XKyFXY), 0:00 to 0:32, filmed upright: suddenly the world has features, and then back to the comfort of not seeing |
 
 Each question has its own offering: the quotes that rise into the light in step 3 are real ones on that question's themes
-(awakening, seeking and inquiry; no self, suffering and thoughts). So the build-up is sincere, and the answer is not. After the
-first answer the narrator says: "One question remains."
+(awakening, seeking and inquiry; no self, suffering and thoughts; seeing, awakening and fear). So the build-up is sincere, and the answer is not. After an
+answer the narrator says how many questions remain.
 
 The crowd watches in worship, murmuring in awe ("It was never about the breakfast." "Lifetimes. Lifetimes I have waited.").
 These lines are ours, so they come in a different, wobbly thought bubble. When it ends, everyone sits in silence for a
 moment, nods, and flies home changed. Nothing has changed.
 
-Afterwards both artefacts rest on pedestals at the edge of the world, to replay without the ritual. The ritual takes about 30
+Afterwards the artefacts rest on pedestals at the edge of the world, to replay without the ritual. The ritual takes about 30
 seconds, can be skipped, and has its own link for sharing. With reduced motion it is a series of still cards.
 
-The touch in step 5 is also practical: browsers may block sound that does not follow a click. Both videos allow embedding.
+The touch in step 5 is also practical: browsers may block sound that does not follow a click. All three videos allow embedding.
 They must play in a visible YouTube player, with no bubble over it, and YouTube may show an ad first. If one is ever removed,
 the artefact reads "The secret has been removed. This is also the secret."
 
@@ -159,14 +160,18 @@ Now: phase 1 is done. David approved the personas and the 207 funny lines on 202
 all 607 lines have themes (`data/quote_themes.json`, brief in `pipeline/quote_themes_brief.md`). Phase 2 is built and live at `/universe/`, unlinked and hidden from search engines. David approved the look on
 2026-12-31. Phase 3 is built and live: all four arrangements, search, shareable addresses and "Show only separate selves" (at the foot of the search menu).
 Phase 4 is built and live: bubbles and conversations, everyone's prop and a move, and works that float beside people.
-**Next: phase 5, the Convergence**, then the paper cinema and the advert. Measured at 60 frames a second in every arrangement on David's laptop; phone size checked in a desktop browser only, not yet on a real phone.
+Phase 5 is built and live: the Convergence with its three questions, the paper cinema (*Post-credits*) and the advert (*Why explore nonduality?*).
+**Next: phase 6, the intro.** Measured at 60 frames a second in every arrangement on David's laptop; phone size checked in a desktop browser only, not yet on a real phone.
 
 **Where things are** (`web/src/universe/`): `Universe.svelte` the page and card; `world.ts` camera, loop and pointer; `multiverse.ts` who stands where, and the group
 pose; `figures.ts` everyone's bodies, flight, names and pointing; `poses.ts` the poses; `ribbon.ts` the pen line that limbs and threads share; `atlas.ts` heads and
 lettering; `islands.ts`, `sky.ts`, `threads.ts`, `look.ts` colours; `cutout.ts` painted paper and signs; `river.ts` the timeline; `board.ts` Power Levels; `stage.ts` Assemble and who
-dwells on a theme; `voices.ts` who says what and who answers; `Bubble.svelte` one bubble; `propArt.ts` the props as SVG; `moves.ts` the moves and who does which; `works.ts` the floating works. An arrangement (`arrangement.ts`) is places, manners (bouncing, tea), scenery that folds in and out, and a view; `World.show` moves between them.
+dwells on a theme; `voices.ts` who says what and who answers; `Bubble.svelte` one bubble; `propArt.ts` the props as SVG; `moves.ts` the moves and who does which; `works.ts` the floating works;
+`convergence.ts` the ritual step by step, `questions.ts` the questions, films and murmurs, `artefact.ts` the artefacts, `relics.ts` their pedestals, `score.ts` its sound (all synthesized), `Ritual.svelte` its text and film;
+`cinema.ts` and `films.ts` the cinema, `Advert.svelte` the advert, `Clip.svelte` a YouTube player that stops where told. An arrangement (`arrangement.ts`) is places, manners (bouncing, tea), scenery that folds in and out, and a view; `World.show` moves between them.
 
-**Addresses:** `#multiverse/rumi`, `#timeline/kabir`, `#assemble/-/death`, `#power/-/time.serious-playful.structured-intuitive` (across, back, height), `#together`. The `-` stands for no person.
+**Addresses:** `#multiverse/rumi`, `#timeline/kabir`, `#assemble/-/death`, `#power/-/time.serious-playful.structured-intuitive` (across, back, height), `#together`,
+`#convergence/-/self` (or `enlightenment`, `awake`; with `.again` the artefact is there at once), `#cinema/-/puppets`, `#advert`. The `-` stands for no person.
 
 **Decided in phase 3:** the river flows away from the camera toward the light, one current per stream, wider for more people. It comes in
 eight eras (`ERAS` in `river.ts`), each with an even scale of its own, a title, and a line across the water every 10, 50 or 100 years; where nobody on the map lived, the river is torn and a
@@ -184,6 +189,11 @@ one before; the chosen person begins, and people linked to the last speaker or s
 bubble holds it. *Noble silence* turns the talk off. With nobody chosen, short lines come up by themselves. On a phone one bubble shows beside a card, two otherwise. All 119 have a
 drawn prop and one of 28 moves: the chosen person does theirs on arrival, others at random. Works do not circle after all (David found it far too much movement): up to eight float gently in one spot
 beside whoever is chosen, up to three of them books; four for someone pointed at for a second, or whom the camera is close to; the card lists the first twelve as links. Thumbnails come from YouTube, only for whoever's works are out.
+
+**Decided in phase 5:** a link to a question shows it with its button, because browsers allow no sound before a click. The crowd sits in a bowl, each stream a wedge in its colour, and the bowl
+goes dark so that the light and the lines can be seen. *What went into it*, at the end, lists every line that rose, with its source. Artefacts found are kept per browser (`universe-answers`), so the
+pedestals appear one by one. The lines rising are short ones from `quotes.json`, one per person, in a new order each time. In the cinema everyone faces the visitor; Zubin and Suzanne have sock puppets.
+The advert plays only 0:20 to 0:37 of the boring clip. There is no *See it all* button (David): choosing the current arrangement again goes back to the whole of it, or to the start of the timeline.
 
 **From David (2026-12-31, later):** less movement: works hold still, capes barely stir. the loading line "There is nothing to load... and no one to load it for..." shows for at least 2 seconds on a first visit, on purpose, and after that only while the page loads (a flag in `localStorage`). The search says "There is no one to
 search for". On this page only: Abrahamic is "Making Abraham nonproud", Open water is "Pathless path (or whatever)" (`NAMES` in `multiverse.ts`); *Assemble!* is "(There's no one to) Assemble!",

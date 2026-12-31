@@ -152,7 +152,7 @@ export class Stage {
 }
 
 /** Light falling on whoever stands at the top. */
-function shaft(strength: number) {
+export function shaft(strength: number) {
   const mesh = new Mesh(
     new CylinderGeometry(0.7, 2.4, 22, 40, 1, true).translate(0, TIERS[0][1] + 11, 0),
     new ShaderMaterial({

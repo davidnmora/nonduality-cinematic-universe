@@ -1,0 +1,430 @@
+/** The Convergence: a bowl of seats around an altar, light that rises from everyone, and the artefact it becomes. */
+import {
+  AdditiveBlending, CanvasTexture, CylinderGeometry, DoubleSide, Group, InstancedBufferGeometry, LatheGeometry, LinearFilter, MathUtils, Mesh, PlaneGeometry,
+  ShaderMaterial, SRGBColorSpace, Vector2, Vector3, type BufferAttribute, type Color, type IUniform,
+} from 'three';
+import type { Dataset, Quote } from '../lib/data';
+import type { StreamId } from '../lib/streams';
+import type { Arrangement, Manner, View } from './arrangement';
+import { artefact, type Artefact } from './artefact';
+import { cutout, tint } from './cutout';
+import type { Crowd, Mood } from './figures';
+import { chance, clock, GOLD, HASH, PAINT, PAPER } from './look';
+import type { QuestionId } from './questions';
+import { live, ribbon, RIBBON } from './ribbon';
+import { shaft } from './stage';
+
+/** The ritual, step by step. The last three wait for the visitor. */
+export const PHASES = ['question', 'gathering', 'offering', 'strain', 'silence', 'descent', 'ready', 'truth', 'after'] as const;
+export type Phase = (typeof PHASES)[number];
+const SECONDS: Partial<Record<Phase, number>> = { question: 4, gathering: 6.5, offering: 10, strain: 5.5, silence: 2.5, descent: 5.5 };
+
+const LOW = -5;
+const ROWS = [8.6, 11.1, 13.6, 16.1, 18.6];
+const RISE = 1.2;
+/** Half of the opening toward the camera, and the space between two streams, as angles. */
+const DOOR = 0.7;
+const AISLE = 0.09;
+/** The streams as they sit, from the right of the opening round to the left, so that nobody has to fly across. */
+const ROUND: StreamId[] = ['open', 'modern', 'mystics', 'tibetan', 'theravada', 'zen', 'advaita'];
+/** Where all light meets, and where the artefact comes to rest. */
+const MEET = new Vector3(0, 16.5, 0);
+const REST = 5.1;
+
+/** Level ground at the opening, rising to the back. */
+const slope = (angle: number) => MathUtils.smoothstep(Math.abs(angle), DOOR * 0.55, DOOR * 1.9);
+/** The angle of a point around the altar, 0 toward the camera. */
+const angleOf = (x: number, z: number) => Math.atan2(x, z);
+
+const VIEWS: Record<Phase, View & { seconds: number }> = {
+  question: { target: new Vector3(0, -1, 0), wide: 21, high: 13.5, rise: 0.4, seconds: 3.6 },
+  gathering: { target: new Vector3(0, -0.5, 0), wide: 21, high: 13, rise: 0.4, seconds: 5 },
+  offering: { target: new Vector3(0, 3.2, 0), wide: 18, high: 12, rise: 0.27, seconds: 9 },
+  strain: { target: new Vector3(0, 5.5, 0), wide: 15, high: 11, rise: 0.14, seconds: 5.5 },
+  silence: { target: new Vector3(0, 3, 0), wide: 12, high: 8.5, rise: 0.13, seconds: 0 },
+  descent: { target: new Vector3(0, 0.6, 0), wide: 7.5, high: 6.2, rise: 0.13, seconds: 5.5 },
+  ready: { target: new Vector3(0, 0.3, 0), wide: 6.5, high: 5.6, rise: 0.13, seconds: 3 },
+  truth: { target: new Vector3(0, 0.6, 0), wide: 9, high: 7, rise: 0.15, seconds: 2.5 },
+  after: { target: new Vector3(0, -0.5, 0), wide: 16, high: 10, rise: 0.3, seconds: 4 },
+};
+const MOOD: Partial<Record<Phase, Mood>> = { offering: 'offer', strain: 'strain', silence: 'strain', descent: 'kneel', ready: 'kneel', truth: 'kneel', after: 'nod' };
+
+const ease = (t: number) => t * t * (3 - 2 * t);
+const within = (t: number, a: number, b: number) => ease(MathUtils.clamp((t - a) / (b - a), 0, 1));
+
+/** Three have something of their own to give, by seconds into the offering. One of them needs a moment. */
+const GIFTS: Record<string, (t: number) => number> = {
+  'kat-van-oudheusden': (t) => within(t, 1.2, 4.2),
+  'ram-dass': (t) => 0.1 * (within(t, 3.6, 4.4) - within(t, 4.8, 5.2)) + 0.16 * (within(t, 5.5, 6.2) - within(t, 6.4, 6.8)) + within(t, 7, 9.4),
+  'douglas-harding': (t) => within(t, 6.4, 9.6),
+};
+
+export class Convergence {
+  readonly arrangement: Arrangement;
+  phase: Phase = 'question';
+  /** Seconds into the phase, and since everything began. */
+  private t = 0;
+  private group = new Group();
+  private light: { go: IUniform<number>; power: IUniform<number>; out: IUniform<number> } = { go: { value: 0 }, power: { value: 0 }, out: { value: 0 } };
+  private words: Mesh<InstancedBufferGeometry, ShaderMaterial> | null = null;
+  private things = new Map<QuestionId, Artefact>();
+  private thing: Artefact | null = null;
+  private beam: Mesh;
+  /** How much light is left on the bowl. */
+  private dusk = { value: 1 };
+  private opened = 0;
+  private lit = 0;
+  running = false;
+
+  constructor(data: Dataset, home: Map<string, StreamId>, private strength: number, private small: boolean, private changed: (phase: Phase) => void) {
+    const at = new Map<string, Vector3>();
+    const manner = new Map<string, Manner>(data.people.map((p) => [p.id, { bare: true }]));
+    const wedges = new Map<StreamId, [number, number]>();
+    const open = 2 * (Math.PI - DOOR) - AISLE * (ROUND.length - 1);
+    let from = DOOR;
+    for (const stream of ROUND) {
+      const members = data.people.filter((p) => home.get(p.id) === stream).sort((a, b) => Number(b.major) - Number(a.major) || chance(a.id, 51) - chance(b.id, 51));
+      const width = (open * members.length) / data.people.length;
+      wedges.set(stream, [from, from + width]);
+      // Every row takes its share by length, the widely known in front.
+      const whole = ROWS.reduce((a, b) => a + b, 0);
+      let taken = 0;
+      let share = 0;
+      ROWS.forEach((r, row) => {
+        share += (members.length * r) / whole;
+        const seats = members.slice(taken, row === ROWS.length - 1 ? undefined : Math.round(share));
+        taken += seats.length;
+        seats.forEach((p, i) => {
+          const angle = from + (width * (i + 0.5)) / seats.length;
+          at.set(p.id, new Vector3(Math.sin(angle) * r, LOW + (row + 1) * RISE * slope(turnBack(angle)), Math.cos(angle) * r));
+        });
+      });
+      from += width + AISLE;
+    }
+
+    const streamAt = (angle: number) => {
+      const a = angle < 0 ? angle + Math.PI * 2 : angle;
+      return ROUND.find((s) => a >= wedges.get(s)![0] - AISLE * 0.5 && a <= wedges.get(s)![1] + AISLE * 0.5);
+    };
+    const profile = [[0.001, 0], ...ROWS.flatMap((r, i) => [[r - 1.35, i * RISE], [r - 1.25, (i + 1) * RISE]]), [ROWS.at(-1)! + 1.5, ROWS.length * RISE], [ROWS.at(-1)! + 1.7, -0.6]];
+    const bowl = new LatheGeometry(profile.map(([r, y]) => new Vector2(r, y)).toReversed(), 224);
+    const p = bowl.attributes.position;
+    for (let i = 0; i < p.count; i++) if (p.getY(i) > 0) p.setY(i, p.getY(i) * slope(angleOf(p.getX(i), p.getZ(i))));
+    const floor = tint(bowl, PAPER, 0.4);
+    // One colour for every triangle, so that the streams meet at a clean edge.
+    const [spots, colors] = [floor.attributes.position, floor.attributes.color];
+    const [v, middle] = [new Vector3(), new Vector3()];
+    for (let i = 0; i < spots.count; i += 3) {
+      middle.set(0, 0, 0);
+      let near = Infinity;
+      for (const k of [0, 1, 2]) middle.add(v.fromBufferAttribute(spots, i + k)), (near = Math.min(near, Math.hypot(v.x, v.z)));
+      const stream = near > ROWS[0] - 1.5 ? streamAt(angleOf(middle.x, middle.z)) : undefined;
+      const color = stream ? PAINT[stream].clone().lerp(PAPER, 0.15) : PAPER.clone().multiplyScalar(0.75);
+      for (const k of [0, 1, 2]) color.toArray(colors.array, (i + k) * 3);
+    }
+    const under = tint(new CylinderGeometry(20.4, 15, 2.4, 72, 1).translate(0, -1.75, 0), PAINT.open.clone().multiplyScalar(0.6), 1);
+    const altar = [
+      tint(new CylinderGeometry(3.6, 3.8, 0.55, 48).translate(0, 0.27, 0), PAPER.clone().multiplyScalar(0.95), 0.2),
+      tint(new CylinderGeometry(2.6, 2.8, 0.6, 48).translate(0, 0.84, 0), GOLD, 0.2),
+    ];
+    this.beam = shaft(strength * 1.4);
+    this.beam.scale.set(2.1, 1.1, 2.1);
+    this.beam.position.y = -5.2;
+    this.group.add(cutout([floor, under, ...altar], this.dusk), this.beam, this.streams(data, home, at, wedges), this.meeting());
+    this.group.position.y = LOW;
+    this.arrangement = {
+      at, manner,
+      scenery: {
+        group: this.group,
+        show: (t) => {
+          const e = 1 - (1 - t) ** 3;
+          this.group.scale.setScalar(Math.max(0.001, e));
+          this.group.position.y = LOW - (1 - e) * 26;
+        },
+      },
+      view: VIEWS.question,
+      bounds: { low: new Vector3(-22, -8, -22), high: new Vector3(22, 14, 22), far: 125 },
+    };
+  }
+
+  get view() {
+    return VIEWS[this.phase];
+  }
+
+  /** Where the artefact is, for whoever wants to touch it; null while there is none. */
+  get touchable(): Vector3 | null {
+    return this.phase === 'ready' && this.thing ? new Vector3(0, LOW + REST, 0) : null;
+  }
+
+  /** How dark the sky is, and how much the ground shakes. */
+  get dim() {
+    return !this.running || this.phase === 'after' ? 0 : 1;
+  }
+  get shake() {
+    return this.phase === 'strain' ? within(this.t, 0, 5) : 0;
+  }
+
+  /** Begin with a question; `again` goes straight to an artefact already found. */
+  begin(question: QuestionId, lines: Quote[], again: boolean) {
+    this.thing?.group.removeFromParent();
+    if (!this.things.has(question)) this.things.set(question, artefact(question));
+    this.thing = this.things.get(question)!;
+    this.group.add(this.thing.group);
+    this.lines = lines;
+    this.letter(lines);
+    this.running = true;
+    this.opened = 0;
+    this.dusk.value = 0.7;
+    this.light.out.value = 0;
+    this.enter(again ? 'ready' : 'question');
+  }
+
+  end(crowd: Crowd) {
+    if (!this.running) return;
+    this.running = false;
+    Object.assign(crowd, { mood: null, gale: 0 });
+    crowd.offering.along.clear();
+  }
+
+  enter(phase: Phase) {
+    this.phase = phase;
+    this.t = 0;
+    this.changed(phase);
+  }
+
+  /** On to the next step; with reduced motion only this moves things along. */
+  next() {
+    const next = PHASES[PHASES.indexOf(this.phase) + 1];
+    if (next) this.enter(next);
+  }
+
+  update(dt: number, crowd: Crowd, still: boolean) {
+    if (!this.running || !this.thing) return;
+    this.t += dt;
+    const lamp = this.phase === 'after' ? 0.7 : ['descent', 'ready', 'truth'].includes(this.phase) ? 0.42 : 0.26;
+    this.dusk.value += (lamp - this.dusk.value) * (still ? 1 : 1 - Math.exp(-dt * 1.4));
+    const lasts = SECONDS[this.phase];
+    if (!still && lasts && this.t >= lasts) this.next();
+    const { phase, light, thing } = this;
+    const t = still ? 99 : this.t;
+    crowd.mood = MOOD[phase] ?? null;
+    crowd.gale = phase === 'strain' ? 0.35 + within(t, 0, 5) : phase === 'offering' ? within(t, 2, 10) * 0.35 : 0;
+
+    const risen = PHASES.indexOf(phase);
+    light.go.value = phase === 'offering' ? t : phase === 'strain' ? 10 + t : 0;
+    light.power.value = phase === 'strain' ? within(t, 0, 5.2) : 0;
+    light.out.value = phase === 'offering' || phase === 'strain' ? 1 : 0;
+    if (this.words) this.words.visible = !still && light.out.value > 0;
+    crowd.offering.to.copy(MEET).setY(MEET.y + LOW);
+    for (const [person, gift] of Object.entries(GIFTS)) {
+      const now = phase === 'offering' ? gift(t) : phase === 'strain' || (phase === 'silence' && !still) ? 1 : phase === 'descent' ? 1 - within(t, 1, 3) : 0;
+      if (now > 0) crowd.offering.along.set(person, now);
+      else crowd.offering.along.delete(person);
+    }
+
+    // The artefact comes down slowly, turning, and waits.
+    const here = risen >= PHASES.indexOf('descent');
+    thing.group.visible = this.beam.visible = here;
+    if (!here) return void (this.lit = 0);
+    const down = phase === 'descent' ? 1 - (1 - MathUtils.clamp(t / 5.2, 0, 1)) ** 3 : 1;
+    const bob = still ? 0 : Math.sin(clock.uTime.value * 1.1) * 0.14;
+    thing.group.position.y = MathUtils.lerp(MEET.y + 3, REST, down) + bob;
+    const open = phase === 'truth' || phase === 'after';
+    this.opened = still ? Number(open) : MathUtils.clamp(this.opened + (open ? dt / 1.6 : -dt), 0, 1);
+    thing.open(this.opened);
+    // It turns on its way down, and then only sways, so that its face can be seen.
+    thing.group.rotation.y = still ? -0.4 : -0.4 + (1 - down) * 9 + Math.sin(clock.uTime.value * 0.5) * 0.28 * (1 - this.opened);
+    this.lit += ((phase === 'after' ? 0.25 : open ? 1.1 : phase === 'ready' ? 0.75 + 0.2 * Math.sin(clock.uTime.value * 2) : 0.6) - this.lit) * (1 - Math.exp(-dt * 3));
+    thing.glow(this.lit * this.strength);
+  }
+
+  /** A thread of light from everyone to the middle of their stream, and from there one beam to where all meet. */
+  private streams(data: Dataset, home: Map<string, StreamId>, at: Map<string, Vector3>, wedges: Map<StreamId, [number, number]>) {
+    const n = data.people.length;
+    const g = ribbon(n + ROUND.length, { iA: 3, iB: 3, iC: 3, iPaint: 3, iBeam: 4 });
+    const { iA, iB, iC, iPaint, iBeam } = g.attributes;
+    const put = (i: number, a: Vector3, b: Vector3, c: Vector3, color: Color, look: number[]) => {
+      a.toArray(iA.array, i * 3), b.toArray(iB.array, i * 3), c.toArray(iC.array, i * 3), color.toArray(iPaint.array, i * 3);
+      iBeam.array.set(look, i * 4);
+    };
+    const node = (s: StreamId) => {
+      const middle = (wedges.get(s)![0] + wedges.get(s)![1]) / 2;
+      return new Vector3(Math.sin(middle) * 11.5, 8.4 + 1.4 * slope(turnBack(middle)), Math.cos(middle) * 11.5);
+    };
+    data.people.forEach((p, i) => {
+      const s = home.get(p.id)!;
+      const start = at.get(p.id)!.clone().add(new Vector3(0, 1.9 * (p.major ? 1.34 : 1) - LOW, 0));
+      const end = node(s);
+      put(i, start, new Vector3(start.x, end.y - 1, start.z), end, PAINT[s], [0.05, ROUND.indexOf(s) * 0.95 + chance(p.id, 53) * 0.7, 0.8, chance(p.id, 54)]);
+    });
+    ROUND.forEach((s, k) => {
+      const start = node(s);
+      put(n + k, start, new Vector3(start.x * 0.6, MEET.y - 0.6, start.z * 0.6), MEET, PAINT[s], [0.34, k * 0.95 + 1.3, 1.5, k / 7]);
+    });
+    const mesh = new Mesh(g, new ShaderMaterial({
+      transparent: true, depthWrite: false, side: DoubleSide, blending: AdditiveBlending,
+      uniforms: { ...clock, uGo: this.light.go, uPower: this.light.power, uOut: this.light.out, uStrength: { value: this.strength } },
+      vertexShader: /* glsl */ `
+        attribute vec3 iA, iB, iC, iPaint; attribute vec4 iBeam; uniform float uGo, uPower;
+        varying vec3 vPaint; varying float vAlong, vSide, vReach, vSeed, vBig; ${RIBBON}
+        void main() {
+          vPaint = iPaint; vAlong = position.x; vSide = position.z; vSeed = iBeam.w; vBig = step(.2, iBeam.x);
+          vReach = (uGo - iBeam.y) / iBeam.z;
+          vec3 p = ribbonPoint(iA, iB, iC, iBeam.x * (1. + uPower * 1.6) * (vBig > .5 ? 2.2 : 1.6));
+          gl_Position = projectionMatrix * vec4(p, 1.);
+          if (vReach <= 0.) gl_Position = vec4(2., 2., 2., 1.);
+        }`,
+      fragmentShader: /* glsl */ `
+        uniform float uTime, uPower, uOut, uStrength; varying vec3 vPaint; varying float vAlong, vSide, vReach, vSeed, vBig; ${HASH}
+        void main() {
+          if (vAlong > vReach) discard;
+          float across = exp(-vSide * vSide * 5.);
+          float core = exp(-vSide * vSide * 60.);
+          float pulse = .6 + .7 * smoothstep(.5, .9, noise(vec2(vAlong * 9. - uTime * (3. + uPower * 9.), vSeed * 40.)));
+          float tip = exp(-(vReach - vAlong) * 14.) * step(vReach, 1.4);
+          vec3 color = vPaint * across * pulse * mix(.55, 1.15, vBig) + vec3(1., .9, .7) * core * (mix(.12, .7, vBig) + uPower) + vec3(1., .85, .6) * tip * across;
+          gl_FragColor = vec4(mix(color, vec3(1.6, 1.35, .95) * across, uPower * .6) * uOut * mix(uStrength, 1., .4), 1.);
+          #include <colorspace_fragment>
+        }`,
+    }));
+    mesh.frustumCulled = false;
+    mesh.renderOrder = 4;
+    return mesh;
+  }
+
+  /** The knot of light where the beams meet. */
+  private meeting() {
+    const mesh = new Mesh(new PlaneGeometry(1, 1), new ShaderMaterial({
+      transparent: true, depthWrite: false, blending: AdditiveBlending,
+      uniforms: { ...clock, uGo: this.light.go, uPower: this.light.power, uOut: this.light.out },
+      vertexShader: /* glsl */ `
+        varying vec2 vAt; uniform float uGo, uPower;
+        void main() {
+          vAt = position.xy * 2.;
+          vec4 view = modelViewMatrix * vec4(0., 0., 0., 1.);
+          view.xy += position.xy * (min(1., max(0., uGo - 2.) / 8.) * 9. + uPower * 46.);
+          gl_Position = projectionMatrix * view;
+        }`,
+      fragmentShader: /* glsl */ `
+        varying vec2 vAt; uniform float uTime, uPower, uOut; ${HASH}
+        void main() {
+          float r = length(vAt), a = atan(vAt.y, vAt.x) / 6.28318 + .5;
+          float ray = noise(vec2(a * 46., uTime * 2.)) * noise(vec2(a * 17. + 9., uTime * 1.3));
+          float glow = .035 / (r * r + .02) + ray * 2.2 * smoothstep(1., .1, r);
+          gl_FragColor = vec4(vec3(1., .82, .52) * glow * smoothstep(1., .35, r) * uOut * (.55 + uPower * 1.5), 1.);
+          #include <colorspace_fragment>
+        }`,
+    }));
+    mesh.position.copy(MEET);
+    mesh.frustumCulled = false;
+    mesh.renderOrder = 4;
+    return mesh;
+  }
+
+  /** The lines, lettered on one sheet, and when each of them rises: slowly at first, and in the end too fast to read. */
+  private letter(lines: Quote[]) {
+    if (this.words) {
+      this.words.removeFromParent();
+      this.words.geometry.dispose();
+      this.words.material.uniforms.uMap.value.dispose();
+      this.words.material.dispose();
+      this.words = null;
+    }
+    if (!lines.length) return;
+    const [columns, rows] = [2, Math.ceil(lines.length / 2)];
+    const [w, h] = this.small ? [768, 132] : [1024, 176];
+    const sheet = document.createElement('canvas');
+    [sheet.width, sheet.height] = [columns * w, rows * h];
+    const g = sheet.getContext('2d')!;
+    Object.assign(g, { textAlign: 'center', textBaseline: 'middle', lineJoin: 'round', strokeStyle: '#120f1f' });
+    const unit = h / 176;
+    const write = (text: string, x: number, y: number, font: string, color: string) => {
+      g.font = font;
+      g.lineWidth = 9 * unit;
+      g.fillStyle = color;
+      g.strokeText(text, x, y, w - 24);
+      g.fillText(text, x, y, w - 24);
+    };
+    lines.forEach((q, i) => {
+      const [x, y] = [((i % columns) + 0.5) * w, Math.floor(i / columns) * h];
+      const words = `“${q.text}”`.split(' ');
+      const half = words.findIndex((_, k) => words.slice(0, k + 1).join(' ').length >= q.text.length / 2) + 1;
+      const split = q.text.length > 52 ? [words.slice(0, half).join(' '), words.slice(half).join(' ')] : [words.join(' ')];
+      // Some dark behind the words, soft at the edges, so that they can be read over a crowd.
+      g.font = `${50 * unit}px "Patrick Hand"`;
+      const wide = Math.min(w - 60 * unit, Math.max(...split.map((line) => g.measureText(line).width)));
+      g.filter = `blur(${10 * unit}px)`;
+      g.fillStyle = '#0b0a18b0';
+      g.fillRect(x - wide / 2, y + 24 * unit, wide, 130 * unit);
+      g.filter = 'none';
+      split.forEach((line, k) => write(line, x, y + (split.length === 1 ? 74 : 40 + k * 54) * unit, `${50 * unit}px "Patrick Hand"`, '#fff6e2'));
+      write(this.names.get(q.person) ?? '', x, y + 142 * unit, `${31 * unit}px "Londrina Solid"`, '#ffcf6b');
+    });
+    const texture = new CanvasTexture(sheet);
+    Object.assign(texture, { colorSpace: SRGBColorSpace, minFilter: LinearFilter, generateMipmaps: false });
+
+    const count = 46;
+    const plane = new PlaneGeometry(1, 1);
+    const geometry = new InstancedBufferGeometry();
+    geometry.instanceCount = count;
+    geometry.setIndex(plane.index);
+    geometry.setAttribute('position', plane.attributes.position as BufferAttribute);
+    geometry.setAttribute('uv', plane.attributes.uv as BufferAttribute);
+    const [iRise, iCell] = [live(count, 4), live(count, 1)];
+    // Around the front, far enough apart that the first few can be read.
+    const SIDES = this.narrow ? [0, 0.12, -0.1] : [-0.85, 0.8, -0.1, -1.2, 1.15, 0.3, -0.55];
+    for (let i = 0; i < count; i++) {
+      const x = i / count;
+      iRise.array.set([14.4 * (1 - (1 - x) ** 3.1), MathUtils.lerp(4.4, 0.55, x ** 0.6), SIDES[i % SIDES.length] + (chance(`${i}`, 55) - 0.5) * 0.3, i], i * 4);
+      iCell.array[i] = i % lines.length;
+    }
+    geometry.setAttribute('iRise', iRise);
+    geometry.setAttribute('iCell', iCell);
+    const material = new ShaderMaterial({
+      transparent: true, depthWrite: false, depthTest: false,
+      uniforms: { uMap: { value: texture }, uGo: this.light.go },
+      vertexShader: /* glsl */ `
+        attribute vec4 iRise; attribute float iCell; uniform float uGo; varying vec2 vUv; varying float vShown, vFast;
+        void main() {
+          float u = (uGo - iRise.x) / iRise.y;
+          float e = pow(clamp(u, 0., 1.), 1.7);
+          float angle = iRise.z + e * 1.6 * sign(iRise.z + .001);
+          float r = mix(9., .4, e);
+          vec3 p = vec3(sin(angle) * r, mix(4.6, ${MEET.y.toFixed(1)}, e), cos(angle) * r);
+          vFast = smoothstep(2.2, .7, iRise.y);
+          vShown = smoothstep(0., .14, u) * (1. - smoothstep(.72, 1., u));
+          vUv = vec2((mod(iCell, ${columns}.) + uv.x) / ${columns}., 1. - (floor(iCell / ${columns}.) + 1. - uv.y) / ${rows}.);
+          vec4 view = modelViewMatrix * vec4(p, 1.);
+          float size = ${this.narrow ? '4.6' : '2.5'} * (1. - .75 * e);
+          view.xy += position.xy * vec2(${(w / h).toFixed(3)}, 1. + vFast * 1.5) * size;
+          gl_Position = projectionMatrix * view;
+          if (u <= 0. || u >= 1.) gl_Position = vec4(2., 2., 2., 1.);
+        }`,
+      fragmentShader: /* glsl */ `
+        uniform sampler2D uMap; varying vec2 vUv; varying float vShown, vFast;
+        void main() {
+          vec4 c = vec4(0.);
+          for (int i = 0; i < 5; i++) c += texture2D(uMap, vUv + vec2(0., (float(i) - 2.) * vFast * .09 / ${rows}.));
+          c /= 5.;
+          gl_FragColor = vec4(c.rgb / max(c.a, .001), c.a * vShown);
+          #include <colorspace_fragment>
+        }`,
+    });
+    this.words = new Mesh(geometry, material);
+    this.words.frustumCulled = false;
+    this.words.renderOrder = 6;
+    this.words.visible = false;
+    this.group.add(this.words);
+  }
+
+  names = new Map<string, string>();
+  /** A narrow window needs larger lines, in one column. */
+  narrow = false;
+  /** The lines that rise this time. */
+  lines: Quote[] = [];
+}
+
+/** The same angle between -π and π. */
+function turnBack(angle: number) {
+  return angle > Math.PI ? angle - Math.PI * 2 : angle;
+}

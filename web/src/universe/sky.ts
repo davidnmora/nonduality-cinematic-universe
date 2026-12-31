@@ -94,7 +94,7 @@ export function stars(count: number, ratio: number) {
 }
 
 /** The one light: a disc with engraved rays, like the sun in an old print. */
-export function light() {
+export function light(dim: { value: number }) {
   const group = new Group();
   const rays = new Mesh(
     new PlaneGeometry(110, 110),
@@ -103,7 +103,7 @@ export function light() {
       depthWrite: false,
       side: DoubleSide,
       blending: AdditiveBlending,
-      uniforms: clock,
+      uniforms: { ...clock, uDim: dim },
       vertexShader: /* glsl */ `
         varying vec2 vAt;
         void main() {
@@ -113,7 +113,7 @@ export function light() {
           gl_Position = projectionMatrix * view;
         }`,
       fragmentShader: /* glsl */ `
-        varying vec2 vAt; uniform float uTime, uBoil; ${HASH}
+        varying vec2 vAt; uniform float uTime, uBoil, uDim; ${HASH}
         void main() {
           float r = length(vAt), a = atan(vAt.y, vAt.x) / 6.28318;
           float disc = 1. - smoothstep(.058, .061, r + (noise(vec2(a * 40., uBoil)) - .5) * .003);
@@ -124,8 +124,8 @@ export function light() {
           float thick = .22 * (1. - smoothstep(.07, reach, r));
           float ink = smoothstep(.5 - thick - .06, .5 - thick, f) * (1. - smoothstep(.5 + thick, .5 + thick + .06, f));
           ink *= step(.078, r) * step(r, reach) * step(.22, noise(vec2(r * 40., k * 3.1)));
-          vec3 color = vec3(1., .74, .38) * glow * .34 + vec3(1.6, 1.25, .75) * ink * .5 * (1. - r) + vec3(2.4, 2., 1.45) * disc;
-          gl_FragColor = vec4(color, 1.);
+          vec3 color = vec3(1., .74, .38) * glow * .34 + vec3(1.6, 1.25, .75) * ink * .5 * (1. - r) + vec3(2.4, 2., 1.45) * disc * uDim * uDim;
+          gl_FragColor = vec4(color * uDim, 1.);
           #include <colorspace_fragment>
         }`,
     }),
