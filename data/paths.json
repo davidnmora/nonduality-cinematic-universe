@@ -1,0 +1,242 @@
+[
+ {
+  "id": "toni-packer/trained_in/chan-zen",
+  "person": "toni-packer",
+  "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": 1967,
+  "source": "https://www.springwatercenter.org/teachers/toni-packer/",
+  "evidence": "She began travelling to Rochester NY in 1967 to attend sesshin with Roshi Kapleau at the newly-formed Rochester Zen Center.",
+  "note": null
+ },
+ {
+  "id": "toni-packer/left/chan-zen",
+  "person": "toni-packer",
+  "tradition": "chan-zen",
+  "tie": "left",
+  "year": 1981,
+  "source": "https://www.springwatercenter.org/teachers/toni-packer/",
+  "evidence": "Toni realized that she could no longer continue working within a traditional Buddhist context.",
+  "note": "founded what became Springwater Center"
+ },
+ {
+  "id": "jiddu-krishnamurti/raised_in/theosophy",
+  "person": "jiddu-krishnamurti",
+  "tradition": "theosophy",
+  "tie": "raised_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Jiddu_Krishnamurti",
+  "evidence": "In 1911, the Theosophical Society established the Order of the Star in the East (OSE) to prepare the world for the expected appearance of the World Teacher. Krishnamurti was named as its head",
+  "note": "raised by leading Theosophists to be the World Teacher"
+ },
+ {
+  "id": "jiddu-krishnamurti/left/theosophy",
+  "person": "jiddu-krishnamurti",
+  "tradition": "theosophy",
+  "tie": "left",
+  "year": 1929,
+  "source": "https://en.wikipedia.org/wiki/Jiddu_Krishnamurti",
+  "evidence": "In 1929, he broke from the Theosophy movement and disbanded the Order of the Star in the East",
+  "note": null
+ },
+ {
+  "id": "jiddu-krishnamurti/teaches_outside/any",
+  "person": "jiddu-krishnamurti",
+  "tradition": "any",
+  "tie": "teaches_outside",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Jiddu_Krishnamurti",
+  "evidence": "truth is a pathless land, and you cannot approach it by any path whatsoever, by any religion, by any sect",
+  "note": null
+ },
+ {
+  "id": "ug-krishnamurti/raised_in/theosophy",
+  "person": "ug-krishnamurti",
+  "tradition": "theosophy",
+  "tie": "raised_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/U._G._Krishnamurti",
+  "evidence": "U.G. also became a member of the Theosophical Society during his teenage years",
+  "note": "through his grandfather"
+ },
+ {
+  "id": "ug-krishnamurti/teaches_outside/any",
+  "person": "ug-krishnamurti",
+  "tradition": "any",
+  "tie": "teaches_outside",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/U._G._Krishnamurti",
+  "evidence": "the idea that anything could or should be taught in any spiritual context",
+  "note": "rejected this idea"
+ },
+ {
+  "id": "angelo-dilullo/trained_in/transcendental-meditation",
+  "person": "angelo-dilullo",
+  "tradition": "transcendental-meditation",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://batgap.com/angelo-dilullo-transcript/",
+  "evidence": "By the time I was about 18 or 19, I learned to meditate from a gentleman who learned Transcendental Meditation in the 1960s from Maharishi Mahesh Yogi.",
+  "note": "from Robert 'Rak' Kragle of Boulder"
+ },
+ {
+  "id": "angelo-dilullo/trained_in/chan-zen",
+  "person": "angelo-dilullo",
+  "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://batgap.com/angelo-dilullo-transcript/",
+  "evidence": "My Zen teacher had said this a few times, and I always loved when he said it.",
+  "note": "teacher not named; whether Angelo left Zen, or how, is not yet sourced"
+ },
+ {
+  "id": "rick-archer/trained_in/transcendental-meditation",
+  "person": "rick-archer",
+  "tradition": "transcendental-meditation",
+  "tie": "trained_in",
+  "year": 1970,
+  "source": "https://batgap.com/angelo-dilullo-transcript/",
+  "evidence": "I was a TM teacher myself. I became one in Estes Park, right up the road from you, in 1970.",
+  "note": null
+ },
+ {
+  "id": "adyashanti/trained_in/chan-zen",
+  "person": "adyashanti",
+  "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Adyashanti",
+  "evidence": "Gray studied Zen Buddhism under the guidance of Arvis Joen Justi for fourteen years.",
+  "note": null
+ },
+ {
+  "id": "adyashanti/teaches_outside/any",
+  "person": "adyashanti",
+  "tradition": "any",
+  "tie": "teaches_outside",
+  "year": null,
+  "source": "https://www.opengatesangha.org",
+  "evidence": "the exploration of spiritual truth outside of the context of a particular tradition, religion, or teaching",
+  "note": "describing the community, Open Gate Sangha"
+ },
+ {
+  "id": "kogen/trained_in/chan-zen",
+  "person": "kogen",
+  "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://seeyournature.org/about",
+  "evidence": "I went straight to Japan and became a Zen monk at the Bukkoku-ji monastery",
+  "note": null
+ },
+ {
+  "id": "kogen/teaches_outside/chan-zen",
+  "person": "kogen",
+  "tradition": "chan-zen",
+  "tie": "teaches_outside",
+  "year": null,
+  "source": "https://seeyournature.org/about",
+  "evidence": "Despite my love of the monastic life and the Zen tradition, I have decided to share outside of the confines of those systems.",
+  "note": "stays true to 'the essence and marrow of Zen'"
+ },
+ {
+  "id": "joan-tollifson/trained_in/chan-zen",
+  "person": "joan-tollifson",
+  "tradition": "chan-zen",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://batgap.com/joan-tollifson-transcript/",
+  "evidence": "another moment there was doing Zen, very strict Zen practice",
+  "note": "before Springwater"
+ },
+ {
+  "id": "joan-tollifson/teaches_outside/any",
+  "person": "joan-tollifson",
+  "tradition": "any",
+  "tie": "teaches_outside",
+  "year": null,
+  "source": "https://www.joantollifson.com/joan.html",
+  "evidence": "but she identifies with no particular tradition",
+  "note": null
+ },
+ {
+  "id": "suzanne-chang/trained_in/theravada",
+  "person": "suzanne-chang",
+  "tradition": "theravada",
+  "tie": "trained_in",
+  "year": 2016,
+  "source": "https://suzannechang.net/about/",
+  "evidence": "Vipassana Meditation that focused on breathing, body-scan & walking meditations",
+  "note": "Vipassana courses in Thailand (2016) and India (2019)"
+ },
+ {
+  "id": "suzanne-chang/trained_in/tibetan-buddhism",
+  "person": "suzanne-chang",
+  "tradition": "tibetan-buddhism",
+  "tie": "trained_in",
+  "year": 2019,
+  "source": "https://suzannechang.net/about/",
+  "evidence": "Tibetan Buddhist philosophy and meditation from a modern perspective",
+  "note": "Tushita Meditation Center, Dharamshala"
+ },
+ {
+  "id": "suzanne-chang/trained_in/yoga",
+  "person": "suzanne-chang",
+  "tradition": "yoga",
+  "tie": "trained_in",
+  "year": 2016,
+  "source": "https://suzannechang.net/about/",
+  "evidence": "One month of intensive training in Classical Yoga and meditation",
+  "note": "and a three-month training in 2019"
+ },
+ {
+  "id": "bernadette-roberts/raised_in/christian",
+  "person": "bernadette-roberts",
+  "tradition": "christian",
+  "tie": "raised_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Bernadette_Roberts",
+  "evidence": "was born in 1931 in California to devout Catholic parents",
+  "note": null
+ },
+ {
+  "id": "bernadette-roberts/trained_in/christian",
+  "person": "bernadette-roberts",
+  "tradition": "christian",
+  "tie": "trained_in",
+  "year": 1949,
+  "source": "https://en.wikipedia.org/wiki/Bernadette_Roberts",
+  "evidence": "After nine years of monastic life, Roberts left the cloister.",
+  "note": "Discalced Carmelite; left the convent but stayed a Christian contemplative"
+ },
+ {
+  "id": "satish-kumar/trained_in/jain",
+  "person": "satish-kumar",
+  "tradition": "jain",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Satish_Kumar",
+  "evidence": "At the age of 9, he left his family and became a Jain monk.",
+  "note": null
+ },
+ {
+  "id": "satish-kumar/left/jain",
+  "person": "satish-kumar",
+  "tradition": "jain",
+  "tie": "left",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Satish_Kumar",
+  "evidence": "he ran away from the mendicant order, to become a student of Vinoba Bhave",
+  "note": "at 18"
+ },
+ {
+  "id": "jeff-foster/left/neo-advaita",
+  "person": "jeff-foster",
+  "tradition": "neo-advaita",
+  "tie": "left",
+  "year": 2011,
+  "source": "https://en.wikipedia.org/wiki/Jeff_Foster_(spiritual_teacher)",
+  "evidence": "Foster wrote an article explaining why he no longer considered himself to be an \"Advaita teacher\" or \"nonduality teacher,\"",
+  "note": null
+ }
+]

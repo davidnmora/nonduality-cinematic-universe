@@ -32,6 +32,7 @@ Plain JSON in `data/`, checked against a schema on every build. The views read o
 | `relations` | a link between two people | from, to, type, source URL, confidence, note |
 | `media` | a video, book, talk or article | id, type, title, date, length, URL, people and their roles, themes |
 | `quotes` | a short quote | person, exact text, work, date, source URL, own words / translated / attributed |
+| `paths` | a tie between a person and a tradition | raised in / trained in / left / teaches in / teaches outside, year, source, quote |
 | `themes` | a theme | id, name, description, parent |
 | `scores` | a person on an axis | person, axis, value, who set it (guess or corrected) |
 | `playlists` | a playlist entry | playlist, position, media id |
@@ -76,6 +77,9 @@ most relevant videos first. Raw downloads and transcripts are git-ignored; the p
 - **Constellation and lineage:** one network with two layouts, a free constellation and a timeline from
   the roots to today. Links can be filtered by type. Click a person for bio, quotes, links
   and media.
+- **Leaving the tradition:** many here were formed by a tradition and then left it, or all of them (Toni Packer, J. Krishnamurti).
+  The timeline draws each tradition as a stream; people join it, stay in it, or step out into open water. A summary shows who came
+  from where and what they teach from now, and whether leaving runs in families of teachers and students.
 - **Character plots:** choose any two axes. Traditional-freeform is what someone stands on (a tradition or framework,
   or little of either); structured-intuitive is how they guide people (step by step, or by feel). An edit mode lets you drag people, then export the corrections
   into `data/overrides/`. 3D comes last, if 2D leaves something to want.
@@ -103,7 +107,7 @@ Each ends with a commit, a push and an updated PROGRESS.md.
 
 1. **Skeleton:** schema, validation, playlists imported, an empty site live on Pages.
 2. **People and relations:** the ~100 people and sourced links. Review the list before going deeper.
-3. **Constellation and lineage** live.
+3. **Constellation and lineage** live. First, finish the `paths` table for everyone, then show leaving the tradition in the timeline.
 4. **Media and quotes:** channels, books, interviews; appeared-with links computed. Three to five quotes per person
    that give the gist of their teaching, each checked word for word against its source. Slow caption attempt starts.
 5. **Character plots** live, with first-guess scores to correct.

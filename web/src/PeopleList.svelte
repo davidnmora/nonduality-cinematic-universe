@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { lifespan, type Dataset, type Person, type Relation, type RelationType } from './lib/data';
+  import { lifespan, type Dataset, type Path, type Person, type Relation, type RelationType } from './lib/data';
 
   let { data }: { data: Dataset } = $props();
 
@@ -23,6 +23,15 @@
     appeared_with: 'Appeared with',
   };
 
+  const TIE: Record<Path['tie'], string> = {
+    raised_in: 'raised in',
+    trained_in: 'trained in',
+    left: 'left',
+    teaches_in: 'teaches in',
+    teaches_outside: 'teaches outside',
+  };
+
+  const paths = $derived(Map.groupBy(data.paths, (x) => x.person));
   const names = $derived(new Map(data.people.map((p) => [p.id, p.name])));
   const outgoing = $derived(Map.groupBy(data.relations, (r) => r.from));
   const incoming = $derived(Map.groupBy(data.relations, (r) => r.to));
@@ -69,6 +78,14 @@
     <p>{p.bio} <a class="source" href={p.bio_source}>source</a></p>
     {#if p.controversy}
       <p>{p.controversy.note} <a class="source" href={p.controversy.source}>source</a></p>
+    {/if}
+    {#if paths.has(p.id)}
+      <p class="path">
+        Path:
+        {#each paths.get(p.id) ?? [] as x, i (x.id)}
+          {i ? '→ ' : ''}<a href={x.source} title={x.evidence}>{TIE[x.tie]} {x.tradition === 'any' ? 'any tradition' : x.tradition.replaceAll('-', ' ')}</a>{x.year ? ` (${x.year})` : ''}
+        {/each}
+      </p>
     {/if}
     <ul>
       {#each outgoing.get(p.id) ?? [] as r (r.id)}{@render link(r, r.to, OUT[r.type])}{/each}

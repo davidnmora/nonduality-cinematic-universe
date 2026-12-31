@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One row per tie between a person and a tradition, so that arriving, training and leaving can be told apart.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "person",
+      "tradition",
+      "tie",
+      "year",
+      "source",
+      "evidence",
+      "note"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "person/tie/tradition"
+      },
+      "person": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "tradition": {
+        "enum": [
+          "advaita",
+          "neo-advaita",
+          "direct-path",
+          "radical-nonduality",
+          "chan-zen",
+          "theravada",
+          "tibetan-buddhism",
+          "mahayana",
+          "insight",
+          "kashmir-shaivism",
+          "bhakti",
+          "hindu-other",
+          "christian",
+          "sufi",
+          "yoga",
+          "transcendental-meditation",
+          "theosophy",
+          "jain",
+          "any"
+        ],
+        "description": "'any' only with teaches_outside: outside every tradition"
+      },
+      "tie": {
+        "enum": [
+          "raised_in",
+          "trained_in",
+          "left",
+          "teaches_in",
+          "teaches_outside"
+        ],
+        "description": "left: broke with it or gave up its forms, by their own account or a standard reference. teaches_outside: says their teaching belongs to no tradition, or not to this one."
+      },
+      "year": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "source": {
+        "type": "string",
+        "pattern": "^https?://\\S+$"
+      },
+      "evidence": {
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 300
+      },
+      "note": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  }
+}

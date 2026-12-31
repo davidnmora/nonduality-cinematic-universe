@@ -13,5 +13,5 @@ One file per table (`people.json`, `relations.json`, ...), holding an object key
 
 - An object changes only the fields it names. A key that does not exist yet adds a row, which then needs every field.
 - `null` removes the row. Removing a person also removes their relations, scores, quotes and media credits.
-- Row keys: `id` for people, relations, media, themes and quotes; `person/axis` for scores; `playlist/position` for playlists.
+- Row keys: `id` for people, relations, media, themes, quotes and paths; `person/axis` for scores; `playlist/position` for playlists.
 - Relation ids look like `student--studied_with--teacher`.

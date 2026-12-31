@@ -38,6 +38,18 @@ export interface Relation {
   note: string | null;
 }
 
+/** One tie between a person and a tradition; `any` means outside every tradition. */
+export interface Path {
+  id: string;
+  person: string;
+  tradition: string;
+  tie: 'raised_in' | 'trained_in' | 'left' | 'teaches_in' | 'teaches_outside';
+  year: number | null;
+  source: string;
+  evidence: string;
+  note: string | null;
+}
+
 export interface Media {
   id: string;
   type: string;
@@ -54,6 +66,7 @@ export interface Dataset {
   people: Person[];
   relations: Relation[];
   media: Media[];
+  paths: Path[];
 }
 
 export async function loadDataset(): Promise<Dataset> {
@@ -62,8 +75,8 @@ export async function loadDataset(): Promise<Dataset> {
     if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
     return res.json();
   };
-  const [people, relations, media] = await Promise.all(['people', 'relations', 'media'].map(table));
-  return { people, relations, media };
+  const [people, relations, media, paths] = await Promise.all(['people', 'relations', 'media', 'paths'].map(table));
+  return { people, relations, media, paths };
 }
 
 const year = (y: number) => (y < 0 ? `${-y} BCE` : `${y}`);

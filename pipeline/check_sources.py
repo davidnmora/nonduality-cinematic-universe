@@ -134,6 +134,7 @@ def main():
     else:
         people = json.loads((ROOT / "data/people.json").read_text())
         relations = json.loads((ROOT / "data/relations.json").read_text())
+        relations += json.loads((ROOT / "data/paths.json").read_text())  # quoted the same way
     urls = [
         (p["id"], u)
         for p in people

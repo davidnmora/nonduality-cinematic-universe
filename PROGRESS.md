@@ -45,6 +45,8 @@
 - A fifth link type, *in the lineage of*, covers gaps where the teachers in between are not on the map, such as Hakuin and Linji.
 - Zubin and ZDoggMD are one person, `zubin-damania`.
 - Guests who only told their own story once are not listed.
+- A main theme, from David: people formed by a tradition who then leave it, or all of them. `data/paths.json` holds this, seeded with 24
+  sourced ties for 12 people; the rest is the first job of phase 3. Leaving always needs a source, never a guess.
 - The Suzanne view uses only her own words, with no interpretation added.
 
 ## Notes
