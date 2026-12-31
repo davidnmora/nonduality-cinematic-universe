@@ -54,7 +54,15 @@
     const [x, mid] = [Math.max(GUTTER - 8, b.start - 46), (b.top + b.bottom) / 2];
     return `M${x},${mid}C${x + 14},${b.top} ${x + 26},${b.top} ${x + 46},${b.top}H${WIDTH}V${b.bottom}H${x + 46}C${x + 26},${b.bottom} ${x + 14},${b.bottom} ${x},${mid}Z`;
   }
+
+  // A click on any empty part of the page lets go of the selected person. (Escape does the same, in Atlas.)
+  function background(event: MouseEvent) {
+    const target = event.target as Element;
+    if (selected && !target.closest('a, aside, input')) location.hash = view;
+  }
 </script>
+
+<svelte:window onclick={background} />
 
 <div class="scroll">
   <svg viewBox="0 0 {WIDTH} {layout.height}" class={{ focused: focus !== null }} aria-label="Network of people, {view} layout">
@@ -92,7 +100,8 @@
     {/key}
     {#each data.people as p (p.id)}
       <a
-        href="#{view}/{p.id}"
+        href="#{view}{p.id === selected ? '' : `/${p.id}`}"
+        onclick={() => (hovered = null)}
         class={['person', p.tier, { near: near.has(p.id), selected: p.id === selected }]}
         style:transform={place(p.id)}
         onpointerenter={(e) => e.pointerType === 'mouse' && (hovered = p.id)}
