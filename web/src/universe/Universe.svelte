@@ -312,7 +312,6 @@
           <button aria-current={place === p.id ? 'page' : undefined} onclick={() => { picking = p.id === 'assemble' && !theme; go({ place: p.id }); }}>{p.name}</button>
         {/each}
         <span></span>
-        <button class="minor" onclick={() => go({ place: place === 'together' ? 'multiverse' : 'together', person: null })}>{place === 'together' ? 'Send everyone home' : 'Gather everyone'}</button>
         <button class="minor" aria-pressed={silent} title="Nobody says anything" onclick={() => (silent = !silent)}>
           <svg viewBox="0 0 24 22" aria-hidden="true"><path d="M4 2.5h16q2 0 2 2v8.5q0 2-2 2h-8l-5 5v-5H4q-2 0-2-2V4.5q0-2 2-2z" />{#if silent}<path d="M2 21 22 1" />{:else}<path d="M7.5 8.8h.01M12 8.8h.01M16.5 8.8h.01" />{/if}</svg>
           Noble silence</button>

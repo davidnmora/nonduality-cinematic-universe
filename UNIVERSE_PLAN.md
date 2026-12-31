@@ -72,7 +72,7 @@ view can be shared.
 ## The Convergence
 
 David's idea (2026-12-31): everyone combines their spiritual energy to distill all their insight into a single artefact, which answers one great question.
-It replaces the two hidden shrines. A button that glows a little too seriously, **"Combine their powers"**, starts it.
+It replaces the two hidden shrines. A button that glows a little too seriously, **"Combine their powers"**, starts it. It lives in *(There's no one to) Assemble!*, beside the themes (David, 2026-12-31).
 
 1. **The question.** The visitor picks one of the two great questions (table below). The sky dims and the question hangs
    there in huge letters. The narrator: "Twenty-five centuries of insight. One hundred and twenty masters. What if they
@@ -176,7 +176,7 @@ theme (at least 2 works, up to 17 people), then those with fewer works, by their
 Multiverse. The card shows the four scores on Power Levels, and works on the theme in Assemble.
 
 **Decided while building:** cape or robe follows the persona, in the stream's colour; faces are printed as one warm black and white; threads show teaching ties, and all
-of a person's links when chosen; whoever blocks the view of the chosen person steps aside; *Gather everyone* flies all to a group pose, ready for the title and
+of a person's links when chosen; whoever blocks the view of the chosen person steps aside; a group pose (`#together`, without a button since David found it redundant beside Assemble) is ready for the title and
 the Convergence. The card shows title, power, prop and narrator joke.
 
 **Decided in phase 4:** bubbles are page elements that the world moves, so their text stays sharp and their source is a link. A conversation has up to four turns, each sharing a theme with the
