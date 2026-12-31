@@ -129,14 +129,18 @@ export interface Dataset {
   playlists: { playlist: string; position: number; media: string }[];
 }
 
-export const faceUrl = (f: Face) => `${import.meta.env.BASE_URL}data/faces/${f.person}.webp`;
+/** The data folder, seen from either page: the Universe page is one folder down. */
+const DATA = location.pathname.replace(/(\/universe)?\/[^/]*$/, '/data/');
+
+export const faceUrl = (f: Face) => `${DATA}faces/${f.person}.webp`;
+
+export async function table(name: string) {
+  const res = await fetch(`${DATA}${name}.json`);
+  if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
+  return res.json();
+}
 
 export async function loadDataset(): Promise<Dataset> {
-  const table = async (name: string) => {
-    const res = await fetch(`${import.meta.env.BASE_URL}data/${name}.json`);
-    if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
-    return res.json();
-  };
   const names = ['people', 'relations', 'media', 'paths', 'quotes', 'faces', 'scores', 'themes', 'playlists'];
   return Object.fromEntries(await Promise.all(names.map(async (name) => [name, await table(name)])));
 }

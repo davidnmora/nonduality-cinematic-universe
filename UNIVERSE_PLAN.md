@@ -156,7 +156,16 @@ someone has no joke on record, the seriousness is the joke, told by the narrator
 ## Phases
 
 Now: phase 1 is done. David approved the personas and the 207 funny lines on 2026-12-31 (`python pipeline/cast.py` writes a page to read them on), and
-all 607 lines have themes (`data/quote_themes.json`, brief in `pipeline/quote_themes_brief.md`). Phase 2 is under way.
+all 607 lines have themes (`data/quote_themes.json`, brief in `pipeline/quote_themes_brief.md`). Phase 2 is built and live at `/universe/`, unlinked and hidden from search engines: **David judges the look
+before phase 3**. Measured at 60 frames a second on David's laptop, also at phone size; not yet tried on a real phone.
+
+**Where things are** (`web/src/universe/`): `Universe.svelte` the page and card; `world.ts` camera, loop and pointer; `multiverse.ts` who stands where, and the group
+pose; `figures.ts` everyone's bodies, flight, names and pointing; `poses.ts` the poses; `ribbon.ts` the pen line that limbs and threads share; `atlas.ts` heads and
+lettering; `islands.ts`, `sky.ts`, `threads.ts`, `look.ts` colours. To add an arrangement, make a map from person to position and call `crowd.flyTo`.
+
+**Decided while building:** cape or robe follows the persona, in the stream's colour; faces are printed as one warm black and white; threads show teaching ties, and all
+of a person's links when chosen; whoever blocks the view of the chosen person steps aside; *Gather everyone* flies all to a group pose, ready for the title and
+the Convergence. The card shows title, power and narrator joke; quotes wait for phase 4. Props are not drawn yet (phase 4).
 
 Each ends in a commit and a deploy, and is recorded in `PROGRESS.md`. The page is linked from the current site only at the end.
 

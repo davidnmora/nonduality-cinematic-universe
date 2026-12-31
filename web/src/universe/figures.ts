@@ -1,0 +1,522 @@
+/** Everyone as a stick figure with a cutout head: how they stand, fly and land, and the few batches that draw them. */
+import {
+  BufferAttribute, DoubleSide, Group, InstancedBufferGeometry, Mesh, PerspectiveCamera, PlaneGeometry, ShaderMaterial, Vector3, type Color,
+} from 'three';
+import type { Dataset, Person } from '../lib/data';
+import type { StreamId } from '../lib/streams';
+import { LABEL, type Atlas } from './atlas';
+import { chance, clock, HASH, INK, PAINT, PAPER } from './look';
+import { blend, CLOTH, J, POSES, SIZE, stride, type Pose } from './poses';
+import { live, ribbon, RIBBON } from './ribbon';
+
+export interface Persona {
+  person: string;
+  title: string;
+  power: string;
+  prop: string;
+  cape: string | null;
+  habit: string;
+  narrator: string;
+}
+
+interface Trip {
+  from: Vector3;
+  bend: Vector3;
+  to: Vector3;
+  start: number;
+  seconds: number;
+}
+
+export interface Figure {
+  person: Person;
+  /** Where the feet are. */
+  at: Vector3;
+  scale: number;
+  tone: number;
+  /** 1 when in view, 0 when stepped aside for someone else to be seen. */
+  present: number;
+  idle: Pose;
+  trip: Trip | null;
+  velocity: Vector3;
+  wind: Vector3;
+  garment: 'cape' | 'robe' | 'none';
+  walks: boolean;
+  headless: boolean;
+  /** Middle of the head, for pointing at it. */
+  head: Vector3;
+}
+
+const LIMBS = 7;
+const CROUCH = 0.4;
+const LAND = 0.55;
+const RISE = 0.45;
+/** Drawing order within one figure, as steps toward the camera. */
+const LAYER = 0.03;
+const HEAD_SIZE = 2.5;
+
+const ease = (t: number) => t * t * (3 - 2 * t);
+const clamp = (t: number) => Math.min(1, Math.max(0, t));
+const WORLD_UP = new Vector3(0, 1, 0);
+
+const shade = /* glsl */ `
+/** Those out of focus sink into the blue of the sky. */
+vec3 toned(vec3 color, float tone) { return mix(vec3(.012, .011, .036) + color * vec3(.035, .04, .08), color, tone); }`;
+
+export class Crowd {
+  readonly group = new Group();
+  readonly figures: Figure[];
+  readonly index: Map<string, number>;
+  private focus: Set<string> | null = null;
+  private chosen: Figure | null = null;
+  private limbs: InstancedBufferGeometry;
+  private cloth: InstancedBufferGeometry;
+  private heads: InstancedBufferGeometry;
+  private labels: InstancedBufferGeometry;
+  private labelGoal: Float32Array;
+  private lastLabels = -1;
+  private widths: number[];
+  private viewport = { value: [1, 1] };
+
+  constructor(data: Dataset, personas: Persona[], home: Map<string, StreamId>, heads: Atlas, names: Atlas & { widths: number[] }) {
+    const persona = new Map(personas.map((p) => [p.person, p]));
+    const n = data.people.length;
+    this.widths = names.widths;
+    this.index = new Map(data.people.map((p, i) => [p.id, i]));
+    this.figures = data.people.map((person): Figure => {
+      const cape = persona.get(person.id)?.cape ?? '';
+      const garment = /robe/.test(cape) && cape !== 'bathrobe' ? 'robe' : cape ? 'cape' : 'none';
+      const idles = garment === 'robe' ? [POSES.sit, POSES.sit, POSES.stand, POSES.folded] : [POSES.hero, POSES.hero, POSES.stand, POSES.folded, POSES.wave];
+      return {
+        person,
+        at: new Vector3(),
+        scale: person.major ? 1.22 : 1,
+        tone: 1,
+        present: 1,
+        idle: idles[Math.floor(chance(person.id, 3) * idles.length)],
+        trip: null,
+        velocity: new Vector3(),
+        wind: new Vector3(),
+        garment,
+        walks: person.id === 'thich-nhat-hanh',
+        headless: person.id === 'douglas-harding',
+        head: new Vector3(),
+      };
+    });
+
+    this.limbs = ribbon(n * LIMBS, { iA: 3, iB: 3, iC: 3, iLook: 4 });
+    for (const [width, layer, color] of [[0.055, -0.5, PAPER], [0, 0, INK]] as const) this.add(this.limbs, limbMaterial(width, layer, color), 1);
+
+    this.cloth = instanced(new PlaneGeometry(1, 1, 10, 12), n, { iNeck: 3, iRight: 3, iDown: 3, iWind: 3, iSize: 4, iPaint: 3, iTone: 1 });
+    this.add(this.cloth, clothMaterial(), 1);
+    this.figures.forEach((f, i) => PAINT[home.get(f.person.id)!].clone().offsetHSL((chance(f.person.id, 5) - 0.5) * 0.035, 0, (chance(f.person.id, 6) - 0.5) * 0.09).toArray(this.cloth.attributes.iPaint.array, i * 3));
+
+    this.heads = instanced(new PlaneGeometry(1, 1), n, { iCenter: 3, iTurn: 4 });
+    this.add(this.heads, headMaterial(heads), 1);
+
+    this.labels = instanced(new PlaneGeometry(1, 1), n, { iCenter: 3, iName: 4 });
+    this.labelGoal = new Float32Array(n);
+    this.add(this.labels, labelMaterial(names, this.viewport), 9);
+  }
+
+  private add(geometry: InstancedBufferGeometry, material: ShaderMaterial, order: number) {
+    const mesh = new Mesh(geometry, material);
+    mesh.frustumCulled = false;
+    mesh.renderOrder = order;
+    this.group.add(mesh);
+  }
+
+  place(spots: Map<string, Vector3>) {
+    for (const f of this.figures) {
+      f.at.copy(spots.get(f.person.id)!);
+      f.trip = null;
+      f.velocity.set(0, 0, 0);
+    }
+  }
+
+  /** Send everyone to new places, one after another. One of them walks. */
+  flyTo(spots: Map<string, Vector3>, now: number, spread = 3) {
+    for (const f of this.figures) {
+      const to = spots.get(f.person.id)!;
+      const far = f.at.distanceTo(to);
+      if (far < 0.05) continue;
+      const luck = chance(f.person.id, 11);
+      const bend = f.at.clone().lerp(to, 0.5);
+      bend.y += f.walks ? 0 : 3 + far * (0.22 + luck * 0.2);
+      if (!f.walks) bend.add(new Vector3((chance(f.person.id, 12) - 0.5) * far * 0.5, 0, 2 + luck * far * 0.22));
+      f.trip = {
+        from: f.at.clone(),
+        bend,
+        to: to.clone(),
+        start: now + luck * spread,
+        seconds: f.walks ? Math.min(24, 6 + far * 0.6) : 1.5 + far * 0.026 + luck * 0.5,
+      };
+    }
+  }
+
+  get flying() {
+    return this.figures.filter((f) => f.trip).length;
+  }
+
+  /** Those in the set stay lit; null lights everyone. */
+  setFocus(ids: Set<string> | null, chosen: string | null) {
+    this.focus = ids;
+    this.chosen = chosen === null ? null : this.figures[this.index.get(chosen)!];
+    this.lastLabels = -1;
+  }
+
+  private pose = new Float32Array(SIZE);
+  private walk = new Float32Array(SIZE);
+
+  /** Move one figure along and leave its pose in `this.pose`; returns how much it is stretched out in flight. */
+  private step(f: Figure, now: number, dt: number, i: number, still: boolean) {
+    const pose = this.pose;
+    const trip = f.trip;
+    const t = trip ? now - trip.start : 0;
+    f.velocity.set(0, 0, 0);
+    let flat = 0;
+    if (!trip || t < 0) pose.set(f.idle);
+    else if (f.walks) {
+      const u = clamp(t / trip.seconds);
+      f.at.lerpVectors(trip.from, trip.to, u);
+      blend(pose, f.idle, stride(this.walk, t * 5), Math.min(1, t * 2, (1 - u) * trip.seconds * 2));
+      if (u === 1) f.trip = null;
+    } else if (t < CROUCH) blend(pose, f.idle, POSES.crouch, ease(t / CROUCH));
+    else if (t < CROUCH + trip.seconds) {
+      const u = (t - CROUCH) / trip.seconds;
+      const e = u * 0.35 + ease(u) * 0.65;
+      const before = f.velocity.copy(f.at);
+      const s = 1 - e;
+      f.at.set(0, 0, 0).addScaledVector(trip.from, s * s).addScaledVector(trip.bend, 2 * s * e).addScaledVector(trip.to, e * e);
+      before.subVectors(f.at, before).divideScalar(Math.max(dt, 0.004));
+      flat = ease(clamp(u * 6)) * ease(clamp((1 - u) * 5));
+      if (u < 0.5) blend(pose, POSES.crouch, POSES.fly, ease(clamp(u * 8)));
+      else blend(pose, POSES.fly, POSES.land, ease(clamp((u - 0.84) / 0.16)));
+    } else if (t < CROUCH + trip.seconds + LAND) {
+      f.at.copy(trip.to);
+      pose.set(POSES.land);
+    } else {
+      const u = (t - CROUCH - trip.seconds - LAND) / RISE;
+      f.at.copy(trip.to);
+      blend(pose, POSES.land, f.idle, ease(clamp(u)));
+      if (u >= 1) f.trip = null;
+    }
+    if (!still && !f.trip) {
+      const beat = now * (1.1 + chance(f.person.id, 7) * 0.7) + i;
+      const breath = Math.sin(beat) * 0.018;
+      pose[J.neck + 1] += breath;
+      pose[J.neck] += Math.sin(beat * 0.47) * 0.035;
+      for (const j of [J.elbowL, J.elbowR, J.handL, J.handR]) pose[j + 1] += breath * 0.8;
+      if (f.idle === POSES.wave) pose[J.handR] += Math.sin(now * 5 + i) * 0.13 * clamp(Math.sin(now * 0.5 + i * 1.7) * 3);
+    }
+    return flat;
+  }
+
+  private axis = new Vector3();
+  private right = new Vector3();
+  private toCamera = new Vector3();
+  private p = new Vector3();
+
+  update(now: number, dt: number, camera: PerspectiveCamera, viewport: { width: number; height: number }, still: boolean) {
+    this.viewport.value = [viewport.width, viewport.height];
+    const { iA, iB, iC, iLook } = this.limbs.attributes;
+    const c = this.cloth.attributes;
+    const h = this.heads.attributes;
+    const l = this.labels.attributes;
+    const cameraRight = new Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
+    const cameraUp = new Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
+    const { axis, right, toCamera, p, pose } = this;
+
+    // The line of sight to whoever is chosen.
+    const sight = new Vector3();
+    const reach = this.chosen ? sight.subVectors(this.chosen.at, camera.position).length() : 0;
+    sight.normalize();
+    const inTheWay = (f: Figure) => {
+      if (!this.chosen || f === this.chosen) return false;
+      const along = p.subVectors(f.at, camera.position).dot(sight);
+      if (along > reach - 0.4 || reach > 30) return false;
+      return p.addScaledVector(sight, -along).length() < 2.4 || along < reach * 0.62;
+    };
+
+    this.figures.forEach((f, i) => {
+      f.present += ((inTheWay(f) ? 0 : 1) - f.present) * (1 - Math.exp(-dt * 9));
+      const s = f.scale * Math.max(0.001, f.present);
+      const flat = this.step(f, now, dt, i, still);
+      const goal = !this.focus || this.focus.has(f.person.id) ? 1 : 0;
+      f.tone += (goal - f.tone) * (1 - Math.exp(-dt * 7));
+
+      axis.copy(WORLD_UP);
+      const speed = f.velocity.length();
+      if (speed > 0.1) axis.addScaledVector(f.velocity, (flat * 2.2) / speed).normalize();
+      toCamera.subVectors(camera.position, f.at).normalize();
+      right.crossVectors(axis, toCamera).addScaledVector(cameraRight, 0.15).normalize();
+
+      // Flying turns the body about its middle, standing leaves the feet where they are.
+      const mid = 0.9;
+      const point = (joint: number, dx = 0, dy = 0) =>
+        p.copy(f.at).addScaledVector(right, (pose[joint] + dx) * s).addScaledVector(axis, (pose[joint + 1] + dy - mid) * s).addScaledVector(WORLD_UP, mid * s);
+      let limb = i * LIMBS;
+      const line = (a: number, b: number | null, z: number, width: number, layer: number, tip: number, dyA = 0) => {
+        point(a, 0, dyA).toArray(iA.array, limb * 3);
+        point(z).toArray(iC.array, limb * 3);
+        if (b === null) for (let k = 0; k < 3; k++) iB.array[limb * 3 + k] = (iA.array[limb * 3 + k] + iC.array[limb * 3 + k]) / 2;
+        else {
+          // Bend the curve so that it passes through the knee or elbow.
+          point(b).toArray(iB.array, limb * 3);
+          for (let k = 0; k < 3; k++) iB.array[limb * 3 + k] = 2 * iB.array[limb * 3 + k] - (iA.array[limb * 3 + k] + iC.array[limb * 3 + k]) / 2;
+        }
+        iLook.array.set([width * s, layer * LAYER * s, f.tone, tip], limb * 4);
+        limb++;
+      };
+      line(J.hip, J.kneeL, J.footL, 0.042, 0, 0);
+      line(J.hip, J.kneeR, J.footR, 0.042, 0, 0);
+      line(J.neck, null, J.hip, 0.05, 1, 0);
+      line(J.neck, J.elbowL, J.handL, 0.04, 6, 1, -0.1);
+      line(J.neck, J.elbowR, J.handR, 0.04, 6, 1, -0.1);
+      for (const foot of [J.footL, J.footR]) {
+        const out = foot === J.footL ? -0.15 : 0.15;
+        point(foot).toArray(iA.array, limb * 3);
+        point(foot, out / 2, 0.02).toArray(iB.array, limb * 3);
+        point(foot, out, 0).toArray(iC.array, limb * 3);
+        iLook.array.set([0.045 * s, 0, f.tone, 0], limb * 4);
+        limb++;
+      }
+
+      // Cloth trails behind whatever moves; everyone gets a cape for the flight.
+      const lag = p.copy(f.velocity).multiplyScalar(-0.045);
+      if (lag.length() > 0.9) lag.setLength(0.9);
+      if (!still) lag.addScaledVector(cameraRight, 0.05 + 0.05 * Math.sin(now * 0.7 + f.at.x * 0.2));
+      f.wind.lerp(lag, 1 - Math.exp(-dt * 6));
+      point(J.neck, 0, -0.02).toArray(c.iNeck.array, i * 3);
+      right.toArray(c.iRight.array, i * 3);
+      p.copy(axis).negate().toArray(c.iDown.array, i * 3);
+      f.wind.toArray(c.iWind.array, i * 3);
+      const robe = f.garment === 'robe';
+      const grown = f.garment === 'none' ? flat : 1;
+      const flare = pose[CLOTH + 1] * (robe ? 0.98 : 1.12);
+      c.iSize.array.set([pose[CLOTH] * (robe ? 1.04 : 0.98) * s * grown, flare * s * Math.min(1, grown * 2), (robe ? 3 : -4) * LAYER * s, robe ? 1 : 0], i * 4);
+      c.iTone.array[i] = f.tone;
+
+      const [ax, ay] = [axis.dot(cameraRight), axis.dot(cameraUp)];
+      const tilt = Math.atan2(-ax, Math.max(0.25, ay)) * 0.7 + (still ? 0 : Math.sin(now * 0.8 + i * 2.1) * 0.035);
+      point(J.neck, 0, 0.29);
+      if (f.headless) p.addScaledVector(cameraRight, 1.05 * s).addScaledVector(WORLD_UP, (0.35 + (still ? 0 : Math.sin(now * 1.3) * 0.12)) * s).addScaledVector(f.velocity, -0.05);
+      f.head.copy(p);
+      p.toArray(h.iCenter.array, i * 3);
+      h.iTurn.array.set([HEAD_SIZE * s, tilt, f.tone, 9 * LAYER * s], i * 4);
+
+      p.copy(f.at).addScaledVector(WORLD_UP, -0.12 * s).toArray(l.iCenter.array, i * 3);
+    });
+
+    if (now - this.lastLabels > 0.12 || this.lastLabels < 0) {
+      this.lastLabels = now;
+      this.chooseLabels(camera, viewport);
+    }
+    this.figures.forEach((f, i) => {
+      const shown = l.iName.array[i * 4];
+      l.iName.array.set([shown + (this.labelGoal[i] - shown) * (1 - Math.exp(-dt * 10)), this.widths[i] / LABEL.width, f.person.major ? 21 : 17.5, 0], i * 4);
+    });
+    for (const g of [this.limbs, this.cloth, this.heads, this.labels])
+      for (const a of Object.values(g.attributes)) if ('isInstancedBufferAttribute' in a) a.needsUpdate = true;
+  }
+
+  pointed: string | null = null;
+
+  /** Names appear where there is room: whoever is pointed at first, then the widely known, then the nearest. */
+  private chooseLabels(camera: PerspectiveCamera, viewport: { width: number; height: number }) {
+    const taken: [number, number, number, number][] = [];
+    const v = new Vector3();
+    const rank = (f: Figure) => (f.person.id === this.pointed ? 1e6 : 0) + (this.focus?.has(f.person.id) ? 1e4 : 0) + (f.person.major ? 25 : 0) - f.at.distanceTo(camera.position);
+    // A name may not cover the face of someone else.
+    const perUnit = viewport.height / 2 / Math.tan((camera.fov * Math.PI) / 360);
+    const faces = this.figures.map((f) => {
+      const r = (0.36 * f.scale * f.present * perUnit) / f.head.distanceTo(camera.position);
+      v.copy(f.head).project(camera);
+      return { x: (v.x * 0.5 + 0.5) * viewport.width, y: (0.5 - v.y * 0.5) * viewport.height, r };
+    });
+    const order = this.figures.map((f, i) => ({ f, i, rank: rank(f) })).sort((a, b) => b.rank - a.rank);
+    for (const { f, i } of order) {
+      v.copy(f.at).project(camera);
+      const x = (v.x * 0.5 + 0.5) * viewport.width;
+      const y = (0.5 - v.y * 0.5) * viewport.height;
+      const size = f.person.major ? 21 : 17.5;
+      const half = ((this.widths[i] / LABEL.height) * size * 1.5) / 2;
+      const box: [number, number, number, number] = [x - half, x + half, y, y + size * 1.3];
+      const near = f.at.distanceTo(camera.position) < 100 || f.person.major;
+      const lit = !this.focus || this.focus.has(f.person.id);
+      const first = f.person.id === this.pointed || f === this.chosen;
+      const clear = first || faces.every((o, k) => k === i || box[1] < o.x - o.r || box[0] > o.x + o.r || box[3] < o.y - o.r * 1.1 || box[2] > o.y + o.r * 1.1);
+      const free = v.z < 1 && f.present > 0.5 && clear && taken.every(([l, r, t, b]) => box[1] < l || box[0] > r || box[3] < t || box[2] > b);
+      const show = free && lit && near && !(f.trip && f.velocity.lengthSq() > 4);
+      this.labelGoal[i] = show ? 1 : 0;
+      if (show) taken.push(box);
+    }
+  }
+
+  /** Whoever's head or body is under a point on the screen. */
+  pick(x: number, y: number, camera: PerspectiveCamera, viewport: { width: number; height: number }): string | null {
+    const v = new Vector3();
+    const [w, h] = [viewport.width / 2, viewport.height / 2];
+    const perUnit = h / Math.tan((camera.fov * Math.PI) / 360);
+    let best: { id: string; score: number } | null = null;
+    for (const f of this.figures) {
+      const depth = f.head.distanceTo(camera.position);
+      const px = perUnit / depth;
+      v.copy(f.head).project(camera);
+      if (v.z > 1 || f.present < 0.5) continue;
+      const [hx, hy] = [w + v.x * w, h - v.y * h];
+      const reach = Math.max(12, 0.55 * f.scale * px);
+      const onHead = Math.hypot(x - hx, y - hy) / reach;
+      v.copy(f.at).project(camera);
+      const onBody = Math.abs(x - (w + v.x * w)) < 0.4 * f.scale * px && y > hy && y < h - v.y * h + 14 ? 0.95 : 9;
+      const hit = Math.min(onHead, onBody);
+      if (hit > 1) continue;
+      const score = hit + depth * 0.02 + (f.tone < 0.5 ? 2 : 0);
+      if (!best || score < best.score) best = { id: f.person.id, score };
+    }
+    return best?.id ?? null;
+  }
+}
+
+function instanced(base: PlaneGeometry, count: number, attributes: Record<string, number>) {
+  const g = new InstancedBufferGeometry();
+  g.instanceCount = count;
+  g.setIndex(base.index);
+  g.setAttribute('position', base.attributes.position as BufferAttribute);
+  g.setAttribute('uv', base.attributes.uv as BufferAttribute);
+  for (const [name, size] of Object.entries(attributes)) g.setAttribute(name, live(count, size));
+  return g;
+}
+
+const limbMaterial = (extra: number, layer: number, color: Color) =>
+  new ShaderMaterial({
+    side: DoubleSide,
+    uniforms: { ...clock, uExtra: { value: extra }, uLayer: { value: layer * LAYER }, uColor: { value: color } },
+    vertexShader: /* glsl */ `
+      attribute vec3 iA, iB, iC; attribute vec4 iLook;
+      uniform float uBoil, uExtra, uLayer; varying float vTone;
+      ${HASH} ${RIBBON}
+      void main() {
+        vTone = iLook.z;
+        float t = position.x;
+        float wobble = noise(vec2(t * 3. + uBoil * 7.3, float(gl_InstanceID) * 1.7)) - .5;
+        float hand = iLook.w * smoothstep(.86, .98, t);
+        float width = iLook.x * (1. + wobble * .35 + hand * .75) + uExtra * min(1., iLook.x / .03);
+        vec3 p = ribbonPoint(iA, iB + wobble * .03, iC, width);
+        p.z += iLook.y + uLayer;
+        gl_Position = projectionMatrix * vec4(p, 1.);
+      }`,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uColor; varying float vTone; ${shade}
+      void main() { gl_FragColor = vec4(toned(uColor, vTone), 1.);
+        #include <colorspace_fragment>
+      }`,
+  });
+
+const clothMaterial = () =>
+  new ShaderMaterial({
+    side: DoubleSide,
+    uniforms: { ...clock, uInk: { value: INK }, uPaper: { value: PAPER } },
+    vertexShader: /* glsl */ `
+      attribute vec3 iNeck, iRight, iDown, iWind, iPaint; attribute vec4 iSize; attribute float iTone;
+      uniform float uTime; varying vec2 vUv; varying vec3 vPaint; varying vec2 vSize; varying float vTone, vRobe, vFold, vSeed;
+      void main() {
+        float u = uv.x - .5, v = 1. - uv.y;
+        float seed = float(gl_InstanceID) * 1.37;
+        float robe = iSize.w;
+        float top = mix(.34, .3, robe);
+        float width = iSize.y * mix(top, 1., robe > .5 ? pow(v, .75) : pow(v, .6));
+        float gust = length(iWind);
+        float wave = sin(v * 5. - uTime * (2.2 + gust * 7.) + seed + u * 2.5) * v;
+        vec3 front = normalize(cross(iRight, -iDown));
+        vec3 p = iNeck + iRight * u * width + iDown * iSize.x * (v - .05 * cos(u * 6.28) * (1. - v)) ;
+        p += iWind * v * v * mix(1.5, .55, robe);
+        p += iRight * wave * mix(.07, .025, robe) * (1. + gust * 2.) * iSize.y;
+        p += iDown * sin(u * 16. + seed + uTime * .8) * .035 * v * iSize.x;
+        p -= iDown * gust * sin(uTime * 9. + seed + u * 3.) * .09 * v;
+        vUv = vec2(uv.x, v); vPaint = iPaint; vSize = vec2(width, iSize.x); vTone = iTone; vRobe = robe; vSeed = seed;
+        vFold = wave;
+        vec4 view = viewMatrix * vec4(p, 1.);
+        view.z += iSize.z;
+        gl_Position = projectionMatrix * view;
+        if (iSize.x < .05) gl_Position = vec4(2., 2., 2., 1.);
+      }`,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uInk, uPaper; uniform float uBoil;
+      varying vec2 vUv; varying vec3 vPaint; varying vec2 vSize; varying float vTone, vRobe, vFold, vSeed;
+      ${HASH} ${shade}
+      void main() {
+        float shake = (noise(vec2(vUv.y * 9. + vSeed, uBoil * 3.1 + vUv.x * 4.)) - .5) * .02;
+        float edge = min(min(vUv.x, 1. - vUv.x) * vSize.x, min(vUv.y + .06, 1. - vUv.y) * vSize.y) + shake;
+        // Folds: a few pen strokes fanning out from the neck, and shade beside them.
+        float fan = (vUv.x - .5) * mix(5., 6., vRobe) + vFold * .35 + noise(vec2(vUv.y * 3., vSeed)) * .35 + vSeed;
+        float fold = abs(fract(fan) - .5) * 2.;
+        float stroke = smoothstep(.93, .97, fold) * smoothstep(.16, .4, vUv.y + .25 * hash(vec2(floor(fan), vSeed)));
+        float side = smoothstep(.35, .95, fract(fan));
+        vec3 color = vPaint * mix(1.08, .72, side * smoothstep(.05, .7, vUv.y));
+        float seam = vRobe * (1. - smoothstep(.012, .022, abs((vUv.x - .5) * vSize.x + (vUv.y - .35) * .28))) * step(vUv.y, .55);
+        color = mix(color, uInk, max(stroke * .85, seam));
+        color = mix(uInk, color, smoothstep(.07, .078, edge));
+        color = mix(uPaper, color, smoothstep(.034, .042, edge));
+        gl_FragColor = vec4(toned(color, vTone), 1.);
+        #include <colorspace_fragment>
+      }`,
+  });
+
+const cell = (a: Atlas) => /* glsl */ `
+  vec2 atlasUv(vec2 uv) {
+    float i = float(gl_InstanceID); vec2 grid = vec2(${a.columns}., ${a.rows}.);
+    vec2 at = vec2(mod(i, grid.x), floor(i / grid.x));
+    return vec2((at.x + uv.x) / grid.x, 1. - (at.y + 1. - uv.y) / grid.y);
+  }`;
+
+const headMaterial = (atlas: Atlas) =>
+  new ShaderMaterial({
+    alphaToCoverage: true,
+    uniforms: { uMap: { value: atlas.texture }, uInk: { value: INK } },
+    vertexShader: /* glsl */ `
+      attribute vec3 iCenter; attribute vec4 iTurn; varying vec2 vUv; varying float vTone; ${cell(atlas)}
+      void main() {
+        vUv = atlasUv(uv); vTone = iTurn.z;
+        float c = cos(iTurn.y), s = sin(iTurn.y);
+        vec4 view = viewMatrix * vec4(iCenter, 1.);
+        view.xy += mat2(c, s, -s, c) * position.xy * iTurn.x;
+        view.z += iTurn.w;
+        gl_Position = projectionMatrix * view;
+      }`,
+    fragmentShader: /* glsl */ `
+      uniform sampler2D uMap; uniform vec3 uInk; varying vec2 vUv; varying float vTone; ${shade}
+      void main() {
+        vec4 c = texture2D(uMap, vUv);
+        float a = clamp((c.a - .5) / max(fwidth(c.a), .0001) + .5, 0., 1.);
+        if (a < .02) discard;
+        // Photos of every age become one warm print.
+        float light = dot(c.rgb, vec3(.333));
+        vec3 color = mix(uInk, vec3(.93, .885, .8), smoothstep(-.02, .8, light));
+        gl_FragColor = vec4(toned(color, vTone), a);
+        #include <colorspace_fragment>
+      }`,
+  });
+
+const labelMaterial = (atlas: Atlas, viewport: { value: number[] }) =>
+  new ShaderMaterial({
+    transparent: true,
+    depthTest: false,
+    depthWrite: false,
+    uniforms: { uMap: { value: atlas.texture }, uViewport: viewport },
+    vertexShader: /* glsl */ `
+      attribute vec3 iCenter; attribute vec4 iName; uniform vec2 uViewport; varying vec2 vUv; varying float vShown; ${cell(atlas)}
+      void main() {
+        vShown = iName.x;
+        vUv = atlasUv(vec2(.5 + (uv.x - .5) * iName.y, uv.y));
+        gl_Position = projectionMatrix * viewMatrix * vec4(iCenter, 1.);
+        float high = iName.z * 1.5;
+        vec2 px = vec2(position.x * iName.y * ${LABEL.width}. / ${LABEL.height}. * high, (position.y - .42) * high);
+        gl_Position.xy += px * 2. / uViewport * gl_Position.w;
+        if (iName.x < .02) gl_Position = vec4(2., 2., 2., 1.);
+      }`,
+    fragmentShader: /* glsl */ `
+      uniform sampler2D uMap; varying vec2 vUv; varying float vShown;
+      void main() { vec4 c = texture2D(uMap, vUv); gl_FragColor = vec4(c.rgb, c.a * vShown);
+        #include <colorspace_fragment>
+      }`,
+  });

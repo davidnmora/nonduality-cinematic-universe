@@ -110,7 +110,7 @@
 21. **Angelo and Zubin are close friends**, from David (2026-12-31): a *close friend* link (type `close_friend`, called *companion* until David found that confusing) beside Zubin's *influenced by*. Zubin's chapter title "Gratitude for Spiritual Friends"
    (`KqaODTDq_l0`) is the source; that they are close is David's word.
 
-**Next:** nothing planned; see *Still open*.
+**Next:** the Universe page; its plan and state are in `UNIVERSE_PLAN.md`.
 
 ## Reviewed by David (2026-12-30)
 
