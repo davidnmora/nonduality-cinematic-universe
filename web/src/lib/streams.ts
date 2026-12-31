@@ -1,5 +1,5 @@
 /** Traditions grouped into streams, and where each person's path puts them. */
-import type { Dataset, Path, Person, Relation, RelationType } from './data';
+import type { Path, Person, Relation, RelationType } from './data';
 
 export type StreamId = 'theravada' | 'tibetan' | 'mystics' | 'zen' | 'open' | 'modern' | 'advaita';
 
@@ -44,15 +44,6 @@ const NAMES: Record<string, string> = {
 export const traditionName = (t: string) =>
   NAMES[t] ?? t.replace(/(^|-)([a-z])/g, (_, dash, c) => (dash ? ' ' : '') + c.toUpperCase());
 
-/** Left: a sourced break. Outside: says their teaching is outside a tradition, or all of them. Within: teaches in one, with no break on record. */
-export type Stance = 'left' | 'outside' | 'within' | 'unknown';
-
-export function stance(ties: Path[]): Stance {
-  if (ties.some((t) => t.tie === 'left')) return 'left';
-  if (ties.some((t) => t.tie === 'teaches_outside')) return 'outside';
-  return ties.some((t) => t.tie === 'teaches_in') ? 'within' : 'unknown';
-}
-
 /** The stream a person is drawn in: where they teach from now, as far as the sources and tags say. */
 export function homeStream(p: Person, ties: Path[]): StreamId {
   if (ties.some((t) => t.tie === 'teaches_outside' && t.tradition === 'any')) return 'open';
@@ -91,27 +82,3 @@ export const LINK_GROUPS: { id: string; name: string; types: RelationType[] }[] 
 ];
 
 export const groupOf = (r: Relation) => LINK_GROUPS.find((g) => g.types.includes(r.type))!.id;
-
-export interface Family {
-  student: Person;
-  teacher: Person;
-  studentOut: boolean;
-  teacherOut: boolean;
-}
-
-/** Every direct teacher and student whose own stances are both known, each pair once. */
-export function families(data: Dataset, ties: Map<string, Path[]>): Family[] {
-  const people = new Map(data.people.map((p) => [p.id, p]));
-  const out = (id: string) => {
-    const s = stance(ties.get(id) ?? []);
-    return s === 'unknown' ? null : s !== 'within';
-  };
-  const pairs = new Map<string, Family>();
-  for (const r of data.relations) {
-    if ((r.type !== 'studied_with' && r.type !== 'authorized_by') || r.confidence === 'unverified') continue;
-    const [studentOut, teacherOut] = [out(r.from), out(r.to)];
-    if (studentOut === null || teacherOut === null) continue;
-    pairs.set(`${r.from}/${r.to}`, { student: people.get(r.from)!, teacher: people.get(r.to)!, studentOut, teacherOut });
-  }
-  return [...pairs.values()];
-}

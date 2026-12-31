@@ -3,7 +3,6 @@
   import { search } from './lib/search';
   import { homeStream, LINK_GROUPS } from './lib/streams';
   import Character from './Character.svelte';
-  import Leaving from './Leaving.svelte';
   import Network from './Network.svelte';
   import PeopleList from './PeopleList.svelte';
   import PersonCard from './PersonCard.svelte';
@@ -17,7 +16,6 @@
   const VIEWS = [
     ['constellation', 'Constellation'],
     ['timeline', 'Timeline'],
-    ['leaving', 'Leaving the tradition'],
     ['character', 'Character'],
     ['topics', 'Topics'],
     ['suzanne', 'Suzanne over time'],
@@ -28,7 +26,8 @@
   // Topics adds a theme, with - for no person: #topics/-/death.
   let hash = $state(location.hash);
   const parts = $derived(hash.slice(1).split('/'));
-  const view = $derived(VIEWS.find(([id]) => id === parts[0])?.[0] ?? 'constellation');
+  // Leaving the tradition was once a view of its own; its old addresses open the timeline.
+  const view = $derived(VIEWS.find(([id]) => id === (parts[0] === 'leaving' ? 'timeline' : parts[0]))?.[0] ?? 'constellation');
   const person = $derived(data.people.find((p) => p.id === parts[1]) ?? null);
   const theme = $derived(view === 'topics' ? (data.themes.find((t) => t.parent !== null && t.id === parts[2]) ?? null) : null);
 
@@ -54,12 +53,18 @@
   let query = $state('');
   let pointed = $state<string | null>(null);
   const results = $derived(search(data.people, query));
-  // The boxes for men and women do not apply to the views without them.
-  const visible = $derived(view === 'leaving' || view === 'suzanne' ? new Set(data.people.map((p) => p.id)) : shown);
+  // The boxes for men and women do not apply to the view without them.
+  const visible = $derived(view === 'suzanne' ? new Set(data.people.map((p) => p.id)) : shown);
   /** Who matches the typed text, best first; null when nothing is typed. The views fade everyone else. */
   const matching = $derived(query.trim() ? new Set(results.map((r) => r.person.id).filter((id) => visible.has(id))) : null);
   // With no match at all, fading everyone would only empty the page.
   const lit = $derived(matching?.size ? matching : null);
+
+  // Kept here so the box stays ticked while the panel shows someone, and across views.
+  let leavers = $state(false);
+  const gone = $derived(new Set([...shown].filter((id) => ties.get(id)?.some((t) => t.tie === 'left'))));
+  // On the timeline the box fades the others as a search does, but typed text comes first.
+  const highlit = $derived(matching || view !== 'timeline' || !leavers || !gone.size ? lit : gone);
 
   function choose(id: string) {
     if (!visible.has(id)) genders = ['man', 'woman'];
@@ -111,7 +116,7 @@
       <a href="#{id}{person ? `/${person.id}` : ''}" aria-current={id === view ? 'page' : undefined}>{name}</a>
     {/each}
   </nav>
-  {#if view !== 'leaving' && view !== 'suzanne'}
+  {#if view !== 'suzanne'}
     <div class="genders" role="group" aria-label="Show" title="Those who are neither, or whose gender is not on record, show when both are ticked.">
       <label><input type="checkbox" value="man" bind:group={genders} /> Men</label>
       <label><input type="checkbox" value="woman" bind:group={genders} /> Women</label>
@@ -123,15 +128,13 @@
 <div class={['page', { covered: person || theme }]} style:--bar="{barHeight}px">
   <div class="view">
     {#if view === 'constellation' || view === 'timeline'}
-      <Network {data} {ties} {home} {view} {groups} {showFaces} {shown} matching={lit} {pointed} selected={person?.id ?? null} />
+      <Network {data} {ties} {home} {view} {groups} {showFaces} {shown} matching={highlit} searching={lit !== null} {pointed} selected={person?.id ?? null} />
     {:else if view === 'character'}
       <Character {data} {home} {showFaces} {shown} matching={lit} {pointed} selected={person?.id ?? null} />
     {:else if view === 'topics'}
       <Topics {data} {shown} matching={lit} {pointed} person={person?.id ?? null} theme={theme?.id ?? null} />
     {:else if view === 'suzanne'}
       <Suzanne {data} />
-    {:else if view === 'leaving'}
-      <Leaving {data} {ties} matching={lit} {pointed} />
     {:else}
       <PeopleList {data} {shown} {matching} {pointed} />
     {/if}
@@ -189,7 +192,12 @@
         </p>
       {/if}
       {#if view === 'timeline'}
-        <p><svg width="30" height="8" aria-hidden="true"><line class="left" x1="0" x2="30" y1="4" y2="4" /></svg> Left the tradition, on record.</p>
+        <label title="Highlight only the people who left a tradition">
+          <input type="checkbox" bind:checked={leavers} />
+          <svg width="30" height="8" aria-hidden="true"><line class="left" x1="0" x2="30" y1="4" y2="4" /></svg>
+          <span>Left the tradition, on record <span class="count">{gone.size}</span></span>
+        </label>
+        <p>Some left traditions with no stream here, such as Theosophy, so they have no line. Choose a person to see what they left.</p>
         <p><svg width="30" height="8" aria-hidden="true"><line class="formed" x1="0" x2="30" y1="4" y2="4" /></svg> Formed by it and now in open water, with no break on record. Choose a person to see every tradition that formed them.</p>
         <p>
           Widely known people are drawn larger. Each dot sits where the person began teaching, or in midlife when that year is not known. Time is stretched toward the
@@ -223,6 +231,7 @@
   legend { padding: 0; font-weight: 600; }
   label { display: flex; gap: 0.5rem; align-items: center; padding: 0.2rem 0; }
   .faces { margin-bottom: 1rem; }
+  .count { color: var(--muted); }
   line { stroke: var(--muted); stroke-width: 1.4; }
   .influence { stroke-dasharray: 5 3; }
   .lineage { stroke-dasharray: 1 3; }

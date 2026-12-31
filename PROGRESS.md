@@ -73,6 +73,9 @@
 11. **Alma Campiani's own channel** (`@AlmaonAwakening`, 8 videos, from March 2026) added on 2026-12-31: themes, two quotes, character guesses from three talks,
    and a sourced link as Angelo's student. It is in `make channels` from now on.
 
+12. **The *Leaving the tradition* tab is gone**, at David's request (2026-12-31). The timeline's legend has a box that highlights the 10 who left; old addresses
+   open the timeline. The table of origins and the comparison of families went with it (`web/src/Leaving.svelte` in git, if wanted back).
+
 **Next:** nothing planned; David will bring the next round.
 
 ## Reviewed by David (2026-12-30)

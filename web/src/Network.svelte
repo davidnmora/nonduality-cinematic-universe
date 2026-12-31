@@ -15,12 +15,14 @@
     groups: string[];
     showFaces: boolean;
     shown: Set<string>;
-    /** Who matches the search; everyone else fades. */
+    /** Who is highlighted, by the search or the legend; everyone else fades. */
     matching: Set<string> | null;
+    /** A search sets the selected person aside; a highlight from the legend does not. */
+    searching: boolean;
     /** The person singled out in the search menu. */
     pointed: string | null;
   }
-  let { data, ties, home, view, selected, groups, showFaces, shown, matching, pointed }: Props = $props();
+  let { data, ties, home, view, selected, groups, showFaces, shown, matching, searching, pointed }: Props = $props();
 
   const faces = $derived(new Map(showFaces ? data.faces.map((f) => [f.person, f]) : []));
   const withFace = $derived(new Set(faces.keys()));
@@ -31,7 +33,7 @@
   const layout = $derived(view === 'timeline' ? line : free);
 
   let hovered = $state<string | null>(null);
-  const focus = $derived(hovered ?? [pointed, matching ? null : selected].find((id) => id && shown.has(id)) ?? null);
+  const focus = $derived(hovered ?? [pointed, searching ? null : selected].find((id) => id && shown.has(id)) ?? null);
 
   const links = $derived(data.relations.filter((r) => groups.includes(groupOf(r)) && shown.has(r.from) && shown.has(r.to)));
   // When some are hidden, the timeline closes up and the constellation keeps everyone in place.
