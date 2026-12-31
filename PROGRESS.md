@@ -107,7 +107,7 @@
    Ann Weiser Cornell, Culadasa and David Berceli are hidden by a `null` in `data/overrides/people.json`; Britt Hartley, Jill Bolte Taylor, Lisette Larkins,
    Mira Funk and Violet Synergy stay as guests. YouTube answered 429, so unread captions remain:
    `5E_B0J7yH10` (Mira), `dlhKwIcFYTU` (Violet), `_wjRKz4_r-U` (Kat) and Eshwar's episodes with Zubin.
-21. **Angelo and Zubin are close friends**, from David (2026-12-31): a *companion* link beside Zubin's *influenced by*. Zubin's chapter title "Gratitude for Spiritual Friends"
+21. **Angelo and Zubin are close friends**, from David (2026-12-31): a *close friend* link (type `close_friend`, called *companion* until David found that confusing) beside Zubin's *influenced by*. Zubin's chapter title "Gratitude for Spiritual Friends"
    (`KqaODTDq_l0`) is the source; that they are close is David's word.
 
 **Next:** nothing planned; see *Still open*.
@@ -118,7 +118,7 @@
   its two playlist videos are in `DROPPED` in `pipeline/fetch_playlists.py`, so they do not come back.
   One light-tier guest of Simply Always Awake was removed the same day; the two videos are in `data/off_topic.txt`.
 - Raven Rise is influenced by Angelo, Adyashanti and Eckhart Tolle, in Raven's own words on Simply Always Awake.
-- Suzanne Chang's close friend in the process is Marc Nolan, now on the map, joined by a new *companion* link. Suzanne's site lists
+- Suzanne Chang's close friend in the process is Marc Nolan, now on the map, joined by a *close friend* link. Suzanne's site lists
   Vipassana, Tibetan Buddhist and yoga training but names no teacher.
 - Daniel Schmachtenberger is off the map (`data/overrides/people.json`): not about nonduality.
 - Joan Tollifson was on staff at Springwater for five years and very close to Toni Packer. David adds that Joan taught there and that

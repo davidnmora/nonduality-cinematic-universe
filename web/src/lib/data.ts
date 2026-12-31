@@ -6,7 +6,7 @@ export type RelationType =
   | 'authorized_by'
   | 'influenced_by'
   | 'in_lineage_of'
-  | 'companion'
+  | 'close_friend'
   | 'appeared_with';
 
 export interface Person {
@@ -37,7 +37,7 @@ export interface Person {
   why_included: string;
 }
 
-/** `from` is the student or the one influenced; `to` is the teacher or the influence. Companions have no direction. */
+/** `from` is the student or the one influenced; `to` is the teacher or the influence. Close friends have no direction. */
 export interface Relation {
   id: string;
   from: string;

@@ -80,7 +80,7 @@ export const LINK_GROUPS: { id: string; name: string; types: RelationType[] }[] 
   { id: 'time', name: 'Spent time with', types: ['spent_time_with', 'authorized_by'] },
   { id: 'influence', name: 'Influenced by', types: ['influenced_by'] },
   { id: 'lineage', name: 'In the lineage of', types: ['in_lineage_of'] },
-  { id: 'company', name: 'Appeared together, companions', types: ['appeared_with', 'companion'] },
+  { id: 'company', name: 'Appeared together, close friends', types: ['appeared_with', 'close_friend'] },
 ];
 
 export const groupOf = (r: Relation) => LINK_GROUPS.find((g) => g.types.includes(r.type))!.id;

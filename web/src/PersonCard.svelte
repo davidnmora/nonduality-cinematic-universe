@@ -14,7 +14,7 @@
     authorized_by: 'Asked or authorized to teach by',
     influenced_by: 'Influenced by',
     in_lineage_of: 'In the lineage of',
-    companion: 'Companion of',
+    close_friend: 'Close friend of',
     appeared_with: 'Appeared with',
   };
   const IN: Record<RelationType, string> = {
@@ -23,7 +23,7 @@
     authorized_by: 'Asked or authorized to teach',
     influenced_by: 'Influenced',
     in_lineage_of: 'Lineage leads to',
-    companion: 'Companion of',
+    close_friend: 'Close friend of',
     appeared_with: 'Appeared with',
   };
   const TIE: Record<Path['tie'], string> = {

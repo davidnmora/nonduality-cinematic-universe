@@ -1230,10 +1230,10 @@
   "note": "initiated 1906"
  },
  {
-  "id": "suzanne-chang--companion--marc-nolan",
+  "id": "suzanne-chang--close_friend--marc-nolan",
   "from": "suzanne-chang",
   "to": "marc-nolan",
-  "type": "companion",
+  "type": "close_friend",
   "confidence": "high",
   "source": "https://suzannechang.net/",
   "evidence": "With the support of my dear friend, Marc We were each others only true companions in the depths of the unknown",
@@ -1600,10 +1600,10 @@
   "note": "An inner experience, long after Neem Karoli Baba died in 1973; from automatic captions"
  },
  {
-  "id": "angelo-dilullo--companion--zubin-damania",
+  "id": "angelo-dilullo--close_friend--zubin-damania",
   "from": "angelo-dilullo",
   "to": "zubin-damania",
-  "type": "companion",
+  "type": "close_friend",
   "confidence": "high",
   "source": "https://www.youtube.com/watch?v=KqaODTDq_l0&t=1865s",
   "evidence": "Gratitude for Spiritual Friends: Angelo, Simon, Ishwar",
