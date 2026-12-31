@@ -45,10 +45,12 @@ export const ERAS: Era[] = (() => {
 
 /** Where the last ones stand; past it the river goes over the edge. */
 export const LENGTH = ERAS.at(-1)!.end;
-const EDGE = LENGTH + 7;
+export const EDGE = LENGTH + 7;
 const HALF = 14;
-/** The camera's first and last stop. */
-export const STOPS = [-9, LENGTH - 9] as const;
+/** The camera's first and last stop: from before the Buddha to the very edge, past everyone. */
+export const STOPS = [-9, EDGE + 9] as const;
+/** From this stop on, only the future is ahead. */
+export const FUTURE = EDGE + 1;
 
 const UP = new Vector3(0, 1, 0);
 
@@ -65,6 +67,11 @@ export function heading(s: number) {
 export function onRiver(s: number, across: number) {
   const right = heading(s).cross(UP).normalize();
   return middle(s).addScaledVector(right, across * MathUtils.lerp(0.62, 1, MathUtils.smoothstep(s, 0, LENGTH * 0.45)));
+}
+
+/** The same, but straight on into the air where the water falls. */
+export function overRiver(s: number, across: number) {
+  return onRiver(Math.min(s, EDGE), across).addScaledVector(heading(s), Math.max(0, s - EDGE));
 }
 
 /** One stream's share of the river: a wider one for more people. */
@@ -144,15 +151,15 @@ export async function river(data: Dataset, home: Map<string, StreamId>, tight: b
   /** `when`: the stops between which a title shows; it also keeps in front of the traveller. */
   const signs: { sign: Mesh; s: number; up: number; size: number; when: [number, number] | null; on: number }[] = [];
   let pen = 0;
-  const dress = (x: (typeof signs)[number]) => x.sign.scale.setScalar(Math.max(0.001, x.size * x.on * MathUtils.clamp((pen - x.s) / 8, 0, 1)));
+  const dress = (x: (typeof signs)[number]) => x.sign.scale.setScalar(Math.max(0.001, x.size * x.on * MathUtils.clamp((pen - Math.min(x.s, EDGE)) / 8, 0, 1)));
   /** Hang a sign: so far along, across and above the water. Titles shrink to fit a narrow window. */
   const hang = async (text: string, s: number, across: number, up: number, high: number, far: [number, number] | undefined, color = PAPER, when: [number, number] | null = null) => {
     const size = !tight || across ? 1 : high > 1.2 ? 0.5 : 0.68;
     const sign = await plate(text, color, high, [9, 17], far);
-    sign.position.copy(onRiver(Math.min(s, EDGE), across)).addScaledVector(heading(s), Math.max(0, s - EDGE));
+    sign.position.copy(overRiver(s, across));
     sign.position.y += up;
     group.add(sign);
-    signs.push({ sign, s: Math.min(s, EDGE), up, size, when, on: when ? 0 : 1 });
+    signs.push({ sign, s, up, size, when, on: when ? 0 : 1 });
   };
   const bc = (year: number) => (year < 0 ? `${-year} BCE` : `${year}`);
   await Promise.all([
@@ -178,9 +185,10 @@ export async function river(data: Dataset, home: Map<string, StreamId>, tight: b
       }
       return all;
     }),
-    hang('Today', EDGE + 1, 0, 7.6, 3.4, undefined, GOLD, [-99, LENGTH]),
-    hang('There is no past and no future. Mind the edge.', EDGE + 1, 0, 5.2, 1.1, undefined, PAPER, [LENGTH - 45, LENGTH]),
-    ...(tight ? [] : [hang('The future', EDGE + 34, -17, 5, 2.6, [70, 84]), hang('Closed. No one has ever been there.', EDGE + 34, -17, 3, 1.2, [70, 84])]),
+    hang('Today', EDGE + 1, 0, 7.6, 3.4, undefined, GOLD, [-99, EDGE - 2]),
+    hang('There is no past and no future. Mind the edge.', EDGE + 1, 0, 5.2, 1.1, undefined, PAPER, [LENGTH - 45, EDGE - 2]),
+    hang('The future', EDGE + 26, 0, 6.4, 3, undefined, GOLD, [FUTURE, 999]),
+    hang('Closed. No one has ever been there.', EDGE + 26, 0, 4, 1.1, undefined, PAPER, [FUTURE, 999]),
   ]);
   return {
     at, ages, place,
@@ -197,7 +205,7 @@ export async function river(data: Dataset, home: Map<string, StreamId>, tight: b
         if (!x.when) continue;
         const goal = Number(s !== null && s >= x.when[0] && s <= x.when[1]);
         x.on += (goal - x.on) * (1 - Math.exp(-dt * 7));
-        x.sign.position.copy(onRiver(x.s, side));
+        x.sign.position.copy(overRiver(x.s, side));
         x.sign.position.y += x.up;
         dress(x);
       }

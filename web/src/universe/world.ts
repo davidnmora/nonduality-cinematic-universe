@@ -15,7 +15,7 @@ import { Crowd, type Persona } from './figures';
 import { buildIslands } from './islands';
 import { chance, clock } from './look';
 import { groupPose, multiverse } from './multiverse';
-import { ERAS, heading, LENGTH, onRiver, river, STOPS, type River } from './river';
+import { ERAS, FUTURE, heading, overRiver, river, STOPS, type River } from './river';
 import { LIGHT, light, paintSky, stars } from './sky';
 import { Stage, type Dwellers } from './stage';
 import { Threads } from './threads';
@@ -30,14 +30,14 @@ export interface Journey {
   along: number;
   /** The name of the era; null in a break. */
   era: string | null;
-  /** -1 for someone who tries to go back before the beginning, 1 for someone who tries to go on after today. */
+  /** -1 for someone who tries to go back before the beginning, 1 for someone who goes on to the edge, after today. */
   beyond: -1 | 0 | 1;
 }
 
 /** The eras as parts of the whole journey, from 0 to 1, for the slider. */
 export const PARTS = ERAS.map((e) => {
   const part = (s: number) => MathUtils.clamp((s - AHEAD - STOPS[0]) / (STOPS[1] - STOPS[0]), 0, 1);
-  return { name: e.name, from: part(e.start), to: e.end === LENGTH ? 1 : part(e.end) };
+  return { name: e.name, from: part(e.start), to: part(e.end) };
 });
 
 export interface Report {
@@ -87,7 +87,7 @@ export class World {
   private sets = new Map<Scenery, { t: number; up: boolean }>();
   /** The camera's place on the river: where it is and where it is going. */
   private rail = { s: 0, goal: 0, side: 0, sideGoal: 0 };
-  /** How hard someone pushes past either end of time. */
+  /** How hard someone pushes back past the beginning of time. */
   private push = 0;
   private backdrop = { sun: new Group(), stars: new Group() };
   private shot: Shot | null = null;
@@ -264,7 +264,7 @@ export class World {
 
   /** Behind and above a stop on the river, looking toward today. */
   private railView(s: number, side: number) {
-    const target = onRiver(s + 9, side);
+    const target = overRiver(s + 9, side);
     target.y += 1.6;
     const back = heading(s).negate();
     back.y = 0;
@@ -276,9 +276,9 @@ export class World {
   private travel(by: number, side = 0) {
     this.shot = null;
     const [first, last] = STOPS;
-    const over = Math.min(0, this.rail.goal + by - first) + Math.max(0, this.rail.goal + by - last);
+    const over = Math.min(0, this.rail.goal + by - first);
     this.push = over ? this.push + over : 0;
-    this.rail.goal = MathUtils.clamp(this.rail.goal + by, ...STOPS);
+    this.rail.goal = MathUtils.clamp(this.rail.goal + by, first, last);
     this.rail.sideGoal = MathUtils.clamp(this.rail.sideGoal + side, -11, 11);
     if (this.chosen) this.report.choose(null);
   }
@@ -413,8 +413,8 @@ export class World {
     this.report.travel({
       year: ages.year(rail.s + AHEAD),
       along: (rail.goal - from) / (to - from),
-      era: ages.era(rail.s + AHEAD)?.name ?? null,
-      beyond: this.push > 8 ? 1 : this.push < -8 ? -1 : 0,
+      era: rail.s > FUTURE ? null : (ages.era(rail.s + AHEAD)?.name ?? null),
+      beyond: rail.s > FUTURE ? 1 : this.push < -8 ? -1 : 0,
     });
     if (this.shot || this.chosen) return;
     const { target, offset } = this.railView(rail.s, rail.side);
@@ -428,7 +428,7 @@ export class World {
     const riding = this.current === this.river;
     const k = this.still ? 1 : 1 - Math.exp(-dt * 2.5);
     const { target } = this.controls;
-    const sun = riding ? target.clone().addScaledVector(heading(this.rail.s), 120).add(this.narrow ? new Vector3(9, 24, 0) : new Vector3(43, 13, 0)) : LIGHT;
+    const sun = riding ? target.clone().addScaledVector(heading(this.rail.s), 120).add(this.narrow ? new Vector3(9, 24, 0) : new Vector3(50, 13, 0)) : LIGHT;
     this.backdrop.sun.position.lerp(sun, k);
     this.backdrop.stars.position.lerp(riding ? target.clone().multiplyScalar(0.86) : new Vector3(), k);
   }

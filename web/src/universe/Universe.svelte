@@ -81,10 +81,10 @@
   /** The same person on the map, in the view that matches this one. */
   const onMap = $derived(`../#${{ multiverse: 'constellation', together: 'constellation', timeline: 'timeline', power: 'vibes', assemble: 'topics' }[place]}/${chosen}${theme ? `/${theme.id}` : ''}`);
   const yearName = $derived(
-    journey.beyond < 0 ? 'Before the beginning' : journey.beyond > 0 ? 'The future' : journey.along > 0.99 ? 'Today' : journey.year < 0 ? `${-journey.year} BCE` : `${journey.year}`,
+    journey.beyond < 0 ? 'Before the beginning' : journey.beyond > 0 ? 'The future' : journey.year >= 2026 ? 'Today' : journey.year < 0 ? `${-journey.year} BCE` : `${journey.year}`,
   );
   const aside = $derived(
-    journey.beyond < 0 ? 'It was also today.' : journey.beyond > 0 ? 'Not available. It never has been.' : journey.along > 0.99 ? 'It was always today.' : (journey.era ?? 'No one on this map'),
+    journey.beyond < 0 ? 'It was also today.' : journey.beyond > 0 ? 'Not available. It never has been.' : journey.year >= 2026 ? 'It was always today.' : (journey.era ?? 'No one on this map'),
   );
 
   $effect(() => world?.show({ place, person: chosen, theme: theme?.id ?? null, axes }));
