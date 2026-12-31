@@ -5,7 +5,7 @@ about, and where to watch, read and listen.
 
 **Live:** https://davidnmora.github.io/nonduality-cinematic-universe/ (published by GitHub Actions on every push to `main`)
 
-[PLAN.md](PLAN.md) has the design and [PROGRESS.md](PROGRESS.md) what is done and next.
+[PLAN.md](PLAN.md) has the design and [PROGRESS.md](PROGRESS.md) what is done and next. [UNIVERSE_PLAN.md](UNIVERSE_PLAN.md) plans a second, playful page.
 
 This is one fan's map, not an authority. Being on it says nothing about anyone's realization, and
 the vibes plots are opinions.
