@@ -5,12 +5,12 @@
   --muted: light-dark(#6a6470, #a09aa8);
   --line: light-dark(#ddd6ca, #302f3d);
   --accent: light-dark(#8a5a12, #e0b063);
-  /* Streams, in band order, coloured by family: Buddhist schools run gold, orange, deep red; Advaita is pink and its modern offshoot
-     violet, further along the same warm arc; Christian and Sufi are blue. Every pair was checked for colour-blind readers. */
-  --theravada: light-dark(#dba800, #d9b030);
-  --tibetan: light-dark(#8f1428, #b5303c);
+  /* Streams, in band order, coloured by family: the Buddhist schools are close shades of one amber, told apart by lightness; Advaita is
+     pink and its modern offshoot violet; Abrahamic is blue. */
+  --theravada: light-dark(#d9a520, #ecbd4e);
+  --tibetan: light-dark(#8a4a14, #a4602c);
   --mystics: light-dark(#1593d1, #2ba3de);
-  --zen: light-dark(#d4620f, #dd6f22);
+  --zen: light-dark(#bd7418, #d08c38);
   --open: light-dark(#7d7885, #8f8a99);
   --modern: light-dark(#7a4fd0, #8a63dc);
   --advaita: light-dark(#de609c, #e277ab);

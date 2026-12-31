@@ -61,8 +61,8 @@
    `active_from_source`. Brief: `pipeline/start_years_brief.md`. Blind check on 12 people with a sourced year: 9 exact, 3 one to six years early.
    Weakest: Eckhart Tolle (1980), Neem Karoli Baba (1930), Francis Lucille (1985), Kevin Schanilec and Violet Synergy (domain registrations), Culadasa (1996),
    Alma Campiani (2022), Kogen (2023, a book edited), Lisette Larkins (2002). Suzanne Chang is at the first video (2022), not the yoga and meditation classes of 2017.
-9. **Also at David's request:** traditions coloured by family (`web/src/app.css`): Buddhist gold, orange and red, Advaita pink, modern nonduality violet, Christian and Sufi
-   blue. Playfulness set for Raven Rise, Karuna, Toni Packer and Joan Tollifson in `data/overrides/scores.json`. On the Character tab, whoever is
+9. **Also at David's request:** traditions coloured by family (`web/src/app.css`): the Buddhist schools close shades of amber, Advaita pink, modern nonduality violet, Abrahamic
+   (once "Christian and Sufi") blue. Playfulness set for Raven Rise, Karuna, Toni Packer and Joan Tollifson in `data/overrides/scores.json`. On the Character tab, whoever is
    in focus is joined by lines to their connections.
 
 10. **Phase 10, polish: done, kept light at David's request**, since more rounds will follow. On a phone the tabs are one row that scrolls sideways, the

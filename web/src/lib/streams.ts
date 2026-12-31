@@ -7,7 +7,7 @@ export type StreamId = 'theravada' | 'tibetan' | 'mystics' | 'zen' | 'open' | 'm
 export const STREAMS: { id: StreamId; name: string; traditions: string[] }[] = [
   { id: 'theravada', name: 'Theravada and insight', traditions: ['theravada', 'insight'] },
   { id: 'tibetan', name: 'Tibetan Buddhism', traditions: ['tibetan-buddhism'] },
-  { id: 'mystics', name: 'Christian and Sufi', traditions: ['christian', 'sufi'] },
+  { id: 'mystics', name: 'Abrahamic', traditions: ['christian', 'sufi'] },
   { id: 'zen', name: 'Zen and Mahayana', traditions: ['chan-zen', 'mahayana'] },
   { id: 'open', name: 'Open water', traditions: [] },
   { id: 'modern', name: 'Modern nonduality', traditions: ['neo-advaita', 'direct-path', 'radical-nonduality'] },
