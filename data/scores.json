@@ -1,1 +1,2858 @@
-[]
+[
+ {
+  "person": "abhinavagupta",
+  "axis": "serious-playful",
+  "value": -0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "abhinavagupta",
+  "axis": "intellectual-visceral",
+  "value": -0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "abhinavagupta",
+  "axis": "structured-intuitive",
+  "value": -0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "abhinavagupta",
+  "axis": "traditional-freeform",
+  "value": -0.8,
+  "set_by": "guess"
+ },
+ {
+  "person": "adyashanti",
+  "axis": "serious-playful",
+  "value": -0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "adyashanti",
+  "axis": "intellectual-visceral",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "adyashanti",
+  "axis": "structured-intuitive",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "adyashanti",
+  "axis": "traditional-freeform",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "ajahn-brahm",
+  "axis": "serious-playful",
+  "value": 0.8,
+  "set_by": "guess"
+ },
+ {
+  "person": "ajahn-brahm",
+  "axis": "intellectual-visceral",
+  "value": 0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "ajahn-brahm",
+  "axis": "structured-intuitive",
+  "value": -0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "ajahn-brahm",
+  "axis": "traditional-freeform",
+  "value": -0.75,
+  "set_by": "guess"
+ },
+ {
+  "person": "ajahn-chah",
+  "axis": "serious-playful",
+  "value": 0.45,
+  "set_by": "guess"
+ },
+ {
+  "person": "ajahn-chah",
+  "axis": "intellectual-visceral",
+  "value": 0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "ajahn-chah",
+  "axis": "structured-intuitive",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "ajahn-chah",
+  "axis": "traditional-freeform",
+  "value": -0.8,
+  "set_by": "guess"
+ },
+ {
+  "person": "ajahn-mun",
+  "axis": "serious-playful",
+  "value": -0.8,
+  "set_by": "guess"
+ },
+ {
+  "person": "ajahn-mun",
+  "axis": "intellectual-visceral",
+  "value": 0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "ajahn-mun",
+  "axis": "structured-intuitive",
+  "value": -0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "ajahn-mun",
+  "axis": "traditional-freeform",
+  "value": -0.9,
+  "set_by": "guess"
+ },
+ {
+  "person": "alan-watts",
+  "axis": "serious-playful",
+  "value": 0.85,
+  "set_by": "guess"
+ },
+ {
+  "person": "alan-watts",
+  "axis": "intellectual-visceral",
+  "value": -0.45,
+  "set_by": "guess"
+ },
+ {
+  "person": "alan-watts",
+  "axis": "structured-intuitive",
+  "value": 0.75,
+  "set_by": "guess"
+ },
+ {
+  "person": "alan-watts",
+  "axis": "traditional-freeform",
+  "value": 0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "anandamayi-ma",
+  "axis": "serious-playful",
+  "value": 0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "anandamayi-ma",
+  "axis": "intellectual-visceral",
+  "value": 0.7,
+  "set_by": "guess"
+ },
+ {
+  "person": "anandamayi-ma",
+  "axis": "structured-intuitive",
+  "value": 0.7,
+  "set_by": "guess"
+ },
+ {
+  "person": "anandamayi-ma",
+  "axis": "traditional-freeform",
+  "value": -0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "angelo-dilullo",
+  "axis": "serious-playful",
+  "value": -0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "angelo-dilullo",
+  "axis": "intellectual-visceral",
+  "value": 0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "angelo-dilullo",
+  "axis": "structured-intuitive",
+  "value": -0.05,
+  "set_by": "guess"
+ },
+ {
+  "person": "angelo-dilullo",
+  "axis": "traditional-freeform",
+  "value": 0.45,
+  "set_by": "guess"
+ },
+ {
+  "person": "ann-weiser-cornell",
+  "axis": "serious-playful",
+  "value": 0.05,
+  "set_by": "guess"
+ },
+ {
+  "person": "ann-weiser-cornell",
+  "axis": "intellectual-visceral",
+  "value": 0.75,
+  "set_by": "guess"
+ },
+ {
+  "person": "ann-weiser-cornell",
+  "axis": "structured-intuitive",
+  "value": -0.45,
+  "set_by": "guess"
+ },
+ {
+  "person": "ann-weiser-cornell",
+  "axis": "traditional-freeform",
+  "value": 0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "atmananda-krishna-menon",
+  "axis": "serious-playful",
+  "value": -0.7,
+  "set_by": "guess"
+ },
+ {
+  "person": "atmananda-krishna-menon",
+  "axis": "intellectual-visceral",
+  "value": -0.8,
+  "set_by": "guess"
+ },
+ {
+  "person": "atmananda-krishna-menon",
+  "axis": "structured-intuitive",
+  "value": -0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "atmananda-krishna-menon",
+  "axis": "traditional-freeform",
+  "value": -0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "bernadette-roberts",
+  "axis": "serious-playful",
+  "value": -0.7,
+  "set_by": "guess"
+ },
+ {
+  "person": "bernadette-roberts",
+  "axis": "intellectual-visceral",
+  "value": -0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "bernadette-roberts",
+  "axis": "structured-intuitive",
+  "value": -0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "bernadette-roberts",
+  "axis": "traditional-freeform",
+  "value": -0.45,
+  "set_by": "guess"
+ },
+ {
+  "person": "bodhidharma",
+  "axis": "serious-playful",
+  "value": -0.7,
+  "set_by": "guess"
+ },
+ {
+  "person": "bodhidharma",
+  "axis": "intellectual-visceral",
+  "value": 0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "bodhidharma",
+  "axis": "structured-intuitive",
+  "value": 0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "bodhidharma",
+  "axis": "traditional-freeform",
+  "value": -0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "britt-hartley",
+  "axis": "serious-playful",
+  "value": 0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "britt-hartley",
+  "axis": "intellectual-visceral",
+  "value": -0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "britt-hartley",
+  "axis": "structured-intuitive",
+  "value": -0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "britt-hartley",
+  "axis": "traditional-freeform",
+  "value": 0.75,
+  "set_by": "guess"
+ },
+ {
+  "person": "buddha",
+  "axis": "serious-playful",
+  "value": -0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "buddha",
+  "axis": "intellectual-visceral",
+  "value": -0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "buddha",
+  "axis": "structured-intuitive",
+  "value": -0.75,
+  "set_by": "guess"
+ },
+ {
+  "person": "buddha",
+  "axis": "traditional-freeform",
+  "value": -0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "buddhadasa",
+  "axis": "serious-playful",
+  "value": -0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "buddhadasa",
+  "axis": "intellectual-visceral",
+  "value": -0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "buddhadasa",
+  "axis": "structured-intuitive",
+  "value": -0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "buddhadasa",
+  "axis": "traditional-freeform",
+  "value": -0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "byron-katie",
+  "axis": "serious-playful",
+  "value": 0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "byron-katie",
+  "axis": "intellectual-visceral",
+  "value": 0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "byron-katie",
+  "axis": "structured-intuitive",
+  "value": -0.85,
+  "set_by": "guess"
+ },
+ {
+  "person": "byron-katie",
+  "axis": "traditional-freeform",
+  "value": 0.7,
+  "set_by": "guess"
+ },
+ {
+  "person": "carl-jung",
+  "axis": "serious-playful",
+  "value": -0.45,
+  "set_by": "guess"
+ },
+ {
+  "person": "carl-jung",
+  "axis": "intellectual-visceral",
+  "value": -0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "carl-jung",
+  "axis": "structured-intuitive",
+  "value": 0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "carl-jung",
+  "axis": "traditional-freeform",
+  "value": 0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "chogyam-trungpa",
+  "axis": "serious-playful",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "chogyam-trungpa",
+  "axis": "intellectual-visceral",
+  "value": 0.15,
+  "set_by": "guess"
+ },
+ {
+  "person": "chogyam-trungpa",
+  "axis": "structured-intuitive",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "chogyam-trungpa",
+  "axis": "traditional-freeform",
+  "value": -0.45,
+  "set_by": "guess"
+ },
+ {
+  "person": "chris-west",
+  "axis": "serious-playful",
+  "value": -0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "chris-west",
+  "axis": "intellectual-visceral",
+  "value": 0.85,
+  "set_by": "guess"
+ },
+ {
+  "person": "chris-west",
+  "axis": "structured-intuitive",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "chris-west",
+  "axis": "traditional-freeform",
+  "value": 0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "culadasa",
+  "axis": "serious-playful",
+  "value": -0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "culadasa",
+  "axis": "intellectual-visceral",
+  "value": -0.55,
+  "set_by": "guess"
+ },
+ {
+  "person": "culadasa",
+  "axis": "structured-intuitive",
+  "value": -0.95,
+  "set_by": "guess"
+ },
+ {
+  "person": "culadasa",
+  "axis": "traditional-freeform",
+  "value": -0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "dalai-lama",
+  "axis": "serious-playful",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "dalai-lama",
+  "axis": "intellectual-visceral",
+  "value": -0.45,
+  "set_by": "guess"
+ },
+ {
+  "person": "dalai-lama",
+  "axis": "structured-intuitive",
+  "value": -0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "dalai-lama",
+  "axis": "traditional-freeform",
+  "value": -0.85,
+  "set_by": "guess"
+ },
+ {
+  "person": "daniel-ingram",
+  "axis": "serious-playful",
+  "value": 0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "daniel-ingram",
+  "axis": "intellectual-visceral",
+  "value": -0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "daniel-ingram",
+  "axis": "structured-intuitive",
+  "value": -0.85,
+  "set_by": "guess"
+ },
+ {
+  "person": "daniel-ingram",
+  "axis": "traditional-freeform",
+  "value": -0.15,
+  "set_by": "guess"
+ },
+ {
+  "person": "david-berceli",
+  "axis": "serious-playful",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "david-berceli",
+  "axis": "intellectual-visceral",
+  "value": 0.95,
+  "set_by": "guess"
+ },
+ {
+  "person": "david-berceli",
+  "axis": "structured-intuitive",
+  "value": -0.7,
+  "set_by": "guess"
+ },
+ {
+  "person": "david-berceli",
+  "axis": "traditional-freeform",
+  "value": 0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "dhammarato",
+  "axis": "serious-playful",
+  "value": 0.55,
+  "set_by": "guess"
+ },
+ {
+  "person": "dhammarato",
+  "axis": "intellectual-visceral",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "dhammarato",
+  "axis": "structured-intuitive",
+  "value": -0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "dhammarato",
+  "axis": "traditional-freeform",
+  "value": -0.55,
+  "set_by": "guess"
+ },
+ {
+  "person": "dogen",
+  "axis": "serious-playful",
+  "value": -0.65,
+  "set_by": "guess"
+ },
+ {
+  "person": "dogen",
+  "axis": "intellectual-visceral",
+  "value": -0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "dogen",
+  "axis": "structured-intuitive",
+  "value": -0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "dogen",
+  "axis": "traditional-freeform",
+  "value": -0.75,
+  "set_by": "guess"
+ },
+ {
+  "person": "donald-hoffman",
+  "axis": "serious-playful",
+  "value": 0.05,
+  "set_by": "guess"
+ },
+ {
+  "person": "donald-hoffman",
+  "axis": "intellectual-visceral",
+  "value": -0.95,
+  "set_by": "guess"
+ },
+ {
+  "person": "donald-hoffman",
+  "axis": "structured-intuitive",
+  "value": -0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "donald-hoffman",
+  "axis": "traditional-freeform",
+  "value": 0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "douglas-harding",
+  "axis": "serious-playful",
+  "value": 0.65,
+  "set_by": "guess"
+ },
+ {
+  "person": "douglas-harding",
+  "axis": "intellectual-visceral",
+  "value": -0.05,
+  "set_by": "guess"
+ },
+ {
+  "person": "douglas-harding",
+  "axis": "structured-intuitive",
+  "value": -0.45,
+  "set_by": "guess"
+ },
+ {
+  "person": "douglas-harding",
+  "axis": "traditional-freeform",
+  "value": 0.75,
+  "set_by": "guess"
+ },
+ {
+  "person": "eckhart-tolle",
+  "axis": "serious-playful",
+  "value": 0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "eckhart-tolle",
+  "axis": "intellectual-visceral",
+  "value": 0.25,
+  "set_by": "guess"
+ },
+ {
+  "person": "eckhart-tolle",
+  "axis": "structured-intuitive",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "eckhart-tolle",
+  "axis": "traditional-freeform",
+  "value": 0.65,
+  "set_by": "guess"
+ },
+ {
+  "person": "eli-jaxon-bear",
+  "axis": "serious-playful",
+  "value": -0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "eli-jaxon-bear",
+  "axis": "intellectual-visceral",
+  "value": -0.05,
+  "set_by": "guess"
+ },
+ {
+  "person": "eli-jaxon-bear",
+  "axis": "structured-intuitive",
+  "value": -0.15,
+  "set_by": "guess"
+ },
+ {
+  "person": "eli-jaxon-bear",
+  "axis": "traditional-freeform",
+  "value": 0.05,
+  "set_by": "guess"
+ },
+ {
+  "person": "erik-ireland",
+  "axis": "serious-playful",
+  "value": 0.15,
+  "set_by": "guess"
+ },
+ {
+  "person": "erik-ireland",
+  "axis": "intellectual-visceral",
+  "value": 0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "erik-ireland",
+  "axis": "structured-intuitive",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "erik-ireland",
+  "axis": "traditional-freeform",
+  "value": 0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "francis-lucille",
+  "axis": "serious-playful",
+  "value": -0.05,
+  "set_by": "guess"
+ },
+ {
+  "person": "francis-lucille",
+  "axis": "intellectual-visceral",
+  "value": -0.55,
+  "set_by": "guess"
+ },
+ {
+  "person": "francis-lucille",
+  "axis": "structured-intuitive",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "francis-lucille",
+  "axis": "traditional-freeform",
+  "value": -0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "gangaji",
+  "axis": "serious-playful",
+  "value": -0.25,
+  "set_by": "guess"
+ },
+ {
+  "person": "gangaji",
+  "axis": "intellectual-visceral",
+  "value": 0.45,
+  "set_by": "guess"
+ },
+ {
+  "person": "gangaji",
+  "axis": "structured-intuitive",
+  "value": 0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "gangaji",
+  "axis": "traditional-freeform",
+  "value": 0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "gaudapada",
+  "axis": "serious-playful",
+  "value": -0.85,
+  "set_by": "guess"
+ },
+ {
+  "person": "gaudapada",
+  "axis": "intellectual-visceral",
+  "value": -0.9,
+  "set_by": "guess"
+ },
+ {
+  "person": "gaudapada",
+  "axis": "structured-intuitive",
+  "value": -0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "gaudapada",
+  "axis": "traditional-freeform",
+  "value": -0.8,
+  "set_by": "guess"
+ },
+ {
+  "person": "geshe-dorji-damdul",
+  "axis": "serious-playful",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "geshe-dorji-damdul",
+  "axis": "intellectual-visceral",
+  "value": -0.8,
+  "set_by": "guess"
+ },
+ {
+  "person": "geshe-dorji-damdul",
+  "axis": "structured-intuitive",
+  "value": -0.7,
+  "set_by": "guess"
+ },
+ {
+  "person": "geshe-dorji-damdul",
+  "axis": "traditional-freeform",
+  "value": -0.85,
+  "set_by": "guess"
+ },
+ {
+  "person": "greg-goode",
+  "axis": "serious-playful",
+  "value": 0.15,
+  "set_by": "guess"
+ },
+ {
+  "person": "greg-goode",
+  "axis": "intellectual-visceral",
+  "value": -0.8,
+  "set_by": "guess"
+ },
+ {
+  "person": "greg-goode",
+  "axis": "structured-intuitive",
+  "value": -0.65,
+  "set_by": "guess"
+ },
+ {
+  "person": "greg-goode",
+  "axis": "traditional-freeform",
+  "value": -0.05,
+  "set_by": "guess"
+ },
+ {
+  "person": "hafez",
+  "axis": "serious-playful",
+  "value": 0.8,
+  "set_by": "guess"
+ },
+ {
+  "person": "hafez",
+  "axis": "intellectual-visceral",
+  "value": 0.65,
+  "set_by": "guess"
+ },
+ {
+  "person": "hafez",
+  "axis": "structured-intuitive",
+  "value": 0.75,
+  "set_by": "guess"
+ },
+ {
+  "person": "hafez",
+  "axis": "traditional-freeform",
+  "value": -0.25,
+  "set_by": "guess"
+ },
+ {
+  "person": "hakuin",
+  "axis": "serious-playful",
+  "value": 0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "hakuin",
+  "axis": "intellectual-visceral",
+  "value": 0.55,
+  "set_by": "guess"
+ },
+ {
+  "person": "hakuin",
+  "axis": "structured-intuitive",
+  "value": -0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "hakuin",
+  "axis": "traditional-freeform",
+  "value": -0.7,
+  "set_by": "guess"
+ },
+ {
+  "person": "huineng",
+  "axis": "serious-playful",
+  "value": 0.05,
+  "set_by": "guess"
+ },
+ {
+  "person": "huineng",
+  "axis": "intellectual-visceral",
+  "value": 0.15,
+  "set_by": "guess"
+ },
+ {
+  "person": "huineng",
+  "axis": "structured-intuitive",
+  "value": 0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "huineng",
+  "axis": "traditional-freeform",
+  "value": -0.45,
+  "set_by": "guess"
+ },
+ {
+  "person": "ibn-arabi",
+  "axis": "serious-playful",
+  "value": -0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "ibn-arabi",
+  "axis": "intellectual-visceral",
+  "value": -0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "ibn-arabi",
+  "axis": "structured-intuitive",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "ibn-arabi",
+  "axis": "traditional-freeform",
+  "value": -0.55,
+  "set_by": "guess"
+ },
+ {
+  "person": "jakusho-kwong",
+  "axis": "serious-playful",
+  "value": 0.05,
+  "set_by": "guess"
+ },
+ {
+  "person": "jakusho-kwong",
+  "axis": "intellectual-visceral",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "jakusho-kwong",
+  "axis": "structured-intuitive",
+  "value": -0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "jakusho-kwong",
+  "axis": "traditional-freeform",
+  "value": -0.8,
+  "set_by": "guess"
+ },
+ {
+  "person": "jean-klein",
+  "axis": "serious-playful",
+  "value": -0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "jean-klein",
+  "axis": "intellectual-visceral",
+  "value": 0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "jean-klein",
+  "axis": "structured-intuitive",
+  "value": 0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "jean-klein",
+  "axis": "traditional-freeform",
+  "value": -0.05,
+  "set_by": "guess"
+ },
+ {
+  "person": "jeff-foster",
+  "axis": "serious-playful",
+  "value": 0.15,
+  "set_by": "guess"
+ },
+ {
+  "person": "jeff-foster",
+  "axis": "intellectual-visceral",
+  "value": 0.65,
+  "set_by": "guess"
+ },
+ {
+  "person": "jeff-foster",
+  "axis": "structured-intuitive",
+  "value": 0.7,
+  "set_by": "guess"
+ },
+ {
+  "person": "jeff-foster",
+  "axis": "traditional-freeform",
+  "value": 0.75,
+  "set_by": "guess"
+ },
+ {
+  "person": "jiddu-krishnamurti",
+  "axis": "serious-playful",
+  "value": -0.9,
+  "set_by": "guess"
+ },
+ {
+  "person": "jiddu-krishnamurti",
+  "axis": "intellectual-visceral",
+  "value": -0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "jiddu-krishnamurti",
+  "axis": "structured-intuitive",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "jiddu-krishnamurti",
+  "axis": "traditional-freeform",
+  "value": 0.95,
+  "set_by": "guess"
+ },
+ {
+  "person": "jill-bolte-taylor",
+  "axis": "serious-playful",
+  "value": 0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "jill-bolte-taylor",
+  "axis": "intellectual-visceral",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "jill-bolte-taylor",
+  "axis": "structured-intuitive",
+  "value": -0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "jill-bolte-taylor",
+  "axis": "traditional-freeform",
+  "value": 0.8,
+  "set_by": "guess"
+ },
+ {
+  "person": "jim-newman",
+  "axis": "serious-playful",
+  "value": 0.25,
+  "set_by": "guess"
+ },
+ {
+  "person": "jim-newman",
+  "axis": "intellectual-visceral",
+  "value": -0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "jim-newman",
+  "axis": "structured-intuitive",
+  "value": 0.75,
+  "set_by": "guess"
+ },
+ {
+  "person": "jim-newman",
+  "axis": "traditional-freeform",
+  "value": 0.85,
+  "set_by": "guess"
+ },
+ {
+  "person": "joan-tollifson",
+  "axis": "serious-playful",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "joan-tollifson",
+  "axis": "intellectual-visceral",
+  "value": 0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "joan-tollifson",
+  "axis": "structured-intuitive",
+  "value": 0.65,
+  "set_by": "guess"
+ },
+ {
+  "person": "joan-tollifson",
+  "axis": "traditional-freeform",
+  "value": 0.7,
+  "set_by": "guess"
+ },
+ {
+  "person": "john-of-the-cross",
+  "axis": "serious-playful",
+  "value": -0.8,
+  "set_by": "guess"
+ },
+ {
+  "person": "john-of-the-cross",
+  "axis": "intellectual-visceral",
+  "value": 0.45,
+  "set_by": "guess"
+ },
+ {
+  "person": "john-of-the-cross",
+  "axis": "structured-intuitive",
+  "value": -0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "john-of-the-cross",
+  "axis": "traditional-freeform",
+  "value": -0.75,
+  "set_by": "guess"
+ },
+ {
+  "person": "josh-putnam",
+  "axis": "serious-playful",
+  "value": 0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "josh-putnam",
+  "axis": "intellectual-visceral",
+  "value": 0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "josh-putnam",
+  "axis": "structured-intuitive",
+  "value": 0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "josh-putnam",
+  "axis": "traditional-freeform",
+  "value": 0.65,
+  "set_by": "guess"
+ },
+ {
+  "person": "julian-of-norwich",
+  "axis": "serious-playful",
+  "value": -0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "julian-of-norwich",
+  "axis": "intellectual-visceral",
+  "value": 0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "julian-of-norwich",
+  "axis": "structured-intuitive",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "julian-of-norwich",
+  "axis": "traditional-freeform",
+  "value": -0.65,
+  "set_by": "guess"
+ },
+ {
+  "person": "kabir",
+  "axis": "serious-playful",
+  "value": 0.45,
+  "set_by": "guess"
+ },
+ {
+  "person": "kabir",
+  "axis": "intellectual-visceral",
+  "value": 0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "kabir",
+  "axis": "structured-intuitive",
+  "value": 0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "kabir",
+  "axis": "traditional-freeform",
+  "value": 0.55,
+  "set_by": "guess"
+ },
+ {
+  "person": "karl-renz",
+  "axis": "serious-playful",
+  "value": 0.85,
+  "set_by": "guess"
+ },
+ {
+  "person": "karl-renz",
+  "axis": "intellectual-visceral",
+  "value": -0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "karl-renz",
+  "axis": "structured-intuitive",
+  "value": 0.85,
+  "set_by": "guess"
+ },
+ {
+  "person": "karl-renz",
+  "axis": "traditional-freeform",
+  "value": 0.7,
+  "set_by": "guess"
+ },
+ {
+  "person": "karuna",
+  "axis": "serious-playful",
+  "value": -0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "karuna",
+  "axis": "intellectual-visceral",
+  "value": 0.55,
+  "set_by": "guess"
+ },
+ {
+  "person": "karuna",
+  "axis": "structured-intuitive",
+  "value": -0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "karuna",
+  "axis": "traditional-freeform",
+  "value": 0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "kat-van-oudheusden",
+  "axis": "serious-playful",
+  "value": 0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "kat-van-oudheusden",
+  "axis": "intellectual-visceral",
+  "value": -0.05,
+  "set_by": "guess"
+ },
+ {
+  "person": "kat-van-oudheusden",
+  "axis": "structured-intuitive",
+  "value": -0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "kat-van-oudheusden",
+  "axis": "traditional-freeform",
+  "value": 0.8,
+  "set_by": "guess"
+ },
+ {
+  "person": "kevin-schanilec",
+  "axis": "serious-playful",
+  "value": -0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "kevin-schanilec",
+  "axis": "intellectual-visceral",
+  "value": -0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "kevin-schanilec",
+  "axis": "structured-intuitive",
+  "value": -0.8,
+  "set_by": "guess"
+ },
+ {
+  "person": "kevin-schanilec",
+  "axis": "traditional-freeform",
+  "value": -0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "kogen",
+  "axis": "serious-playful",
+  "value": -0.05,
+  "set_by": "guess"
+ },
+ {
+  "person": "kogen",
+  "axis": "intellectual-visceral",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "kogen",
+  "axis": "structured-intuitive",
+  "value": 0.25,
+  "set_by": "guess"
+ },
+ {
+  "person": "kogen",
+  "axis": "traditional-freeform",
+  "value": 0.05,
+  "set_by": "guess"
+ },
+ {
+  "person": "laozi",
+  "axis": "serious-playful",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "laozi",
+  "axis": "intellectual-visceral",
+  "value": 0.0,
+  "set_by": "guess"
+ },
+ {
+  "person": "laozi",
+  "axis": "structured-intuitive",
+  "value": 0.9,
+  "set_by": "guess"
+ },
+ {
+  "person": "laozi",
+  "axis": "traditional-freeform",
+  "value": 0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "linji",
+  "axis": "serious-playful",
+  "value": 0.55,
+  "set_by": "guess"
+ },
+ {
+  "person": "linji",
+  "axis": "intellectual-visceral",
+  "value": 0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "linji",
+  "axis": "structured-intuitive",
+  "value": 0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "linji",
+  "axis": "traditional-freeform",
+  "value": -0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "lisa-cairns",
+  "axis": "serious-playful",
+  "value": 0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "lisa-cairns",
+  "axis": "intellectual-visceral",
+  "value": 0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "lisa-cairns",
+  "axis": "structured-intuitive",
+  "value": 0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "lisa-cairns",
+  "axis": "traditional-freeform",
+  "value": 0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "loch-kelly",
+  "axis": "serious-playful",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "loch-kelly",
+  "axis": "intellectual-visceral",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "loch-kelly",
+  "axis": "structured-intuitive",
+  "value": -0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "loch-kelly",
+  "axis": "traditional-freeform",
+  "value": 0.15,
+  "set_by": "guess"
+ },
+ {
+  "person": "longchenpa",
+  "axis": "serious-playful",
+  "value": -0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "longchenpa",
+  "axis": "intellectual-visceral",
+  "value": -0.25,
+  "set_by": "guess"
+ },
+ {
+  "person": "longchenpa",
+  "axis": "structured-intuitive",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "longchenpa",
+  "axis": "traditional-freeform",
+  "value": -0.75,
+  "set_by": "guess"
+ },
+ {
+  "person": "mahasi-sayadaw",
+  "axis": "serious-playful",
+  "value": -0.8,
+  "set_by": "guess"
+ },
+ {
+  "person": "mahasi-sayadaw",
+  "axis": "intellectual-visceral",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "mahasi-sayadaw",
+  "axis": "structured-intuitive",
+  "value": -0.95,
+  "set_by": "guess"
+ },
+ {
+  "person": "mahasi-sayadaw",
+  "axis": "traditional-freeform",
+  "value": -0.85,
+  "set_by": "guess"
+ },
+ {
+  "person": "marc-nolan",
+  "axis": "serious-playful",
+  "value": 0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "marc-nolan",
+  "axis": "intellectual-visceral",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "marc-nolan",
+  "axis": "structured-intuitive",
+  "value": 0.85,
+  "set_by": "guess"
+ },
+ {
+  "person": "marc-nolan",
+  "axis": "traditional-freeform",
+  "value": 0.85,
+  "set_by": "guess"
+ },
+ {
+  "person": "maria-schonfeld",
+  "axis": "serious-playful",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "maria-schonfeld",
+  "axis": "intellectual-visceral",
+  "value": 0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "maria-schonfeld",
+  "axis": "structured-intuitive",
+  "value": -0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "maria-schonfeld",
+  "axis": "traditional-freeform",
+  "value": 0.55,
+  "set_by": "guess"
+ },
+ {
+  "person": "meister-eckhart",
+  "axis": "serious-playful",
+  "value": -0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "meister-eckhart",
+  "axis": "intellectual-visceral",
+  "value": -0.55,
+  "set_by": "guess"
+ },
+ {
+  "person": "meister-eckhart",
+  "axis": "structured-intuitive",
+  "value": 0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "meister-eckhart",
+  "axis": "traditional-freeform",
+  "value": -0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "michael-taft",
+  "axis": "serious-playful",
+  "value": 0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "michael-taft",
+  "axis": "intellectual-visceral",
+  "value": -0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "michael-taft",
+  "axis": "structured-intuitive",
+  "value": -0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "michael-taft",
+  "axis": "traditional-freeform",
+  "value": 0.0,
+  "set_by": "guess"
+ },
+ {
+  "person": "milarepa",
+  "axis": "serious-playful",
+  "value": -0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "milarepa",
+  "axis": "intellectual-visceral",
+  "value": 0.7,
+  "set_by": "guess"
+ },
+ {
+  "person": "milarepa",
+  "axis": "structured-intuitive",
+  "value": 0.0,
+  "set_by": "guess"
+ },
+ {
+  "person": "milarepa",
+  "axis": "traditional-freeform",
+  "value": -0.7,
+  "set_by": "guess"
+ },
+ {
+  "person": "mingyur-rinpoche",
+  "axis": "serious-playful",
+  "value": 0.75,
+  "set_by": "guess"
+ },
+ {
+  "person": "mingyur-rinpoche",
+  "axis": "intellectual-visceral",
+  "value": 0.25,
+  "set_by": "guess"
+ },
+ {
+  "person": "mingyur-rinpoche",
+  "axis": "structured-intuitive",
+  "value": -0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "mingyur-rinpoche",
+  "axis": "traditional-freeform",
+  "value": -0.65,
+  "set_by": "guess"
+ },
+ {
+  "person": "mira-funk",
+  "axis": "serious-playful",
+  "value": -0.05,
+  "set_by": "guess"
+ },
+ {
+  "person": "mira-funk",
+  "axis": "intellectual-visceral",
+  "value": 0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "mira-funk",
+  "axis": "structured-intuitive",
+  "value": 0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "mira-funk",
+  "axis": "traditional-freeform",
+  "value": 0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "mooji",
+  "axis": "serious-playful",
+  "value": 0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "mooji",
+  "axis": "intellectual-visceral",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "mooji",
+  "axis": "structured-intuitive",
+  "value": 0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "mooji",
+  "axis": "traditional-freeform",
+  "value": 0.05,
+  "set_by": "guess"
+ },
+ {
+  "person": "nagarjuna",
+  "axis": "serious-playful",
+  "value": -0.8,
+  "set_by": "guess"
+ },
+ {
+  "person": "nagarjuna",
+  "axis": "intellectual-visceral",
+  "value": -0.95,
+  "set_by": "guess"
+ },
+ {
+  "person": "nagarjuna",
+  "axis": "structured-intuitive",
+  "value": -0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "nagarjuna",
+  "axis": "traditional-freeform",
+  "value": -0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "naropa",
+  "axis": "serious-playful",
+  "value": -0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "naropa",
+  "axis": "intellectual-visceral",
+  "value": 0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "naropa",
+  "axis": "structured-intuitive",
+  "value": -0.7,
+  "set_by": "guess"
+ },
+ {
+  "person": "naropa",
+  "axis": "traditional-freeform",
+  "value": -0.75,
+  "set_by": "guess"
+ },
+ {
+  "person": "neem-karoli-baba",
+  "axis": "serious-playful",
+  "value": 0.75,
+  "set_by": "guess"
+ },
+ {
+  "person": "neem-karoli-baba",
+  "axis": "intellectual-visceral",
+  "value": 0.85,
+  "set_by": "guess"
+ },
+ {
+  "person": "neem-karoli-baba",
+  "axis": "structured-intuitive",
+  "value": 0.95,
+  "set_by": "guess"
+ },
+ {
+  "person": "neem-karoli-baba",
+  "axis": "traditional-freeform",
+  "value": -0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "nisargadatta-maharaj",
+  "axis": "serious-playful",
+  "value": -0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "nisargadatta-maharaj",
+  "axis": "intellectual-visceral",
+  "value": -0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "nisargadatta-maharaj",
+  "axis": "structured-intuitive",
+  "value": 0.15,
+  "set_by": "guess"
+ },
+ {
+  "person": "nisargadatta-maharaj",
+  "axis": "traditional-freeform",
+  "value": -0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "osho",
+  "axis": "serious-playful",
+  "value": 0.75,
+  "set_by": "guess"
+ },
+ {
+  "person": "osho",
+  "axis": "intellectual-visceral",
+  "value": 0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "osho",
+  "axis": "structured-intuitive",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "osho",
+  "axis": "traditional-freeform",
+  "value": 0.7,
+  "set_by": "guess"
+ },
+ {
+  "person": "padmasambhava",
+  "axis": "serious-playful",
+  "value": -0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "padmasambhava",
+  "axis": "intellectual-visceral",
+  "value": 0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "padmasambhava",
+  "axis": "structured-intuitive",
+  "value": -0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "padmasambhava",
+  "axis": "traditional-freeform",
+  "value": -0.75,
+  "set_by": "guess"
+ },
+ {
+  "person": "pamela-olson",
+  "axis": "serious-playful",
+  "value": 0.55,
+  "set_by": "guess"
+ },
+ {
+  "person": "pamela-olson",
+  "axis": "intellectual-visceral",
+  "value": -0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "pamela-olson",
+  "axis": "structured-intuitive",
+  "value": 0.7,
+  "set_by": "guess"
+ },
+ {
+  "person": "pamela-olson",
+  "axis": "traditional-freeform",
+  "value": 0.8,
+  "set_by": "guess"
+ },
+ {
+  "person": "papaji",
+  "axis": "serious-playful",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "papaji",
+  "axis": "intellectual-visceral",
+  "value": 0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "papaji",
+  "axis": "structured-intuitive",
+  "value": 0.8,
+  "set_by": "guess"
+ },
+ {
+  "person": "papaji",
+  "axis": "traditional-freeform",
+  "value": 0.0,
+  "set_by": "guess"
+ },
+ {
+  "person": "pema-chodron",
+  "axis": "serious-playful",
+  "value": 0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "pema-chodron",
+  "axis": "intellectual-visceral",
+  "value": 0.45,
+  "set_by": "guess"
+ },
+ {
+  "person": "pema-chodron",
+  "axis": "structured-intuitive",
+  "value": -0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "pema-chodron",
+  "axis": "traditional-freeform",
+  "value": -0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "philip-kapleau",
+  "axis": "serious-playful",
+  "value": -0.75,
+  "set_by": "guess"
+ },
+ {
+  "person": "philip-kapleau",
+  "axis": "intellectual-visceral",
+  "value": 0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "philip-kapleau",
+  "axis": "structured-intuitive",
+  "value": -0.7,
+  "set_by": "guess"
+ },
+ {
+  "person": "philip-kapleau",
+  "axis": "traditional-freeform",
+  "value": -0.65,
+  "set_by": "guess"
+ },
+ {
+  "person": "ram-dass",
+  "axis": "serious-playful",
+  "value": 0.85,
+  "set_by": "guess"
+ },
+ {
+  "person": "ram-dass",
+  "axis": "intellectual-visceral",
+  "value": 0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "ram-dass",
+  "axis": "structured-intuitive",
+  "value": 0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "ram-dass",
+  "axis": "traditional-freeform",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "ramakrishna",
+  "axis": "serious-playful",
+  "value": 0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "ramakrishna",
+  "axis": "intellectual-visceral",
+  "value": 0.8,
+  "set_by": "guess"
+ },
+ {
+  "person": "ramakrishna",
+  "axis": "structured-intuitive",
+  "value": 0.7,
+  "set_by": "guess"
+ },
+ {
+  "person": "ramakrishna",
+  "axis": "traditional-freeform",
+  "value": -0.45,
+  "set_by": "guess"
+ },
+ {
+  "person": "ramana-maharshi",
+  "axis": "serious-playful",
+  "value": -0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "ramana-maharshi",
+  "axis": "intellectual-visceral",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "ramana-maharshi",
+  "axis": "structured-intuitive",
+  "value": 0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "ramana-maharshi",
+  "axis": "traditional-freeform",
+  "value": -0.45,
+  "set_by": "guess"
+ },
+ {
+  "person": "ramesh-balsekar",
+  "axis": "serious-playful",
+  "value": 0.05,
+  "set_by": "guess"
+ },
+ {
+  "person": "ramesh-balsekar",
+  "axis": "intellectual-visceral",
+  "value": -0.65,
+  "set_by": "guess"
+ },
+ {
+  "person": "ramesh-balsekar",
+  "axis": "structured-intuitive",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "ramesh-balsekar",
+  "axis": "traditional-freeform",
+  "value": -0.15,
+  "set_by": "guess"
+ },
+ {
+  "person": "raven-rise",
+  "axis": "serious-playful",
+  "value": -0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "raven-rise",
+  "axis": "intellectual-visceral",
+  "value": 0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "raven-rise",
+  "axis": "structured-intuitive",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "raven-rise",
+  "axis": "traditional-freeform",
+  "value": 0.65,
+  "set_by": "guess"
+ },
+ {
+  "person": "richard-lang",
+  "axis": "serious-playful",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "richard-lang",
+  "axis": "intellectual-visceral",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "richard-lang",
+  "axis": "structured-intuitive",
+  "value": -0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "richard-lang",
+  "axis": "traditional-freeform",
+  "value": 0.65,
+  "set_by": "guess"
+ },
+ {
+  "person": "rick-archer",
+  "axis": "serious-playful",
+  "value": 0.25,
+  "set_by": "guess"
+ },
+ {
+  "person": "rick-archer",
+  "axis": "intellectual-visceral",
+  "value": -0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "rick-archer",
+  "axis": "structured-intuitive",
+  "value": -0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "rick-archer",
+  "axis": "traditional-freeform",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "robert-adams",
+  "axis": "serious-playful",
+  "value": 0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "robert-adams",
+  "axis": "intellectual-visceral",
+  "value": 0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "robert-adams",
+  "axis": "structured-intuitive",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "robert-adams",
+  "axis": "traditional-freeform",
+  "value": -0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "robert-rhyne",
+  "axis": "serious-playful",
+  "value": -0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "robert-rhyne",
+  "axis": "intellectual-visceral",
+  "value": 0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "robert-rhyne",
+  "axis": "structured-intuitive",
+  "value": 0.0,
+  "set_by": "guess"
+ },
+ {
+  "person": "robert-rhyne",
+  "axis": "traditional-freeform",
+  "value": 0.15,
+  "set_by": "guess"
+ },
+ {
+  "person": "rumi",
+  "axis": "serious-playful",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "rumi",
+  "axis": "intellectual-visceral",
+  "value": 0.8,
+  "set_by": "guess"
+ },
+ {
+  "person": "rumi",
+  "axis": "structured-intuitive",
+  "value": 0.8,
+  "set_by": "guess"
+ },
+ {
+  "person": "rumi",
+  "axis": "traditional-freeform",
+  "value": -0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "rupert-spira",
+  "axis": "serious-playful",
+  "value": -0.45,
+  "set_by": "guess"
+ },
+ {
+  "person": "rupert-spira",
+  "axis": "intellectual-visceral",
+  "value": -0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "rupert-spira",
+  "axis": "structured-intuitive",
+  "value": -0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "rupert-spira",
+  "axis": "traditional-freeform",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "ryan-burton",
+  "axis": "serious-playful",
+  "value": -0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "ryan-burton",
+  "axis": "intellectual-visceral",
+  "value": 0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "ryan-burton",
+  "axis": "structured-intuitive",
+  "value": 0.05,
+  "set_by": "guess"
+ },
+ {
+  "person": "ryan-burton",
+  "axis": "traditional-freeform",
+  "value": 0.05,
+  "set_by": "guess"
+ },
+ {
+  "person": "sailor-bob-adamson",
+  "axis": "serious-playful",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "sailor-bob-adamson",
+  "axis": "intellectual-visceral",
+  "value": -0.15,
+  "set_by": "guess"
+ },
+ {
+  "person": "sailor-bob-adamson",
+  "axis": "structured-intuitive",
+  "value": 0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "sailor-bob-adamson",
+  "axis": "traditional-freeform",
+  "value": 0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "sam-harris",
+  "axis": "serious-playful",
+  "value": -0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "sam-harris",
+  "axis": "intellectual-visceral",
+  "value": -0.85,
+  "set_by": "guess"
+ },
+ {
+  "person": "sam-harris",
+  "axis": "structured-intuitive",
+  "value": -0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "sam-harris",
+  "axis": "traditional-freeform",
+  "value": 0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "satish-kumar",
+  "axis": "serious-playful",
+  "value": 0.15,
+  "set_by": "guess"
+ },
+ {
+  "person": "satish-kumar",
+  "axis": "intellectual-visceral",
+  "value": 0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "satish-kumar",
+  "axis": "structured-intuitive",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "satish-kumar",
+  "axis": "traditional-freeform",
+  "value": 0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "shams-tabrizi",
+  "axis": "serious-playful",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "shams-tabrizi",
+  "axis": "intellectual-visceral",
+  "value": 0.7,
+  "set_by": "guess"
+ },
+ {
+  "person": "shams-tabrizi",
+  "axis": "structured-intuitive",
+  "value": 0.85,
+  "set_by": "guess"
+ },
+ {
+  "person": "shams-tabrizi",
+  "axis": "traditional-freeform",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "shankara",
+  "axis": "serious-playful",
+  "value": -0.8,
+  "set_by": "guess"
+ },
+ {
+  "person": "shankara",
+  "axis": "intellectual-visceral",
+  "value": -0.9,
+  "set_by": "guess"
+ },
+ {
+  "person": "shankara",
+  "axis": "structured-intuitive",
+  "value": -0.65,
+  "set_by": "guess"
+ },
+ {
+  "person": "shankara",
+  "axis": "traditional-freeform",
+  "value": -0.95,
+  "set_by": "guess"
+ },
+ {
+  "person": "shinzen-young",
+  "axis": "serious-playful",
+  "value": 0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "shinzen-young",
+  "axis": "intellectual-visceral",
+  "value": -0.45,
+  "set_by": "guess"
+ },
+ {
+  "person": "shinzen-young",
+  "axis": "structured-intuitive",
+  "value": -0.95,
+  "set_by": "guess"
+ },
+ {
+  "person": "shinzen-young",
+  "axis": "traditional-freeform",
+  "value": 0.05,
+  "set_by": "guess"
+ },
+ {
+  "person": "shodo-harada",
+  "axis": "serious-playful",
+  "value": -0.65,
+  "set_by": "guess"
+ },
+ {
+  "person": "shodo-harada",
+  "axis": "intellectual-visceral",
+  "value": 0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "shodo-harada",
+  "axis": "structured-intuitive",
+  "value": -0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "shodo-harada",
+  "axis": "traditional-freeform",
+  "value": -0.9,
+  "set_by": "guess"
+ },
+ {
+  "person": "shunryu-suzuki",
+  "axis": "serious-playful",
+  "value": 0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "shunryu-suzuki",
+  "axis": "intellectual-visceral",
+  "value": 0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "shunryu-suzuki",
+  "axis": "structured-intuitive",
+  "value": 0.15,
+  "set_by": "guess"
+ },
+ {
+  "person": "shunryu-suzuki",
+  "axis": "traditional-freeform",
+  "value": -0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "siddharameshwar-maharaj",
+  "axis": "serious-playful",
+  "value": -0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "siddharameshwar-maharaj",
+  "axis": "intellectual-visceral",
+  "value": -0.45,
+  "set_by": "guess"
+ },
+ {
+  "person": "siddharameshwar-maharaj",
+  "axis": "structured-intuitive",
+  "value": -0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "siddharameshwar-maharaj",
+  "axis": "traditional-freeform",
+  "value": -0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "sri-vasudeva",
+  "axis": "serious-playful",
+  "value": -0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "sri-vasudeva",
+  "axis": "intellectual-visceral",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "sri-vasudeva",
+  "axis": "structured-intuitive",
+  "value": -0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "sri-vasudeva",
+  "axis": "traditional-freeform",
+  "value": -0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "suzanne-chang",
+  "axis": "serious-playful",
+  "value": -0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "suzanne-chang",
+  "axis": "intellectual-visceral",
+  "value": 0.45,
+  "set_by": "guess"
+ },
+ {
+  "person": "suzanne-chang",
+  "axis": "structured-intuitive",
+  "value": 0.85,
+  "set_by": "guess"
+ },
+ {
+  "person": "suzanne-chang",
+  "axis": "traditional-freeform",
+  "value": 0.95,
+  "set_by": "guess"
+ },
+ {
+  "person": "swami-sarvapriyananda",
+  "axis": "serious-playful",
+  "value": 0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "swami-sarvapriyananda",
+  "axis": "intellectual-visceral",
+  "value": -0.8,
+  "set_by": "guess"
+ },
+ {
+  "person": "swami-sarvapriyananda",
+  "axis": "structured-intuitive",
+  "value": -0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "swami-sarvapriyananda",
+  "axis": "traditional-freeform",
+  "value": -0.85,
+  "set_by": "guess"
+ },
+ {
+  "person": "taizan-maezumi",
+  "axis": "serious-playful",
+  "value": -0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "taizan-maezumi",
+  "axis": "intellectual-visceral",
+  "value": 0.25,
+  "set_by": "guess"
+ },
+ {
+  "person": "taizan-maezumi",
+  "axis": "structured-intuitive",
+  "value": -0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "taizan-maezumi",
+  "axis": "traditional-freeform",
+  "value": -0.75,
+  "set_by": "guess"
+ },
+ {
+  "person": "teresa-of-avila",
+  "axis": "serious-playful",
+  "value": 0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "teresa-of-avila",
+  "axis": "intellectual-visceral",
+  "value": 0.55,
+  "set_by": "guess"
+ },
+ {
+  "person": "teresa-of-avila",
+  "axis": "structured-intuitive",
+  "value": -0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "teresa-of-avila",
+  "axis": "traditional-freeform",
+  "value": -0.65,
+  "set_by": "guess"
+ },
+ {
+  "person": "thich-nhat-hanh",
+  "axis": "serious-playful",
+  "value": 0.05,
+  "set_by": "guess"
+ },
+ {
+  "person": "thich-nhat-hanh",
+  "axis": "intellectual-visceral",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "thich-nhat-hanh",
+  "axis": "structured-intuitive",
+  "value": -0.45,
+  "set_by": "guess"
+ },
+ {
+  "person": "thich-nhat-hanh",
+  "axis": "traditional-freeform",
+  "value": -0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "thomas-metzinger",
+  "axis": "serious-playful",
+  "value": -0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "thomas-metzinger",
+  "axis": "intellectual-visceral",
+  "value": -0.95,
+  "set_by": "guess"
+ },
+ {
+  "person": "thomas-metzinger",
+  "axis": "structured-intuitive",
+  "value": -0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "thomas-metzinger",
+  "axis": "traditional-freeform",
+  "value": 0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "tilopa",
+  "axis": "serious-playful",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "tilopa",
+  "axis": "intellectual-visceral",
+  "value": 0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "tilopa",
+  "axis": "structured-intuitive",
+  "value": 0.3,
+  "set_by": "guess"
+ },
+ {
+  "person": "tilopa",
+  "axis": "traditional-freeform",
+  "value": -0.45,
+  "set_by": "guess"
+ },
+ {
+  "person": "tim-cliss",
+  "axis": "serious-playful",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "tim-cliss",
+  "axis": "intellectual-visceral",
+  "value": 0.15,
+  "set_by": "guess"
+ },
+ {
+  "person": "tim-cliss",
+  "axis": "structured-intuitive",
+  "value": 0.9,
+  "set_by": "guess"
+ },
+ {
+  "person": "tim-cliss",
+  "axis": "traditional-freeform",
+  "value": 0.9,
+  "set_by": "guess"
+ },
+ {
+  "person": "toni-packer",
+  "axis": "serious-playful",
+  "value": -0.6,
+  "set_by": "guess"
+ },
+ {
+  "person": "toni-packer",
+  "axis": "intellectual-visceral",
+  "value": 0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "toni-packer",
+  "axis": "structured-intuitive",
+  "value": 0.65,
+  "set_by": "guess"
+ },
+ {
+  "person": "toni-packer",
+  "axis": "traditional-freeform",
+  "value": 0.8,
+  "set_by": "guess"
+ },
+ {
+  "person": "tony-parsons",
+  "axis": "serious-playful",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "tony-parsons",
+  "axis": "intellectual-visceral",
+  "value": -0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "tony-parsons",
+  "axis": "structured-intuitive",
+  "value": 0.85,
+  "set_by": "guess"
+ },
+ {
+  "person": "tony-parsons",
+  "axis": "traditional-freeform",
+  "value": 0.9,
+  "set_by": "guess"
+ },
+ {
+  "person": "tulku-urgyen",
+  "axis": "serious-playful",
+  "value": -0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "tulku-urgyen",
+  "axis": "intellectual-visceral",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "tulku-urgyen",
+  "axis": "structured-intuitive",
+  "value": -0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "tulku-urgyen",
+  "axis": "traditional-freeform",
+  "value": -0.75,
+  "set_by": "guess"
+ },
+ {
+  "person": "ug-krishnamurti",
+  "axis": "serious-playful",
+  "value": 0.15,
+  "set_by": "guess"
+ },
+ {
+  "person": "ug-krishnamurti",
+  "axis": "intellectual-visceral",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "ug-krishnamurti",
+  "axis": "structured-intuitive",
+  "value": 0.9,
+  "set_by": "guess"
+ },
+ {
+  "person": "ug-krishnamurti",
+  "axis": "traditional-freeform",
+  "value": 1.0,
+  "set_by": "guess"
+ },
+ {
+  "person": "violet-synergy",
+  "axis": "serious-playful",
+  "value": -0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "violet-synergy",
+  "axis": "intellectual-visceral",
+  "value": 0.75,
+  "set_by": "guess"
+ },
+ {
+  "person": "violet-synergy",
+  "axis": "structured-intuitive",
+  "value": 0.45,
+  "set_by": "guess"
+ },
+ {
+  "person": "violet-synergy",
+  "axis": "traditional-freeform",
+  "value": 0.65,
+  "set_by": "guess"
+ },
+ {
+  "person": "vivekananda",
+  "axis": "serious-playful",
+  "value": -0.55,
+  "set_by": "guess"
+ },
+ {
+  "person": "vivekananda",
+  "axis": "intellectual-visceral",
+  "value": -0.55,
+  "set_by": "guess"
+ },
+ {
+  "person": "vivekananda",
+  "axis": "structured-intuitive",
+  "value": -0.55,
+  "set_by": "guess"
+ },
+ {
+  "person": "vivekananda",
+  "axis": "traditional-freeform",
+  "value": -0.45,
+  "set_by": "guess"
+ },
+ {
+  "person": "wayne-liquorman",
+  "axis": "serious-playful",
+  "value": 0.55,
+  "set_by": "guess"
+ },
+ {
+  "person": "wayne-liquorman",
+  "axis": "intellectual-visceral",
+  "value": -0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "wayne-liquorman",
+  "axis": "structured-intuitive",
+  "value": 0.4,
+  "set_by": "guess"
+ },
+ {
+  "person": "wayne-liquorman",
+  "axis": "traditional-freeform",
+  "value": 0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "yasutani-hakuun",
+  "axis": "serious-playful",
+  "value": -0.8,
+  "set_by": "guess"
+ },
+ {
+  "person": "yasutani-hakuun",
+  "axis": "intellectual-visceral",
+  "value": 0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "yasutani-hakuun",
+  "axis": "structured-intuitive",
+  "value": -0.7,
+  "set_by": "guess"
+ },
+ {
+  "person": "yasutani-hakuun",
+  "axis": "traditional-freeform",
+  "value": -0.7,
+  "set_by": "guess"
+ },
+ {
+  "person": "zubin-damania",
+  "axis": "serious-playful",
+  "value": 0.8,
+  "set_by": "guess"
+ },
+ {
+  "person": "zubin-damania",
+  "axis": "intellectual-visceral",
+  "value": 0.05,
+  "set_by": "guess"
+ },
+ {
+  "person": "zubin-damania",
+  "axis": "structured-intuitive",
+  "value": 0.5,
+  "set_by": "guess"
+ },
+ {
+  "person": "zubin-damania",
+  "axis": "traditional-freeform",
+  "value": 0.65,
+  "set_by": "guess"
+ },
+ {
+  "person": "zuckerabudi",
+  "axis": "serious-playful",
+  "value": 0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "zuckerabudi",
+  "axis": "intellectual-visceral",
+  "value": -0.15,
+  "set_by": "guess"
+ },
+ {
+  "person": "zuckerabudi",
+  "axis": "structured-intuitive",
+  "value": 0.2,
+  "set_by": "guess"
+ },
+ {
+  "person": "zuckerabudi",
+  "axis": "traditional-freeform",
+  "value": 0.65,
+  "set_by": "guess"
+ }
+]

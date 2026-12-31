@@ -82,6 +82,16 @@ export interface Face {
   source: string;
 }
 
+export type ScoreAxis = 'serious-playful' | 'intellectual-visceral' | 'structured-intuitive' | 'traditional-freeform';
+
+/** A person on one axis of character: -1 is its first pole, 1 its second. */
+export interface Score {
+  person: string;
+  axis: ScoreAxis;
+  value: number;
+  set_by: 'guess' | 'corrected';
+}
+
 export interface Dataset {
   people: Person[];
   relations: Relation[];
@@ -89,6 +99,7 @@ export interface Dataset {
   paths: Path[];
   quotes: Quote[];
   faces: Face[];
+  scores: Score[];
 }
 
 export const faceUrl = (f: Face) => `${import.meta.env.BASE_URL}data/faces/${f.person}.webp`;
@@ -99,8 +110,8 @@ export async function loadDataset(): Promise<Dataset> {
     if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
     return res.json();
   };
-  const [people, relations, media, paths, quotes, faces] = await Promise.all(['people', 'relations', 'media', 'paths', 'quotes', 'faces'].map(table));
-  return { people, relations, media, paths, quotes, faces };
+  const [people, relations, media, paths, quotes, faces, scores] = await Promise.all(['people', 'relations', 'media', 'paths', 'quotes', 'faces', 'scores'].map(table));
+  return { people, relations, media, paths, quotes, faces, scores };
 }
 
 const year = (y: number) => (y < 0 ? `${-y} BCE` : `${y}`);

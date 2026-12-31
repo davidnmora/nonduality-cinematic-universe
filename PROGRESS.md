@@ -7,7 +7,7 @@
   Every quoted source is checked word for word (`make sources`). The site lists everyone with their links, for review.
 - Early part of phase 4: `make appearances` credits people on 122 shared videos and interviews (Simply Always Awake, Zubin, Suzanne
   Chang, Chris West, Listen To Sleep, Buddha at the Gas Pump), going by titles. Most of those YouTube videos have no date yet.
-- Phase 3: four tabs on the site: constellation, timeline (each tradition a stream, with open water between them), leaving the tradition, and
+- Phase 3: tabs on the site: constellation, timeline (each tradition a stream, with open water between them), leaving the tradition, and
   everyone. Clicking the selected person, empty space or Escape deselects. A person panel is shared by all, and the address holds the view and person (`#timeline/toni-packer`).
   `data/paths.json` has 232 sourced ties for 105 of 127 people: 10 left a tradition, 11 more teach outside theirs, 69 teach within one, 37 not on record.
 
@@ -30,9 +30,14 @@
    traditional images of Rumi, Laozi, Bodhidharma, Dogen, Shankara, Padmasambhava and Milarepa. Left out: Meister Eckhart (doubtful
    image), Huineng (his mummy), Dhammarato (too dim), Greg Goode and Taizan Maezumi (head tilted too far for the script).
 
-**Next: phase 6**, the character plots with first-guess scores for David to correct (axes under *Decisions*; schema `scores.schema.json`).
-Then phase 7 (themes, topics and Suzanne views) and 8 (polish, phone layout). Small thing seen: in the constellation a face can cover part of a
-stream's name (Karuna over "Advaita and Hindu").
+4. **Phase 6, character plots: built**, tab *Character* (`web/src/Character.svelte`, `web/src/lib/character.ts`). `data/scores.json` holds Claude's first
+   guesses for 119 people on the four axes, from their quotes and general knowledge. Not placed, for lack of material: Alma Campiani, Arvis Joen
+   Justi, Bhausaheb Maharaj, Eshwar, Harada Daiun, Lisette Larkins, Marpa and Michaela Carlin.
+   **Waiting on David:** tick *Move people*, drag, *Export*, and save the file as `data/overrides/scores.json` (it replaces the old one and already
+   holds earlier corrections). Then `make data`, commit and push. Unexported changes live only in that browser.
+
+**Next: phase 7** (themes, topics and Suzanne views), then 8 (polish, phone layout). Small thing seen: in the constellation a face can cover part of
+a stream's name (Karuna over "Advaita and Hindu").
 
 ## Reviewed by David (2026-12-30)
 

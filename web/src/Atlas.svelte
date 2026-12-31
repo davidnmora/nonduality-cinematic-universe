@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Dataset } from './lib/data';
   import { homeStream, LINK_GROUPS } from './lib/streams';
+  import Character from './Character.svelte';
   import Leaving from './Leaving.svelte';
   import Network from './Network.svelte';
   import PeopleList from './PeopleList.svelte';
@@ -12,6 +13,7 @@
     ['constellation', 'Constellation'],
     ['timeline', 'Timeline'],
     ['leaving', 'Leaving the tradition'],
+    ['character', 'Character'],
     ['people', 'Everyone'],
   ] as const;
 
@@ -29,6 +31,13 @@
   let showFaces = $state(localStorage.getItem('faces') !== 'off');
   $effect(() => localStorage.setItem('faces', showFaces ? 'on' : 'off'));
 
+  // On the drawn views, a click on any empty part of the page lets go of the selected person.
+  const drawn = $derived(view === 'constellation' || view === 'timeline' || view === 'character');
+  function background(event: MouseEvent) {
+    const target = event.target as Element;
+    if (person && drawn && !target.closest('a, aside, input, label, select, button')) location.hash = view;
+  }
+
   function find(event: Event & { currentTarget: HTMLInputElement }) {
     const found = data.people.find((p) => p.name === event.currentTarget.value);
     if (!found) return;
@@ -38,6 +47,7 @@
 </script>
 
 <svelte:window
+  onclick={background}
   onhashchange={() => (hash = location.hash)}
   onkeydown={(e) => e.key === 'Escape' && person && (location.hash = view)}
 />
@@ -56,6 +66,8 @@
   <div class="view">
     {#if view === 'constellation' || view === 'timeline'}
       <Network {data} {ties} {home} {view} {groups} {showFaces} selected={person?.id ?? null} />
+    {:else if view === 'character'}
+      <Character {data} {home} {showFaces} selected={person?.id ?? null} />
     {:else if view === 'leaving'}
       <Leaving {data} {ties} />
     {:else}
@@ -80,7 +92,18 @@
             </label>
           {/each}
         </fieldset>
-        <label class="faces"><input type="checkbox" bind:checked={showFaces} /> Show faces</label>
+      {/if}
+      {#if drawn}<label class="faces"><input type="checkbox" bind:checked={showFaces} /> Show faces</label>{/if}
+      {#if view === 'character'}
+        <p>
+          Where people sit is a first guess by an AI, Claude, at their manner of teaching, to be corrected by hand. It says
+          nothing about how deep or true the teaching is.
+        </p>
+        <p>
+          People too close together are nudged apart. Not every name fits: point at a face or dot to see whose it is. Bold names
+          are covered in full depth.
+        </p>
+      {:else if drawn}
         <p>
           Colour shows the stream someone teaches from now, by their own words where we have them. Grey is open water: no
           tradition, or an independent path. Bold names are covered in full depth.

@@ -82,7 +82,7 @@ most relevant videos first. Raw downloads and transcripts are git-ignored; the p
   from where and what they teach from now, and whether leaving runs in families of teachers and students.
 - **Character plots:** choose any two axes. Traditional-freeform is what someone stands on (a tradition or framework,
   or little of either); structured-intuitive is how they guide people (step by step, or by feel). An edit mode lets you drag people, then export the corrections
-  into `data/overrides/`. 3D comes last, if 2D leaves something to want.
+  into `data/overrides/`. The site says that the first guesses are Claude's. 3D comes last, if 2D leaves something to want.
 - **Topics:** themes by person, opening into the videos and books behind each cell.
 - **Suzanne over time:** her videos in order, with themes rising and falling. Her own titles, dates and short
   linked quotes only. No stages, diagnoses or interpretation added by us.
