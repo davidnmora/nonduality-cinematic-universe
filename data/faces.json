@@ -1,10 +1,213 @@
 [
  {
+  "person": "adyashanti",
+  "kind": "photo",
+  "author": "Adyashanti",
+  "license": "used with permission or fair use",
+  "source": "https://www.youtube.com/@Adyashanti"
+ },
+ {
+  "person": "ajahn-brahm",
+  "kind": "photo",
+  "author": "Nan Tien Institute",
+  "license": "used with permission or fair use",
+  "source": "https://www.youtube.com/watch?v=bVQgufh5nro"
+ },
+ {
+  "person": "ajahn-chah",
+  "kind": "photo",
+  "author": null,
+  "license": "used with permission or fair use",
+  "source": "https://www.lionsroar.com/author/ajahn-chah/"
+ },
+ {
+  "person": "ajahn-mun",
+  "kind": "photo",
+  "author": "unknown",
+  "license": "Public domain (PD-US, per English Wikipedia)",
+  "source": "https://en.wikipedia.org/wiki/File:Portrait_of_Ajahn_Mun.jpg"
+ },
+ {
+  "person": "alan-watts",
+  "kind": "photo",
+  "author": null,
+  "license": "used with permission or fair use",
+  "source": "https://www.thecollector.com/who-was-alan-watts-merging-eastern-western-thought/"
+ },
+ {
+  "person": "angelo-dilullo",
+  "kind": "photo",
+  "author": "Buddha at the Gas Pump",
+  "license": "used with permission or fair use",
+  "source": "https://batgap.com/angelo-dilullo/"
+ },
+ {
+  "person": "atmananda-krishna-menon",
+  "kind": "photo",
+  "author": null,
+  "license": "used with permission or fair use",
+  "source": "https://www.epoojastore.com/devotional-articles/sri-atmananda"
+ },
+ {
+  "person": "bhausaheb-maharaj",
+  "kind": "painting",
+  "author": "unknown",
+  "license": "Public domain (per English Wikipedia)",
+  "source": "https://en.wikipedia.org/wiki/File:Sri_Bhausaheb_Maharaj.JPG"
+ },
+ {
+  "person": "buddha",
+  "kind": "statue",
+  "author": "Rama",
+  "license": "CC BY-SA 3.0 fr",
+  "source": "https://commons.wikimedia.org/wiki/File:Head_of_Buddha-AO_2960-IMG_8471-gradient.jpg"
+ },
+ {
+  "person": "buddhadasa",
+  "kind": "photo",
+  "author": "Unknown authorUnknown author",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Buddhadasa118.jpg"
+ },
+ {
+  "person": "byron-katie",
+  "kind": "photo",
+  "author": "BKI (photo credit in file name)",
+  "license": "used with permission or fair use",
+  "source": "https://thework.com/about/"
+ },
+ {
   "person": "carl-jung",
   "kind": "photo",
   "author": "unknown; ETH-Bibliothek Zürich image archive",
   "license": "Public Domain Mark",
   "source": "https://commons.wikimedia.org/wiki/File:ETH-BIB-Jung%2C_Carl_Gustav_%281875-1961%29-Portrait-Portr_14163_%28cropped%29.tif"
+ },
+ {
+  "person": "chogyam-trungpa",
+  "kind": "photo",
+  "author": null,
+  "license": "used with permission or fair use",
+  "source": "https://dechencholing.org/teacher/vidyadhara-choegyam-trungpa-rinpoche"
+ },
+ {
+  "person": "chris-west",
+  "kind": "photo",
+  "author": "The School of Embodiment",
+  "license": "used with permission or fair use",
+  "source": "https://www.youtube.com/@schoolofembodiment"
+ },
+ {
+  "person": "dalai-lama",
+  "kind": "photo",
+  "author": "Niccolò Caranti",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tenzin_Gyatso_-_Trento_2013_01.JPG"
+ },
+ {
+  "person": "daniel-ingram",
+  "kind": "photo",
+  "author": "Buddha at the Gas Pump",
+  "license": "used with permission or fair use",
+  "source": "https://batgap.com/daniel-ingram/"
+ },
+ {
+  "person": "douglas-harding",
+  "kind": "photo",
+  "author": null,
+  "license": "used with permission or fair use",
+  "source": "https://www.youtube.com/watch?v=ivJSONFW-js"
+ },
+ {
+  "person": "eckhart-tolle",
+  "kind": "photo",
+  "author": "Kyle Hoobin (twitter.com/kylehoobin)",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Eckhart_Tolle_front.jpg"
+ },
+ {
+  "person": "eli-jaxon-bear",
+  "kind": "photo",
+  "author": "Leela Foundation",
+  "license": "used with permission or fair use",
+  "source": "https://leela.org/biography/"
+ },
+ {
+  "person": "erik-ireland",
+  "kind": "photo",
+  "author": "Listen To Sleep",
+  "license": "used with permission or fair use",
+  "source": "https://www.youtube.com/@ListenToSleep"
+ },
+ {
+  "person": "francis-lucille",
+  "kind": "photo",
+  "author": "Francis Lucille",
+  "license": "used with permission or fair use",
+  "source": "https://www.youtube.com/@FrancisLucille"
+ },
+ {
+  "person": "gangaji",
+  "kind": "photo",
+  "author": "Gangaji",
+  "license": "used with permission or fair use",
+  "source": "https://www.youtube.com/@Gangaji-Video"
+ },
+ {
+  "person": "gaudapada",
+  "kind": "statue",
+  "author": "Ashok Prabhu",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Shri_Gaudapadacharya_Statue.jpg"
+ },
+ {
+  "person": "jakusho-kwong",
+  "kind": "photo",
+  "author": "Sounds True",
+  "license": "used with permission or fair use",
+  "source": "https://www.soundstrue.com/blogs/authors/jakusho-kwong-roshi"
+ },
+ {
+  "person": "jean-klein",
+  "kind": "photo",
+  "author": null,
+  "license": "used with permission or fair use",
+  "source": "https://www.stillnessspeaks.com/teacher/jean-klein/"
+ },
+ {
+  "person": "jeff-foster",
+  "kind": "photo",
+  "author": "Jeff Foster",
+  "license": "used with permission or fair use",
+  "source": "https://www.youtube.com/@LifeWithoutACentre"
+ },
+ {
+  "person": "jiddu-krishnamurti",
+  "kind": "photo",
+  "author": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Jiddu_Krishnamurti_01.jpg"
+ },
+ {
+  "person": "jim-newman",
+  "kind": "photo",
+  "author": "simply-this.com",
+  "license": "used with permission or fair use",
+  "source": "https://www.simply-this.com/"
+ },
+ {
+  "person": "joan-tollifson",
+  "kind": "photo",
+  "author": "unknown",
+  "license": "used with permission or fair use",
+  "source": "https://joantollifson.substack.com"
+ },
+ {
+  "person": "john-of-the-cross",
+  "kind": "painting",
+  "author": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Zurbar%C3%A1n_(atribuido)-John_of_the_Cross-1656.jpg"
  },
  {
   "person": "karuna",
@@ -21,10 +224,318 @@
   "source": "https://katoudheusden.com"
  },
  {
+  "person": "kevin-schanilec",
+  "kind": "photo",
+  "author": "simplytheseen.com",
+  "license": "used with permission or fair use",
+  "source": "https://www.simplytheseen.com/about.html"
+ },
+ {
+  "person": "kogen",
+  "kind": "photo",
+  "author": "See Your Nature",
+  "license": "used with permission or fair use",
+  "source": "https://seeyournature.org/about"
+ },
+ {
+  "person": "linji",
+  "kind": "painting",
+  "author": "曾我蛇足 Soga Jasoku (fl. c. 1300)",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:RinzaiGigen.jpg"
+ },
+ {
+  "person": "lisa-cairns",
+  "kind": "photo",
+  "author": "lisacairns.com",
+  "license": "used with permission or fair use",
+  "source": "https://www.lisacairns.com/about-me"
+ },
+ {
+  "person": "loch-kelly",
+  "kind": "photo",
+  "author": "Loch Kelly",
+  "license": "used with permission or fair use",
+  "source": "https://www.youtube.com/@LochKelly"
+ },
+ {
+  "person": "mahasi-sayadaw",
+  "kind": "photo",
+  "author": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Mahasi_Sayadaw.jpg"
+ },
+ {
+  "person": "michael-taft",
+  "kind": "photo",
+  "author": "Michael W. Taft",
+  "license": "used with permission or fair use",
+  "source": "https://www.youtube.com/channel/UCnKdQDH10tUQNhdyXhAy0Tw"
+ },
+ {
+  "person": "mingyur-rinpoche",
+  "kind": "photo",
+  "author": "Gazebo",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Yongey-Mingyur-Rinpoche-in-2016.jpg"
+ },
+ {
+  "person": "mooji",
+  "kind": "photo",
+  "author": "Florentinawn",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mooji_Wikipedia_Photo.jpg"
+ },
+ {
+  "person": "nagarjuna",
+  "kind": "painting",
+  "author": "Unknown | Recovered from Himalayan Art Resources",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Nagarjuna_with_84_mahasiddha_cropped.jpg"
+ },
+ {
+  "person": "neem-karoli-baba",
+  "kind": "photo",
+  "author": "Prabhard",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Neemkaroli_14.jpg"
+ },
+ {
+  "person": "nisargadatta-maharaj",
+  "kind": "photo",
+  "author": "Shree Nisargadatta Adhyatma Kendra",
+  "license": "Attribution",
+  "source": "https://commons.wikimedia.org/wiki/File:Nisargadatta_Maharaj.jpg"
+ },
+ {
+  "person": "osho",
+  "kind": "photo",
+  "author": "Sjakkelien Vollebregt",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bhagwan_beweging_gekwetst_door_reclame-affiche_van_het_NRC_met_de_tekst_profeet,_Bestanddeelnr_933-0734-cropped.jpg"
+ },
+ {
+  "person": "papaji",
+  "kind": "photo",
+  "author": null,
+  "license": "CC BY-SA 2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Papaji_1.jpg"
+ },
+ {
+  "person": "pema-chodron",
+  "kind": "photo",
+  "author": "Pema Chodron Foundation",
+  "license": "used with permission or fair use",
+  "source": "https://pemachodronfoundation.org/about/pema-chodron/"
+ },
+ {
+  "person": "philip-kapleau",
+  "kind": "photo",
+  "author": "Unknown, assumed Mind meal~commonswiki",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Haku%27un_Yasutani_and_Phillip_Kapleau.jpg"
+ },
+ {
+  "person": "ram-dass",
+  "kind": "photo",
+  "author": "Love Serve Remember Foundation",
+  "license": "used with credit; no free photo found",
+  "source": "https://www.ramdass.org/about-ram-dass/"
+ },
+ {
+  "person": "ramakrishna",
+  "kind": "photo",
+  "author": "Abinash Chandra Dna",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramakrishna.jpg"
+ },
+ {
+  "person": "ramana-maharshi",
+  "kind": "photo",
+  "author": "G. G. Welling",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Sri_Ramana_Maharshi_-_Portrait_-_G._G_Welling_-_1948.jpg"
+ },
+ {
+  "person": "ramesh-balsekar",
+  "kind": "photo",
+  "author": "rameshbalsekar.com",
+  "license": "used with credit; no free photo found",
+  "source": "https://rameshbalsekar.com/"
+ },
+ {
+  "person": "raven-rise",
+  "kind": "photo",
+  "author": "Raven Rise",
+  "license": "used with permission or fair use",
+  "source": "https://www.youtube.com/@RavenRiseCoaching"
+ },
+ {
+  "person": "richard-lang",
+  "kind": "photo",
+  "author": "Buddha at the Gas Pump",
+  "license": "used with permission or fair use",
+  "source": "https://batgap.com/richard-lang/"
+ },
+ {
+  "person": "robert-adams",
+  "kind": "photo",
+  "author": "Edward Muzika",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Robert_Adams_-_Los_Angeles_-_early_1990s.jpg"
+ },
+ {
+  "person": "rupert-spira",
+  "kind": "photo",
+  "author": "Rupert Spira",
+  "license": "used with permission or fair use",
+  "source": "https://www.youtube.com/@rupertspira"
+ },
+ {
+  "person": "ryan-burton",
+  "kind": "photo",
+  "author": "After Awakening",
+  "license": "used with permission or fair use",
+  "source": "https://www.afterawakening.com"
+ },
+ {
+  "person": "sailor-bob-adamson",
+  "kind": "photo",
+  "author": null,
+  "license": "used with permission or fair use",
+  "source": "https://www.youtube.com/@sailorbobadamson"
+ },
+ {
+  "person": "sam-harris",
+  "kind": "photo",
+  "author": "Cmichel67 (Christopher Michel)",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sam_Harris_2016_(cropped).jpg"
+ },
+ {
+  "person": "shinzen-young",
+  "kind": "photo",
+  "author": "Buddha at the Gas Pump",
+  "license": "used with permission or fair use",
+  "source": "https://www.youtube.com/watch?v=Xbznm2NLais"
+ },
+ {
+  "person": "shodo-harada",
+  "kind": "photo",
+  "author": "Lion's Roar",
+  "license": "used with permission or fair use",
+  "source": "https://www.lionsroar.com/author/shodo-harada-roshi/"
+ },
+ {
+  "person": "shunryu-suzuki",
+  "kind": "photo",
+  "author": "Tim Buckley, Lynn Good, or Robert Boni",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Shunryu_Suzuki_at_Zen_Mountain_Center_(cropped).png"
+ },
+ {
+  "person": "siddharameshwar-maharaj",
+  "kind": "photo",
+  "author": "unknown",
+  "license": "Public domain (per English Wikipedia)",
+  "source": "https://en.wikipedia.org/wiki/File:Siddharamphoto.JPG"
+ },
+ {
   "person": "sri-vasudeva",
   "kind": "photo",
   "author": "Blue Star (photographer not named)",
   "license": "used with permission or fair use",
   "source": "https://www.blue-star.org/sri-vasudeva/"
+ },
+ {
+  "person": "suzanne-chang",
+  "kind": "photo",
+  "author": "Suzanne Chang",
+  "license": "used with permission or fair use",
+  "source": "https://www.youtube.com/watch?v=Y1yyiZQTY6Q"
+ },
+ {
+  "person": "swami-sarvapriyananda",
+  "kind": "photo",
+  "author": "Buddha at the Gas Pump",
+  "license": "used with permission or fair use",
+  "source": "https://www.youtube.com/watch?v=SUpmltSJPoc"
+ },
+ {
+  "person": "teresa-of-avila",
+  "kind": "painting",
+  "author": "Peter Paul Rubens",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_138.jpg"
+ },
+ {
+  "person": "thich-nhat-hanh",
+  "kind": "photo",
+  "author": "Duc (pixiduc) from Paris, France.",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Thich_Nhat_Hanh_12_(cropped).jpg"
+ },
+ {
+  "person": "thomas-metzinger",
+  "kind": "photo",
+  "author": "Jumpilo",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Thomas_Metzinger_2023_free.jpg"
+ },
+ {
+  "person": "tim-cliss",
+  "kind": "photo",
+  "author": "Tim Cliss",
+  "license": "used with permission or fair use",
+  "source": "https://www.youtube.com/@timclissnonduality"
+ },
+ {
+  "person": "toni-packer",
+  "kind": "photo",
+  "author": "Springwater Center",
+  "license": "used with credit; no free photo found",
+  "source": "https://www.springwatercenter.org/teachers/toni-packer/"
+ },
+ {
+  "person": "tony-parsons",
+  "kind": "photo",
+  "author": "theopensecret.com",
+  "license": "used with permission or fair use",
+  "source": "https://www.theopensecret.com/"
+ },
+ {
+  "person": "tulku-urgyen",
+  "kind": "photo",
+  "author": "Christopher J. Fynn",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tulku_Urgyan_at_Nagi_Gompa.jpg"
+ },
+ {
+  "person": "vivekananda",
+  "kind": "photo",
+  "author": "The original uploader was Dziewa at English Wikipedia.",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Swami_Vivekananda-1893-09-signed.jpg"
+ },
+ {
+  "person": "wayne-liquorman",
+  "kind": "photo",
+  "author": "Buddha at the Gas Pump",
+  "license": "used with permission or fair use",
+  "source": "https://batgap.com/wayne-liquorman/"
+ },
+ {
+  "person": "yasutani-hakuun",
+  "kind": "photo",
+  "author": "Unknown, assumed Mind meal~commonswiki",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Haku%27un_Yasutani_and_Phillip_Kapleau.jpg"
+ },
+ {
+  "person": "zubin-damania",
+  "kind": "photo",
+  "author": "ZDoggMD",
+  "license": "used with permission or fair use",
+  "source": "https://www.youtube.com/@ZDoggMD"
  }
 ]

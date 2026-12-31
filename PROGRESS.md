@@ -15,7 +15,7 @@
   influences are not on record: captions of the Zubin episode (`HENI80P_Of0`) answered 429, so try again later.
 - The site shows quotes, books and faces (switch: *Show faces*). `make faces` cuts the heads out; `data/faces/` and `data/faces.json` are committed.
 
-**Next** (started 2026-12-30: research agents are writing `data/research/karuna.json`, `quotes-*.json` and `faces-*.json`; merge, check, commit)
+**Done on 2026-12-30, second session**
 
 1. **Karuna, done** (with Carl Jung and Sri Vasudeva, light tier). Ram Dass, Sri Vasudeva and Rupert Spira are sourced in captions of `qWEfjqN32Zw`;
    Krishnamurti is quoted in `lMaV5S3fUys`, Jean Klein in `luGVZ-3fxXE`; Jung rests on David's word, which settles it: no need to search the
@@ -25,11 +25,14 @@
    Justi, Harada Daiun, Marpa and Bhausaheb Maharaj are the gaps to fill if a good source turns up.
    About 20 people are quoted from YouTube's automatic captions; speakers were judged from context. YouTube's `en` captions can be a
    retranslation, so prefer `en-orig`; the checked copies are only in `data/raw/captions/` (not committed), so `make sources` elsewhere may flag them.
-3. **Phase 5, faces:** asked for by David; see *Faces* in PLAN.md. The brief for choosing photos is `pipeline/faces_brief.md`. Plan: two Sonnet agents
-   (about 40 living, about 50 past) save photos to `data/raw/faces/`; then reuse the pipeline in
-   `../pop-music-meta-folder/foundational-billboard-hits-data/images` (`detect`, `parse`, `compose`, the Swift `faceprobe`; its `.venv` has the
-   packages and both models are downloaded), export 256 px WebP and a credits file, and draw them as `web/src/lib/faces.ts` does in
-   `../pop-music-meta-folder/pop-music-collaboration-network`.
+3. **Phase 5, faces: done** for 77 people, looked at one by one. David: gaps are fine, only the most loved and popular matter. `make faces` cuts new
+   ones from `data/research/faces-*.json` and `data/raw/faces/`; `PEOPLE="name/2"` uses a person's second photo. No face is found in the
+   traditional images of Rumi, Laozi, Bodhidharma, Dogen, Shankara, Padmasambhava and Milarepa. Left out: Meister Eckhart (doubtful
+   image), Huineng (his mummy), Dhammarato (too dim), Greg Goode and Taizan Maezumi (head tilted too far for the script).
+
+**Next: phase 6**, the character plots with first-guess scores for David to correct (axes under *Decisions*; schema `scores.schema.json`).
+Then phase 7 (themes, topics and Suzanne views) and 8 (polish, phone layout). Small thing seen: in the constellation a face can cover part of a
+stream's name (Karuna over "Advaita and Hindu").
 
 ## Reviewed by David (2026-12-30)
 

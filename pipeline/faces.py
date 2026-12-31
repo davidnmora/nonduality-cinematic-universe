@@ -1,6 +1,6 @@
 """Cut the head out of each chosen photo (data/research/faces-*.json) and write data/faces/ and data/faces.json.
 
-Usage: python pipeline/faces.py [person ...]     (all people without a face; named people are rebuilt)
+Usage: python pipeline/faces.py [person ...]     (all people without a face; named people are rebuilt; person/2 uses only their second photo)
 
 The cutting itself is done by the pop-music data repo, a sibling folder: same matte, crop and eye line. Run this with that
 repo's .venv, as `make faces` does. The finished files are committed, so the site never needs it.
@@ -40,6 +40,14 @@ def even(img):
     return Image.fromarray(np.dstack([grey, grey, grey, p[..., 3]]).round().astype(np.uint8), "RGBA")
 
 
+def trim(img):
+    """Paintings and statues: fade out below the chin, where the parser mistakes robes and stone for hair."""
+    p = np.asarray(img).copy()
+    rows = np.arange(p.shape[0]) / p.shape[0]
+    p[..., 3] = (p[..., 3] * np.clip((0.69 - rows) / 0.03, 0, 1)[:, None]).astype(np.uint8)
+    return Image.fromarray(p, "RGBA")
+
+
 def cut(path):
     """The head as a transparent image, or None and why not."""
     prep = prepare(path)
@@ -53,6 +61,8 @@ def cut(path):
             img, info = compose(prep, faces, alpha, "solo")
             results[method] = (img, info, quality(img, info))
     best = pick_default(results)
+    if results[best][2]["face_opaque"] < 0.6:
+        return None, "the matte lost the face"
     return results[best][0], f"{best}, face {faces[0]['bbox'][2]:.0f} px, opaque {results[best][2]['face_opaque']:.2f}"
 
 
@@ -65,8 +75,11 @@ def main():
     done = {r["person"]: r for r in json.loads(table.read_text())} if table.exists() else {}
     wanted = sys.argv[1:] or [p for p in chosen if p not in done]
     OUT.mkdir(exist_ok=True)
-    for person in wanted:
+    for name in wanted:
+        person, _, only = name.partition("/")
         for n, row in enumerate(chosen.get(person, []), 1):
+            if only and n != int(only):
+                continue
             path = next(iter(sorted(RAW.glob(f"{person}-{n}.*"))), None)
             if "none" in row or path is None:
                 print(f"-  {person}: {row.get('none', 'no file')}")
@@ -78,6 +91,8 @@ def main():
             print(f"{'ok' if img else 'no'} {path.name}: {why}", flush=True)
             if img is None:
                 continue
+            if row["kind"] != "photo":
+                img = trim(img)
             even(img).resize((SIZE, SIZE), Image.LANCZOS).save(OUT / f"{person}.webp", quality=86, method=6)
             done[person] = {
                 "person": person,
@@ -86,8 +101,8 @@ def main():
                 "license": row["license"],
                 "source": row["page_url"],
             }
+            table.write_text(json.dumps([done[k] for k in sorted(done)], indent=1, ensure_ascii=False) + "\n")
             break
-    table.write_text(json.dumps([done[k] for k in sorted(done)], indent=1, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":
