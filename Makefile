@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: setup playlists appearances data faces sources dev site check
+.PHONY: setup playlists appearances channels data faces sources dev site check
 
 ## Python environment and web packages (Python 3.12, Node 26).
 setup:
@@ -14,6 +14,10 @@ playlists:
 ## Credit people on shared videos and interviews, from the titles on a few shows' lists.
 appearances:
 	$(PY) pipeline/appearances.py
+
+## List the videos on people's own channels (about two minutes).
+channels:
+	$(PY) pipeline/channels.py
 
 ## Apply the hand corrections, validate everything and write the site's data (web/public/data/, not committed).
 data:

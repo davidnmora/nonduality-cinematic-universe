@@ -1,1 +1,200 @@
-[]
+[
+ {
+  "id": "seeing",
+  "name": "What is seen",
+  "description": "A group of themes.",
+  "parent": null
+ },
+ {
+  "id": "no-self",
+  "name": "No self",
+  "description": "The separate self seen as an appearance, or as never having been there.",
+  "parent": "seeing"
+ },
+ {
+  "id": "free-will",
+  "name": "Free will and doing",
+  "description": "Who chooses, who acts, and whether anyone is in control.",
+  "parent": "seeing"
+ },
+ {
+  "id": "awareness",
+  "name": "Awareness",
+  "description": "Awareness, consciousness or the sense of being, as what we are.",
+  "parent": "seeing"
+ },
+ {
+  "id": "emptiness",
+  "name": "Emptiness and not knowing",
+  "description": "Void, stillness and silence, and what cannot be known.",
+  "parent": "seeing"
+ },
+ {
+  "id": "reality",
+  "name": "World, time and illusion",
+  "description": "Whether the world, time and separate things are real or a dream.",
+  "parent": "seeing"
+ },
+ {
+  "id": "oneness",
+  "name": "Oneness and nonduality",
+  "description": "No two, no separation: explanations of nonduality itself.",
+  "parent": "seeing"
+ },
+ {
+  "id": "path",
+  "name": "The path",
+  "description": "A group of themes.",
+  "parent": null
+ },
+ {
+  "id": "inquiry",
+  "name": "Inquiry",
+  "description": "Looking directly, with questions such as “Who am I?”, and pointers to look now.",
+  "parent": "path"
+ },
+ {
+  "id": "meditation",
+  "name": "Meditation and practice",
+  "description": "Meditation, guided sittings, concentration, prayer and other practices.",
+  "parent": "path"
+ },
+ {
+  "id": "seeking",
+  "name": "Seeking and its end",
+  "description": "The search for enlightenment, what keeps it going, and its falling away.",
+  "parent": "path"
+ },
+ {
+  "id": "awakening",
+  "name": "Awakening",
+  "description": "Glimpses, shifts and enlightenment: what they are and how they happen.",
+  "parent": "path"
+ },
+ {
+  "id": "after-awakening",
+  "name": "After awakening",
+  "description": "Integration, stages, traps and life after a shift.",
+  "parent": "path"
+ },
+ {
+  "id": "surrender",
+  "name": "Letting go",
+  "description": "Surrender, acceptance, allowing and giving up control.",
+  "parent": "path"
+ },
+ {
+  "id": "healing",
+  "name": "Feeling and healing",
+  "description": "A group of themes.",
+  "parent": null
+ },
+ {
+  "id": "emotions",
+  "name": "Emotions and shadow",
+  "description": "Anger, shame, grief and other feelings, and meeting what was pushed away.",
+  "parent": "healing"
+ },
+ {
+  "id": "trauma",
+  "name": "Trauma and healing",
+  "description": "Trauma, childhood wounds, therapy and recovery.",
+  "parent": "healing"
+ },
+ {
+  "id": "body",
+  "name": "The body",
+  "description": "The body, energy, the senses and the nervous system.",
+  "parent": "healing"
+ },
+ {
+  "id": "fear-loss",
+  "name": "Fear, loss and the dark night",
+  "description": "Fear, terror, loneliness and losing oneself or everything.",
+  "parent": "healing"
+ },
+ {
+  "id": "suffering",
+  "name": "Suffering",
+  "description": "Pain, depression and stress, why we suffer, and whether it ends.",
+  "parent": "healing"
+ },
+ {
+  "id": "thoughts",
+  "name": "Mind and thought",
+  "description": "Thinking, beliefs, the inner voice and the ego.",
+  "parent": "healing"
+ },
+ {
+  "id": "living",
+  "name": "Living",
+  "description": "A group of themes.",
+  "parent": null
+ },
+ {
+  "id": "love",
+  "name": "Love",
+  "description": "Love, compassion and the open heart.",
+  "parent": "living"
+ },
+ {
+  "id": "relationships",
+  "name": "Relationships and family",
+  "description": "Partners, parents, children, friendship and sex.",
+  "parent": "living"
+ },
+ {
+  "id": "worth",
+  "name": "Identity and worth",
+  "description": "Self-worth, being oneself, roles, and wanting to be seen.",
+  "parent": "living"
+ },
+ {
+  "id": "death",
+  "name": "Death",
+  "description": "Dying, grief for the dead, birth, and what does not die.",
+  "parent": "living"
+ },
+ {
+  "id": "everyday",
+  "name": "Ordinary life and presence",
+  "description": "The present moment, simplicity, happiness, work and daily life.",
+  "parent": "living"
+ },
+ {
+  "id": "world",
+  "name": "Teachings and the world",
+  "description": "A group of themes.",
+  "parent": null
+ },
+ {
+  "id": "teachers",
+  "name": "Teachers and traditions",
+  "description": "Gurus, lineages, scriptures, religion, and trouble with spiritual authority.",
+  "parent": "world"
+ },
+ {
+  "id": "god",
+  "name": "God and devotion",
+  "description": "God, prayer, devotion, grace and mysticism.",
+  "parent": "world"
+ },
+ {
+  "id": "society",
+  "name": "Society",
+  "description": "Culture, politics, conditioning by society, nature and the state of the world.",
+  "parent": "world"
+ },
+ {
+  "id": "science",
+  "name": "Science and psychedelics",
+  "description": "The brain, philosophy of mind, psychology as a field, and psychedelics.",
+  "parent": "world"
+ },
+ {
+  "id": "life-story",
+  "name": "Life stories",
+  "description": "Someone telling their own story, or a biography.",
+  "parent": "world"
+ }
+]

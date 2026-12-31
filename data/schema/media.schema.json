@@ -108,6 +108,18 @@
             }
           }
         }
+      },
+      "views": {
+        "description": "YouTube's own count on the day the channel was listed.",
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0
+      },
+      "pick": {
+        "description": "A favourite of David's, shown first.",
+        "type": "boolean"
       }
     }
   }

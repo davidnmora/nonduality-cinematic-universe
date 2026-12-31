@@ -64,6 +64,18 @@ export interface Media {
   publisher: string | null;
   people: { person: string; role: string }[];
   themes: { theme: string; evidence: string }[];
+  /** YouTube's own count on the day the channel was listed. */
+  views?: number | null;
+  /** A favourite of David's. */
+  pick?: boolean;
+}
+
+/** Themes without a parent are groups, and nothing is tagged with them. */
+export interface Theme {
+  id: string;
+  name: string;
+  description: string;
+  parent: string | null;
 }
 
 /** A short passage in someone's own words, a translation, or a saying credited to them. */
@@ -104,6 +116,8 @@ export interface Dataset {
   quotes: Quote[];
   faces: Face[];
   scores: Score[];
+  themes: Theme[];
+  playlists: { playlist: string; position: number; media: string }[];
 }
 
 export const faceUrl = (f: Face) => `${import.meta.env.BASE_URL}data/faces/${f.person}.webp`;
@@ -114,8 +128,8 @@ export async function loadDataset(): Promise<Dataset> {
     if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
     return res.json();
   };
-  const [people, relations, media, paths, quotes, faces, scores] = await Promise.all(['people', 'relations', 'media', 'paths', 'quotes', 'faces', 'scores'].map(table));
-  return { people, relations, media, paths, quotes, faces, scores };
+  const names = ['people', 'relations', 'media', 'paths', 'quotes', 'faces', 'scores', 'themes', 'playlists'];
+  return Object.fromEntries(await Promise.all(names.map(async (name) => [name, await table(name)])));
 }
 
 const year = (y: number) => (y < 0 ? `${-y} BCE` : `${y}`);

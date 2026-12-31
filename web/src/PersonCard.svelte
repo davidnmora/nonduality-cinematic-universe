@@ -2,6 +2,7 @@
   import Face from './Face.svelte';
   import { lifespan, type Dataset, type Path, type Person, type Relation, type RelationType } from './lib/data';
   import { traditionName } from './lib/streams';
+  import { ENOUGH, watchFirst } from './lib/topics';
 
   let { data, person: p, ties, view }: { data: Dataset; person: Person; ties: Path[]; view: string } = $props();
 
@@ -48,13 +49,21 @@
   const media = $derived(
     data.media
       .filter((m) => m.people.some((x) => x.person === p.id))
-      .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '')),
+      .sort(watchFirst(data).compare),
+  );
+  const tagged = $derived(media.filter((m) => m.themes.length));
+  const themes = $derived(
+    data.themes
+      .map((t) => ({ ...t, works: tagged.filter((m) => m.themes.some((x) => x.theme === t.id)).length }))
+      .filter((t) => t.works > 1)
+      .sort((a, b) => b.works - a.works)
+      .slice(0, 5),
   );
   const FEW = 6;
 
   const face = $derived(data.faces.find((f) => f.person === p.id));
   const quotes = $derived(data.quotes.filter((q) => q.person === p.id).sort((a, b) => a.id.localeCompare(b.id)));
-  const books = $derived(media.filter((m) => m.type === 'book'));
+  const books = $derived(media.filter((m) => m.type === 'book').sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '')));
   const shows = $derived(media.filter((m) => m.type !== 'book'));
 </script>
 
@@ -89,6 +98,11 @@
         <footer>{q.attribution === 'attributed' ? 'Attributed. ' : ''}{q.work ?? ''}{q.date ? `, ${q.date.slice(0, 4)}` : ''} <a class="source" href={q.source}>source</a></footer>
       </blockquote>
     {/each}
+  {/if}
+
+  {#if tagged.length >= ENOUGH && themes.length}
+    <h3>Speaks most about</h3>
+    <p>{#each themes as t, i (t.id)}{i ? ', ' : ''}<a href="#topics/{p.id}/{t.id}">{t.name}</a>{/each}</p>
   {/if}
 
   {#if path.length}

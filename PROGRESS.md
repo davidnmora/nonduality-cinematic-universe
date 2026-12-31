@@ -42,7 +42,16 @@
    Not on record, so shown only when both boxes are ticked: Chris West, Eshwar, Lisette Larkins, Maria Schönfeld, Robert Rhyne and zuckerabudi. Mira Funk
    describes themself as nonbinary (she/her) and is recorded so, with the same effect.
 
-**Next: phase 7** (themes, topics and Suzanne views), then 8 (polish, phone layout). Small thing seen: in the constellation a face can cover part of
+6. **Phase 7, themes, topics and Suzanne views: done.** `make channels` adds people's own channels to `data/media.json`: up to 100 of the most watched videos
+   for people in full depth, 40 for others, all of Suzanne's with exact dates, Zubin's newest 100 (the most watched are about medicine), and Joan Tollifson's
+   50 latest Substack posts. 28 themes in five groups (`data/themes.json`), tagged from titles and some descriptions by Sonnet agents following
+   `pipeline/themes_brief.md`; each tag quotes the words it rests on, and Claude read a random 100: about 5 loose, none plainly wrong.
+   Merge new tags with `pipeline/apply_themes.py`. About 450 titles name no theme ("Zoom meeting, 10 Sept."). Tabs *Topics* (`#topics/person/theme`)
+   and *Suzanne over time*. *Mountain Awakening* is marked `pick` in `data/overrides/media.json`, so it comes first in its themes.
+   Not covered, for lack of a channel with videos: Karl Renz, Eshwar; Kat van Oudheusden, Kevin Schanilec and Thomas Metzinger have too few
+   tagged works for the topics table.
+
+**Next: phase 8** (polish, phone layout, performance, 3D if wanted). On a phone the topics table scrolls sideways, and the open panel covers much of it. Small thing seen: in the constellation a face can cover part of
 a stream's name (Karuna over "Advaita and Hindu").
 
 ## Reviewed by David (2026-12-30)
@@ -83,6 +92,7 @@ a stream's name (Karuna over "Advaita and Hindu").
 - About 100 people in two tiers. Toni Packer (Joan Tollifson's teacher), Gangaji, Erik Ireland and Thomas Metzinger (*The Elephant and the Blind*) are in full depth, at David's request. `../pure-consciousness` (his interactive version of the book) has the full text and themes as JSON, useful in phases 4 and 7.
 - All four views are in the first version.
 - Themes come from titles and descriptions first; captions later if YouTube allows it.
+- *What to watch first* means David's favourites, then his playlists, then YouTube's view counts on the day of listing, one video per person.
 - Every person gets 3-5 short quotes showing the gist of their teaching (collected in phase 4, after the people list is reviewed). Famous misquotes of Rumi, the Buddha and others are the main trap, so each quote needs a traceable source.
 - Character axes: serious-playful, intellectual-visceral, structured-intuitive, traditional-freeform, plus time.
 - A fifth link type, *in the lineage of*, covers gaps where the teachers in between are not on the map, such as Hakuin and Linji.

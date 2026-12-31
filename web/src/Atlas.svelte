@@ -6,6 +6,9 @@
   import Network from './Network.svelte';
   import PeopleList from './PeopleList.svelte';
   import PersonCard from './PersonCard.svelte';
+  import Suzanne from './Suzanne.svelte';
+  import TopicList from './TopicList.svelte';
+  import Topics from './Topics.svelte';
 
   let { data }: { data: Dataset } = $props();
 
@@ -14,14 +17,18 @@
     ['timeline', 'Timeline'],
     ['leaving', 'Leaving the tradition'],
     ['character', 'Character'],
+    ['topics', 'Topics'],
+    ['suzanne', 'Suzanne over time'],
     ['people', 'Everyone'],
   ] as const;
 
   // The address holds the view and the person, as in #timeline/toni-packer, so both can be shared and the back button works.
+  // Topics adds a theme, with - for no person: #topics/-/death.
   let hash = $state(location.hash);
   const parts = $derived(hash.slice(1).split('/'));
   const view = $derived(VIEWS.find(([id]) => id === parts[0])?.[0] ?? 'constellation');
   const person = $derived(data.people.find((p) => p.id === parts[1]) ?? null);
+  const theme = $derived(view === 'topics' ? (data.themes.find((t) => t.parent !== null && t.id === parts[2]) ?? null) : null);
 
   const ties = $derived(Map.groupBy(data.paths, (x) => x.person));
   const home = $derived(new Map(data.people.map((p) => [p.id, homeStream(p, ties.get(p.id) ?? [])])));
@@ -53,7 +60,7 @@
 <svelte:window
   onclick={background}
   onhashchange={() => (hash = location.hash)}
-  onkeydown={(e) => e.key === 'Escape' && person && (location.hash = view)}
+  onkeydown={(e) => e.key === 'Escape' && (person || theme) && (location.hash = view)}
 />
 
 <div class="bar">
@@ -62,7 +69,7 @@
       <a href="#{id}{person ? `/${person.id}` : ''}" aria-current={id === view ? 'page' : undefined}>{name}</a>
     {/each}
   </nav>
-  {#if view !== 'leaving'}
+  {#if view !== 'leaving' && view !== 'suzanne'}
     <div class="genders" role="group" aria-label="Show" title="Those who are neither, or whose gender is not on record, show when both are ticked.">
       <label><input type="checkbox" value="man" bind:group={genders} /> Men</label>
       <label><input type="checkbox" value="woman" bind:group={genders} /> Women</label>
@@ -78,6 +85,10 @@
       <Network {data} {ties} {home} {view} {groups} {showFaces} {shown} selected={person?.id ?? null} />
     {:else if view === 'character'}
       <Character {data} {home} {showFaces} {shown} selected={person?.id ?? null} />
+    {:else if view === 'topics'}
+      <Topics {data} {shown} person={person?.id ?? null} theme={theme?.id ?? null} />
+    {:else if view === 'suzanne'}
+      <Suzanne {data} />
     {:else if view === 'leaving'}
       <Leaving {data} {ties} />
     {:else}
@@ -85,12 +96,29 @@
     {/if}
   </div>
 
-  <aside class={{ open: person }}>
-    {#if person}
+  <aside class={{ open: person || theme }}>
+    {#if theme}
+      <a class="close" href="#{view}">Close</a>
+      <TopicList {data} {theme} {person} {shown} />
+    {:else if person}
       <a class="close" href="#{view}">Close</a>
       {#key person.id}<PersonCard {data} {person} {view} ties={ties.get(person.id) ?? []} />{/key}
     {:else}
-      <p>Choose anyone to see their story, their teachers and where to watch them.</p>
+      {#if view === 'suzanne'}
+        <p>Suzanne Chang's channel from its first video to the latest, in Suzanne's own titles. <a href="#suzanne/suzanne-chang">About Suzanne</a></p>
+        <p>
+          An AI, Claude, tagged each video with up to three themes, going by the title alone. What was said in a video but not
+          named in its title is missing here, and nothing here is a reading of Suzanne's inner life.
+        </p>
+      {:else if view === 'topics'}
+        <p>Choose a theme for who dwells on it and what to watch first, a square for one person on that theme, or a name for that person's story.</p>
+        <p>
+          An AI, Claude, tagged each video, book and post with up to three themes, going by titles and some descriptions, not by
+          what was said. From most channels only the most watched videos are counted.
+        </p>
+      {:else}
+        <p>Choose anyone to see their story, their teachers and where to watch them.</p>
+      {/if}
       {#if view === 'constellation' || view === 'timeline'}
         <fieldset>
           <legend>Links between people</legend>
