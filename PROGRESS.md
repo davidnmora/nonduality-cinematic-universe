@@ -107,6 +107,8 @@
    Ann Weiser Cornell, Culadasa and David Berceli are hidden by a `null` in `data/overrides/people.json`; Britt Hartley, Jill Bolte Taylor, Lisette Larkins,
    Mira Funk and Violet Synergy stay as guests. YouTube answered 429, so unread captions remain:
    `5E_B0J7yH10` (Mira), `dlhKwIcFYTU` (Violet), `_wjRKz4_r-U` (Kat) and Eshwar's episodes with Zubin.
+21. **Angelo and Zubin are close friends**, from David (2026-12-31): a *companion* link beside Zubin's *influenced by*. Zubin's chapter title "Gratitude for Spiritual Friends"
+   (`KqaODTDq_l0`) is the source; that they are close is David's word.
 
 **Next:** nothing planned; see *Still open*.
 
