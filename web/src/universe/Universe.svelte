@@ -313,7 +313,9 @@
         {/each}
         <span></span>
         <button class="minor" onclick={() => go({ place: place === 'together' ? 'multiverse' : 'together', person: null })}>{place === 'together' ? 'Send everyone home' : 'Gather everyone'}</button>
-        <button class="minor" aria-pressed={silent} title="Nobody says anything" onclick={() => (silent = !silent)}>Noble silence</button>
+        <button class="minor" aria-pressed={silent} title="Nobody says anything" onclick={() => (silent = !silent)}>
+          <svg viewBox="0 0 24 22" aria-hidden="true"><path d="M4 2.5h16q2 0 2 2v8.5q0 2-2 2h-8l-5 5v-5H4q-2 0-2-2V4.5q0-2 2-2z" />{#if silent}<path d="M2 21 22 1" />{:else}<path d="M7.5 8.8h.01M12 8.8h.01M16.5 8.8h.01" />{/if}</svg>
+          Noble silence</button>
         <button class="minor" onclick={() => { choose(null); world?.overview(); }}>{place === 'timeline' ? 'Back to the start' : 'See it all'}</button>
       </nav>
     </div>
@@ -411,6 +413,7 @@
   nav button[aria-current] { box-shadow: 0 0 0 3px var(--gold); }
   nav .minor { color: var(--paper); background: #1c1826cc; border-color: var(--paper); box-shadow: none; }
   nav .minor:hover, nav .minor[aria-pressed='true'] { color: var(--ink); background: var(--gold); }
+  nav svg { width: 1.2em; height: 1.1em; margin: -0.2em 0.3em -0.2em -0.1em; vertical-align: baseline; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
   .hint { margin: 0; text-shadow: 0 0 8px #05040f, 0 0 3px #05040f; pointer-events: none; }
   .panel {
     box-sizing: border-box; padding: 0.7rem 0.9rem; color: var(--ink); background: var(--paper); border: 2.5px solid var(--ink); box-shadow: 0 0 0 3px var(--paper), 0 12px 40px #05040f99;
