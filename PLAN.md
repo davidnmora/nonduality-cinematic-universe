@@ -105,8 +105,7 @@ A shared person panel and search connect the four views.
   always wins. Corrections go in `data/overrides/people.json` as usual.
 - **Order on the timeline:** sourced year, then inferred year, then midlife, then the rough list in `layout.ts`. For anyone who died before the web, use only
   works from their lifetime, never reprints or translations; the ancient and medieval stay as they are.
-- **Shown honestly:** an inferred place gets a hollow dot or a dashed ring around the face, and the panel says, for example, "Teaching since about 2016,
-  going by a first video". The legend explains the mark. The undated column goes away if it empties, giving its room to the crowded recent years.
+- **Not shown as a guess**, at David's request (2026-12-31): the panel says only "Teaching since about 2016". The clue and its link stay in the data.
 - **Check:** compare the method with people whose start year is sourced, to see how late the clues tend to run, and read every inferred year by eye.
 
 ## Search

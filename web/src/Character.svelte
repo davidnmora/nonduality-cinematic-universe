@@ -12,7 +12,7 @@
   } from './lib/character';
   import { curve } from './lib/curve';
   import { faceUrl, type Dataset } from './lib/data';
-  import { DISC, inferred, placedAt, scaleOf, shortName, type Point } from './lib/layout';
+  import { DISC, placedAt, scaleOf, shortName, type Point } from './lib/layout';
   import { reveal } from './lib/reveal';
   import { drawn, groupOf, STREAMS, type StreamId } from './lib/streams';
 
@@ -237,7 +237,6 @@
     {#each placed as p (p.id)}
       {const face = $derived(faces.get(p.id))}
       {const size = $derived(IMAGE * scaleOf(p))}
-      {const guessed = $derived((axes.x === 'time' || axes.y === 'time') && inferred(p))}
       <a
         href="#vibes{p.id === selected ? '' : `/${p.id}`}"
         aria-label={describe(p.id)}
@@ -256,7 +255,6 @@
       >
         <circle class="reach" r={Math.max(12, radius(p, !!face))} />
         <circle r={radius(p, !!face)} style:--c="var(--{home.get(p.id)})" />
-        {#if guessed}<circle class="inferred" r={radius(p, !!face) + 2} style:--c="var(--{home.get(p.id)})" />{/if}
         {#if face}<image href={faceUrl(face)} x={-size / 2} y={-size * 0.44} width={size} height={size} />{/if}
       </a>
     {/each}
@@ -288,7 +286,6 @@
 </ul>
 <p class="note">
   {xAxis.low} to {xAxis.high.toLowerCase()} is {xAxis.about}. {yAxis.low} to {yAxis.high.toLowerCase()} is {yAxis.about}.
-  {#if axes.x === 'time' || axes.y === 'time'}A dashed ring means the start year is inferred, for example from a first video or book.{/if}
   {#if missing.length}Not placed, for lack of material to go by: {missing.map((p) => p.name).join(', ')}.{/if}
 </p>
 
@@ -319,7 +316,6 @@
   .editing .person.dragging { cursor: grabbing; }
   .person circle { fill: var(--c); stroke: var(--bg); stroke-width: 1.5; }
   .person circle.reach { fill: transparent; stroke: none; }
-  .person circle.inferred { fill: none; stroke: var(--c); stroke-width: 1.3; stroke-dasharray: 2.5 2; }
   .person image { pointer-events: none; }
   .name text, .focus { fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
   .name.full text { font-weight: 600; }

@@ -57,7 +57,7 @@
    the tabs and search stay in view while scrolling (on a phone, only the search).
 
 8. **Phase 9, start years: done.** Everyone now has a place on the timeline, so its undated column is gone and the recent years have the room. 62 people have
-   `active_from_guess` (year, kind of clue, link, evidence), shown by a dashed ring and in the panel; 9 more got a stated year, with its page in
+   `active_from_guess` (year, kind of clue, link, evidence), kept in the data only (the dashed ring and the panel's "going by a first video" went on 2026-12-31, at David's request); 9 more got a stated year, with its page in
    `active_from_source`. Brief: `pipeline/start_years_brief.md`. Blind check on 12 people with a sourced year: 9 exact, 3 one to six years early.
    Weakest: Eckhart Tolle (1980), Neem Karoli Baba (1930), Francis Lucille (1985), Kevin Schanilec and Violet Synergy (domain registrations), Culadasa (1996),
    Alma Campiani (2022), Kogen (2023, a book edited), Lisette Larkins (2002). Suzanne Chang is at the first video (2022), not the yoga and meditation classes of 2017.

@@ -2,7 +2,7 @@
   import { untrack } from 'svelte';
   import { curve } from './lib/curve';
   import { faceUrl, type Dataset, type Path, type Relation } from './lib/data';
-  import { constellation, DISC, GUTTER, inferred, scaleOf, shortName, TICKS, timeline, WIDTH } from './lib/layout';
+  import { constellation, DISC, GUTTER, scaleOf, shortName, TICKS, timeline, WIDTH } from './lib/layout';
   import { reveal } from './lib/reveal';
   import { crossings, drawn, groupOf, type StreamId } from './lib/streams';
 
@@ -124,7 +124,6 @@
         <g transform="scale({k})">
           <rect x="-9" y={face ? -DISC : -9} width={name.length * 6.4 + (face ? DISC + 14 : 20)} height={face ? DISC * 2 : 18} />
           <circle {r} style:--c="var(--{home.get(p.id)})" />
-          {#if view === 'timeline' && inferred(p)}<circle class="inferred" r={r + 2} style:--c="var(--{home.get(p.id)})" />{/if}
           {#if face}<image href={faceUrl(face)} x={-IMAGE / 2} y={-IMAGE * 0.44} width={IMAGE} height={IMAGE} />{/if}
           <text x={face ? DISC + 5 : 10} y="4">{name}</text>
         </g>
@@ -173,7 +172,6 @@
   .person rect { fill: transparent; }
   .person text { fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
   .person circle { fill: var(--c); stroke: var(--bg); stroke-width: 1.5; }
-  .person circle.inferred { fill: none; stroke: var(--c); stroke-width: 1.3; stroke-dasharray: 2.5 2; }
   .person image { pointer-events: none; }
   .person.full text { font-weight: 600; }
   .focused .person { opacity: 0.22; }

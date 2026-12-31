@@ -65,9 +65,6 @@ const ROUGH: Record<string, number> = {
   padmasambhava: 780,
 };
 
-/** Whether someone's place rests on clues, such as a first video, rather than on a source that says when they began. */
-export const inferred = (p: Person) => p.active_from === null && p.active_from_guess !== undefined;
-
 /** When someone began teaching: on record, or inferred; else midlife, or a rough year. The build checks that everyone has one of these. */
 export function placedAt(p: Person): number {
   if (p.active_from !== null) return p.active_from;
