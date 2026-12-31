@@ -17,24 +17,26 @@ export interface Era {
   /** Where it starts and ends along the river. */
   start: number;
   end: number;
-  /** What the narrator says in the break before it; none where only the scale changes. */
-  gap: string | null;
+  /** Whether the river breaks off before it, or only the scale changes. */
+  gap: boolean;
 }
 
 const BREAK = 11;
+/** What the narrator says in every break, in David's words. */
+const GAP = ['No one during this stretch of time.', 'Also, time is an illusion, so whatever...'];
 
 /** Every era has a scale of its own, more room for more people. Where nobody on the map lived, the river breaks off. */
 export const ERAS: Era[] = (() => {
   let s = 0;
   return ([
-    ['The Originals', -500, -310, 50, 10, null],
-    ['Emptiness', 160, 210, 50, 6, 'No one on this map. No one minded.'],
-    ['Caves and Mountains', 490, 1100, 100, 27, 'No one on this map. Emptiness, as promised.'],
-    ['Poets and Dark Nights', 1190, 1590, 100, 25, 'No one on this map. A short sit.'],
-    ['One Hand Clapping', 1695, 1745, 50, 6, 'No one on this map. Between lives.'],
-    ['East Meets West', 1865, 1950, 10, 46, 'No one on this map. A very long silence.'],
-    ['Everyone Goes to India', 1950, 1980, 10, 37, null],
-    ['Now With Video', 1980, 2026, 10, 116, null],
+    ['The Originals', -500, -310, 50, 10, false],
+    ['Emptiness', 160, 210, 50, 6, true],
+    ['Caves and Mountains', 490, 1100, 100, 27, true],
+    ['Poets and Dark Nights', 1190, 1590, 100, 25, true],
+    ['One Hand Clapping', 1695, 1745, 50, 6, true],
+    ['East Meets West', 1865, 1950, 10, 46, true],
+    ['Everyone Goes to India', 1950, 1980, 10, 37, false],
+    ['Now With Video', 1980, 2026, 10, 116, false],
   ] as const).map(([name, from, to, step, length, gap]) => {
     if (gap) s += BREAK;
     const start = s;
@@ -181,7 +183,7 @@ export async function river(data: Dataset, home: Map<string, StreamId>, tight: b
         const [before, after] = [Math.max(...span.filter((y) => y <= ERAS[i - 1].to)), Math.min(...span.filter((y) => y >= e.from))];
         const years = Math.round((after - before - Number(before < 0 && after > 0)) / 10) * 10;
         const mid = e.start - BREAK / 2;
-        all.push(hang(`${years} years`, mid, 0, 0.2, 1.4, undefined, PAPER, [mid - 12, mid + 2]), hang(e.gap, mid, 0, -0.9, 0.8, undefined, PAPER, [mid - 12, mid + 2]));
+        all.push(hang(`${years} years`, mid, 0, 1, 1.4, undefined, PAPER, [mid - 12, mid + 2]), ...GAP.map((line, k) => hang(line, mid, 0, -0.05 - k * 0.8, 0.8, undefined, PAPER, [mid - 12, mid + 2])));
       }
       return all;
     }),
