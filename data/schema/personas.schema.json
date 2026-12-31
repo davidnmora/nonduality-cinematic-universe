@@ -1,0 +1,93 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "description": "One row per person: their superhero self on the Universe page. Invented by us, apart from the facts.",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "person",
+   "title",
+   "power",
+   "prop",
+   "cape",
+   "habit",
+   "narrator",
+   "facts"
+  ],
+  "properties": {
+   "person": {
+    "type": "string",
+    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+   },
+   "title": {
+    "type": "string",
+    "minLength": 3,
+    "maxLength": 60,
+    "description": "Hero name"
+   },
+   "power": {
+    "type": "string",
+    "minLength": 3,
+    "maxLength": 90,
+    "description": "What the hero does"
+   },
+   "prop": {
+    "type": "string",
+    "minLength": 3,
+    "maxLength": 90,
+    "description": "What the figure holds or stands by"
+   },
+   "cape": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "maxLength": 60,
+    "description": "cape, robe, blanket or the like; null for none"
+   },
+   "habit": {
+    "type": "string",
+    "minLength": 3,
+    "maxLength": 90,
+    "description": "What the figure does when idle"
+   },
+   "narrator": {
+    "type": "string",
+    "minLength": 3,
+    "maxLength": 170,
+    "description": "The narrator's joke: ours, never shown as the person's own words"
+   },
+   "facts": {
+    "type": "array",
+    "description": "True or, where it says so, legendary; what the jokes rest on",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "fact",
+      "source",
+      "evidence"
+     ],
+     "properties": {
+      "fact": {
+       "type": "string",
+       "minLength": 3,
+       "maxLength": 300,
+       "description": "One plain sentence"
+      },
+      "source": {
+       "type": "string",
+       "pattern": "^https?://\\S+$"
+      },
+      "evidence": {
+       "type": "string",
+       "minLength": 3,
+       "description": "Exact words on the page; scans may hold typos, so not for display"
+      }
+     }
+    }
+   }
+  }
+ }
+}

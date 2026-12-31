@@ -135,7 +135,8 @@ someone has no joke on record, the seriousness is the joke, told by the narrator
 
 ## Phases
 
-Now: phase 1, humor research and personas only; David reviews them before any 3D work.
+Now: `data/personas.json` (everyone) and `data/banter.json` (207 lines, 95 people) are done and wait for David's review;
+`python pipeline/cast.py` writes a page to read them on. Left in phase 1: `quote_themes.json`. No 3D work before the review.
 
 Each ends in a commit and a deploy, and is recorded in `PROGRESS.md`. The page is linked from the current site only at the end.
 

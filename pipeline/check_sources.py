@@ -147,7 +147,10 @@ def main():
         people = json.loads((ROOT / "data/people.json").read_text())
         relations = json.loads((ROOT / "data/relations.json").read_text())
         relations += json.loads((ROOT / "data/paths.json").read_text())  # quoted the same way
-        relations += [as_evidence(q) for q in json.loads((ROOT / "data/quotes.json").read_text())]
+        for name in ("quotes", "banter"):
+            relations += [as_evidence(q) for q in json.loads((ROOT / f"data/{name}.json").read_text())]
+        for x in json.loads((ROOT / "data/personas.json").read_text()):
+            relations += [{**f, "id": f"{x['person']} persona, fact {n}"} for n, f in enumerate(x["facts"], 1)]
     urls = [
         (p["id"], u)
         for p in people

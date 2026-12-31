@@ -1,0 +1,78 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "description": "Funny, blunt or magnificently solemn lines, for the Universe page only. Real words, checked like the quotes.",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "id",
+   "person",
+   "text",
+   "attribution",
+   "work",
+   "date",
+   "source",
+   "tone"
+  ],
+  "properties": {
+   "id": {
+    "type": "string",
+    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*/b[1-9]$",
+    "description": "person/b and a number, funniest first"
+   },
+   "person": {
+    "type": "string",
+    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+   },
+   "text": {
+    "type": "string",
+    "minLength": 10,
+    "maxLength": 350,
+    "description": "Exact words from the source"
+   },
+   "context": {
+    "type": "string",
+    "minLength": 10,
+    "maxLength": 200,
+    "description": "What prompted the words, when they need it; ours, not part of the quote"
+   },
+   "attribution": {
+    "enum": [
+     "own_words",
+     "translated",
+     "attributed"
+    ],
+    "description": "attributed: tradition or a later book credits it to them, but it cannot be confirmed"
+   },
+   "work": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "description": "Book, talk or page it comes from, with translator if any"
+   },
+   "date": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+   },
+   "source": {
+    "type": "string",
+    "pattern": "^https?://\\S+$"
+   },
+   "tone": {
+    "enum": [
+     "joke",
+     "absurd",
+     "self-deprecating",
+     "blunt",
+     "grave"
+    ],
+    "description": "grave: so solemn that it is funny"
+   }
+  }
+ }
+}

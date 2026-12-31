@@ -20,6 +20,8 @@ KEYS = {
     "media": lambda r: r["id"],
     "themes": lambda r: r["id"],
     "quotes": lambda r: r["id"],
+    "banter": lambda r: r["id"],
+    "personas": lambda r: r["person"],
     "paths": lambda r: r["id"],
     "faces": lambda r: r["person"],
     "scores": lambda r: f"{r['person']}/{r['axis']}",
@@ -52,7 +54,7 @@ def apply_overrides(tables, overrides):
     # Removing a person removes every trace of them.
     gone = {k for k, v in overrides.get("people", {}).items() if v is None}
     out["relations"] = [r for r in out["relations"] if not gone & {r.get("from"), r.get("to")}]
-    for name in ("scores", "quotes", "paths", "faces"):
+    for name in ("scores", "quotes", "banter", "personas", "paths", "faces"):
         out[name] = [row for row in out[name] if row.get("person") not in gone]
     out["media"] = [
         {**m, "people": [p for p in m.get("people", []) if p["person"] not in gone]} for m in out["media"]
@@ -142,9 +144,12 @@ def check_references(t):
         need(x["parent"] is None or x["parent"] in themes, f"themes[{x['id']}]: unknown parent {x['parent']}")
     for s in t["scores"]:
         need(s["person"] in people, f"scores: unknown person {s['person']}")
-    for q in t["quotes"]:
-        need(q["person"] in people, f"quotes[{q['id']}]: unknown person {q['person']}")
-        need(q["id"].startswith(q["person"] + "/"), f"quotes[{q['id']}]: id does not match its person")
+    for name in ("quotes", "banter"):
+        for q in t[name]:
+            need(q["person"] in people, f"{name}[{q['id']}]: unknown person {q['person']}")
+            need(q["id"].startswith(q["person"] + "/"), f"{name}[{q['id']}]: id does not match its person")
+    for x in t["personas"]:
+        need(x["person"] in people, f"personas: unknown person {x['person']}")
     for f in t["faces"]:
         need(f["person"] in people, f"faces: unknown person {f['person']}")
         need((DATA / "faces" / f"{f['person']}.webp").exists(), f"faces: no image for {f['person']}")
@@ -176,6 +181,9 @@ def main():
     for f in tables["faces"]:
         shutil.copy(DATA / "faces" / f"{f['person']}.webp", OUT / "faces")
     print(", ".join(f"{len(rows)} {name}" for name, rows in tables.items()))
+    plain = {p["id"] for p in tables["people"]} - {x["person"] for x in tables["personas"]}
+    if plain:
+        print(f"no persona yet: {', '.join(sorted(plain))}")
 
 
 if __name__ == "__main__":

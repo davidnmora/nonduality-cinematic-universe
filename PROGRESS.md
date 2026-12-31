@@ -162,6 +162,9 @@
 - The Buddha is linked only to people close to him in time whom he taught or directly influenced (now Nagarjuna and Bodhidharma), since nearly
   all of nonduality owes something to him. Later people get no link to him, even when sourced; `make data` refuses one.
 - Zubin and ZDoggMD are one person, `zubin-damania`.
+- **Universe page** (plan and state in `UNIVERSE_PLAN.md`): the humor was cut by Claude from 238 lines to 207. Out went crude lines about the
+  living, drugs, and what needs explaining. 39 lines cite scans of books on archive.org or terebess.hu, some likely in copyright: decide before they are linked publicly.
+  Speakers in some video captions were inferred from context, so listen before showing them.
 - Zhuangzi was added (2026-12-31) for the humor, at David's request. He is linked to Laozi as *influenced by*: he came later, and was not Laozi's teacher. The only
   portrait tried was too faint to cut a face from. The scores are first guesses.
 - Christina (Chris) Guimond was added (2026-12-31): Angelo DiLullo asked Chris to teach and refers people to Chris, in a video on Chris's channel. Drawn as *spent time
