@@ -162,6 +162,8 @@
 - The Buddha is linked only to people close to him in time whom he taught or directly influenced (now Nagarjuna and Bodhidharma), since nearly
   all of nonduality owes something to him. Later people get no link to him, even when sourced; `make data` refuses one.
 - Zubin and ZDoggMD are one person, `zubin-damania`.
+- Zhuangzi was added (2026-12-31) for the humor, at David's request. He is linked to Laozi as *influenced by*: he came later, and was not Laozi's teacher. The only
+  portrait tried was too faint to cut a face from. The scores are first guesses.
 - Christina (Chris) Guimond was added (2026-12-31): Angelo DiLullo asked Chris to teach and refers people to Chris, in a video on Chris's channel. Drawn as *spent time
   with* plus *asked to teach*. Gary Weber, an earlier teacher, is not on the map. The scores are first guesses.
 - Guests who only told their own story once are not listed.

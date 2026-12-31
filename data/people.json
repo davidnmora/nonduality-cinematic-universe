@@ -4314,5 +4314,41 @@
   ],
   "controversy": null,
   "why_included": "nonduality live streams; guest on Simply Always Awake"
+ },
+ {
+  "id": "zhuangzi",
+  "name": "Zhuangzi",
+  "aliases": [
+   "Chuang Tzu",
+   "Zhuang Zhou",
+   "Chuang Tse"
+  ],
+  "born": null,
+  "died": null,
+  "living": false,
+  "dates_note": "Around the 4th century BCE",
+  "gender": "man",
+  "gender_source": "https://en.wikipedia.org/wiki/Zhuang_Zhou",
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "independent"
+  ],
+  "tier": "light",
+  "major": false,
+  "bio": "Chinese philosopher credited with some or all of the Zhuangzi, one of the two founding texts of Taoism. It teaches through jokes, tall tales and talking animals. By the oldest account Zhuangzi turned down high office to stay free.",
+  "bio_source": "https://en.wikipedia.org/wiki/Zhuang_Zhou",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Zhuang_Zhou"
+   },
+   {
+    "label": "other",
+    "url": "https://www.gutenberg.org/ebooks/59709"
+   }
+  ],
+  "controversy": null,
+  "why_included": "The other founding voice of Taoism, and its funniest"
  }
 ]

@@ -1628,5 +1628,15 @@
   "source": "https://en.wikipedia.org/wiki/Seungsahn",
   "evidence": "The following list documents Seung-Sahn Haeng-Won's transmission lineage ... Lin-chi I-hsüan",
   "note": null
+ },
+ {
+  "id": "zhuangzi--influenced_by--laozi",
+  "from": "zhuangzi",
+  "to": "laozi",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Zhuang_Zhou",
+  "evidence": "Sima Qian writes that Zhuangzi was especially influenced by Laozi",
+  "note": "By the oldest account; Laozi himself may be legendary"
  }
 ]

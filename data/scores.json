@@ -2878,5 +2878,29 @@
   "axis": "traditional-freeform",
   "value": -0.6,
   "set_by": "guess"
+ },
+ {
+  "person": "zhuangzi",
+  "axis": "serious-playful",
+  "value": 0.95,
+  "set_by": "guess"
+ },
+ {
+  "person": "zhuangzi",
+  "axis": "intellectual-visceral",
+  "value": 0.0,
+  "set_by": "guess"
+ },
+ {
+  "person": "zhuangzi",
+  "axis": "structured-intuitive",
+  "value": 0.9,
+  "set_by": "guess"
+ },
+ {
+  "person": "zhuangzi",
+  "axis": "traditional-freeform",
+  "value": 0.8,
+  "set_by": "guess"
  }
 ]

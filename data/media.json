@@ -59037,5 +59037,21 @@
    }
   ],
   "views": 2107
+ },
+ {
+  "id": "book:zhuangzi",
+  "type": "book",
+  "title": "Zhuangzi",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL9425814W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "zhuangzi",
+    "role": "author"
+   }
+  ],
+  "themes": []
  }
 ]

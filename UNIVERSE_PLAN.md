@@ -26,7 +26,7 @@ It is never on someone's pain, and there is still room for a line that lands.
 **Figures.** An ink stick body, a big cutout head and simple hands. They breathe, sway, look at whoever is speaking
 and turn their face to the camera. Some have capes; everyone gets one while flying long distances.
 
-**The 37 without a photo** get a blank paper head: "No face on file. Which is, technically, the teaching."
+**The 38 without a photo** get a blank paper head: "No face on file. Which is, technically, the teaching."
 Douglas Harding ("I found I had no head") has none on purpose; it floats along behind.
 
 **Personas.** Everyone gets a hero title, a power and an idle habit. About 30 get a prop and a special move:
@@ -42,6 +42,7 @@ Douglas Harding ("I found I had no head") has none on purpose; it floats along b
 | Teresa of Avila | Levitates and looks annoyed about it | To source |
 | Bodhidharma | Faces the wall, even in group shots | To source |
 | John of the Cross | Own small dark cloud, own small lamp | "Night" quote on file |
+| Zhuangzi | Turns into a butterfly mid-sentence, and is not sure which one is talking | Quote on file |
 | Zubin, Angelo, Ajahn Brahm, Alan Watts, Osho | From the humor research | Phase 1 |
 
 ## One canvas, four arrangements
@@ -114,7 +115,7 @@ About 70 seconds. It opens on a "Begin" button, because browsers block sound unt
 | The turn | Silence. "When you truly see that most spiritual teachers are no different than a con-artist, you're closer to freedom than most." |
 | Reveal | A hero landing: **SUZANNE CHANG**. A beat. Then, stamped below: *Spiritual Teacher* |
 | Again | Music rebuilds. "What drove you on this journey?" **KAT VAN OUDHEUSDEN**, back turned. "It never made sense... I'd just rather go eat a piece of cake." Turns round. Cake. |
-| Title | All 119 land in a group pose, and one arrives late, on foot. **NONDUALITY CINEMATIC UNIVERSE**, then "Starring: no one" |
+| Title | All 120 land in a group pose, and one arrives late, on foot. **NONDUALITY CINEMATIC UNIVERSE**, then "Starring: no one" |
 
 When it ends the address gains `?intro=off`, so reloads and bookmarks skip it. "Replay intro" stays in the menu.
 
@@ -140,7 +141,7 @@ Each ends in a commit and a deploy, and is recorded in `PROGRESS.md`. The page i
 
 1. **Material.** Humor research, personas, quote themes, schemas. *Done when* every person has a persona, and the 40
    above have a sourced funny line or a deadpan one.
-2. **World.** Page, figures, faces, camera, the Multiverse, flight. *Done when* all 119 fly smoothly on a laptop and a
+2. **World.** Page, figures, faces, camera, the Multiverse, flight. *Done when* all 120 fly smoothly on a laptop and a
    phone. You judge the look here, before more is built on it.
 3. **Arrangements.** Timeline, Power Levels, Assemble, search, shareable addresses.
 4. **Voices and things.** Bubbles, conversations, media, props and special moves.
@@ -150,7 +151,7 @@ Each ends in a commit and a deploy, and is recorded in `PROGRESS.md`. The page i
 
 ## Risks
 
-- **119 animated figures on a phone.** Bodies are drawn in batches and all faces share one image; phones get fewer effects. Tested in phase 2.
+- **120 animated figures on a phone.** Bodies are drawn in batches and all faces share one image; phones get fewer effects. Tested in phase 2.
 - **Faces are 256 px**, soft in the intro's close-ups. Suzanne and Kat may need larger cutouts from better photos.
 - **Teasing living people.** Affectionate only, nothing about controversies, looks or illness. The existing "open an issue to be removed" note appears here too.
 - **Motion sickness.** With reduced motion set, people fade between places and the intro becomes still cards.

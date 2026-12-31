@@ -63,6 +63,7 @@ const ROUGH: Record<string, number> = {
   kabir: 1450,
   laozi: -500,
   padmasambhava: 780,
+  zhuangzi: -320,
 };
 
 /** When someone began teaching: on record, or inferred; else midlife, or a rough year. The build checks that everyone has one of these. */

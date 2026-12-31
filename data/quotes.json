@@ -3771,5 +3771,54 @@
   "work": "A conversation with Suzanne Chang (ZDoggMD), YouTube captions",
   "date": null,
   "source": "https://www.youtube.com/watch?v=0-SagRrj-1U"
+ },
+ {
+  "id": "zhuangzi/1",
+  "person": "zhuangzi",
+  "context": "After dreaming of being a butterfly:",
+  "text": "Now I do not know whether I was then a man dreaming I was a butterfly, or whether I am now a butterfly dreaming I am a man.",
+  "attribution": "attributed",
+  "work": "Zhuangzi, trans. Herbert A. Giles, ch. 2",
+  "date": null,
+  "source": "https://www.gutenberg.org/cache/epub/59709/pg59709.txt"
+ },
+ {
+  "id": "zhuangzi/2",
+  "person": "zhuangzi",
+  "context": "Offered high office, Zhuangzi asks if a sacred tortoise would rather be dead and venerated, or alive in the mud. Alive, say the officials.",
+  "text": "I too will wag my tail in the mud.",
+  "attribution": "attributed",
+  "work": "Zhuangzi, trans. Herbert A. Giles, ch. 17",
+  "date": null,
+  "source": "https://www.gutenberg.org/cache/epub/59709/pg59709.txt"
+ },
+ {
+  "id": "zhuangzi/3",
+  "person": "zhuangzi",
+  "context": "To disciples who fear that birds will eat their master's unburied body:",
+  "text": "Above ground I shall be food for kites; below I shall be food for mole-crickets and ants. Why rob one to feed the other?",
+  "attribution": "attributed",
+  "work": "Zhuangzi, trans. Herbert A. Giles, ch. 32",
+  "date": null,
+  "source": "https://www.gutenberg.org/cache/epub/59709/pg59709.txt"
+ },
+ {
+  "id": "zhuangzi/4",
+  "person": "zhuangzi",
+  "context": "On hearing that the disciples plan a splendid funeral:",
+  "text": "With Heaven and Earth for my coffin and shell; with the sun, moon, and stars as my burial regalia; and with all creation to escort me to the grave,--are not my funeral paraphernalia ready to hand?",
+  "attribution": "attributed",
+  "work": "Zhuangzi, trans. Herbert A. Giles, ch. 32",
+  "date": null,
+  "source": "https://www.gutenberg.org/cache/epub/59709/pg59709.txt"
+ },
+ {
+  "id": "zhuangzi/5",
+  "person": "zhuangzi",
+  "text": "My life has a limit, but my knowledge is without limit. To drive the limited in search of the limitless, is fatal",
+  "attribution": "attributed",
+  "work": "Zhuangzi, trans. Herbert A. Giles, ch. 3",
+  "date": null,
+  "source": "https://www.gutenberg.org/cache/epub/59709/pg59709.txt"
  }
 ]
