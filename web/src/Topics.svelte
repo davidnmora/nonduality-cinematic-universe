@@ -107,7 +107,7 @@
 <section>
   <h2>Who speaks to what</h2>
   <p>
-    The stronger a square, the larger the part of someone's videos, books and posts on that theme. {theme ? 'Those who dwell on the chosen theme most come first.' : 'Choose a theme or a square to sort by that theme.'}
+    The stronger a square, the larger the part of someone's videos, books and posts on that theme. {theme ? 'Those who dwell on the chosen theme most come first; those with nothing on it are grayed out.' : 'Choose a theme or a square to sort by that theme.'}
     Shown are the {rows.length} people with {ENOUGH} or more tagged works.
   </p>
   <p class="key" aria-hidden="true">
@@ -144,7 +144,7 @@
       </thead>
       <tbody bind:this={body}>
         {#each rows as r (r.person)}
-          <tr data-person={r.person} animate:flip={{ duration: prefersReducedMotion.current ? 0 : 700, easing: cubicInOut }} class={{ on: r.person === (pointed ?? person), dim: matching && r.person !== pointed && !matching.has(r.person) }}>
+          <tr data-person={r.person} animate:flip={{ duration: prefersReducedMotion.current ? 0 : 700, easing: cubicInOut }} class={{ on: r.person === (pointed ?? person), none: theme && !r.counts.has(theme), dim: matching && r.person !== pointed && !matching.has(r.person) }}>
             {const p = $derived(people.get(r.person)!)}
             {const face = $derived(faces.get(r.person))}
             <th scope="row" class={{ hot: r.person === hot?.person }}>
@@ -227,8 +227,11 @@
   .full { font-weight: 600; }
   tbody tr { scroll-margin: calc(var(--bar) + 4rem) 0 2rem; }
   .fits tbody tr { scroll-margin-top: calc(var(--bar) + var(--rise) + 4rem); }
+  /* Nothing on the theme the table is sorted by. */
+  .none a { opacity: 0.4; filter: grayscale(1); }
+  .none a:hover { opacity: 1; filter: none; }
   .dim a { opacity: 0.2; }
-  tr.on th a { color: var(--accent); }
+  tr.on th a { color: var(--accent); filter: none; }
   tbody td { width: var(--cell); min-width: var(--cell); height: 2rem; padding: 0 1px; }
   tbody .first { padding-left: calc(0.45rem + 1px); border-left: 1px solid var(--line); }
   .cell { display: block; height: calc(var(--cell) - 2px); }

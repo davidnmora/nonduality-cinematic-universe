@@ -85,7 +85,7 @@
 15. **The *Everyone* tab is gone**, at David's request (2026-12-31). Search finds anyone; old `#people` addresses open the constellation.
 
 16. **Topics tab tightened** at David's request: faces beside names, rows that glide when sorted, slanted theme names, prominent group titles, and a tooltip with
-   the row and column names lit when pointing at a square. Where the table fits the window (about 1440 px and up) its head stays in view while scrolling.
+   the row and column names lit when pointing at a square. Sorted by a theme, those with nothing on it are grayed out. Where the table fits the window (about 1440 px and up) its head stays in view while scrolling.
 
 17. **Teaching ties are two bonds and a mark**, chosen by David: `student_of` (*Their teacher*: called so, or years of study), `spent_time_with` (retreats, talks, visits)
    and `authorized_by`, now a diamond on the ribbon (`drawn` in `streams.ts`). They replace `studied_with`. Sorted by the quoted sources; unclear ones are *spent time with*:
