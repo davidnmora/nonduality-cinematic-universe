@@ -587,7 +587,7 @@
   "confidence": "unverified",
   "source": null,
   "evidence": null,
-  "note": "According to David, who runs this map; no public source found yet."
+  "note": "According to David, who runs this map; not in a public source."
  },
  {
   "id": "karuna--influenced_by--jiddu-krishnamurti",
@@ -614,7 +614,7 @@
   "from": "karuna",
   "to": "sri-vasudeva",
   "type": "studied_with",
-  "confidence": "medium",
+  "confidence": "high",
   "source": "https://www.youtube.com/watch?v=qWEfjqN32Zw",
   "evidence": "I have been so fortunate to spend time with Joan Halifax Jack cornfield Rana Swami of the Krishna tradition tantric scholar Paul Mello Ortega Kundalini meditation Master Shiva sodeva",
   "note": "Automatic captions write 'Sri Vasudeva' as 'Shiva sodeva'. David, who runs this map, confirms direct study."

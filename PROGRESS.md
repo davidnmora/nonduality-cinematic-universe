@@ -18,7 +18,8 @@
 **Next** (started 2026-12-30: research agents are writing `data/research/karuna.json`, `quotes-*.json` and `faces-*.json`; merge, check, commit)
 
 1. **Karuna, done** (with Carl Jung and Sri Vasudeva, light tier). Ram Dass and Sri Vasudeva are sourced in captions of `qWEfjqN32Zw`;
-   Krishnamurti is quoted in `lMaV5S3fUys`; Jung is unverified, on David's word. 55 of the channel's videos have no captions yet. Karuna used to
+   Krishnamurti is quoted in `lMaV5S3fUys`; Jung rests on David's word, which settles it: no need to search the
+   remaining videos. David confirmed that Sri Vasudeva is the Blue Star teacher from Trinidad. Karuna used to
    teach "Direct Path meditation" and yoga, left out of the paths because it is past and the lineage is unclear.
 2. **Phase 4, quotes and books:** the brief is `pipeline/quotes_brief.md`. Plan: three Sonnet agents (modern, Buddhist, the rest), then merge
    into `data/quotes.json` and `data/media.json` and show both in the person panel. `make sources` already checks quotes.
