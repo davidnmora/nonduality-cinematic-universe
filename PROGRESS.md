@@ -104,9 +104,9 @@
    Michaela Carlin, Josh Putnam and Pamela Olson (all Angelo), and Zubin influenced by Donald Hoffman. Nothing firm for ten: Ann Weiser Cornell, Britt Hartley,
    Culadasa, David Berceli, Eshwar, Jill Bolte Taylor, Lisette Larkins, Mira Funk, Rick Archer and Violet Synergy.
    David then chose: Rick Archer *spent time with* Adyashanti (visits to the house) and Eshwar *influenced by* Neem Karoli Baba (a "huge heart opening"), both with a note;
-   Britt Hartley, Jill Bolte Taylor, Mira Funk and Violet Synergy are hidden by a `null` in `data/overrides/people.json`; Ann Weiser Cornell, Culadasa,
-   David Berceli and Lisette Larkins stay as guests. YouTube answered 429, so unread captions remain:
-   `_wjRKz4_r-U` (Kat) and Eshwar's episodes with Zubin.
+   Britt Hartley, Jill Bolte Taylor and Violet Synergy are hidden by a `null` in `data/overrides/people.json`; Ann Weiser Cornell, Culadasa,
+   David Berceli, Lisette Larkins and Mira Funk stay as guests. YouTube answered 429, so unread captions remain:
+   `5E_B0J7yH10` (Mira), `_wjRKz4_r-U` (Kat) and Eshwar's episodes with Zubin.
 
 **Next:** nothing planned; see *Still open*.
 
