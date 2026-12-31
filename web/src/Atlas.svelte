@@ -131,7 +131,7 @@
     {:else if view === 'vibes'}
       <Character {data} {home} {showFaces} {shown} matching={lit} {pointed} selected={person?.id ?? null} />
     {:else if view === 'topics'}
-      <Topics {data} {shown} matching={lit} {pointed} person={person?.id ?? null} theme={theme?.id ?? null} />
+      <Topics {data} {home} {shown} matching={lit} {pointed} person={person?.id ?? null} theme={theme?.id ?? null} />
     {:else}
       <Suzanne {data} />
     {/if}

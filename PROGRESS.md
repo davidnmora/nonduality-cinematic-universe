@@ -73,6 +73,9 @@
 11. **Alma Campiani's own channel** (`@AlmaonAwakening`, 8 videos, from March 2026) added on 2026-12-31: themes, two quotes, character guesses from three talks,
    and a sourced link as Angelo's student. It is in `make channels` from now on.
 
+12. **Topics tab tightened** at David's request: faces beside names, rows that glide when sorted, slanted theme names, prominent group titles, and a tooltip with
+   the row and column names lit when pointing at a square. Where the table fits the window (about 1440 px and up) its head stays in view while scrolling.
+
 12. **The *Leaving the tradition* tab is gone**, at David's request (2026-12-31). The timeline's legend has a box that highlights the 10 who left; old addresses
    open the timeline. The table of origins and the comparison of families went with it (`web/src/Leaving.svelte` in git, if wanted back).
 
