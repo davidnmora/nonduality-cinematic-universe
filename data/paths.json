@@ -330,6 +330,16 @@
   "note": "publisher's description"
  },
  {
+  "id": "carl-jung/raised_in/christian",
+  "person": "carl-jung",
+  "tradition": "christian",
+  "tie": "raised_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Carl_Jung",
+  "evidence": "Paul Jung was a rural pastor in the Swiss Reformed Church.",
+  "note": "His father."
+ },
+ {
   "id": "chogyam-trungpa/trained_in/tibetan-buddhism",
   "person": "chogyam-trungpa",
   "tradition": "tibetan-buddhism",
@@ -988,6 +998,16 @@
   "source": "https://en.wikipedia.org/wiki/Kabir",
   "evidence": "Kabir emphatically declared his independence from both the major religions of his countrymen",
   "note": "Hinduism and Islam"
+ },
+ {
+  "id": "karuna/trained_in/hindu-other",
+  "person": "karuna",
+  "tradition": "hindu-other",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://hubfortheheart.com/about-karuna-cptsd-healing/",
+  "evidence": "she pursued in-depth study of nondual philosophy with the world’s finest scholars and kundalini meditation masters.",
+  "note": "Kundalini meditation."
  },
  {
   "id": "kat-van-oudheusden/teaches_outside/any",
@@ -1958,6 +1978,26 @@
   "source": "https://en.wikipedia.org/wiki/Siddharameshwar_Maharaj",
   "evidence": "Sri Siddharameshwar Maharaj (1888–1936) was a guru in the Inchagiri Sampradaya founded by his guru Bhausaheb Maharaj",
   "note": "Inchagiri Sampradaya"
+ },
+ {
+  "id": "sri-vasudeva/trained_in/hindu-other",
+  "person": "sri-vasudeva",
+  "tradition": "hindu-other",
+  "tie": "trained_in",
+  "year": null,
+  "source": "https://www.blue-star.org/sri-vasudeva/",
+  "evidence": "Sri Vasudeva at 23 years old at the end of his visit to the Sri Gurudev Ashram in Ganeshpuri where he was blessed by Swami Muktananda.",
+  "note": "Muktananda's ashram."
+ },
+ {
+  "id": "sri-vasudeva/teaches_in/yoga",
+  "person": "sri-vasudeva",
+  "tradition": "yoga",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://www.blue-star.org/programs/explore-mahayoga-with-sri-vasudeva/",
+  "evidence": "Mahayoga is a journey where we become awakened in a very natural and spontaneous way to the evolutionary power of Kundalini.",
+  "note": "Kundalini Mahayoga."
  },
  {
   "id": "suzanne-chang/trained_in/theravada",

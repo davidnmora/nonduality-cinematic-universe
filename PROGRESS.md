@@ -3,13 +3,13 @@
 **Done**
 
 - Phase 1: schemas, validation (`make data`), hand corrections (`data/overrides/`), 101 playlist videos with exact dates, site on Pages.
-- Phase 2: 125 people (19 in full depth) and 196 links: 140 about teaching, influence or friendship, and 56 *appeared with*.
+- Phase 2: 128 people (19 in full depth) and 201 links: 145 about teaching, influence or friendship, and 56 *appeared with*.
   Every quoted source is checked word for word (`make sources`). The site lists everyone with their links, for review.
 - Early part of phase 4: `make appearances` credits people on 122 shared videos and interviews (Simply Always Awake, Zubin, Suzanne
   Chang, Chris West, Listen To Sleep, Buddha at the Gas Pump), going by titles. Most of those YouTube videos have no date yet.
 - Phase 3: four tabs on the site: constellation, timeline (each tradition a stream, with open water between them), leaving the tradition, and
   everyone. Clicking the selected person, empty space or Escape deselects. A person panel is shared by all, and the address holds the view and person (`#timeline/toni-packer`).
-  `data/paths.json` has 228 sourced ties for 102 of 125 people: 10 left a tradition, 11 more teach outside theirs, 68 teach within one, 36 not on record.
+  `data/paths.json` has 232 sourced ties for 105 of 128 people: 10 left a tradition, 11 more teach outside theirs, 69 teach within one, 38 not on record.
 
 - Kat van Oudheusden (*Seeing No-Self*) added in full depth at David's request, with quotes, books and the first face. Kat's teachers and
   influences are not on record: captions of the Zubin episode (`HENI80P_Of0`) answered 429, so try again later.
@@ -17,14 +17,9 @@
 
 **Next** (started 2026-12-30: research agents are writing `data/research/karuna.json`, `quotes-*.json` and `faces-*.json`; merge, check, commit)
 
-1. **Add Karuna** (Hub for the Heart), asked for by David: a related teacher, not "nonduality" as such, who works with childhood trauma. Light
-   tier. David says Karuna studied directly with Ram Dass and with Sri Vasudeva (who needs a light entry too) and is influenced by Carl Jung and J. Krishnamurti.
-   - Site: https://hubfortheheart.com/about-karuna-cptsd-healing/ (says "in-depth study of nondual philosophy", taught Direct Path meditation).
-     Channel: https://www.youtube.com/@HubfortheHeart (142 videos).
-   - Ram Dass, sourced in captions: `qWEfjqN32Zw`, "as well as my beloved ramdas I would sit with rondas and suddenly all my insecurities and
-     my judgments would just melt". The same video and `ErfmteUzfpI` also name Joan Halifax, Jack Kornfield and Paul Muller-Ortega.
-   - Jung and Krishnamurti: not found in the 90 videos with captions read so far (`data/raw/hub-captions/`, not committed); about 50 videos
-     are unread. Without a source, mark them `unverified` and say in the note that they come from David. Carl Jung is not on the map yet and needs a light entry.
+1. **Karuna, done** (with Carl Jung and Sri Vasudeva, light tier). Ram Dass and Sri Vasudeva are sourced in captions of `qWEfjqN32Zw`;
+   Krishnamurti is quoted in `lMaV5S3fUys`; Jung is unverified, on David's word. 55 of the channel's videos have no captions yet. Karuna used to
+   teach "Direct Path meditation" and yoga, left out of the paths because it is past and the lineage is unclear.
 2. **Phase 4, quotes and books:** the brief is `pipeline/quotes_brief.md`. Plan: three Sonnet agents (modern, Buddhist, the rest), then merge
    into `data/quotes.json` and `data/media.json` and show both in the person panel. `make sources` already checks quotes.
 3. **Phase 5, faces:** asked for by David; see *Faces* in PLAN.md. The brief for choosing photos is `pipeline/faces_brief.md`. Plan: two Sonnet agents
@@ -56,7 +51,8 @@
   Eli Jaxon-Bear: claims exist, but no solid source was opened. The full-depth group got no separate search for controversies.
 - **Teachers named but not on the list:** Charlotte Joko Beck (Joan Tollifson), Roger Castillo (Lisa Cairns), Craig Holliday and
   Ananta Kranti (Chris West), Anandi Ma and Paul Muller-Ortega (Michael Taft), Tangen Harada (Kogen), Eugene Gendlin (Ann Weiser
-  Cornell), Mumon Yamada (Shodo Harada), Bill Hamilton (Daniel Ingram), Wei Wu Wei (Balsekar), Totapuri (Ramakrishna).
+  Cornell), Mumon Yamada (Shodo Harada), Bill Hamilton (Daniel Ingram), Wei Wu Wei (Balsekar), Totapuri (Ramakrishna), Swami Muktananda (Sri Vasudeva), and Jack Kornfield,
+  Joan Halifax and Paul Muller-Ortega (Karuna).
 
 - **Paths, left out for lack of a clear source:** Greg Goode leaving Pentecostal Christianity (only implied), Papaji and Sam Harris moving on from
   a practice, Robert Adams training with Ramana. Adyashanti says "I didn't leave Buddhism", so there is no row for leaving Zen.

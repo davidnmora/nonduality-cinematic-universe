@@ -7328,5 +7328,149 @@
    }
   ],
   "themes": []
+ },
+ {
+  "id": "book:memories-dreams-reflections",
+  "type": "book",
+  "title": "Memories, Dreams, Reflections",
+  "date": "1961",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL95094W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "carl-jung",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:modern-man-in-search-of-a-soul",
+  "type": "book",
+  "title": "Modern Man in Search of a Soul",
+  "date": "1933",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL95175W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "carl-jung",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:man-and-his-symbols",
+  "type": "book",
+  "title": "Man and His Symbols",
+  "date": "1964",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL95157W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "carl-jung",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-archetypes-and-the-collective-unconscious",
+  "type": "book",
+  "title": "The Archetypes and the Collective Unconscious",
+  "date": "1959",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL95161W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "carl-jung",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-red-book",
+  "type": "book",
+  "title": "The Red Book",
+  "date": "2009",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL404040W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "carl-jung",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:you-are-the-light",
+  "type": "book",
+  "title": "You are the Light",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://www.blue-star.org/sri-vasudeva/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "sri-vasudeva",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:seek-god-within",
+  "type": "book",
+  "title": "Seek God Within",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://www.blue-star.org/sri-vasudeva/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "sri-vasudeva",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:self-as-leader",
+  "type": "book",
+  "title": "Self as Leader",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://www.blue-star.org/sri-vasudeva/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "sri-vasudeva",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:reflections-on-the-inner-light",
+  "type": "book",
+  "title": "Reflections on the Inner Light",
+  "date": null,
+  "length_seconds": null,
+  "url": "https://www.blue-star.org/sri-vasudeva/",
+  "publisher": null,
+  "people": [
+   {
+    "person": "sri-vasudeva",
+    "role": "author"
+   }
+  ],
+  "themes": []
  }
 ]

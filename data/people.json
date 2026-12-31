@@ -491,6 +491,33 @@
   "why_included": "creator of The Work"
  },
  {
+  "born": 1875,
+  "died": 1961,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 1961,
+  "tier": "light",
+  "controversy": {
+   "note": "Statements Jung made in the 1930s, while president of an international psychotherapy society with a Nazi-aligned German branch, are still debated as evidence of antisemitism or sympathy for Nazism. Jung denied both.",
+   "source": "https://en.wikipedia.org/wiki/Carl_Jung"
+  },
+  "id": "carl-jung",
+  "name": "Carl Jung",
+  "traditions": [
+   "science"
+  ],
+  "bio": "Swiss psychiatrist and psychologist who founded analytical psychology. Known for ideas such as the collective unconscious, archetypes and individuation.",
+  "bio_source": "https://en.wikipedia.org/wiki/Carl_Jung",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Carl_Jung"
+   }
+  ],
+  "why_included": "Named as an influence on Karuna"
+ },
+ {
   "id": "chogyam-trungpa",
   "name": "Chogyam Trungpa",
   "born": 1939,
@@ -1488,6 +1515,34 @@
   ],
   "controversy": null,
   "why_included": "contemporary nondual speaker"
+ },
+ {
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "tier": "light",
+  "controversy": null,
+  "id": "karuna",
+  "name": "Karuna",
+  "traditions": [
+   "independent"
+  ],
+  "bio": "Works with people healing from childhood trauma and Complex PTSD, through private sessions and the Hub for the Heart videos and blog. Studied nondual philosophy and Kundalini meditation, and taught meditation and yoga for years. Says plainly that this is not licensed therapy.",
+  "bio_source": "https://hubfortheheart.com/about-karuna-cptsd-healing/",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://hubfortheheart.com/"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@HubfortheHeart"
+   }
+  ],
+  "why_included": "Asked for by David: a related teacher, on healing childhood trauma with a nondual background"
  },
  {
   "id": "kat-van-oudheusden",
@@ -2875,6 +2930,34 @@
   ],
   "controversy": null,
   "why_included": "teacher of Nisargadatta Maharaj"
+ },
+ {
+  "born": 1954,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": 1988,
+  "active_to": null,
+  "tier": "light",
+  "controversy": null,
+  "id": "sri-vasudeva",
+  "name": "Sri Vasudeva",
+  "traditions": [
+   "hindu-other"
+  ],
+  "bio": "Spiritual teacher from Trinidad who founded Blue Star, a non-profit, non-sectarian organisation, in 1988. Teaches meditation and Kundalini Mahayoga in retreats and programs, and describes a shift in consciousness in 1978.",
+  "bio_source": "https://www.blue-star.org/sri-vasudeva/",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.blue-star.org/"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/channel/UC_uEkPZf8-ZOtqE_xoTsYDg"
+   }
+  ],
+  "why_included": "Teacher of Karuna"
  },
  {
   "id": "suzanne-chang",

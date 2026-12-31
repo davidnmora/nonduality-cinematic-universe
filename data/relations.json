@@ -130,6 +130,16 @@
   "note": "traditional, not historical"
  },
  {
+  "id": "carl-jung--influenced_by--meister-eckhart",
+  "from": "carl-jung",
+  "to": "meister-eckhart",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Carl_Jung",
+  "evidence": "He also discovered Goethe through Faust and Meister Eckhart, who became life-long favourites.",
+  "note": null
+ },
+ {
   "id": "chogyam-trungpa--in_lineage_of--milarepa",
   "from": "chogyam-trungpa",
   "to": "milarepa",
@@ -568,6 +578,46 @@
   "source": "https://en.wikipedia.org/wiki/Kabir",
   "evidence": "Lorenzen and Adrián Muñoz trace these ideas of God in Kabir's philosophy as nirguna Brahman to those in Adi Shankara's theories",
   "note": "scholarly interpretation, no direct contact"
+ },
+ {
+  "id": "karuna--influenced_by--carl-jung",
+  "from": "karuna",
+  "to": "carl-jung",
+  "type": "influenced_by",
+  "confidence": "unverified",
+  "source": null,
+  "evidence": null,
+  "note": "According to David, who runs this map; no public source found yet."
+ },
+ {
+  "id": "karuna--influenced_by--jiddu-krishnamurti",
+  "from": "karuna",
+  "to": "jiddu-krishnamurti",
+  "type": "influenced_by",
+  "confidence": "medium",
+  "source": "https://www.youtube.com/watch?v=lMaV5S3fUys",
+  "evidence": "jay christian murthy shared it is no measure of health to be well adjusted to a profoundly sick society",
+  "note": "Opens a series on healing with this saying, credited to Krishnamurti; the influence itself is according to David, who runs this map. Automatic captions garble the name."
+ },
+ {
+  "id": "karuna--studied_with--ram-dass",
+  "from": "karuna",
+  "to": "ram-dass",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://www.youtube.com/watch?v=qWEfjqN32Zw",
+  "evidence": "as well as my beloved ramdas I would sit with rondas and suddenly all my insecurities and my judgments would just melt",
+  "note": "From automatic captions, which spell the name 'ramdas' and 'rondas'."
+ },
+ {
+  "id": "karuna--studied_with--sri-vasudeva",
+  "from": "karuna",
+  "to": "sri-vasudeva",
+  "type": "studied_with",
+  "confidence": "medium",
+  "source": "https://www.youtube.com/watch?v=qWEfjqN32Zw",
+  "evidence": "I have been so fortunate to spend time with Joan Halifax Jack cornfield Rana Swami of the Krishna tradition tantric scholar Paul Mello Ortega Kundalini meditation Master Shiva sodeva",
+  "note": "Automatic captions write 'Sri Vasudeva' as 'Shiva sodeva'. David, who runs this map, confirms direct study."
  },
  {
   "id": "kevin-schanilec--influenced_by--buddha",

@@ -1,9 +1,30 @@
 [
  {
+  "person": "carl-jung",
+  "kind": "photo",
+  "author": "unknown; ETH-Bibliothek Zürich image archive",
+  "license": "Public Domain Mark",
+  "source": "https://commons.wikimedia.org/wiki/File:ETH-BIB-Jung%2C_Carl_Gustav_%281875-1961%29-Portrait-Portr_14163_%28cropped%29.tif"
+ },
+ {
+  "person": "karuna",
+  "kind": "photo",
+  "author": "Evan Bordessa and Sarah Anderson (site credit)",
+  "license": "used with credit; no free photo found",
+  "source": "https://hubfortheheart.com/about-karuna-cptsd-healing/"
+ },
+ {
   "person": "kat-van-oudheusden",
   "kind": "photo",
   "author": null,
   "license": "used with credit; no free photo found",
   "source": "https://katoudheusden.com"
+ },
+ {
+  "person": "sri-vasudeva",
+  "kind": "photo",
+  "author": "Blue Star (photographer not named)",
+  "license": "used with credit; no free photo found",
+  "source": "https://www.blue-star.org/sri-vasudeva/"
  }
 ]
