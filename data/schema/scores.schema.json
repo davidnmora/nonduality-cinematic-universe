@@ -20,8 +20,10 @@
         "enum": [
           "serious-playful",
           "intellectual-visceral",
-          "structured-intuitive"
-        ]
+          "structured-intuitive",
+          "traditional-freeform"
+        ],
+        "description": "structured-intuitive is how they guide people (step by step, or by feel). traditional-freeform is what they stand on (a tradition, lineage or framework, or little of any)."
       },
       "value": {
         "type": "number",

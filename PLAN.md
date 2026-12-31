@@ -5,7 +5,8 @@
 1. **Constellation:** who is connected to whom, through teaching, influence and shared conversations, and how has that changed over time?
 2. **Topics:** what are the big themes, who speaks to each, and what is worth watching first?
 3. **Suzanne Chang over time:** her channel as an evolving first-person record.
-4. **Character:** where do people sit on serious-playful, intellectual-visceral, structured-intuitive and past-present?
+4. **Character:** where do people sit on serious-playful, intellectual-visceral, structured-intuitive,
+   traditional-freeform and past-present?
 
 ## Who is in it
 
@@ -72,7 +73,8 @@ most relevant videos first. Raw downloads and transcripts are git-ignored; the p
 - **Constellation and lineage:** one network with two layouts, a free constellation and a timeline from
   the roots to today. Links can be filtered by type. Click a person for bio, quotes, links
   and media.
-- **Character plots:** choose any two axes. An edit mode lets you drag people, then export the corrections
+- **Character plots:** choose any two axes. Traditional-freeform is what someone stands on (a tradition or framework,
+  or little of either); structured-intuitive is how they guide people (step by step, or by feel). An edit mode lets you drag people, then export the corrections
   into `data/overrides/`. 3D comes last, if 2D leaves something to want.
 - **Topics:** themes by person, opening into the videos and books behind each cell.
 - **Suzanne over time:** her videos in order, with themes rising and falling. Her own titles, dates and short

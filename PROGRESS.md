@@ -10,6 +10,7 @@
 - All four views are in the first version.
 - Themes come from titles and descriptions first; captions later if YouTube allows it.
 - Every person gets 3-5 short quotes showing the gist of their teaching (collected in phase 4, after the people list is reviewed). Famous misquotes of Rumi, the Buddha and others are the main trap, so each quote needs a traceable source.
+- Character axes: serious-playful, intellectual-visceral, structured-intuitive, traditional-freeform, plus time.
 - The Suzanne view uses only her own words, with no interpretation added.
 
 ## Notes
