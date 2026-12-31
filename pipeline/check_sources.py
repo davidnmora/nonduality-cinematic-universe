@@ -7,6 +7,7 @@ Pages are cached in data/raw/pages/, so a re-run only fetches what is new.
 """
 import hashlib
 import html
+import io
 import json
 import re
 import subprocess
@@ -17,6 +18,8 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+
+from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data" / "raw" / "pages"
@@ -36,13 +39,12 @@ def fetch(url):
             result = [200 if text else 0, text]
         else:
             done = subprocess.run(
-                ["curl", "-sL", "--compressed", "-m", "25", "-A", AGENT, "-w", "\n%{http_code}", "--", url],
+                ["curl", "-sL", "--compressed", "-m", "40", "-A", AGENT, "-w", "\n%{http_code}", "--", url],
                 capture_output=True,
             )
             body, _, code = done.stdout.rpartition(b"\n")
             if body[:5] == b"%PDF-":
-                pdf = subprocess.run(["pdftotext", "-", "-"], input=body, capture_output=True)
-                text = pdf.stdout.decode("utf-8", "replace")
+                text = "\n".join(page.extract_text() for page in PdfReader(io.BytesIO(body)).pages)
             else:
                 text = body.decode("utf-8", "replace")
             result = [int(code or 0), text]
