@@ -970,6 +970,16 @@
   "note": "said to Angelo on Simply Always Awake; found the channel and book first"
  },
  {
+  "id": "raven-rise--influenced_by--eckhart-tolle",
+  "from": "raven-rise",
+  "to": "eckhart-tolle",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://www.youtube.com/watch?v=K2BP2p2PvLE&t=625s",
+  "evidence": "took in like Adyashanti's teachings, your teachings, and Eckhart's",
+  "note": "said to Angelo on Simply Always Awake; later also draws on how Eckhart talks about the now"
+ },
+ {
   "id": "richard-lang--studied_with--douglas-harding",
   "from": "richard-lang",
   "to": "douglas-harding",

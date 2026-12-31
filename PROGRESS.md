@@ -3,7 +3,7 @@
 **Done**
 
 - Phase 1: schemas, validation (`make data`), hand corrections (`data/overrides/`), 101 playlist videos with exact dates, site on Pages.
-- Phase 2: 125 people (19 in full depth) and 195 links: 139 about teaching, influence or friendship, and 56 *appeared with*.
+- Phase 2: 125 people (19 in full depth) and 196 links: 140 about teaching, influence or friendship, and 56 *appeared with*.
   Every quoted source is checked word for word (`make sources`). The site lists everyone with their links, for review.
 - Early part of phase 4: `make appearances` credits people on 122 shared videos and interviews (Simply Always Awake, Zubin, Suzanne
   Chang, Chris West, Listen To Sleep, Buddha at the Gas Pump), going by titles. Most of those YouTube videos have no date yet.
@@ -36,7 +36,7 @@
 ## Reviewed by David (2026-12-30)
 
 - Every thin entry stays (Alma Campiani, Eshwar, Lisette Larkins, Knowe Rata, zuckerabudi).
-- Raven Rise is influenced by Angelo and Adyashanti, in Raven's own words on Simply Always Awake.
+- Raven Rise is influenced by Angelo, Adyashanti and Eckhart Tolle, in Raven's own words on Simply Always Awake.
 - Suzanne Chang's close friend in the process is Marc Nolan, now on the map, joined by a new *companion* link. Suzanne's site lists
   Vipassana, Tibetan Buddhist and yoga training but names no teacher.
 - Daniel Schmachtenberger is off the map (`data/overrides/people.json`): not about nonduality.
