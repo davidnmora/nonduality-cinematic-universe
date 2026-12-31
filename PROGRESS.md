@@ -110,8 +110,8 @@
 21. **Angelo and Zubin are close friends**, from David (2026-12-31): a *close friend* link (type `close_friend`, called *companion* until David found that confusing) beside Zubin's *influenced by*. Zubin's chapter title "Gratitude for Spiritual Friends"
    (`KqaODTDq_l0`) is the source; that they are close is David's word.
 
-22. **Faces for 118 of 120 people** (2026-12-31). What the face detector cannot read (statues, ink paintings, thangkas) is traced by hand in `pipeline/face_outlines.json`,
-   which `make faces` uses by itself. No photo was found of Arvis Joen Justi or Marc Nolan (Marc's site shows only artwork). Doubtful: Meister Eckhart is the picture Wikipedia uses, from
+22. **Faces for 118 of 119 people** (2026-12-31). What the face detector cannot read (statues, ink paintings, thangkas) is traced by hand in `pipeline/face_outlines.json`,
+   which `make faces` uses by itself. No photo was found of Arvis Joen Justi. Doubtful: Meister Eckhart is the picture Wikipedia uses, from
    a fresco painted after Eckhart's death; U. G. Krishnamurti is from a captioned YouTube thumbnail. This replaces the gaps listed in item 3.
 
 **Next:** the Universe page; its plan and state are in `UNIVERSE_PLAN.md`.
@@ -122,7 +122,8 @@
   its two playlist videos are in `DROPPED` in `pipeline/fetch_playlists.py`, so they do not come back.
   One light-tier guest of Simply Always Awake was removed the same day; the two videos are in `data/off_topic.txt`.
 - Raven Rise is influenced by Angelo, Adyashanti and Eckhart Tolle, in Raven's own words on Simply Always Awake.
-- Suzanne Chang's close friend in the process is Marc Nolan, now on the map, joined by a *close friend* link. Suzanne's site lists
+- Suzanne Chang's close friend in the process is Marc Nolan: on the map until 2026-12-31, then dropped by David
+  (two links, little public presence) with a `null` in `data/overrides/people.json`. Suzanne's bio still names Marc. Suzanne's site lists
   Vipassana, Tibetan Buddhist and yoga training but names no teacher.
 - Daniel Schmachtenberger is off the map (`data/overrides/people.json`): not about nonduality.
 - Joan Tollifson was on staff at Springwater for five years and very close to Toni Packer. David adds that Joan taught there and that
