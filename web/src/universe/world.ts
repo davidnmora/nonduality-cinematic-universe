@@ -21,9 +21,14 @@ import { Stage, type Dwellers, type QuoteTheme } from './stage';
 import { PROPS } from './propArt';
 import { Threads } from './threads';
 import { linesOf, Voices, type Turn } from './voices';
-import { Works, worksOf } from './works';
+import { TITLED, Works, worksOf } from './works';
 
 const FOV = 35;
+/** Seconds of pointing at someone, or of being close to them, before their works appear; and before they go again. */
+const LINGER = 0.9;
+const LEAVE = 0.6;
+/** How close the camera is to someone when it counts as close. */
+const CLOSE = 17;
 /** The year shown is that of the water this far ahead of the camera's stop. */
 const AHEAD = 8;
 
@@ -124,6 +129,10 @@ export class World {
   private room: Box = { left: 0, top: 0, right: 1, bottom: 1 };
   private present = new Set<string>();
   private looked = -1;
+  private theme: string | null = null;
+  /** Who has the visitor's attention without being chosen, and since when. */
+  private attention: { person: string | null; since: number } = { person: null, since: 0 };
+  private under: string | null = null;
   private nextAct = 4;
   /** The chosen person has yet to do their thing. */
   private firstAct = false;
@@ -256,7 +265,9 @@ export class World {
     const theme = scene.place === 'assemble' ? scene.theme : null;
     if (moved || person !== this.chosen) {
       this.voices!.turnTo({ person, theme }, person ? 1.2 : first ? 7 : 5);
-      this.works!.show(person ? this.crowd.figures[this.crowd.index.get(person)!] : null, person ? worksOf(this.data!, person, theme) : [], theme, this.now);
+      this.theme = theme;
+      this.attention = { person: null, since: this.now };
+      this.reveal(person, TITLED);
       this.report.hover(null);
       // Once there, they do their thing.
       this.nextAct = this.now + (person ? 2 : 4);
@@ -402,6 +413,34 @@ export class World {
     this.aim({ target, offset }, this.crowd!.flying > 60 ? 3.4 : 1.7);
   }
 
+  private reveal(person: string | null, most: number) {
+    this.works!.show(person ? this.crowd!.figures[this.crowd!.index.get(person)!] : null, person ? worksOf(this.data!, person, this.theme).slice(0, most) : []);
+  }
+
+  /** With nobody chosen, a few works appear for whoever is pointed at, or stood close to, for a while. */
+  private linger() {
+    if (!this.works || !this.crowd || this.chosen || this.works.pointed) return;
+    const person = this.shot || this.crowd.vanished ? null : (this.under ?? this.closest());
+    if (person !== this.attention.person) this.attention = { person, since: this.now };
+    if (person === this.works.owner) return;
+    const waited = this.now - this.attention.since;
+    if (person && waited > LINGER) this.reveal(person, 4);
+    else if (this.works.owner && waited > LEAVE) this.reveal(null, 0);
+  }
+
+  /** Whoever stands nearest to the middle of the picture, if the camera is close to them. */
+  private closest(): string | null {
+    let best: string | null = null;
+    let least = 0.45;
+    for (const f of this.crowd!.figures) {
+      if (f.trip || f.present < 0.6 || f.at.distanceTo(this.camera.position) > CLOSE) continue;
+      const v = f.head.clone().project(this.camera);
+      const off = Math.hypot(v.x, v.y);
+      if (v.z < 1 && off < least) [best, least] = [f.person.id, off];
+    }
+    return best;
+  }
+
   /** Put a bubble of the page under the world's care, for as long as it exists. */
   hang(turn: Turn, el: HTMLElement) {
     this.bubbles.set(turn.id, { el, person: turn.line.person, at: null, goal: { x: 0, y: 0 } });
@@ -490,6 +529,7 @@ export class World {
           const at = { left, top, right: left + w, bottom: top + h };
           let cost = Math.hypot(left + w / 2 - x, top + h - (y - r)) * 1.1 + (b.at ? Math.hypot(left - b.goal.x, top - b.goal.y) * 0.25 : 0);
           for (const t of taken) cost += overlap(at, t) * 0.6;
+          for (const [l, r2, t, b2] of this.works?.boxes ?? []) cost += overlap(at, { left: l, right: r2, top: t, bottom: b2 }) * 0.12;
           for (const o of heads) cost += overlap(at, { left: o.x - o.r, right: o.x + o.r, top: o.y - o.r, bottom: o.y + o.r * 1.1 }) * 0.5;
           if (cost < best) (best = cost), (b.goal = { x: left, y: top });
         }
@@ -542,6 +582,7 @@ export class World {
     this.camera.updateMatrixWorld();
     this.crowd?.update(this.now, dt, this.camera, this.size, this.still);
     if (this.crowd) this.threads?.update(dt, this.crowd);
+    this.linger();
     this.works?.update(this.now, dt, this.camera, this.size, this.still);
     if (this.crowd && this.works) this.crowd.covered = this.works.boxes;
     this.mind(dt);
@@ -616,13 +657,9 @@ export class World {
       const box = this.canvas.getBoundingClientRect();
       return this.crowd?.pick(e.clientX - box.left, e.clientY - box.top, this.camera, this.size) ?? null;
     };
-    /** A work, unless its maker stands in front of it. */
     const workUnder = (e: PointerEvent) => {
       const box = this.canvas.getBoundingClientRect();
-      const work = this.works?.pick(e.clientX - box.left, e.clientY - box.top) ?? null;
-      if (!work || !this.chosen) return work;
-      const maker = this.crowd!.figures[this.crowd!.index.get(this.chosen)!];
-      return under(e) === this.chosen && this.works!.depthAt(work) > maker.head.distanceTo(this.camera.position) ? null : work;
+      return this.works?.pick(e.clientX - box.left, e.clientY - box.top) ?? null;
     };
     const riding = () => this.current !== null && this.current === this.river;
     this.canvas.addEventListener('wheel', this.wheel, { passive: false });
@@ -639,7 +676,8 @@ export class World {
         const work = workUnder(e);
         if (this.works) this.works.pointed = work;
         this.report.hover(work);
-        this.report.point(work ? null : under(e));
+        this.under = work ? null : under(e);
+        this.report.point(this.under);
       }
       if (!riding() || !down || !e.isPrimary || Math.hypot(e.clientX - down.x, e.clientY - down.y) < 7) return;
       // As if pulling the river toward you.
@@ -649,6 +687,7 @@ export class World {
     });
     on('pointerleave', () => {
       if (this.works) this.works.pointed = null;
+      this.under = null;
       this.report.hover(null);
       this.report.point(null);
     });

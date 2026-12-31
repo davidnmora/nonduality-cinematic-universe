@@ -1,13 +1,12 @@
-/** What someone made, circling them: books, small televisions, microphones and loose pages. The first eight carry their titles. */
-import { CanvasTexture, DoubleSide, Group, InstancedBufferGeometry, Mesh, PerspectiveCamera, PlaneGeometry, ShaderMaterial, SRGBColorSpace, Vector3 } from 'three';
+/** What someone made, floating beside them: books, small televisions, microphones and loose pages. */
+import { CanvasTexture, DoubleSide, Group, Mesh, PerspectiveCamera, PlaneGeometry, ShaderMaterial, SRGBColorSpace, Vector3 } from 'three';
 import type { Dataset, Media } from '../lib/data';
 import { spoken, watchFirst } from '../lib/topics';
 import type { Atlas } from './atlas';
-import { instanced, propMaterial, type Figure } from './figures';
+import type { Figure } from './figures';
 import { chance, PAINT } from './look';
 
 export const TITLED = 8;
-const SWARM = 60;
 const WIDE = 512;
 const HIGH = 448;
 const INK = '#1c1826';
@@ -31,115 +30,106 @@ export function worksOf(data: Dataset, person: string, theme: string | null): Me
 interface Item {
   work: Media;
   mesh: Mesh<PlaneGeometry, ShaderMaterial>;
-  angle: number;
+  /** 0 to 1 while pointed at. */
   grown: number;
   /** Where it is on the screen: middle and half the size. */
-  box: { x: number; y: number; rx: number; ry: number; depth: number };
+  box: { x: number; y: number; rx: number; ry: number };
+}
+
+interface Showing {
+  owner: Figure;
+  works: Media[];
 }
 
 const quad = new PlaneGeometry(WIDE / HIGH, 1);
+/** Beside someone, left and right of the body: how far out and how far up. The space over the head is for words. */
+const SPOTS = [[-1.75, 1.75], [1.75, 1.75], [-1.75, 0.5], [1.75, 0.5], [-3.02, 1.6], [3.02, 1.6], [-3.02, 0.35], [3.02, 0.35]] as const;
+/** From further away than this, works are drawn larger, so that they can be read. */
+const NEAR = 13;
 
 export class Works {
   readonly group = new Group();
   pointed: Media | null = null;
   private items: Item[] = [];
-  private swarm: InstancedBufferGeometry;
-  private dust: { cell: number; on: boolean; seed: string }[] = [];
-  private owner: Figure | null = null;
-  private since = 0;
-  private turned = 0;
-  private speed = 1;
-  private out = 0;
+  private now: Showing | null = null;
+  private next: Showing | null = null;
+  private seen = 0;
 
-  constructor(private sheet: Atlas & { cells: Map<string, number>; sheet: HTMLCanvasElement }) {
-    this.swarm = instanced(new PlaneGeometry(1, 1), SWARM, { iCenter: 3, iProp: 4, iLayer: 1 });
-    const mesh = new Mesh(this.swarm, propMaterial(sheet));
-    mesh.frustumCulled = false;
-    this.group.add(mesh);
+  constructor(private sheet: Atlas & { cells: Map<string, number>; sheet: HTMLCanvasElement }) {}
+
+  /** Whose works are out, or about to be. */
+  get owner(): string | null {
+    return this.next?.owner.person.id ?? null;
   }
 
-  /** Put these works around someone, or send them away. */
-  show(owner: Figure | null, works: Media[], theme: string | null, now: number) {
+  /** Let these works appear beside someone, once those already out have faded; null for none. */
+  show(owner: Figure | null, works: Media[]) {
+    this.next = owner && works.length ? { owner, works } : null;
+  }
+
+  private build() {
     for (const { mesh } of this.items) {
       mesh.removeFromParent();
       mesh.material.uniforms.uMap.value?.dispose();
       mesh.material.dispose();
     }
-    this.owner = owner;
+    this.now = this.next;
     this.pointed = null;
-    this.since = now;
-    this.out = 0;
-    const titled = owner ? works.slice(0, TITLED) : [];
-    this.items = titled.map((work, i) => {
+    this.items = (this.now?.works ?? []).map((work) => {
       const mesh = new Mesh(quad, cardMaterial());
+      mesh.renderOrder = 4;
       this.group.add(mesh);
       this.paint(work, mesh.material);
-      return { work, mesh, angle: ((i + 0.5) / titled.length) * Math.PI * 2, grown: 0, box: { x: 0, y: 0, rx: 0, ry: 0, depth: 0 } };
+      return { work, mesh, grown: 0, box: { x: 0, y: 0, rx: 0, ry: 0 } };
     });
-    this.dust = (owner ? works.slice(TITLED, TITLED + SWARM) : []).map((m) => ({
-      cell: this.sheet.cells.get(kindOf(m)) ?? 0, on: theme !== null && m.themes.some((t) => t.theme === theme), seed: m.id,
-    }));
   }
 
   update(now: number, dt: number, camera: PerspectiveCamera, viewport: { width: number; height: number }, still: boolean) {
-    const { owner } = this;
-    this.group.visible = owner !== null;
-    if (!owner) return;
-    // They wait until their maker has landed.
-    if (owner.trip) this.since = Math.max(this.since, now - 0.4);
-    const t = now - this.since - 0.9;
-    this.out = still ? 1 : Math.min(1, Math.max(0, t / 1.4));
-    this.speed += ((this.pointed || still ? 0 : 1) - this.speed) * (1 - Math.exp(-dt * 6));
-    this.turned += dt * 0.13 * this.speed;
+    // They wait until their maker has landed, and leave faster than they come.
+    if (this.now !== this.next) this.seen = still ? 0 : Math.max(0, this.seen - dt / 0.25);
+    else if (this.now && !this.now.owner.trip) this.seen = still ? 1 : Math.min(1, this.seen + dt / 1.1);
+    if (this.now !== this.next && this.seen === 0) this.build();
+    if (!this.now) return;
+    const { owner } = this.now;
     const narrow = viewport.width < 720;
-    const radius = (narrow ? 1.75 : 2.75) * owner.scale;
+    const away = owner.at.distanceTo(camera.position);
+    const k = Math.max(1, (away / NEAR) * (narrow ? 0.62 : 0.8));
     const perUnit = viewport.height / 2 / Math.tan((camera.fov * Math.PI) / 360);
-    const v = new Vector3();
+    const right = new Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
+    const up = new Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
+    const v = owner.at.clone().project(camera);
+    // Near an edge of the picture all of them keep to the other side.
+    const edge = (3.7 * k * perUnit) / away / (viewport.width / 2);
+    const side = narrow || this.items.length > 4 ? 0 : v.x - edge < -1 ? 1 : v.x + edge > 1 ? -1 : 0;
     this.items.forEach((item, i) => {
-      const e = spring(Math.min(1, Math.max(0, this.out * 1.9 - i * 0.11)));
-      item.grown += ((item.work === this.pointed ? 1 : 0) - item.grown) * (1 - Math.exp(-dt * 10));
-      const angle = item.angle + this.turned;
-      const size = (narrow ? 0.72 : 1.08) * e * (1 + item.grown * 0.3);
-      item.mesh.position.set(Math.sin(angle) * radius * e, 1.12 * owner.scale + Math.sin(angle * 2 + i) * 0.16 + (still ? 0 : Math.sin(now * 0.9 + i * 1.9) * 0.05), Math.cos(angle) * radius * 0.92 * e).add(owner.at);
-      item.mesh.scale.setScalar(Math.max(0.001, size));
+      const [x, y] = side ? [side * (i % 2 ? 3.02 : 1.75), SPOTS[i][1]] : SPOTS[i];
+      const e = Math.min(1, Math.max(0, this.seen * 1.7 - i * 0.09));
+      const shown = e * e * (3 - 2 * e);
+      item.grown += ((item.work === this.pointed ? 1 : 0) - item.grown) * (1 - Math.exp(-dt * 8));
+      const size = (narrow ? 0.76 : 1.08) * k * (1 + item.grown * 0.18);
+      const bob = still ? 0 : Math.sin(now * 0.7 + i * 1.9) * 0.035;
+      item.mesh.position.copy(owner.at)
+        .addScaledVector(right, x * (narrow ? 0.73 : 1) * k)
+        .addScaledVector(up, (y * (narrow ? 0.8 : 1) + bob - (1 - shown) * 0.12) * k);
+      item.mesh.scale.setScalar(size);
       item.mesh.quaternion.copy(camera.quaternion);
-      item.mesh.rotateZ((chance(item.work.id, 3) - 0.5) * 0.16 * (1 - item.grown));
+      item.mesh.rotateZ((chance(item.work.id, 3) - 0.5) * 0.12 * (1 - item.grown));
+      item.mesh.material.uniforms.uShown.value = shown;
       const depth = item.mesh.position.distanceTo(camera.position);
       v.copy(item.mesh.position).project(camera);
-      Object.assign(item.box, { x: (v.x * 0.5 + 0.5) * viewport.width, y: (0.5 - v.y * 0.5) * viewport.height, rx: ((size * WIDE) / HIGH / 2 / depth) * perUnit * 0.9, ry: (size / 2 / depth) * perUnit * 0.94, depth });
+      Object.assign(item.box, { x: (v.x * 0.5 + 0.5) * viewport.width, y: (0.5 - v.y * 0.5) * viewport.height, rx: ((size * WIDE) / HIGH / 2 / depth) * perUnit * 0.9, ry: (size / 2 / depth) * perUnit * 0.94 });
     });
-    const { iCenter, iProp, iLayer } = this.swarm.attributes;
-    for (let i = 0; i < SWARM; i++) {
-      const d = this.dust[i];
-      if (!d) {
-        iProp.array[i * 4] = 0;
-        continue;
-      }
-      const e = spring(Math.min(1, Math.max(0, this.out * 2 - 0.6 - chance(d.seed, 1) * 0.4)));
-      const angle = chance(d.seed, 2) * Math.PI * 2 + this.turned * (1.4 + chance(d.seed, 4));
-      const r = radius * (d.on ? 0.7 : 0.95 + chance(d.seed, 5) * 0.5);
-      v.set(Math.sin(angle) * r * e, (d.on ? 2.2 : 2.5 + chance(d.seed, 6) * 0.9) * owner.scale, Math.cos(angle) * r * e).add(owner.at).toArray(iCenter.array, i * 3);
-      iProp.array.set([(narrow ? 0.16 : 0.22) * (d.on ? 1.5 : 1) * e, (chance(d.seed, 7) - 0.5) * 0.8, 1, d.cell], i * 4);
-      iLayer.array[i] = 0;
-    }
-    for (const a of [iCenter, iProp, iLayer]) a.needsUpdate = true;
   }
 
-  /** The work under a point on the screen, the nearest first. */
+  /** The work under a point on the screen. */
   pick(x: number, y: number): Media | null {
-    if (!this.owner || this.out < 0.8) return null;
-    const hits = this.items.filter(({ box }) => Math.abs(x - box.x) < box.rx && Math.abs(y - box.y) < box.ry);
-    return hits.sort((a, b) => a.box.depth - b.box.depth)[0]?.work ?? null;
+    if (this.seen < 0.6) return null;
+    return this.items.find(({ box }) => Math.abs(x - box.x) < box.rx && Math.abs(y - box.y) < box.ry)?.work ?? null;
   }
 
-  /** The titled works on the screen, as left, right, top and bottom. */
+  /** The works on the screen, as left, right, top and bottom. */
   get boxes(): [number, number, number, number][] {
-    return this.items.map(({ box: { x, y, rx, ry } }) => [x - rx, x + rx, y - ry, y + ry]);
-  }
-
-  /** How far from the camera the nearest thing at this point is, to settle who is in front. */
-  depthAt(work: Media) {
-    return this.items.find((i) => i.work === work)!.box.depth;
+    return this.seen < 0.1 ? [] : this.items.map(({ box: { x, y, rx, ry } }) => [x - rx, x + rx, y - ry, y + ry]);
   }
 
   private paint(work: Media, material: ShaderMaterial) {
@@ -167,8 +157,6 @@ export class Works {
     });
   }
 }
-
-const spring = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2);
 
 /** A box whose corners and sides are not quite where they should be. */
 function box(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, seed: string, fill: string, width = 7) {
@@ -278,16 +266,18 @@ function card(g: CanvasRenderingContext2D, work: Media, kind: Kind, picture: HTM
 const cardMaterial = () =>
   new ShaderMaterial({
     side: DoubleSide,
-    alphaToCoverage: true,
-    uniforms: { uMap: { value: null } },
+    transparent: true,
+    depthTest: false,
+    depthWrite: false,
+    uniforms: { uMap: { value: null }, uShown: { value: 0 } },
     vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
     fragmentShader: /* glsl */ `
-      uniform sampler2D uMap; varying vec2 vUv;
+      uniform sampler2D uMap; uniform float uShown; varying vec2 vUv;
       void main() {
         vec4 c = texture2D(uMap, vUv);
         float a = clamp((c.a - .5) / max(fwidth(c.a), .0001) + .5, 0., 1.);
         if (a < .02) discard;
-        gl_FragColor = vec4(min(c.rgb, vec3(.93)), a);
+        gl_FragColor = vec4(min(c.rgb, vec3(.93)), a * uShown);
         #include <colorspace_fragment>
       }`,
   });

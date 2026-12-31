@@ -357,7 +357,7 @@
         {/each}
         {#if works.length}
           <details>
-            <summary>{works.length === 1 ? 'The one work' : works.length > LISTED ? `First ${LISTED} of ${works.length} works` : `All ${works.length} works`} circling them</summary>
+            <summary>{works.length === 1 ? 'Their one work here' : works.length > LISTED ? `First ${LISTED} of ${works.length} works` : `All ${works.length} works`}</summary>
             <ul>{#each works.slice(0, LISTED) as w (w.id)}<li><ExternalLink href={w.url}>{w.title}</ExternalLink></li>{/each}</ul>
           </details>
         {/if}

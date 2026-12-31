@@ -398,7 +398,7 @@ export class Crowd {
       // Cloth trails behind whatever moves; everyone gets a cape for the flight.
       const lag = p.copy(f.velocity).multiplyScalar(-0.045);
       if (lag.length() > 0.9) lag.setLength(0.9);
-      if (!still) lag.addScaledVector(cameraRight, 0.05 + 0.05 * Math.sin(now * 0.7 + f.at.x * 0.2));
+      if (!still) lag.addScaledVector(cameraRight, 0.03 + 0.02 * Math.sin(now * 0.4 + f.at.x * 0.2));
       f.wind.lerp(lag, 1 - Math.exp(-dt * 6));
       point(J.neck, 0, -0.02).toArray(c.iNeck.array, i * 3);
       right.toArray(c.iRight.array, i * 3);
@@ -536,7 +536,7 @@ export class Crowd {
   }
 }
 
-export function instanced(base: PlaneGeometry, count: number, attributes: Record<string, number>) {
+function instanced(base: PlaneGeometry, count: number, attributes: Record<string, number>) {
   const g = new InstancedBufferGeometry();
   g.instanceCount = count;
   g.setIndex(base.index);
@@ -585,13 +585,14 @@ const clothMaterial = () =>
         float top = mix(.34, .3, robe);
         float width = iSize.y * mix(top, 1., robe > .5 ? pow(v, .75) : pow(v, .6));
         float gust = length(iWind);
-        float wave = sin(v * 5. - uTime * (2.2 + gust * 7.) + seed + u * 2.5) * v;
+        // One slow speed for all: wind times the clock would flap faster the longer the page is open.
+        float wave = sin(v * 4. - uTime * .9 + seed + u * 2.) * v;
         vec3 front = normalize(cross(iRight, -iDown));
         vec3 p = iNeck + iRight * u * width + iDown * iSize.x * (v - .05 * cos(u * 6.28) * (1. - v)) ;
         p += iWind * v * v * mix(1.5, .55, robe);
-        p += iRight * wave * mix(.07, .025, robe) * (1. + gust * 2.) * iSize.y;
-        p += iDown * sin(u * 16. + seed + uTime * .8) * .035 * v * iSize.x;
-        p -= iDown * gust * sin(uTime * 9. + seed + u * 3.) * .09 * v;
+        p += iRight * wave * mix(.028, .012, robe) * (1. + gust) * iSize.y;
+        p += iDown * sin(u * 16. + seed + uTime * .3) * .025 * v * iSize.x;
+        p -= iDown * gust * sin(uTime * 2.6 + seed + u * 3.) * .04 * v;
         vUv = vec2(uv.x, v); vPaint = iPaint; vSize = vec2(width, iSize.x); vTone = iTone; vRobe = robe; vSeed = seed;
         vFold = wave;
         vec4 view = viewMatrix * vec4(p, 1.);
@@ -659,7 +660,7 @@ const headMaterial = (atlas: Atlas) =>
   });
 
 /** A picture from the sheet of props, turned to the camera. */
-export const propMaterial = (atlas: Atlas) =>
+const propMaterial = (atlas: Atlas) =>
   new ShaderMaterial({
     side: DoubleSide,
     alphaToCoverage: true,
