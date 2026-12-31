@@ -23,6 +23,12 @@ from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data" / "raw" / "pages"
+# Sites that refuse automated visits, opened by hand in Chrome on the date given.
+OPENED_BY_HAND = {
+    "https://www.opengatesangha.org": "2026-12-30",
+    "https://pemachodronfoundation.org/": "2026-12-30",
+    "https://www.simplyalwaysawake.com": "2026-12-30",
+}
 AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/140 Safari/537.36"
 HOST_LOCKS = defaultdict(lambda: threading.Semaphore(2))  # at most two requests at a time per site
 
@@ -92,6 +98,8 @@ def check_quote(r):
 
 def check_url(item):
     owner, url = item
+    if url in OPENED_BY_HAND:
+        return None
     status, _ = fetch(url)
     return None if status == 200 else (f"LINK {status}", owner, unquote(url))
 
