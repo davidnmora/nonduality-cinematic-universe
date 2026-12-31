@@ -71,11 +71,12 @@ view can be shared.
 
 ## The Convergence
 
-David's idea (2026-12-31): everyone combines their spiritual energy to distill all their insight into a single artefact.
+David's idea (2026-12-31): everyone combines their spiritual energy to distill all their insight into a single artefact, which answers one great question.
 It replaces the two hidden shrines. A button that glows a little too seriously, **"Combine their powers"**, starts it.
 
-1. **The question.** The sky dims. The narrator: "Twenty-five centuries of insight. One hundred and twenty masters. What if
-   they combined it all... into a single artefact?"
+1. **The question.** The visitor picks one of the two great questions (table below). The sky dims and the question hangs
+   there in huge letters. The narrator: "Twenty-five centuries of insight. One hundred and twenty masters. What if they
+   combined it all... into a single answer?"
 2. **The gathering.** All fly in and form rings by tradition. One arrives on foot; everyone waits.
 3. **The offering.** Each stream sends up a beam in its own color, and real one-line quotes rise into the light, faster and
    faster, until they blur. Some offer what they have: Kat a forkful of cake, Ram Dass a cookie (reluctantly), Harding his head.
@@ -83,10 +84,14 @@ It replaces the two hidden shrines. A button that glows a little too seriously, 
 5. **The artefact.** It descends slowly, turning, in a shaft of light. All kneel. "Touch it, if you are ready."
 6. **The truth.** The visitor touches it and it opens.
 
-| | Artefact | Opens on |
+| The question | The artefact | The answer |
 |---|---|---|
-| First time | **The Final Scripture**, a huge book bound in chains | [Key & Peele, continental breakfast](https://www.youtube.com/watch?v=yPhLlniGGVs), 2:40 to 3:05 |
-| Second time | **The Unstruck Song**, a humming golden orb. "There was... one more thing." | [I'm Mr. Meeseeks](https://www.youtube.com/watch?v=eKBbUdfvwrU) |
+| **What is the secret to direct enlightenment?** | **The Final Scripture**, a huge book bound in chains | [Key & Peele, continental breakfast](https://www.youtube.com/watch?v=yPhLlniGGVs), 2:40 to 3:05 |
+| **What is the nature of self and suffering?** | **The Unstruck Song**, a humming golden orb | [I'm Mr. Meeseeks](https://www.youtube.com/watch?v=eKBbUdfvwrU) |
+
+Each question has its own offering: the quotes that rise into the light in step 3 are real ones on that question's themes
+(awakening, seeking and inquiry; no self, suffering and thoughts). So the build-up is sincere, and the answer is not. After the
+first answer the narrator says: "One question remains."
 
 The crowd watches in worship, murmuring in awe ("It was never about the breakfast." "Lifetimes. Lifetimes I have waited.").
 These lines are ours, so they come in a different, wobbly thought bubble. When it ends, everyone sits in silence for a
