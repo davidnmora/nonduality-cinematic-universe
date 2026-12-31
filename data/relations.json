@@ -1090,36 +1090,6 @@
   "note": null
  },
  {
-  "id": "saja-fendel--influenced_by--ram-dass",
-  "from": "saja-fendel",
-  "to": "ram-dass",
-  "type": "influenced_by",
-  "confidence": "medium",
-  "source": "https://www.youtube.com/watch?v=PGZN8taqDK8",
-  "evidence": "His approach extends and complements his teachers Rupert Spira & Francis Lucille alongside his early teacher Ram Dass.",
-  "note": "early teacher; host organisation's description"
- },
- {
-  "id": "saja-fendel--studied_with--francis-lucille",
-  "from": "saja-fendel",
-  "to": "francis-lucille",
-  "type": "studied_with",
-  "confidence": "medium",
-  "source": "https://www.youtube.com/watch?v=PGZN8taqDK8",
-  "evidence": "His approach extends and complements his teachers Rupert Spira & Francis Lucille alongside his early teacher Ram Dass.",
-  "note": "host organisation's description"
- },
- {
-  "id": "saja-fendel--studied_with--rupert-spira",
-  "from": "saja-fendel",
-  "to": "rupert-spira",
-  "type": "studied_with",
-  "confidence": "medium",
-  "source": "https://www.youtube.com/watch?v=PGZN8taqDK8",
-  "evidence": "His approach extends and complements his teachers Rupert Spira & Francis Lucille alongside his early teacher Ram Dass.",
-  "note": "host organisation's description"
- },
- {
   "id": "sam-harris--studied_with--papaji",
   "from": "sam-harris",
   "to": "papaji",

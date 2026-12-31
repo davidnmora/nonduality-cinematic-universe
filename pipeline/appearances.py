@@ -29,7 +29,7 @@ OWN_CHANNELS = {  # publisher of a playlist video: the person speaking
     "Culadasa Audio Archive": "culadasa", "Dhammarato Dhamma": "dhammarato", "Eckhart Tolle": "eckhart-tolle",
     "Erik Ireland / Listen To Sleep": "erik-ireland",
     "Geshe Dorji Damdul": "geshe-dorji-damdul", "Knowe Rata": "knowe-rata", "Maria Schönfeld": "maria-schonfeld",
-    "Michael Taft Nondual Meditation": "michael-taft", "Saja Fendél": "saja-fendel", "Shinzen Videos": "shinzen-young",
+    "Michael Taft Nondual Meditation": "michael-taft", "Shinzen Videos": "shinzen-young",
     "Simply Always Awake": "angelo-dilullo", "Suzanne Chang": "suzanne-chang", "Zubin": "zubin-damania",
     "zuckerabudi": "zuckerabudi",
 }

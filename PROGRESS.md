@@ -2,14 +2,14 @@
 
 **Done**
 
-- Phase 1: schemas, validation (`make data`), hand corrections (`data/overrides/`), 105 playlist videos with exact dates, site on Pages.
-- Phase 2: 125 people (19 in full depth) and 197 links: 142 about teaching, influence or friendship, and 55 *appeared with*.
+- Phase 1: schemas, validation (`make data`), hand corrections (`data/overrides/`), 101 playlist videos with exact dates, site on Pages.
+- Phase 2: 125 people (19 in full depth) and 195 links: 139 about teaching, influence or friendship, and 56 *appeared with*.
   Every quoted source is checked word for word (`make sources`). The site lists everyone with their links, for review.
 - Early part of phase 4: `make appearances` credits people on 122 shared videos and interviews (Simply Always Awake, Zubin, Suzanne
   Chang, Chris West, Listen To Sleep, Buddha at the Gas Pump), going by titles. Most of those YouTube videos have no date yet.
 - Phase 3: four tabs on the site: constellation, timeline (each tradition a stream, with open water between them), leaving the tradition, and
   everyone. Clicking the selected person, empty space or Escape deselects. A person panel is shared by all, and the address holds the view and person (`#timeline/toni-packer`).
-  `data/paths.json` has 228 sourced ties for 102 of 125 people: 10 left a tradition, 10 more teach outside theirs, 68 teach within one, 37 not on record.
+  `data/paths.json` has 228 sourced ties for 102 of 125 people: 10 left a tradition, 11 more teach outside theirs, 68 teach within one, 36 not on record.
 
 - Kat van Oudheusden (*Seeing No-Self*) added in full depth at David's request, with quotes, books and the first face. Kat's teachers and
   influences are not on record: captions of the Zubin episode (`HENI80P_Of0`) answered 429, so try again later.

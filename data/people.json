@@ -2675,35 +2675,6 @@
   "why_included": "student of Nisargadatta Maharaj"
  },
  {
-  "id": "saja-fendel",
-  "name": "Saja Fendél",
-  "born": null,
-  "died": null,
-  "living": true,
-  "dates_note": null,
-  "active_from": null,
-  "active_to": null,
-  "traditions": [
-   "direct-path",
-   "independent"
-  ],
-  "tier": "full",
-  "bio": "Founder of The Thought Dojo, who shares on YouTube about awakening, unconditional happiness and integrating them into ordinary human life; The Thought Dojo is described as a contemplation studio.",
-  "bio_source": "https://www.youtube.com/watch?v=PGZN8taqDK8",
-  "links": [
-   {
-    "label": "youtube",
-    "url": "https://www.youtube.com/@sajafendel"
-   },
-   {
-    "label": "other",
-    "url": "https://www.skool.com/thethoughtdojo"
-   }
-  ],
-  "controversy": null,
-  "why_included": "Videos in the playlists"
- },
- {
   "id": "sam-harris",
   "name": "Sam Harris",
   "born": 1967,
