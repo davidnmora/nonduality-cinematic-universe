@@ -58825,5 +58825,53 @@
    }
   ],
   "themes": []
+ },
+ {
+  "id": "book:dropping-ashes-on-the-buddha",
+  "type": "book",
+  "title": "Dropping Ashes on the Buddha",
+  "date": "1976",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL13363659W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "seung-sahn",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:only-dont-know",
+  "type": "book",
+  "title": "Only Don't Know",
+  "date": "1982",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL1963594W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "seung-sahn",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:the-compass-of-zen",
+  "type": "book",
+  "title": "The Compass of Zen",
+  "date": "1997",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL1963587W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "seung-sahn",
+    "role": "author"
+   }
+  ],
+  "themes": []
  }
 ]

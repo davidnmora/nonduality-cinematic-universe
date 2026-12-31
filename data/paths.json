@@ -1297,7 +1297,7 @@
   "year": null,
   "source": "https://www.unjourneying.com/mira-funk-psychedelic-therapy-oregon",
   "evidence": "I committed myself to Zen practice at the Cambridge Zen Center.",
-  "note": "Kwan Um school"
+  "note": "in the Kwan Um School, a Korean branch of Zen, including three months at Musangsa Temple in South Korea"
  },
  {
   "id": "mira-funk/trained_in/theravada",
@@ -2318,5 +2318,15 @@
   "source": "https://en.wikipedia.org/wiki/Hakuun_Yasutani",
   "evidence": "was a Sōtō Zen priest and the founder of the Sanbo Kyodan, a lay Japanese Zen group.",
   "note": null
+ },
+ {
+  "id": "seung-sahn/teaches_in/chan-zen",
+  "person": "seung-sahn",
+  "tradition": "chan-zen",
+  "tie": "teaches_in",
+  "year": null,
+  "source": "https://en.wikipedia.org/wiki/Seungsahn",
+  "evidence": "was a Korean Seon master of the Jogye Order and founder of the international Kwan Um School of Zen",
+  "note": "Korean Zen (Seon)"
  }
 ]

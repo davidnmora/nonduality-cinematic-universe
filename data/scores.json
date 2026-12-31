@@ -2830,5 +2830,29 @@
   "axis": "traditional-freeform",
   "value": 0.5,
   "set_by": "guess"
+ },
+ {
+  "person": "seung-sahn",
+  "axis": "serious-playful",
+  "value": 0.7,
+  "set_by": "guess"
+ },
+ {
+  "person": "seung-sahn",
+  "axis": "intellectual-visceral",
+  "value": 0.35,
+  "set_by": "guess"
+ },
+ {
+  "person": "seung-sahn",
+  "axis": "structured-intuitive",
+  "value": -0.1,
+  "set_by": "guess"
+ },
+ {
+  "person": "seung-sahn",
+  "axis": "traditional-freeform",
+  "value": -0.6,
+  "set_by": "guess"
  }
 ]

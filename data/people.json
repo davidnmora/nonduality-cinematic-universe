@@ -2524,8 +2524,8 @@
   ],
   "tier": "light",
   "major": false,
-  "bio": "A psychotherapist and psychedelic guide in Oregon who founded Unjourneying, which works with nonduality and psychedelics. Describes long practice in Kwan Um Zen and other Buddhist styles.",
-  "bio_source": "https://www.unjourneying.com/mira-funk-credentials-psychedelic-therapist",
+  "bio": "A psychotherapist and psychedelic guide in Oregon who founded Unjourneying, which works with nonduality and psychedelics. Trained for years in the Kwan Um School, a Korean branch of Zen, including three months at a temple in South Korea, and has practised in other Buddhist styles.",
+  "bio_source": "https://www.unjourneying.com/mira-funk-psychedelic-therapy-oregon",
   "links": [
    {
     "label": "website",
@@ -3412,6 +3412,40 @@
   ],
   "controversy": null,
   "why_included": "in the playlists"
+ },
+ {
+  "id": "seung-sahn",
+  "name": "Seung Sahn",
+  "aliases": [
+   "Seungsahn",
+   "Dae Soen Sa Nim"
+  ],
+  "born": 1927,
+  "died": 2004,
+  "living": false,
+  "dates_note": null,
+  "gender": "man",
+  "gender_source": "https://www.wikidata.org/wiki/Q486681",
+  "active_from": null,
+  "active_to": 2004,
+  "traditions": [
+   "chan-zen"
+  ],
+  "tier": "light",
+  "major": true,
+  "bio": "Korean Zen (Seon) master who came to the United States in 1972 and founded the Kwan Um School of Zen. Known for the phrases \"only don't know\" and \"only go straight\".",
+  "bio_source": "https://en.wikipedia.org/wiki/Seungsahn",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Seungsahn"
+   }
+  ],
+  "controversy": {
+   "note": "In 1988 he admitted to sexual relationships with several students, who had understood him to be a celibate monk. Some members left, and the school later adopted an ethics policy.",
+   "source": "https://en.wikipedia.org/wiki/Seungsahn"
+  },
+  "why_included": "founder of the Korean Zen school Mira Funk trained in"
  },
  {
   "id": "shams-tabrizi",

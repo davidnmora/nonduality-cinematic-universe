@@ -1588,5 +1588,25 @@
   "source": "https://www.youtube.com/watch?v=KqaODTDq_l0&t=1865s",
   "evidence": "Gratitude for Spiritual Friends: Angelo, Simon, Ishwar",
   "note": "A chapter of Zubin's own talk. Close friends, according to David, who runs this map."
+ },
+ {
+  "id": "mira-funk--influenced_by--seung-sahn",
+  "from": "mira-funk",
+  "to": "seung-sahn",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://www.unjourneying.com/mira-funk-credentials-psychedelic-therapist",
+  "evidence": "4+ months of cumulative silent retreats and kong-an practice with the following Kwan Um Zen Masters: Hae Kwang, Wu Bong, Dae Bong, Dae Kwang, Bon Hae",
+  "note": "through the Kwan Um School, the Korean Zen school he founded; trained with its later teachers"
+ },
+ {
+  "id": "seung-sahn--in_lineage_of--linji",
+  "from": "seung-sahn",
+  "to": "linji",
+  "type": "in_lineage_of",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Seungsahn",
+  "evidence": "The following list documents Seung-Sahn Haeng-Won's transmission lineage ... Lin-chi I-hsüan",
+  "note": null
  }
 ]
