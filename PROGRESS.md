@@ -18,7 +18,7 @@
 **Next** (started 2026-12-30: research agents are writing `data/research/karuna.json`, `quotes-*.json` and `faces-*.json`; merge, check, commit)
 
 1. **Add Karuna** (Hub for the Heart), asked for by David: a related teacher, not "nonduality" as such, who works with childhood trauma. Light
-   tier. David says Karuna studied directly with Ram Dass and is influenced by Carl Jung and J. Krishnamurti.
+   tier. David says Karuna studied directly with Ram Dass and with Sri Vasudeva (who needs a light entry too) and is influenced by Carl Jung and J. Krishnamurti.
    - Site: https://hubfortheheart.com/about-karuna-cptsd-healing/ (says "in-depth study of nondual philosophy", taught Direct Path meditation).
      Channel: https://www.youtube.com/@HubfortheHeart (142 videos).
    - Ram Dass, sourced in captions: `qWEfjqN32Zw`, "as well as my beloved ramdas I would sit with rondas and suddenly all my insecurities and
