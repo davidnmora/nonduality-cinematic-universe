@@ -23,6 +23,12 @@
   "value": 0.05,
   "set_by": "corrected"
  },
+ "mira-funk/intellectual-visceral": {
+  "person": "mira-funk",
+  "axis": "intellectual-visceral",
+  "value": 0.8,
+  "set_by": "corrected"
+ },
  "raven-rise/serious-playful": {
   "person": "raven-rise",
   "axis": "serious-playful",

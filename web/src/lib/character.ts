@@ -7,7 +7,7 @@ export type AxisId = ScoreAxis | 'time';
 
 export const AXES: { id: AxisId; low: string; high: string; about: string }[] = [
   { id: 'serious-playful', low: 'Serious', high: 'Playful', about: 'the tone they teach in' },
-  { id: 'intellectual-visceral', low: 'Intellectual', high: 'Visceral', about: 'whether they speak to the mind, or to the body and feeling' },
+  { id: 'intellectual-visceral', low: 'Intellectual', high: 'Embodied', about: 'whether they speak to the mind, or to the body and feeling' },
   { id: 'structured-intuitive', low: 'Structured', high: 'Intuitive', about: 'how they guide people: step by step, or by feel' },
   { id: 'traditional-freeform', low: 'Traditional', high: 'Freeform', about: 'what they stand on: a tradition or framework, or little of either' },
   { id: 'time', low: 'Past', high: 'Present', about: 'when they began teaching, as far as known, or midlife' },

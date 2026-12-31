@@ -5,7 +5,7 @@
 1. **Constellation:** who is connected to whom, through teaching, influence and shared conversations, and how has that changed over time?
 2. **Topics:** what are the big themes, who speaks to each, and what is worth watching first?
 3. **Suzanne Chang over time:** her channel as an evolving first-person record.
-4. **Character:** where do people sit on serious-playful, intellectual-visceral, structured-intuitive,
+4. **Character:** where do people sit on serious-playful, intellectual-embodied, structured-intuitive,
    traditional-freeform and past-present?
 
 ## Who is in it
