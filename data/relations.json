@@ -590,6 +590,16 @@
   "note": "According to David, who runs this map; not in a public source."
  },
  {
+  "id": "karuna--influenced_by--jean-klein",
+  "from": "karuna",
+  "to": "jean-klein",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://www.youtube.com/watch?v=luGVZ-3fxXE&t=407s",
+  "evidence": "Let's come to the nearest and dearest of the heart. That's a term from Jean Klein.",
+  "note": "A strong influence, according to David, who runs this map."
+ },
+ {
   "id": "karuna--influenced_by--jiddu-krishnamurti",
   "from": "karuna",
   "to": "jiddu-krishnamurti",
