@@ -610,6 +610,16 @@
   "note": "From automatic captions, which spell the name 'ramdas' and 'rondas'."
  },
  {
+  "id": "karuna--studied_with--rupert-spira",
+  "from": "karuna",
+  "to": "rupert-spira",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://www.youtube.com/watch?v=qWEfjqN32Zw&t=218s",
+  "evidence": "these beautiful teachers like Rupert whom I've also spent time with",
+  "note": "David, who runs this map, confirms she sat with him as a student."
+ },
+ {
   "id": "karuna--studied_with--sri-vasudeva",
   "from": "karuna",
   "to": "sri-vasudeva",

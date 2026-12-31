@@ -3,7 +3,7 @@
 **Done**
 
 - Phase 1: schemas, validation (`make data`), hand corrections (`data/overrides/`), 101 playlist videos with exact dates, site on Pages.
-- Phase 2: 128 people (19 in full depth) and 201 links: 145 about teaching, influence or friendship, and 56 *appeared with*.
+- Phase 2: 128 people (19 in full depth) and 202 links: 146 about teaching, influence or friendship, and 56 *appeared with*.
   Every quoted source is checked word for word (`make sources`). The site lists everyone with their links, for review.
 - Early part of phase 4: `make appearances` credits people on 122 shared videos and interviews (Simply Always Awake, Zubin, Suzanne
   Chang, Chris West, Listen To Sleep, Buddha at the Gas Pump), going by titles. Most of those YouTube videos have no date yet.
@@ -17,7 +17,7 @@
 
 **Next** (started 2026-12-30: research agents are writing `data/research/karuna.json`, `quotes-*.json` and `faces-*.json`; merge, check, commit)
 
-1. **Karuna, done** (with Carl Jung and Sri Vasudeva, light tier). Ram Dass and Sri Vasudeva are sourced in captions of `qWEfjqN32Zw`;
+1. **Karuna, done** (with Carl Jung and Sri Vasudeva, light tier). Ram Dass, Sri Vasudeva and Rupert Spira are sourced in captions of `qWEfjqN32Zw`;
    Krishnamurti is quoted in `lMaV5S3fUys`; Jung rests on David's word, which settles it: no need to search the
    remaining videos. David confirmed that Sri Vasudeva is the Blue Star teacher from Trinidad. Karuna used to
    teach "Direct Path meditation" and yoga, left out of the paths because it is past and the lineage is unclear.
