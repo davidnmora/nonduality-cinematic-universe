@@ -33,6 +33,7 @@ OPENED_BY_HAND = {
     "https://www.simplyalwaysawake.com": "2026-12-30",
     "https://www.shambhala.com/throw-yourself-into-house-of-buddha.html": "2026-12-30",
     "https://www.samyeinstitute.org/wiki/tulku-urgyen-rinpoche/": "2026-12-30",
+    "https://www.youtube.com/watch?v=HENI80P_Of0&t=154s": "2026-12-31",  # compared with the captions by eye: David tidied the wording
 }
 AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/140 Safari/537.36"
 HOST_LOCKS = defaultdict(lambda: threading.Semaphore(2))  # at most two requests at a time per site

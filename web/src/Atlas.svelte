@@ -16,7 +16,7 @@
   const VIEWS = [
     ['constellation', 'Constellation'],
     ['timeline', 'Timeline'],
-    ['character', 'Character'],
+    ['vibes', 'Vibes'],
     ['topics', 'Topics'],
     ['suzanne', 'Suzanne over time'],
     ['people', 'Everyone'],
@@ -26,8 +26,9 @@
   // Topics adds a theme, with - for no person: #topics/-/death.
   let hash = $state(location.hash);
   const parts = $derived(hash.slice(1).split('/'));
-  // Leaving the tradition was once a view of its own; its old addresses open the timeline.
-  const view = $derived(VIEWS.find(([id]) => id === (parts[0] === 'leaving' ? 'timeline' : parts[0]))?.[0] ?? 'constellation');
+  // Addresses from before: leaving the tradition had a view of its own, now a box on the timeline, and Vibes was called Character.
+  const MOVED: Record<string, string> = { leaving: 'timeline', character: 'vibes' };
+  const view = $derived(VIEWS.find(([id]) => id === (MOVED[parts[0]] ?? parts[0]))?.[0] ?? 'constellation');
   const person = $derived(data.people.find((p) => p.id === parts[1]) ?? null);
   const theme = $derived(view === 'topics' ? (data.themes.find((t) => t.parent !== null && t.id === parts[2]) ?? null) : null);
 
@@ -44,7 +45,7 @@
   $effect(() => localStorage.setItem('faces', showFaces ? 'on' : 'off'));
 
   // On the drawn views, a click on any empty part of the page lets go of the selected person.
-  const drawn = $derived(view === 'constellation' || view === 'timeline' || view === 'character');
+  const drawn = $derived(view === 'constellation' || view === 'timeline' || view === 'vibes');
   function background(event: MouseEvent) {
     const target = event.target as Element;
     if (person && drawn && !target.closest('a, aside, input, label, select, button')) location.hash = view;
@@ -129,7 +130,7 @@
   <div class="view">
     {#if view === 'constellation' || view === 'timeline'}
       <Network {data} {ties} {home} {view} {groups} {showFaces} {shown} matching={highlit} searching={lit !== null} {pointed} selected={person?.id ?? null} />
-    {:else if view === 'character'}
+    {:else if view === 'vibes'}
       <Character {data} {home} {showFaces} {shown} matching={lit} {pointed} selected={person?.id ?? null} />
     {:else if view === 'topics'}
       <Topics {data} {shown} matching={lit} {pointed} person={person?.id ?? null} theme={theme?.id ?? null} />
@@ -177,7 +178,7 @@
         </fieldset>
       {/if}
       {#if drawn}<label class="faces"><input type="checkbox" bind:checked={showFaces} /> Show faces</label>{/if}
-      {#if view === 'character'}
+      {#if view === 'vibes'}
         <p>
           Where people sit is a first guess by an AI, Claude, at their manner of teaching, to be corrected by hand. It says
           nothing about how deep or true the teaching is.

@@ -120,6 +120,7 @@
     <h3>In their words</h3>
     {#each quotes as q (q.id)}
       <blockquote>
+        {#if q.context}<p class="note">{q.context}</p>{/if}
         {q.text}
         <footer>{q.attribution === 'attributed' ? 'Attributed. ' : ''}{q.work ?? ''}{q.date ? `, ${q.date.slice(0, 4)}` : ''} <ExternalLink quiet href={q.source}>source</ExternalLink></footer>
       </blockquote>
@@ -202,5 +203,6 @@
   li { margin: 0.2rem 0; }
   .muted, .note, .source { color: var(--muted); font-size: 0.82rem; }
   .shared { margin-left: 0.9rem; font-size: 0.86rem; }
+  blockquote .note { margin: 0; font-family: system-ui, sans-serif; }
   .links { display: flex; flex-wrap: wrap; gap: 0 1rem; }
 </style>

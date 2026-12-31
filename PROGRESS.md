@@ -30,7 +30,7 @@
    traditional images of Rumi, Laozi, Bodhidharma, Dogen, Shankara, Padmasambhava and Milarepa. Left out: Meister Eckhart (doubtful
    image), Huineng (his mummy), Dhammarato (too dim), Greg Goode and Taizan Maezumi (head tilted too far for the script).
 
-4. **Phase 6, character plots: built**, tab *Character* (`web/src/Character.svelte`, `web/src/lib/character.ts`). `data/scores.json` holds Claude's first
+4. **Phase 6, character plots: built**, tab *Vibes*, called Character until 2026-12-31 and still so in the code (`web/src/Character.svelte`, `web/src/lib/character.ts`). `data/scores.json` holds Claude's first
    guesses for 118 people on the four axes, from their quotes and general knowledge. Not placed, for lack of material: Arvis Joen
    Justi, Bhausaheb Maharaj, Eshwar, Harada Daiun, Lisette Larkins, Marpa and Michaela Carlin.
    **Waiting on David:** tick *Move people*, drag, *Export*, and save the file as `data/overrides/scores.json` (it replaces the old one and already
@@ -62,7 +62,7 @@
    Weakest: Eckhart Tolle (1980), Neem Karoli Baba (1930), Francis Lucille (1985), Kevin Schanilec and Violet Synergy (domain registrations), Culadasa (1996),
    Alma Campiani (2022), Kogen (2023, a book edited), Lisette Larkins (2002). Suzanne Chang is at the first video (2022), not the yoga and meditation classes of 2017.
 9. **Also at David's request:** traditions coloured by family (`web/src/app.css`): the Buddhist schools close shades of amber, Advaita pink, modern nonduality violet, Abrahamic
-   (once "Christian and Sufi") blue. Playfulness set for Raven Rise, Karuna, Toni Packer and Joan Tollifson in `data/overrides/scores.json`. On the Character tab, whoever is
+   (once "Christian and Sufi") blue. Playfulness set for Raven Rise, Karuna, Toni Packer and Joan Tollifson in `data/overrides/scores.json`. On the Vibes tab, whoever is
    in focus is joined by lines to their connections.
 
 10. **Phase 10, polish: done, kept light at David's request**, since more rounds will follow. On a phone the tabs are one row that scrolls sideways, the
@@ -78,6 +78,9 @@
 
 13. **Teaching ties stand out**, at David's request: *studied with* and *authorized by* are ribbons, wide at the teacher and in the colour of the teacher's stream
    (`curve.ts`), and in the constellation they pull far harder than any other link (`pull` in `layout.ts`). Median distance between teacher and student: 129 before, 82 now.
+
+14. **Quotes can carry `context`**, a line of ours saying what prompted the words, shown above them. First used for Kat van Oudheusden on cake (David's wording,
+   lightly tidied from the captions). The captions of that episode did download on 2026-12-31, but a keyword search finds no teacher named by Kat, only by Zubin.
 
 **Next:** nothing planned; David will bring the next round.
 

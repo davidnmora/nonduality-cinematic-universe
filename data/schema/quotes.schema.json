@@ -30,6 +30,12 @@
         "maxLength": 350,
         "description": "Exact words from the source"
       },
+      "context": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 200,
+        "description": "What prompted the words, when they need it; ours, not part of the quote"
+      },
       "attribution": {
         "enum": [
           "own_words",

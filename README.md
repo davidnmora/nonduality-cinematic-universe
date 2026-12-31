@@ -8,7 +8,7 @@ about, and where to watch, read and listen.
 [PLAN.md](PLAN.md) has the design and [PROGRESS.md](PROGRESS.md) what is done and next.
 
 This is one fan's map, not an authority. Being on it says nothing about anyone's realization, and
-the character plots are opinions.
+the vibes plots are opinions.
 
 ## Run
 

@@ -203,7 +203,7 @@
 {/if}
 
 <div class="scroll" bind:this={scroller}>
-  <svg bind:this={svg} viewBox="0 0 {SIZE.width} {SIZE.height}" class={{ editing }} role="group" aria-label="People by character">
+  <svg bind:this={svg} viewBox="0 0 {SIZE.width} {SIZE.height}" class={{ editing }} role="group" aria-label="People by vibes">
     {#if axes.x === 'time'}
       {#each TIME_TICKS as t (t.label)}
         <line class="tick" x1={toX(t.value)} x2={toX(t.value)} y1="34" y2={SIZE.height - 34} />
@@ -239,7 +239,7 @@
       {const size = $derived(IMAGE * scaleOf(p))}
       {const guessed = $derived((axes.x === 'time' || axes.y === 'time') && inferred(p))}
       <a
-        href="#character{p.id === selected ? '' : `/${p.id}`}"
+        href="#vibes{p.id === selected ? '' : `/${p.id}`}"
         aria-label={describe(p.id)}
         draggable="false"
         class={['person', p.tier, { dragging: drag?.id === p.id }, fade(p.id)]}

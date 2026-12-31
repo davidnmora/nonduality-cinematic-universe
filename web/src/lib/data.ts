@@ -88,6 +88,8 @@ export interface Theme {
 export interface Quote {
   id: string;
   person: string;
+  /** What prompted the words, when they need it. */
+  context?: string;
   text: string;
   attribution: 'own_words' | 'translated' | 'attributed';
   work: string | null;
