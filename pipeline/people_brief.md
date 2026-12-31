@@ -40,6 +40,7 @@ Before finishing, load your file and validate both arrays with jsonschema using 
   - `authorized_by`: formal transmission, ordination as teacher, or being asked to teach. Add it as well as
     one of the two above when both are true.
   - `influenced_by`: the person says so (books, talks, a meeting), or for historical figures a standard reference does.
+    Exception: link nobody to the Buddha unless they lived close to him in time and he taught or directly influenced them.
   - `in_lineage_of`: a tradition names them as descendant with unlisted people in between (e.g. Hakuin and Linji).
     Only for gaps where no listed person sits between.
   - Never write `appeared_with`; it is computed later. Being interviewed together is not a teaching link.

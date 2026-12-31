@@ -157,6 +157,8 @@
 - Every person gets 3-5 short quotes showing the gist of their teaching (collected in phase 4, after the people list is reviewed). Famous misquotes of Rumi, the Buddha and others are the main trap, so each quote needs a traceable source.
 - Character axes: serious-playful, intellectual-visceral, structured-intuitive, traditional-freeform, plus time.
 - A fifth link type, *in the lineage of*, covers gaps where the teachers in between are not on the map, such as Hakuin and Linji.
+- The Buddha is linked only to people close to him in time whom he taught or directly influenced (now Nagarjuna and Bodhidharma), since nearly
+  all of nonduality owes something to him. Later people get no link to him, even when sourced; `make data` refuses one.
 - Zubin and ZDoggMD are one person, `zubin-damania`.
 - Guests who only told their own story once are not listed.
 - A main theme, from David: people formed by a tradition who then leave it, or all of them. `data/paths.json` holds this. Leaving always needs a source, never a guess.

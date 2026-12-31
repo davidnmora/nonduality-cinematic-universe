@@ -640,16 +640,6 @@
   "note": "Automatic captions write 'Sri Vasudeva' as 'Shiva sodeva'. David, who runs this map, confirms direct study."
  },
  {
-  "id": "kevin-schanilec--influenced_by--buddha",
-  "from": "kevin-schanilec",
-  "to": "buddha",
-  "type": "influenced_by",
-  "confidence": "high",
-  "source": "https://simplytheseen.com/about.html",
-  "evidence": "The approach I present here is the path the Buddha is recorded to have discovered and then taught.",
-  "note": null
- },
- {
   "id": "kogen--spent_time_with--adyashanti",
   "from": "kogen",
   "to": "adyashanti",
@@ -1288,16 +1278,6 @@
   "source": "https://en.wikipedia.org/wiki/Th%C3%ADch_Nh%E1%BA%A5t_H%E1%BA%A1nh",
   "evidence": "his primary teacher was Zen Master Thanh Quý Chân Thật, who was from the 41st generation of the Lâm Tế Zen school",
   "note": "Lâm Tế is the Vietnamese Linji school; he received transmission from this teacher in 1966"
- },
- {
-  "id": "thomas-metzinger--influenced_by--buddha",
-  "from": "thomas-metzinger",
-  "to": "buddha",
-  "type": "influenced_by",
-  "confidence": "high",
-  "source": "https://www.3-16am.co.uk/articles/all-about-the-ego-tunnel",
-  "evidence": "On his nightstand I found a copy of Georg Grimm’s Die Lehre des Buddho . Another turning point in my intellectual life",
-  "note": "through a book on the Buddha's teaching; says this led to reading Indian philosophy and travels in India"
  },
  {
   "id": "thomas-metzinger--influenced_by--jiddu-krishnamurti",

@@ -128,6 +128,8 @@ def check_references(t):
             f"relations[{rid}]: a link has a source, or is marked unverified, never both or neither",
         )
         student, teacher = people.get(r["from"]), people.get(r["to"])
+        if student and r["to"] == "buddha":  # he influenced nearly everyone here, so only his early heirs are linked
+            need(not student["living"] and (student["born"] or 0) < 600, f"relations[{rid}]: too late to link to the Buddha")
         if student and teacher and r["type"] in ("student_of", "spent_time_with", "authorized_by"):
             if teacher["died"] is not None and student["born"] is not None:
                 need(student["born"] <= teacher["died"], f"relations[{rid}]: student born after the teacher died")
