@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: setup playlists appearances data sources dev site check
+.PHONY: setup playlists appearances data faces sources dev site check
 
 ## Python environment and web packages (Python 3.12, Node 26).
 setup:
@@ -18,6 +18,11 @@ appearances:
 ## Apply the hand corrections, validate everything and write the site's data (web/public/data/, not committed).
 data:
 	$(PY) pipeline/build.py
+
+## Cut the heads out of newly chosen photos (needs the pop-music data repo beside this one; see pipeline/faces.py).
+FACE_CUTTER ?= ../pop-music-meta-folder/foundational-billboard-hits-data
+faces:
+	"$(FACE_CUTTER)/.venv/bin/python" -W ignore pipeline/faces.py $(PEOPLE)
 
 ## Check that every quoted link source still says what we quote, and that links open.
 sources:

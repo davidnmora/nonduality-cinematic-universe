@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Face from './Face.svelte';
   import { lifespan, type Dataset, type Path, type Person, type Relation, type RelationType } from './lib/data';
   import { traditionName } from './lib/streams';
 
@@ -50,6 +51,11 @@
       .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '')),
   );
   const FEW = 6;
+
+  const face = $derived(data.faces.find((f) => f.person === p.id));
+  const quotes = $derived(data.quotes.filter((q) => q.person === p.id).sort((a, b) => a.id.localeCompare(b.id)));
+  const books = $derived(media.filter((m) => m.type === 'book'));
+  const shows = $derived(media.filter((m) => m.type !== 'book'));
 </script>
 
 {#snippet source(r: Relation | Path)}
@@ -62,7 +68,10 @@
 {/snippet}
 
 <article>
-  <h2>{p.name}</h2>
+  <header>
+    {#if face}<Face {face} width={44} />{/if}
+    <h2>{p.name}</h2>
+  </header>
   <p class="muted">
     {#if lifespan(p)}{lifespan(p)}<br />{/if}
     {#if p.dates_note}{p.dates_note}<br />{/if}
@@ -71,6 +80,16 @@
   <p>{p.bio} <a class="source" href={p.bio_source}>source</a></p>
   {#if p.controversy}<p>{p.controversy.note} <a class="source" href={p.controversy.source}>source</a></p>{/if}
   <p class="links">{#each p.links as l (l.url)}<a href={l.url}>{l.label}</a>{/each}</p>
+
+  {#if quotes.length}
+    <h3>In their words</h3>
+    {#each quotes as q (q.id)}
+      <blockquote>
+        {q.text}
+        <footer>{q.attribution === 'attributed' ? 'Attributed. ' : ''}{q.work ?? ''}{q.date ? `, ${q.date.slice(0, 4)}` : ''} <a class="source" href={q.source}>source</a></footer>
+      </blockquote>
+    {/each}
+  {/if}
 
   {#if path.length}
     <h3>Path</h3>
@@ -90,20 +109,35 @@
     </ul>
   {/each}
 
-  {#if media.length}
+  {#if books.length}
+    <h3>Books</h3>
+    <ul>{#each books as m (m.id)}{@render item(m)}{/each}</ul>
+  {/if}
+
+  {#if shows.length}
     <h3>Watch and listen</h3>
-    <ul>{#each media.slice(0, FEW) as m (m.id)}{@render item(m)}{/each}</ul>
-    {#if media.length > FEW}
+    <ul>{#each shows.slice(0, FEW) as m (m.id)}{@render item(m)}{/each}</ul>
+    {#if shows.length > FEW}
       <details>
-        <summary>{media.length - FEW} more</summary>
-        <ul>{#each media.slice(FEW) as m (m.id)}{@render item(m)}{/each}</ul>
+        <summary>{shows.length - FEW} more</summary>
+        <ul>{#each shows.slice(FEW) as m (m.id)}{@render item(m)}{/each}</ul>
       </details>
     {/if}
+  {/if}
+
+  {#if face}
+    <p class="note">
+      {face.kind === 'photo' ? 'Photo' : `Face from a ${face.kind}, not a likeness from life`}: {face.author ?? 'author not named'}, {face.license}
+      <a class="source" href={face.source}>source</a>. Cut out and made grey for this site.
+    </p>
   {/if}
 </article>
 
 <style>
   article { font-size: 0.92rem; overflow-wrap: anywhere; }
+  header { display: flex; align-items: center; gap: 0.6rem; }
+  blockquote { margin: 0.5rem 0 0.8rem; font: 1.02rem/1.45 Georgia, 'Times New Roman', serif; }
+  blockquote footer { margin-top: 0.15rem; font: 0.82rem/1.4 system-ui, sans-serif; color: var(--muted); }
   h2 { margin: 0; font-size: 1.6rem; }
   h3 { margin: 1rem 0 0.2rem; font-size: 0.92rem; }
   p { margin: 0.5rem 0; }

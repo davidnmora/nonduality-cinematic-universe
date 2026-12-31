@@ -26,6 +26,9 @@
 
   let groups = $state(LINK_GROUPS.map((g) => g.id));
 
+  let showFaces = $state(localStorage.getItem('faces') !== 'off');
+  $effect(() => localStorage.setItem('faces', showFaces ? 'on' : 'off'));
+
   function find(event: Event & { currentTarget: HTMLInputElement }) {
     const found = data.people.find((p) => p.name === event.currentTarget.value);
     if (!found) return;
@@ -52,7 +55,7 @@
 <div class="page">
   <div class="view">
     {#if view === 'constellation' || view === 'timeline'}
-      <Network {data} {ties} {home} {view} {groups} selected={person?.id ?? null} />
+      <Network {data} {ties} {home} {view} {groups} {showFaces} selected={person?.id ?? null} />
     {:else if view === 'leaving'}
       <Leaving {data} {ties} />
     {:else}
@@ -77,6 +80,7 @@
             </label>
           {/each}
         </fieldset>
+        <label class="faces"><input type="checkbox" bind:checked={showFaces} /> Show faces</label>
         <p>
           Colour shows the stream someone teaches from now, by their own words where we have them. Grey is open water: no
           tradition, or an independent path. Bold names are covered in full depth.
@@ -107,6 +111,7 @@
   fieldset { margin: 0 0 1rem; padding: 0; border: 0; }
   legend { padding: 0; font-weight: 600; }
   label { display: flex; gap: 0.5rem; align-items: center; padding: 0.2rem 0; }
+  .faces { margin-bottom: 1rem; }
   line { stroke: var(--muted); stroke-width: 1.4; }
   .influence { stroke-dasharray: 5 3; }
   .lineage { stroke-dasharray: 1 3; }

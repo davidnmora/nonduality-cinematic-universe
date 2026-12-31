@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Dataset, Path, Relation } from './lib/data';
-  import { constellation, GUTTER, placedAt, TICKS, timeline, TODAY, WIDTH } from './lib/layout';
+  import { faceUrl, type Dataset, type Path, type Relation } from './lib/data';
+  import { constellation, DISC, GUTTER, placedAt, TICKS, timeline, TODAY, WIDTH } from './lib/layout';
   import { crossings, groupOf, type StreamId } from './lib/streams';
 
   interface Props {
@@ -10,11 +10,16 @@
     view: 'constellation' | 'timeline';
     selected: string | null;
     groups: string[];
+    showFaces: boolean;
   }
-  let { data, ties, home, view, selected, groups }: Props = $props();
+  let { data, ties, home, view, selected, groups, showFaces }: Props = $props();
 
-  const free = $derived(constellation(data.people, data.relations, home));
-  const line = $derived(timeline(data.people, home));
+  const faces = $derived(new Map(showFaces ? data.faces.map((f) => [f.person, f]) : []));
+  const withFace = $derived(new Set(faces.keys()));
+  const IMAGE = 58; // px across the whole picture; the face itself is 30% of that
+
+  const free = $derived(constellation(data.people, data.relations, home, withFace));
+  const line = $derived(timeline(data.people, home, withFace));
   const layout = $derived(view === 'timeline' ? line : free);
 
   let hovered = $state<string | null>(null);
@@ -99,6 +104,8 @@
       </g>
     {/key}
     {#each data.people as p (p.id)}
+      {const face = $derived(faces.get(p.id))}
+      {const undated = $derived(placedAt(p) === null && view === 'timeline')}
       <a
         href="#{view}{p.id === selected ? '' : `/${p.id}`}"
         onclick={() => (hovered = null)}
@@ -107,9 +114,10 @@
         onpointerenter={(e) => e.pointerType === 'mouse' && (hovered = p.id)}
         onpointerleave={() => (hovered = null)}
       >
-        <rect x="-9" y="-9" width={p.name.length * 6.4 + 20} height="18" />
-        <circle r={p.tier === 'full' ? 5.5 : 4} class={{ hollow: placedAt(p) === null && view === 'timeline' }} style:--c="var(--{home.get(p.id)})" />
-        <text x="10" y="4">{p.name}</text>
+        <rect x="-9" y={face ? -DISC : -9} width={p.name.length * 6.4 + (face ? DISC + 14 : 20)} height={face ? DISC * 2 : 18} />
+        <circle r={face ? DISC : p.tier === 'full' ? 5.5 : 4} class={{ hollow: undated }} style:--c="var(--{home.get(p.id)})" />
+        {#if face}<image href={faceUrl(face)} x={-IMAGE / 2} y={-IMAGE * 0.44} width={IMAGE} height={IMAGE} />{/if}
+        <text x={face ? DISC + 5 : 10} y="4">{p.name}</text>
       </a>
     {/each}
   </svg>
@@ -148,6 +156,7 @@
   .person text { fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
   .person circle { fill: var(--c); stroke: var(--bg); stroke-width: 1.5; }
   .person circle.hollow { fill: var(--bg); stroke: var(--c); stroke-width: 2; }
+  .person image { pointer-events: none; }
   .person.full text { font-weight: 600; }
   .focused .person { opacity: 0.22; }
   .focused .person.near { opacity: 1; }

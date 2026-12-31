@@ -11,7 +11,11 @@
   everyone. Clicking the selected person, empty space or Escape deselects. A person panel is shared by all, and the address holds the view and person (`#timeline/toni-packer`).
   `data/paths.json` has 228 sourced ties for 102 of 125 people: 10 left a tradition, 10 more teach outside theirs, 68 teach within one, 37 not on record.
 
-**Next** (nothing below has been started; the briefs are ready)
+- Kat van Oudheusden (*Seeing No-Self*) added in full depth at David's request, with quotes, books and the first face. Kat's teachers and
+  influences are not on record: captions of the Zubin episode (`HENI80P_Of0`) answered 429, so try again later.
+- The site shows quotes, books and faces (switch: *Show faces*). `make faces` cuts the heads out; `data/faces/` and `data/faces.json` are committed.
+
+**Next** (started 2026-12-30: research agents are writing `data/research/karuna.json`, `quotes-*.json` and `faces-*.json`; merge, check, commit)
 
 1. **Add Karuna** (Hub for the Heart), asked for by David: a related teacher, not "nonduality" as such, who works with childhood trauma. Light
    tier. David says Karuna studied directly with Ram Dass and is influenced by Carl Jung and J. Krishnamurti.

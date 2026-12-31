@@ -3900,5 +3900,57 @@
    }
   ],
   "themes": []
+ },
+ {
+  "id": "yt:HENI80P_Of0",
+  "type": "video",
+  "title": "Why Every Non-Duality Speaker Is Lying (w/Kat Van Oudheusden)",
+  "date": "2026-11-02",
+  "length_seconds": 4885,
+  "url": "https://www.youtube.com/watch?v=HENI80P_Of0",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "kat-van-oudheusden",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:seeing-no-self",
+  "type": "book",
+  "title": "Seeing No-Self: Essential Questions to Reveal Our Nondual Nature",
+  "date": "2026-03-03",
+  "length_seconds": null,
+  "url": "https://katoudheusden.com/seeingnoself",
+  "publisher": null,
+  "people": [
+   {
+    "person": "kat-van-oudheusden",
+    "role": "author"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "book:selfless-leadership",
+  "type": "book",
+  "title": "Selfless Leadership",
+  "date": "2022",
+  "length_seconds": null,
+  "url": "https://openlibrary.org/works/OL34146518W",
+  "publisher": null,
+  "people": [
+   {
+    "person": "kat-van-oudheusden",
+    "role": "author"
+   }
+  ],
+  "themes": []
  }
 ]

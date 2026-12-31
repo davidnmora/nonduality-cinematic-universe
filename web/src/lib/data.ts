@@ -62,12 +62,36 @@ export interface Media {
   themes: { theme: string; evidence: string }[];
 }
 
+/** A short passage in someone's own words, a translation, or a saying credited to them. */
+export interface Quote {
+  id: string;
+  person: string;
+  text: string;
+  attribution: 'own_words' | 'translated' | 'attributed';
+  work: string | null;
+  date: string | null;
+  source: string;
+}
+
+/** Where a face cutout came from. */
+export interface Face {
+  person: string;
+  kind: 'photo' | 'painting' | 'statue';
+  author: string | null;
+  license: string;
+  source: string;
+}
+
 export interface Dataset {
   people: Person[];
   relations: Relation[];
   media: Media[];
   paths: Path[];
+  quotes: Quote[];
+  faces: Face[];
 }
+
+export const faceUrl = (f: Face) => `${import.meta.env.BASE_URL}data/faces/${f.person}.webp`;
 
 export async function loadDataset(): Promise<Dataset> {
   const table = async (name: string) => {
@@ -75,8 +99,8 @@ export async function loadDataset(): Promise<Dataset> {
     if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
     return res.json();
   };
-  const [people, relations, media, paths] = await Promise.all(['people', 'relations', 'media', 'paths'].map(table));
-  return { people, relations, media, paths };
+  const [people, relations, media, paths, quotes, faces] = await Promise.all(['people', 'relations', 'media', 'paths', 'quotes', 'faces'].map(table));
+  return { people, relations, media, paths, quotes, faces };
 }
 
 const year = (y: number) => (y < 0 ? `${-y} BCE` : `${y}`);

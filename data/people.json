@@ -1490,6 +1490,30 @@
   "why_included": "contemporary nondual speaker"
  },
  {
+  "id": "kat-van-oudheusden",
+  "name": "Kat van Oudheusden",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "independent"
+  ],
+  "tier": "full",
+  "bio": "Writes and speaks about nonduality through direct inquiry: specific questions that point back to one's own experience, with no beliefs, practices or teaching to follow. The book Seeing No-Self collects 33 of these inquiries. Kat is short for Katrijn. Holds free weekly meetings online. Also wrote Selfless Leadership (2022).",
+  "bio_source": "https://katoudheusden.com",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://katoudheusden.com"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Asked for by David: Seeing No-Self is direct inquiry with no tradition and no fluff; guest on Zubin's show"
+ },
+ {
   "id": "kevin-schanilec",
   "name": "Kevin Schanilec",
   "born": null,

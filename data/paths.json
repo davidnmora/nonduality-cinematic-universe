@@ -990,6 +990,16 @@
   "note": "Hinduism and Islam"
  },
  {
+  "id": "kat-van-oudheusden/teaches_outside/any",
+  "person": "kat-van-oudheusden",
+  "tradition": "any",
+  "tie": "teaches_outside",
+  "year": null,
+  "source": "https://katoudheusden.com",
+  "evidence": "This approach is practical and empirical, based entirely on inquiry without beliefs: looking at direct experience, not learning anything new or following a teaching.",
+  "note": null
+ },
+ {
   "id": "kevin-schanilec/trained_in/buddhist-other",
   "person": "kevin-schanilec",
   "tradition": "buddhist-other",
