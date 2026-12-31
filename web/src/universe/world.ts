@@ -15,17 +15,37 @@ import { Crowd, type Persona } from './figures';
 import { buildIslands } from './islands';
 import { chance, clock } from './look';
 import { groupPose, multiverse } from './multiverse';
-import { heading, onRiver, river, STOPS, type River } from './river';
+import { ERAS, heading, LENGTH, onRiver, river, STOPS, type River } from './river';
 import { LIGHT, light, paintSky, stars } from './sky';
 import { Stage, type Dwellers } from './stage';
 import { Threads } from './threads';
+
+const FOV = 35;
+/** The year shown is that of the water this far ahead of the camera's stop. */
+const AHEAD = 8;
+
+export interface Journey {
+  year: number;
+  /** From 0 at the springs to 1 today. */
+  along: number;
+  /** The name of the era; null in a break. */
+  era: string | null;
+  /** -1 for someone who tries to go back before the beginning, 1 for someone who tries to go on after today. */
+  beyond: -1 | 0 | 1;
+}
+
+/** The eras as parts of the whole journey, from 0 to 1, for the slider. */
+export const PARTS = ERAS.map((e) => {
+  const part = (s: number) => MathUtils.clamp((s - AHEAD - STOPS[0]) / (STOPS[1] - STOPS[0]), 0, 1);
+  return { name: e.name, from: part(e.start), to: e.end === LENGTH ? 1 : part(e.end) };
+});
 
 export interface Report {
   /** Who is under the pointer, and where on the screen. */
   point(person: string | null): void;
   choose(person: string | null): void;
-  /** The year the traveller on the timeline has reached, and how far along that is, from 0 to 1. */
-  travel(year: number, along: number): void;
+  /** Where the traveller on the timeline is. */
+  travel(journey: Journey): void;
 }
 
 export type Place = 'multiverse' | 'timeline' | 'power' | 'assemble' | 'together';
@@ -45,7 +65,6 @@ interface Shot {
   seconds: number;
 }
 
-const FOV = 35;
 
 export class World {
   private renderer: WebGLRenderer;
@@ -68,6 +87,8 @@ export class World {
   private sets = new Map<Scenery, { t: number; up: boolean }>();
   /** The camera's place on the river: where it is and where it is going. */
   private rail = { s: 0, goal: 0, side: 0, sideGoal: 0 };
+  /** How hard someone pushes past either end of time. */
+  private push = 0;
   private backdrop = { sun: new Group(), stars: new Group() };
   private shot: Shot | null = null;
   private chosen: string | null = null;
@@ -100,7 +121,7 @@ export class World {
     this.data = data;
     const { home, at, islands } = multiverse(data);
     const [heads, names, land, water] = await Promise.all([
-      headAtlas(data.people, data.faces), nameAtlas(data.people.map(shortName)), buildIslands(islands), river(data, home),
+      headAtlas(data.people, data.faces), nameAtlas(data.people.map(shortName)), buildIslands(islands), river(data, home, this.canvas.clientWidth < 720),
     ]);
     const scenery: Scenery = {
       group: land,
@@ -254,6 +275,9 @@ export class World {
   /** Move along the river. Whoever was being looked at is let go. */
   private travel(by: number, side = 0) {
     this.shot = null;
+    const [first, last] = STOPS;
+    const over = Math.min(0, this.rail.goal + by - first) + Math.max(0, this.rail.goal + by - last);
+    this.push = over ? this.push + over : 0;
     this.rail.goal = MathUtils.clamp(this.rail.goal + by, ...STOPS);
     this.rail.sideGoal = MathUtils.clamp(this.rail.sideGoal + side, -11, 11);
     if (this.chosen) this.report.choose(null);
@@ -282,7 +306,7 @@ export class World {
   }
 
   overview() {
-    if (this.current === this.river) Object.assign(this.rail, { goal: STOPS[0], sideGoal: this.bank });
+    if (this.current === this.river) Object.assign(this.rail, { goal: STOPS[0], sideGoal: this.bank }), (this.push = 0);
     else this.aim(this.view(), 1.8);
   }
 
@@ -384,7 +408,14 @@ export class World {
     rail.s += (rail.goal - rail.s) * k;
     rail.side += (rail.sideGoal - rail.side) * k;
     const [from, to] = STOPS;
-    this.report.travel(this.river!.ages.year(rail.s + 8), (rail.goal - from) / (to - from));
+    const { ages } = this.river!;
+    this.river!.pass(this.chosen ? null : rail.s, rail.side, this.still ? 1 : dt);
+    this.report.travel({
+      year: ages.year(rail.s + AHEAD),
+      along: (rail.goal - from) / (to - from),
+      era: ages.era(rail.s + AHEAD)?.name ?? null,
+      beyond: this.push > 8 ? 1 : this.push < -8 ? -1 : 0,
+    });
     if (this.shot || this.chosen) return;
     const { target, offset } = this.railView(rail.s, rail.side);
     const near = this.camera.position.clone().sub(this.controls.target).lerp(offset, k);
@@ -397,7 +428,7 @@ export class World {
     const riding = this.current === this.river;
     const k = this.still ? 1 : 1 - Math.exp(-dt * 2.5);
     const { target } = this.controls;
-    const sun = riding ? target.clone().addScaledVector(heading(this.rail.s), 120).add(new Vector3(9, 13, 0)) : LIGHT;
+    const sun = riding ? target.clone().addScaledVector(heading(this.rail.s), 120).add(this.narrow ? new Vector3(9, 24, 0) : new Vector3(43, 13, 0)) : LIGHT;
     this.backdrop.sun.position.lerp(sun, k);
     this.backdrop.stars.position.lerp(riding ? target.clone().multiplyScalar(0.86) : new Vector3(), k);
   }
@@ -412,11 +443,12 @@ export class World {
     this.bloom?.resolution.set(width / 2, height / 2);
   };
 
+  /** Scrolling up goes forward, as if walking into the picture. */
   private wheel = (e: WheelEvent) => {
     if (this.current !== this.river || !this.river) return;
     e.preventDefault();
     const pixels = e.deltaY * (e.deltaMode === 1 ? 30 : 1);
-    this.travel(MathUtils.clamp(pixels, -240, 240) * 0.035);
+    this.travel(MathUtils.clamp(-pixels, -240, 240) * 0.035);
   };
 
   private listen() {

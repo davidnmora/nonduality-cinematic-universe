@@ -167,8 +167,10 @@ dwells on a theme. An arrangement (`arrangement.ts`) is places, manners (bouncin
 
 **Addresses:** `#multiverse/rumi`, `#timeline/kabir`, `#assemble/-/death`, `#power/-/time.serious-playful.structured-intuitive` (across, back, height), `#together`. The `-` stands for no person.
 
-**Decided in phase 3:** the river flows away from the camera toward the light, one current per stream, wider for more people, and time stretches where the crowd is. The camera
-rides a rail there (scroll, drag or the slider), and whoever is right in front of it steps aside. On the stage come first those with 8 or more tagged works, by the share on the
+**Decided in phase 3:** the river flows away from the camera toward the light, one current per stream, wider for more people. It comes in
+eight eras (`ERAS` in `river.ts`), each with an even scale of its own, a title, and a line across the water every 10, 50 or 100 years; where nobody on the map lived, the river is torn and a
+sign says for how long. Pushing past today reads "The future. Not available. It never has been.", and before the start "It was also today." The camera
+rides a rail there (scroll up, drag down or the slider), and whoever is right in front of it steps aside. On the stage come first those with 8 or more tagged works, by the share on the
 theme (at least 2 works, up to 17 people), then those with fewer works, by their quotes on it; 31 places in all. Links show only for the chosen person outside the
 Multiverse. The card shows the four scores on Power Levels, and works on the theme in Assemble.
 

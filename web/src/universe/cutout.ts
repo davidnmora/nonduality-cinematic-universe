@@ -87,17 +87,17 @@ export function cutout(parts: BufferGeometry[]) {
   return group;
 }
 
-/** A sign that always faces the camera and steps out of the way of whoever comes close. */
-export async function plate(text: string, color: Color, high: number, near: [number, number] = [22, 38]) {
+/** A sign that always faces the camera and steps out of the way of whoever comes close. It can also wait until one is near enough to care. */
+export async function plate(text: string, color: Color, high: number, near: [number, number] = [22, 38], far: [number, number] = [900, 901]) {
   const sign = await banner(text, `#${color.getHexString()}`);
   const mesh = new Mesh(
     new PlaneGeometry(high * sign.ratio, high),
     new ShaderMaterial({
       transparent: true,
       depthWrite: false,
-      uniforms: { uMap: { value: sign.texture }, uNear: { value: near } },
-      vertexShader: `uniform vec2 uNear; varying vec2 vUv; varying float vFar;
-        void main() { vUv = uv; vec4 v = modelViewMatrix * vec4(0., 0., 0., 1.); vFar = smoothstep(uNear.x, uNear.y, -v.z); v.xy += position.xy * length(modelMatrix[0].xyz); gl_Position = projectionMatrix * v; }`,
+      uniforms: { uMap: { value: sign.texture }, uNear: { value: near }, uFar: { value: far } },
+      vertexShader: `uniform vec2 uNear, uFar; varying vec2 vUv; varying float vFar;
+        void main() { vUv = uv; vec4 v = modelViewMatrix * vec4(0., 0., 0., 1.); vFar = smoothstep(uNear.x, uNear.y, -v.z) * (1. - smoothstep(uFar.x, uFar.y, -v.z)); v.xy += position.xy * length(modelMatrix[0].xyz); gl_Position = projectionMatrix * v; }`,
       fragmentShader: `uniform sampler2D uMap; varying vec2 vUv; varying float vFar;
         void main() {
           gl_FragColor = texture2D(uMap, vUv) * vec4(1., 1., 1., vFar);

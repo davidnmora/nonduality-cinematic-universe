@@ -10,11 +10,11 @@
   import type { Axes } from './board';
   import type { Persona } from './figures';
   import type { Dwellers, QuoteTheme } from './stage';
-  import type { Place, World } from './world';
+  import type { Journey, Place, World } from './world';
 
   const PLACES: { id: Place; name: string; hint: string }[] = [
     { id: 'multiverse', name: 'The Multiverse', hint: 'Drag to travel, scroll or pinch to come closer, choose anyone to meet them' },
-    { id: 'timeline', name: 'The Sacred Timeline', hint: 'Scroll or drag to travel down the river, from the Buddha to today' },
+    { id: 'timeline', name: 'The Sacred Timeline', hint: 'Scroll up or drag down to travel along the river, from the Buddha to today' },
     { id: 'power', name: 'Power Levels', hint: 'Choose what the axes stand for. The playful cannot keep still' },
     { id: 'assemble', name: 'Assemble!', hint: 'Pick a theme, and those who dwell on it take the stage' },
   ];
@@ -32,7 +32,8 @@
   let touched = $state(false);
   let picking = $state(false);
   let selfless = $state(false);
-  let journey = $state({ year: -500, along: 0 });
+  let journey = $state.raw<Journey>({ year: -500, along: 0, era: null, beyond: 0 });
+  let eras = $state.raw<{ name: string; from: number; to: number }[]>([]);
 
   // The address holds the arrangement, the person (- for none) and then the theme or the axes, so any view can be shared:
   // #timeline/kabir, #assemble/-/death, #power/-/time.serious-playful
@@ -79,7 +80,12 @@
   const claim = $derived(chosen && theme ? dwellers?.claim(chosen, theme.id) : null);
   /** The same person on the map, in the view that matches this one. */
   const onMap = $derived(`../#${{ multiverse: 'constellation', together: 'constellation', timeline: 'timeline', power: 'vibes', assemble: 'topics' }[place]}/${chosen}${theme ? `/${theme.id}` : ''}`);
-  const yearName = $derived(journey.along > 0.99 ? 'Today. It was always today.' : journey.year < 0 ? `${-journey.year} BCE` : `${journey.year}`);
+  const yearName = $derived(
+    journey.beyond < 0 ? 'Before the beginning' : journey.beyond > 0 ? 'The future' : journey.along > 0.99 ? 'Today' : journey.year < 0 ? `${-journey.year} BCE` : `${journey.year}`,
+  );
+  const aside = $derived(
+    journey.beyond < 0 ? 'It was also today.' : journey.beyond > 0 ? 'Not available. It never has been.' : journey.along > 0.99 ? 'It was always today.' : (journey.era ?? 'No one on this map'),
+  );
 
   $effect(() => world?.show({ place, person: chosen, theme: theme?.id ?? null, axes }));
   // While a name is typed, those who match stay lit.
@@ -130,20 +136,21 @@
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const small = matchMedia('(pointer: coarse)').matches;
     (async () => {
-      const [dataset, cast, banter, tags, { World }, { Dwellers }] = await Promise.all([
+      const [dataset, cast, banter, tags, { World, PARTS }, { Dwellers }] = await Promise.all([
         loadDataset(), table('personas') as Promise<Persona[]>, table('banter') as Promise<Quote[]>, table('quote_themes') as Promise<QuoteTheme[]>,
         import('./world'), import('./stage'),
       ]);
       if (gone) return;
       data = dataset;
       personas = new Map(cast.map((p) => [p.person, p]));
+      eras = PARTS;
       dwellers = new Dwellers(dataset, banter, tags);
       const report = {
         point: (id: string | null) => (pointed = id),
         choose,
-        travel: (year: number, along: number) => {
-          if (year !== journey.year || Math.abs(along - journey.along) > 0.0005) journey = { year, along };
-          if (along > 0.02) touched = true;
+        travel: (to: Journey) => {
+          if (to.year !== journey.year || to.era !== journey.era || to.beyond !== journey.beyond || Math.abs(to.along - journey.along) > 0.0005) journey = to;
+          if (to.along > 0.02) touched = true;
         },
       };
       made = new World(canvas, report, still, small);
@@ -201,8 +208,9 @@
       {#if !touched && place !== 'assemble' && !person}<p class="hint">{PLACES.find((p) => p.id === place)?.hint}</p>{/if}
       {#if place === 'timeline'}
         <div class="panel river">
-          <output>{yearName}</output>
-          <input type="range" min="0" max="1000" aria-label="Travel along the river" aria-valuetext={yearName} value={journey.along * 1000} oninput={(e) => world?.travelTo(e.currentTarget.valueAsNumber / 1000)} />
+          <output>{yearName} <small>{aside}</small></output>
+          <div class="eras" aria-hidden="true">{#each eras as e (e.name)}<i class={{ on: e.name === journey.era }} style:left="{e.from * 100}%" style:width="{(e.to - e.from) * 100}%"></i>{/each}</div>
+          <input type="range" min="0" max="1000" aria-label="Travel along the river" aria-valuetext="{yearName}. {aside}" value={journey.along * 1000} oninput={(e) => world?.travelTo(e.currentTarget.valueAsNumber / 1000)} />
         </div>
       {:else if place === 'power'}
         <div class="panel axes">
@@ -334,6 +342,11 @@
   .panel p { margin: 0.4rem 0 0; text-wrap: pretty; }
   .river { display: grid; gap: 0.2rem; width: min(34rem, 100%); }
   .river output { font: 900 1.7rem/1 'Londrina Solid', sans-serif; }
+  .river small { display: inline; margin-left: 0.4rem; font: 1.06rem/1 'Patrick Hand', sans-serif; }
+  /* The eras as pieces, with the breaks between them; as wide as the slider's own travel. */
+  .eras { position: relative; height: 0.6rem; margin: 0.25rem 0.5rem 0; }
+  .eras i { position: absolute; height: 100%; box-sizing: border-box; background: #e6d6b4; border: 1.5px solid var(--ink); border-radius: 3px; }
+  .eras .on { background: var(--gold); }
   .river input { width: 100%; margin: 0; accent-color: #8a4d10; }
   .axes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.2rem 0.8rem; width: min(42rem, 100%); }
   .axes label { display: grid; gap: 0.15rem; }
