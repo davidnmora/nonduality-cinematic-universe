@@ -82,6 +82,8 @@ def check_references(t):
         if p["born"] is not None and p["died"] is not None:
             need(p["born"] <= p["died"], f"people[{p['id']}]: died before born")
         need(not (p["living"] and p["died"] is not None), f"people[{p['id']}]: living but has a death year")
+        urls = [link["url"] for link in p["links"]]
+        need(len(urls) == len(set(urls)), f"people[{p['id']}]: the same link twice")
     for r in t["relations"]:
         rid = r["id"]
         for end in ("from", "to"):
