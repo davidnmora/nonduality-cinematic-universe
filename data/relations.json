@@ -1,1 +1,1392 @@
-[]
+[
+ {
+  "id": "adyashanti--authorized_by--arvis-joen-justi",
+  "from": "adyashanti",
+  "to": "arvis-joen-justi",
+  "type": "authorized_by",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Adyashanti",
+  "evidence": "In 1996, Adyashanti began teaching with the approval of his teacher, Arvis Joen Justi.",
+  "note": null
+ },
+ {
+  "id": "adyashanti--studied_with--arvis-joen-justi",
+  "from": "adyashanti",
+  "to": "arvis-joen-justi",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Adyashanti",
+  "evidence": "Gray studied Zen Buddhism under the guidance of Arvis Joen Justi for fourteen years.",
+  "note": null
+ },
+ {
+  "id": "adyashanti--studied_with--jakusho-kwong",
+  "from": "adyashanti",
+  "to": "jakusho-kwong",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Adyashanti",
+  "evidence": "Gray also studied with Jakusho Kwong Roshi of the Sonoma Mountain Zen Center.",
+  "note": null
+ },
+ {
+  "id": "ajahn-brahm--authorized_by--ajahn-chah",
+  "from": "ajahn-brahm",
+  "to": "ajahn-chah",
+  "type": "authorized_by",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Ajahn_Brahm",
+  "evidence": "Ajahn Brahm was sent to Perth by Ajahn Chah in 1983 to assist Ajahn Jagaro in teaching duties.",
+  "note": "removed from the Ajahn Chah monastic lineage in 2009 over bhikkhuni ordination"
+ },
+ {
+  "id": "ajahn-brahm--studied_with--ajahn-chah",
+  "from": "ajahn-brahm",
+  "to": "ajahn-chah",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Ajahn_Brahm",
+  "evidence": "he trained in the Thai Forest Tradition of Theravada Buddhism under his teacher Ajahn Chah.",
+  "note": null
+ },
+ {
+  "id": "ajahn-chah--studied_with--ajahn-mun",
+  "from": "ajahn-chah",
+  "to": "ajahn-mun",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Ajahn_Chah",
+  "evidence": "studying under various renowned teachers, including Ajahn Mun Bhuridatta",
+  "note": "brief period"
+ },
+ {
+  "id": "alan-watts--influenced_by--vivekananda",
+  "from": "alan-watts",
+  "to": "vivekananda",
+  "type": "influenced_by",
+  "confidence": "medium",
+  "source": "https://www.encyclopedia.com/topic/Alan_Watts.aspx",
+  "evidence": "Eastern texts through the understandings of modern interpreters such as Swami Vivekananda",
+  "note": "early reading"
+ },
+ {
+  "id": "angelo-dilullo--influenced_by--adyashanti",
+  "from": "angelo-dilullo",
+  "to": "adyashanti",
+  "type": "influenced_by",
+  "confidence": "medium",
+  "source": "https://www.youtube.com/watch?v=QegS0FKJTL8",
+  "evidence": "A Question About My Favorite Spiritual Teacher (Adyashanti)",
+  "note": "video title; admiration and books, no direct study found"
+ },
+ {
+  "id": "angelo-dilullo--influenced_by--philip-kapleau",
+  "from": "angelo-dilullo",
+  "to": "philip-kapleau",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://batgap.com/angelo-dilullo-transcript/",
+  "evidence": "It was The Three Pillars of Zen by Roshi Philip Kapleau, and there’s a chapter in there that’s really amazing.",
+  "note": "book he says preceded his first shift at 24"
+ },
+ {
+  "id": "arvis-joen-justi--authorized_by--taizan-maezumi",
+  "from": "arvis-joen-justi",
+  "to": "taizan-maezumi",
+  "type": "authorized_by",
+  "confidence": "high",
+  "source": "https://www.commongroundmag.com/adyashantis-personal-path-to-enlightenment/",
+  "evidence": "Her name is Arvis [Justi] and was a lay teacher who was asked to teach by her teacher, Taizan Maezumi.",
+  "note": "asked to teach; Adyashanti's own account"
+ },
+ {
+  "id": "arvis-joen-justi--studied_with--taizan-maezumi",
+  "from": "arvis-joen-justi",
+  "to": "taizan-maezumi",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://www.commongroundmag.com/adyashantis-personal-path-to-enlightenment/",
+  "evidence": "Her name is Arvis [Justi] and was a lay teacher who was asked to teach by her teacher, Taizan Maezumi.",
+  "note": "Adyashanti's own account"
+ },
+ {
+  "id": "bernadette-roberts--influenced_by--john-of-the-cross",
+  "from": "bernadette-roberts",
+  "to": "john-of-the-cross",
+  "type": "influenced_by",
+  "confidence": "unverified",
+  "source": null,
+  "evidence": null,
+  "note": "Book summaries say reading John of the Cross validated her experiences; she also said hers went beyond what he described."
+ },
+ {
+  "id": "bodhidharma--in_lineage_of--buddha",
+  "from": "bodhidharma",
+  "to": "buddha",
+  "type": "in_lineage_of",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Bodhidharma",
+  "evidence": "identifies Bodhidharma as the 28th Patriarch of Buddhism in an uninterrupted line that extends back to the Gautama Buddha himself.",
+  "note": "traditional, not historical"
+ },
+ {
+  "id": "chogyam-trungpa--in_lineage_of--milarepa",
+  "from": "chogyam-trungpa",
+  "to": "milarepa",
+  "type": "in_lineage_of",
+  "confidence": "medium",
+  "source": "https://www.chronicleproject.com/lessons-from-milarepas-life-and-songs/",
+  "evidence": "In 1963, the direct spiritual lineage and mind of Milarepa showed up in person in the West.",
+  "note": "the next sentence names Trungpa"
+ },
+ {
+  "id": "chris-west--influenced_by--adyashanti",
+  "from": "chris-west",
+  "to": "adyashanti",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://www.youtube.com/watch?v=xprm4t2d_nM",
+  "evidence": "I've been shaped by many great teachers, including Craig Holliday, Ananta Kranti, Adyashanti, Rupert Spira, Mooji, Jeff Foster and Ramana Maharshi.",
+  "note": null
+ },
+ {
+  "id": "chris-west--influenced_by--jeff-foster",
+  "from": "chris-west",
+  "to": "jeff-foster",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://www.youtube.com/watch?v=xprm4t2d_nM",
+  "evidence": "I've been shaped by many great teachers, including Craig Holliday, Ananta Kranti, Adyashanti, Rupert Spira, Mooji, Jeff Foster and Ramana Maharshi.",
+  "note": null
+ },
+ {
+  "id": "chris-west--influenced_by--mooji",
+  "from": "chris-west",
+  "to": "mooji",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://www.youtube.com/watch?v=xprm4t2d_nM",
+  "evidence": "I've been shaped by many great teachers, including Craig Holliday, Ananta Kranti, Adyashanti, Rupert Spira, Mooji, Jeff Foster and Ramana Maharshi.",
+  "note": null
+ },
+ {
+  "id": "chris-west--influenced_by--nisargadatta-maharaj",
+  "from": "chris-west",
+  "to": "nisargadatta-maharaj",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://www.youtube.com/watch?v=ew3z5ftSBOM",
+  "evidence": "Deep Insights from \"I Am That\": Nisargadatta's Teachings That Hit Me Hard",
+  "note": null
+ },
+ {
+  "id": "chris-west--influenced_by--ramana-maharshi",
+  "from": "chris-west",
+  "to": "ramana-maharshi",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://www.youtube.com/watch?v=xprm4t2d_nM",
+  "evidence": "I've been shaped by many great teachers, including Craig Holliday, Ananta Kranti, Adyashanti, Rupert Spira, Mooji, Jeff Foster and Ramana Maharshi.",
+  "note": null
+ },
+ {
+  "id": "chris-west--influenced_by--rupert-spira",
+  "from": "chris-west",
+  "to": "rupert-spira",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://www.youtube.com/watch?v=xprm4t2d_nM",
+  "evidence": "I've been shaped by many great teachers, including Craig Holliday, Ananta Kranti, Adyashanti, Rupert Spira, Mooji, Jeff Foster and Ramana Maharshi.",
+  "note": null
+ },
+ {
+  "id": "dalai-lama--influenced_by--nagarjuna",
+  "from": "dalai-lama",
+  "to": "nagarjuna",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/14th_Dalai_Lama",
+  "evidence": "written by the 17 pandits or great masters of the Nalanda tradition, such as Nagarjuna",
+  "note": "his teachings are usually based on these texts"
+ },
+ {
+  "id": "daniel-ingram--influenced_by--mahasi-sayadaw",
+  "from": "daniel-ingram",
+  "to": "mahasi-sayadaw",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Daniel_Ingram_(author)",
+  "evidence": "Ingram describes Mahasi Sayadaw and Bill Hamilton as important influences.",
+  "note": null
+ },
+ {
+  "id": "dhammarato--studied_with--buddhadasa",
+  "from": "dhammarato",
+  "to": "buddhadasa",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://opensanghafoundation.org/teachers/dhammarato/index.html",
+  "evidence": "Dhammarato is a lineaged teacher who studied under Bhikku Buddhadasa and Achan Pho at Wat Suan Mokh",
+  "note": null
+ },
+ {
+  "id": "dogen--in_lineage_of--huineng",
+  "from": "dogen",
+  "to": "huineng",
+  "type": "in_lineage_of",
+  "confidence": "medium",
+  "source": "https://en.wikipedia.org/wiki/Five_Houses_of_Ch%C3%A1n",
+  "evidence": "the sixth and last ancestral founder, Huineng (惠能; 638–713), was one of the giants of Chan history, and all surviving schools regard him as their ancestor.",
+  "note": "traditional lineage, via the Caodong/Soto school"
+ },
+ {
+  "id": "douglas-harding--influenced_by--ramana-maharshi",
+  "from": "douglas-harding",
+  "to": "ramana-maharshi",
+  "type": "influenced_by",
+  "confidence": "medium",
+  "source": "https://headless.org/book-extracts/on-having-no-head",
+  "evidence": "So does Ramana Maharshi’s insistence that it is easier to see What and Who we really are than to see a gooseberry in the palm of our hand",
+  "note": "Harding cites Ramana as confirming his view; not presented as the origin of it."
+ },
+ {
+  "id": "eckhart-tolle--influenced_by--jiddu-krishnamurti",
+  "from": "eckhart-tolle",
+  "to": "jiddu-krishnamurti",
+  "type": "influenced_by",
+  "confidence": "medium",
+  "source": "https://crossjostle.blogspot.com/2009/08/eckhart-tolle-speaks-of-his-teachers.html",
+  "evidence": "the work I do is a coming together of the teaching \"stream,\" if you want to call it that, of Krishnamurti and Ramana Maharshi.",
+  "note": "blog reprint of an interview with John Parker; did not meet"
+ },
+ {
+  "id": "eckhart-tolle--influenced_by--ramana-maharshi",
+  "from": "eckhart-tolle",
+  "to": "ramana-maharshi",
+  "type": "influenced_by",
+  "confidence": "medium",
+  "source": "https://crossjostle.blogspot.com/2009/08/eckhart-tolle-speaks-of-his-teachers.html",
+  "evidence": "the work I do is a coming together of the teaching \"stream,\" if you want to call it that, of Krishnamurti and Ramana Maharshi.",
+  "note": "blog reprint of an interview with John Parker; did not meet"
+ },
+ {
+  "id": "eli-jaxon-bear--authorized_by--papaji",
+  "from": "eli-jaxon-bear",
+  "to": "papaji",
+  "type": "authorized_by",
+  "confidence": "high",
+  "source": "https://leela.org/biography/",
+  "evidence": "his teacher sent him back into the world to share his unique psychological insights",
+  "note": null
+ },
+ {
+  "id": "eli-jaxon-bear--studied_with--papaji",
+  "from": "eli-jaxon-bear",
+  "to": "papaji",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://leela.org/biography/",
+  "evidence": "he met his final teacher, Sri H.W.L Poonja, lovingly known as Papaji",
+  "note": null
+ },
+ {
+  "id": "erik-ireland--influenced_by--angelo-dilullo",
+  "from": "erik-ireland",
+  "to": "angelo-dilullo",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://www.youtube.com/watch?v=rkXTW3XfNW4",
+  "evidence": "With endless gratitude for @SimplyAlwaysAwake, the friend who showed me the edge and let me know it was ok to just fall.",
+  "note": null
+ },
+ {
+  "id": "francis-lucille--authorized_by--jean-klein",
+  "from": "francis-lucille",
+  "to": "jean-klein",
+  "type": "authorized_by",
+  "confidence": "medium",
+  "source": "https://spirituality-media.com/lexicon/jean-klein",
+  "evidence": "Francis Lucille met him in the early 1970s and was authorised to teach in 1985.",
+  "note": "Weak source and disputed: a SpiritualTeachers.org review says Klein never asked or permitted Lucille to teach."
+ },
+ {
+  "id": "francis-lucille--influenced_by--jiddu-krishnamurti",
+  "from": "francis-lucille",
+  "to": "jiddu-krishnamurti",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://batgap.com/francis-lucille-interview-transcript/",
+  "evidence": "I didn’t start with Jean Klein, I started with Krishnamurti.",
+  "note": null
+ },
+ {
+  "id": "francis-lucille--studied_with--jean-klein",
+  "from": "francis-lucille",
+  "to": "jean-klein",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://francislucille.com/",
+  "evidence": "As a longtime friend and student of Jean Klein, whom he met in 1975",
+  "note": null
+ },
+ {
+  "id": "gangaji--authorized_by--papaji",
+  "from": "gangaji",
+  "to": "papaji",
+  "type": "authorized_by",
+  "confidence": "high",
+  "source": "https://gangaji.org/about-gangaji",
+  "evidence": "Papaji gave Toni the name Gangaji and asked that she bring his teaching to the West.",
+  "note": null
+ },
+ {
+  "id": "gangaji--influenced_by--ramana-maharshi",
+  "from": "gangaji",
+  "to": "ramana-maharshi",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Gangaji",
+  "evidence": "Gangaji holds satsang, which is strongly influenced by Ramana Maharshi and Papaji.",
+  "note": null
+ },
+ {
+  "id": "gangaji--studied_with--papaji",
+  "from": "gangaji",
+  "to": "papaji",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://gangaji.org/about-gangaji",
+  "evidence": "In 1990, Gangaji met her teacher, Sri H.W.L. Poonja, known as Papaji.",
+  "note": null
+ },
+ {
+  "id": "gaudapada--influenced_by--nagarjuna",
+  "from": "gaudapada",
+  "to": "nagarjuna",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Gaudapada",
+  "evidence": "he cites some Buddhist views of Nāgārjuna and Asanga",
+  "note": "cites his views; Gaudapada's doctrine remains Vedantic"
+ },
+ {
+  "id": "greg-goode--influenced_by--atmananda-krishna-menon",
+  "from": "greg-goode",
+  "to": "atmananda-krishna-menon",
+  "type": "influenced_by",
+  "confidence": "medium",
+  "source": "https://www.hachette.co.uk/contributor/greg-goode/",
+  "evidence": "the Direct-Path influences of Francis Lucille and Sri Atmananda",
+  "note": "publisher bio"
+ },
+ {
+  "id": "greg-goode--influenced_by--francis-lucille",
+  "from": "greg-goode",
+  "to": "francis-lucille",
+  "type": "influenced_by",
+  "confidence": "medium",
+  "source": "https://www.hachette.co.uk/contributor/greg-goode/",
+  "evidence": "the Direct-Path influences of Francis Lucille and Sri Atmananda",
+  "note": "publisher bio"
+ },
+ {
+  "id": "hafez--influenced_by--rumi",
+  "from": "hafez",
+  "to": "rumi",
+  "type": "influenced_by",
+  "confidence": "medium",
+  "source": "https://en.wikipedia.org/wiki/Hafez",
+  "evidence": "he is said to have known by heart the works of Rumi, Saadi, Attar Neyshapuri, and Nizami Ganjavi.",
+  "note": "traditional report"
+ },
+ {
+  "id": "hakuin--in_lineage_of--linji",
+  "from": "hakuin",
+  "to": "linji",
+  "type": "in_lineage_of",
+  "confidence": "high",
+  "source": "https://www.ebsco.com/research-starters/history/hakuin",
+  "evidence": "Hakuin’s Rinzai sect was the Japanese branch of the Chinese Linji tradition, established by the Zen patriarch Linji in ninth century China.",
+  "note": null
+ },
+ {
+  "id": "huineng--in_lineage_of--bodhidharma",
+  "from": "huineng",
+  "to": "bodhidharma",
+  "type": "in_lineage_of",
+  "confidence": "high",
+  "source": "https://iep.utm.edu/huineng/",
+  "evidence": "Huineng traces the transmission of his teachings back through various masters to Bodhidharma.",
+  "note": "traditional genealogy from the Platform Sutra"
+ },
+ {
+  "id": "jakusho-kwong--in_lineage_of--dogen",
+  "from": "jakusho-kwong",
+  "to": "dogen",
+  "type": "in_lineage_of",
+  "confidence": "high",
+  "source": "https://www.guidestar.org/profile/23-7304793",
+  "evidence": "Jakusho Kwong-roshi is the 91st generation in the lineage of Shakyamuni Buddha and Eihei Dōgen Zenji transmitted through Shunryu Suzuki.",
+  "note": "his centre's own profile"
+ },
+ {
+  "id": "jakusho-kwong--studied_with--shunryu-suzuki",
+  "from": "jakusho-kwong",
+  "to": "shunryu-suzuki",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Jakusho_Kwong",
+  "evidence": "In 1960, he began studying Soto Zen with Shunryu Suzuki in San Francisco",
+  "note": "Suzuki died before transmitting; Hoitsu Suzuki completed it"
+ },
+ {
+  "id": "jean-klein--influenced_by--atmananda-krishna-menon",
+  "from": "jean-klein",
+  "to": "atmananda-krishna-menon",
+  "type": "influenced_by",
+  "confidence": "medium",
+  "source": "https://www.stillnessspeaks.com/teacher/jean-klein/",
+  "evidence": "traveled to India where he was influenced by Sri Atmananda Krishna Menon",
+  "note": "Extent of personal contact unclear; Klein's Indian teacher is usually given as Pandit Veeraraghavachar."
+ },
+ {
+  "id": "jim-newman--influenced_by--tony-parsons",
+  "from": "jim-newman",
+  "to": "tony-parsons",
+  "type": "influenced_by",
+  "confidence": "medium",
+  "source": "https://www.awakeningcollective.org/jim-newman-non-duality.html",
+  "evidence": "after encountering the radical non-duality school of thought from Tony Parsons, his understanding and presentation shifted",
+  "note": null
+ },
+ {
+  "id": "joan-tollifson--influenced_by--gangaji",
+  "from": "joan-tollifson",
+  "to": "gangaji",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://www.joantollifson.com/recommend.html",
+  "evidence": "Gangaji has been an important teacher for me.",
+  "note": "says Joan was a devotee decades ago"
+ },
+ {
+  "id": "joan-tollifson--influenced_by--jiddu-krishnamurti",
+  "from": "joan-tollifson",
+  "to": "jiddu-krishnamurti",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://www.joantollifson.com/recommend.html",
+  "evidence": "He had a very big impact on me and on my main teacher and friend, Toni Packer.",
+  "note": null
+ },
+ {
+  "id": "joan-tollifson--influenced_by--nisargadatta-maharaj",
+  "from": "joan-tollifson",
+  "to": "nisargadatta-maharaj",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://www.joantollifson.com/recommend.html",
+  "evidence": "Nisargadatta has had a huge impact on me",
+  "note": null
+ },
+ {
+  "id": "joan-tollifson--influenced_by--shunryu-suzuki",
+  "from": "joan-tollifson",
+  "to": "shunryu-suzuki",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://www.joantollifson.com/recommend.html",
+  "evidence": "I spent a number of years practicing Zen in his lineage, and so he has been a very important teacher for me.",
+  "note": "did not meet him"
+ },
+ {
+  "id": "joan-tollifson--influenced_by--tony-parsons",
+  "from": "joan-tollifson",
+  "to": "tony-parsons",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://www.joantollifson.com/recommend.html",
+  "evidence": "Meeting him years ago was very liberating",
+  "note": null
+ },
+ {
+  "id": "joan-tollifson--studied_with--adyashanti",
+  "from": "joan-tollifson",
+  "to": "adyashanti",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://www.joantollifson.com/recommend.html",
+  "evidence": "I attended a one-day retreat with him many years ago and he was very helpful to me on this very question.",
+  "note": "brief: one-day retreat"
+ },
+ {
+  "id": "joan-tollifson--studied_with--francis-lucille",
+  "from": "joan-tollifson",
+  "to": "francis-lucille",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://www.joantollifson.com/recommend.html",
+  "evidence": "I attended a retreat with him many years ago, and that retreat, a few videos and his first book Eternity Now touched me deeply",
+  "note": null
+ },
+ {
+  "id": "joan-tollifson--studied_with--jean-klein",
+  "from": "joan-tollifson",
+  "to": "jean-klein",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://www.joantollifson.com/recommend.html",
+  "evidence": "I had the good fortune to attend several retreats with him toward the end of his life and was deeply touched by him.",
+  "note": null
+ },
+ {
+  "id": "joan-tollifson--studied_with--toni-packer",
+  "from": "joan-tollifson",
+  "to": "toni-packer",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://www.joantollifson.com/recommend.html",
+  "evidence": "Toni was my main teacher (although she never used that word)",
+  "note": null
+ },
+ {
+  "id": "john-of-the-cross--influenced_by--teresa-of-avila",
+  "from": "john-of-the-cross",
+  "to": "teresa-of-avila",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/John_of_the_Cross",
+  "evidence": "influenced by Teresa of Ávila, helped found the Discalced Carmelites",
+  "note": null
+ },
+ {
+  "id": "kabir--influenced_by--shankara",
+  "from": "kabir",
+  "to": "shankara",
+  "type": "influenced_by",
+  "confidence": "medium",
+  "source": "https://en.wikipedia.org/wiki/Kabir",
+  "evidence": "Lorenzen and Adrián Muñoz trace these ideas of God in Kabir's philosophy as nirguna Brahman to those in Adi Shankara's theories",
+  "note": "scholarly interpretation, no direct contact"
+ },
+ {
+  "id": "kevin-schanilec--influenced_by--buddha",
+  "from": "kevin-schanilec",
+  "to": "buddha",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://simplytheseen.com/about.html",
+  "evidence": "The approach I present here is the path the Buddha is recorded to have discovered and then taught.",
+  "note": null
+ },
+ {
+  "id": "kogen--studied_with--adyashanti",
+  "from": "kogen",
+  "to": "adyashanti",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://seeyournature.org/about",
+  "evidence": "and have worked directly in the retreat setting and one-on-one with teachers such as my root monastic teacher, Tangen Harada Roshi, as well as with Jakusho Kwong Roshi, Shodo Harada Roshi, Wu Bong Sunim, Adyashanti and Angelo Dilullo.",
+  "note": null
+ },
+ {
+  "id": "kogen--studied_with--angelo-dilullo",
+  "from": "kogen",
+  "to": "angelo-dilullo",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://seeyournature.org/about",
+  "evidence": "and have worked directly in the retreat setting and one-on-one with teachers such as my root monastic teacher, Tangen Harada Roshi, as well as with Jakusho Kwong Roshi, Shodo Harada Roshi, Wu Bong Sunim, Adyashanti and Angelo Dilullo.",
+  "note": null
+ },
+ {
+  "id": "kogen--studied_with--jakusho-kwong",
+  "from": "kogen",
+  "to": "jakusho-kwong",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://seeyournature.org/about",
+  "evidence": "and have worked directly in the retreat setting and one-on-one with teachers such as my root monastic teacher, Tangen Harada Roshi, as well as with Jakusho Kwong Roshi, Shodo Harada Roshi, Wu Bong Sunim, Adyashanti and Angelo Dilullo.",
+  "note": null
+ },
+ {
+  "id": "kogen--studied_with--shodo-harada",
+  "from": "kogen",
+  "to": "shodo-harada",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://seeyournature.org/about",
+  "evidence": "and have worked directly in the retreat setting and one-on-one with teachers such as my root monastic teacher, Tangen Harada Roshi, as well as with Jakusho Kwong Roshi, Shodo Harada Roshi, Wu Bong Sunim, Adyashanti and Angelo Dilullo.",
+  "note": null
+ },
+ {
+  "id": "linji--in_lineage_of--huineng",
+  "from": "linji",
+  "to": "huineng",
+  "type": "in_lineage_of",
+  "confidence": "medium",
+  "source": "https://en.wikipedia.org/wiki/Five_Houses_of_Ch%C3%A1n",
+  "evidence": "the sixth and last ancestral founder, Huineng (惠能; 638–713), was one of the giants of Chan history, and all surviving schools regard him as their ancestor.",
+  "note": "traditional; the Huineng-Huairang link in this line is doubted"
+ },
+ {
+  "id": "lisa-cairns--influenced_by--adyashanti",
+  "from": "lisa-cairns",
+  "to": "adyashanti",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://batgap.com/lisa-cairns-interview-transcript/",
+  "evidence": "the teachings of Buddhism first, and Eckhart Tolle and Adyashanti. And it all built up and built up",
+  "note": null
+ },
+ {
+  "id": "lisa-cairns--influenced_by--eckhart-tolle",
+  "from": "lisa-cairns",
+  "to": "eckhart-tolle",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://batgap.com/lisa-cairns-interview-transcript/",
+  "evidence": "the teachings of Buddhism first, and Eckhart Tolle and Adyashanti. And it all built up and built up",
+  "note": null
+ },
+ {
+  "id": "lisa-cairns--studied_with--ramesh-balsekar",
+  "from": "lisa-cairns",
+  "to": "ramesh-balsekar",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://batgap.com/lisa-cairns-interview-transcript/",
+  "evidence": "that’s when I went and met Ramesh, and then met Roger and ended up over here.",
+  "note": null
+ },
+ {
+  "id": "lisa-cairns--studied_with--tony-parsons",
+  "from": "lisa-cairns",
+  "to": "tony-parsons",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://batgap.com/lisa-cairns-interview-transcript/",
+  "evidence": "And then I hung around with Tony for a year, a year-and-half.",
+  "note": null
+ },
+ {
+  "id": "loch-kelly--authorized_by--adyashanti",
+  "from": "loch-kelly",
+  "to": "adyashanti",
+  "type": "authorized_by",
+  "confidence": "high",
+  "source": "https://thus.org/?p=43126",
+  "evidence": "Having been asked by Adyashanti in 2004 to share the Dharma and teach the direct path",
+  "note": null
+ },
+ {
+  "id": "loch-kelly--authorized_by--mingyur-rinpoche",
+  "from": "loch-kelly",
+  "to": "mingyur-rinpoche",
+  "type": "authorized_by",
+  "confidence": "medium",
+  "source": "https://batgap.com/loch-kelly-transcript/",
+  "evidence": "who was asked to teach Sutra Mahamudra by Mingyur Rinpoche and non-dual meditation by Adyashanti",
+  "note": null
+ },
+ {
+  "id": "loch-kelly--studied_with--tulku-urgyen",
+  "from": "loch-kelly",
+  "to": "tulku-urgyen",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://thus.org/?p=43126",
+  "evidence": "He has also studied the non-dual traditions of Dzogchen with Tulku Urgyen Rinpoche in Nepal",
+  "note": null
+ },
+ {
+  "id": "longchenpa--in_lineage_of--padmasambhava",
+  "from": "longchenpa",
+  "to": "padmasambhava",
+  "type": "in_lineage_of",
+  "confidence": "medium",
+  "source": "https://en.wikipedia.org/wiki/Longchenpa",
+  "evidence": "The incarnation lineage of Longchenpa is traced to Princess Pema Sal (c.758-766), King Trisong Deutsen's daughter and Padmasambhava's student",
+  "note": "traditional"
+ },
+ {
+  "id": "maria-schonfeld--influenced_by--byron-katie",
+  "from": "maria-schonfeld",
+  "to": "byron-katie",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://www.mariaschonfeld.com/about",
+  "evidence": "self-inquiry facilitator (using The Work of Byron Katie",
+  "note": "uses The Work; direct study not stated"
+ },
+ {
+  "id": "marpa--authorized_by--naropa",
+  "from": "marpa",
+  "to": "naropa",
+  "type": "authorized_by",
+  "confidence": "medium",
+  "source": "https://en.wikipedia.org/wiki/Marpa_Lotsawa",
+  "evidence": "Marpa now had received the full transmission, so Naropa formally declared Marpa to be his successor",
+  "note": "traditional; some accounts say Marpa never studied with Naropa directly"
+ },
+ {
+  "id": "marpa--studied_with--naropa",
+  "from": "marpa",
+  "to": "naropa",
+  "type": "studied_with",
+  "confidence": "medium",
+  "source": "https://en.wikipedia.org/wiki/Marpa_Lotsawa",
+  "evidence": "Marpa spent twelve years studying with Naropa and other great Indian gurus, most prominently Maitripada.",
+  "note": "traditional; some accounts say the link ran through intermediary disciples"
+ },
+ {
+  "id": "michael-taft--studied_with--shinzen-young",
+  "from": "michael-taft",
+  "to": "shinzen-young",
+  "type": "studied_with",
+  "confidence": "medium",
+  "source": "https://www.spiritualteachers.org/?p=949",
+  "evidence": "Some of the favorite teachers Michael Taft has worked with are Anandi Ma and Shinzen Young.",
+  "note": null
+ },
+ {
+  "id": "milarepa--authorized_by--marpa",
+  "from": "milarepa",
+  "to": "marpa",
+  "type": "authorized_by",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Milarepa",
+  "evidence": "Marpa transmitted Tantric initiations and instructions to Milarepa",
+  "note": "traditional biography"
+ },
+ {
+  "id": "milarepa--studied_with--marpa",
+  "from": "milarepa",
+  "to": "marpa",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Milarepa",
+  "evidence": "He was a student of Marpa Lotsawa, and a major figure in the history of the Kagyu school of Tibetan Buddhism.",
+  "note": null
+ },
+ {
+  "id": "mingyur-rinpoche--in_lineage_of--milarepa",
+  "from": "mingyur-rinpoche",
+  "to": "milarepa",
+  "type": "in_lineage_of",
+  "confidence": "medium",
+  "source": "https://en.wikipedia.org/wiki/Yongey_Mingyur_Rinpoche",
+  "evidence": "teacher and master of the Karma Kagyu and Nyingma lineages of Tibetan Buddhism.",
+  "note": "source names the Karma Kagyu lineage, not Milarepa"
+ },
+ {
+  "id": "mingyur-rinpoche--studied_with--tulku-urgyen",
+  "from": "mingyur-rinpoche",
+  "to": "tulku-urgyen",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Yongey_Mingyur_Rinpoche",
+  "evidence": "From the age of nine,[1] his father, Tulku Urgyen Rinpoche,[1] taught him meditation",
+  "note": null
+ },
+ {
+  "id": "mooji--studied_with--papaji",
+  "from": "mooji",
+  "to": "papaji",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://mooji.org/mooji",
+  "evidence": "Mooji spent a few months in Lucknow in Papaji’s gracious presence.",
+  "note": "Attended satsang from 1993; no source found for formal authorization to teach."
+ },
+ {
+  "id": "nagarjuna--influenced_by--buddha",
+  "from": "nagarjuna",
+  "to": "buddha",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Nagarjuna",
+  "evidence": "In the eyes of Nāgārjuna, the Buddha was not merely a forerunner, but the very founder of the Madhyamaka system.",
+  "note": null
+ },
+ {
+  "id": "naropa--authorized_by--tilopa",
+  "from": "naropa",
+  "to": "tilopa",
+  "type": "authorized_by",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Naropa",
+  "evidence": "When he finally met Tilopa, he was given the four complete transmission lineages which he then began to practice.",
+  "note": "traditional hagiographic account"
+ },
+ {
+  "id": "naropa--studied_with--tilopa",
+  "from": "naropa",
+  "to": "tilopa",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Naropa",
+  "evidence": "Naropa spent a total of twelve years with Tilopa.",
+  "note": "traditional hagiographic account"
+ },
+ {
+  "id": "nisargadatta-maharaj--studied_with--siddharameshwar-maharaj",
+  "from": "nisargadatta-maharaj",
+  "to": "siddharameshwar-maharaj",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Nisargadatta_Maharaj",
+  "evidence": "In 1933, he was introduced to his guru, Siddharameshwar Maharaj",
+  "note": "Godman reports Siddharameshwar did not allow him to appoint a successor."
+ },
+ {
+  "id": "papaji--studied_with--ramana-maharshi",
+  "from": "papaji",
+  "to": "ramana-maharshi",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/H._W._L._Poonja",
+  "evidence": "Like his teacher Sri Ramana, his message was always that the Self is already realised and always free.",
+  "note": "No formal authorization; David Godman says Ramana gave no one permission to teach."
+ },
+ {
+  "id": "pema-chodron--studied_with--chogyam-trungpa",
+  "from": "pema-chodron",
+  "to": "chogyam-trungpa",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Pema_Ch%C3%B6dr%C3%B6n",
+  "evidence": "While in the United States she studied with Trungpa Rinpoche in San Francisco.",
+  "note": null
+ },
+ {
+  "id": "philip-kapleau--authorized_by--yasutani-hakuun",
+  "from": "philip-kapleau",
+  "to": "yasutani-hakuun",
+  "type": "authorized_by",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Philip_Kapleau",
+  "evidence": "I have only said that he gave me permission to teach, and that is true.",
+  "note": "permission to teach, not Dharma transmission; 'he' is Yasutani"
+ },
+ {
+  "id": "philip-kapleau--studied_with--harada-daiun",
+  "from": "philip-kapleau",
+  "to": "harada-daiun",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Philip_Kapleau",
+  "evidence": "then rigorously with Daiun Harada at the temple Hosshin-ji",
+  "note": null
+ },
+ {
+  "id": "philip-kapleau--studied_with--yasutani-hakuun",
+  "from": "philip-kapleau",
+  "to": "yasutani-hakuun",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Philip_Kapleau",
+  "evidence": "Later he became a disciple of Hakuun Yasutani, a dharma heir of Harada.",
+  "note": null
+ },
+ {
+  "id": "ram-dass--studied_with--neem-karoli-baba",
+  "from": "ram-dass",
+  "to": "neem-karoli-baba",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Ram_Dass",
+  "evidence": "In 1967, Alpert traveled to India and became a disciple of Hindu guru Neem Karoli Baba",
+  "note": null
+ },
+ {
+  "id": "ramana-maharshi--influenced_by--shankara",
+  "from": "ramana-maharshi",
+  "to": "shankara",
+  "type": "influenced_by",
+  "confidence": "medium",
+  "source": "https://en.wikipedia.org/wiki/Ramana_Maharshi",
+  "evidence": "Shankara's Vivekachudamani, and Yoga Vasistha ... Ramana Maharshi read the books too",
+  "note": "read Shankara's work after his own awakening; no teacher-student claim"
+ },
+ {
+  "id": "ramesh-balsekar--authorized_by--nisargadatta-maharaj",
+  "from": "ramesh-balsekar",
+  "to": "nisargadatta-maharaj",
+  "type": "authorized_by",
+  "confidence": "medium",
+  "source": "https://www.lifepositive.com/guru-of-the-last-resort",
+  "evidence": "Balsekar was authorized to speak on his behalf.",
+  "note": "Rests on Balsekar's own account of an informal remark; not a formal appointment as successor."
+ },
+ {
+  "id": "ramesh-balsekar--influenced_by--ramana-maharshi",
+  "from": "ramesh-balsekar",
+  "to": "ramana-maharshi",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Ramesh_Balsekar",
+  "evidence": "particularly the teachings of Ramana Maharshi and Wei Wu Wei",
+  "note": null
+ },
+ {
+  "id": "ramesh-balsekar--studied_with--nisargadatta-maharaj",
+  "from": "ramesh-balsekar",
+  "to": "nisargadatta-maharaj",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Ramesh_Balsekar",
+  "evidence": "He was disciple and principal translator of Nisargadatta Maharaj",
+  "note": null
+ },
+ {
+  "id": "raven-rise--influenced_by--adyashanti",
+  "from": "raven-rise",
+  "to": "adyashanti",
+  "type": "influenced_by",
+  "confidence": "medium",
+  "source": "https://www.youtube.com/watch?v=VLXlXxrTb-I",
+  "evidence": "Adyashanti teaches a beautifully simple and powerful technique that I call Neck Up / Neck Down.",
+  "note": "in the K2BP2p2PvLE conversation also calls Adyashanti the main thread of the path (captions)"
+ },
+ {
+  "id": "raven-rise--studied_with--angelo-dilullo",
+  "from": "raven-rise",
+  "to": "angelo-dilullo",
+  "type": "studied_with",
+  "confidence": "unverified",
+  "source": null,
+  "evidence": null,
+  "note": "Raven says Angelo 'pushed me off' into awakening, in Simply Always Awake video K2BP2p2PvLE (auto-captions only)"
+ },
+ {
+  "id": "richard-lang--studied_with--douglas-harding",
+  "from": "richard-lang",
+  "to": "douglas-harding",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://headless.org/contact/richard-lang.htm",
+  "evidence": "He first saw who he really was when he attended a workshop with Douglas Harding in 1970.",
+  "note": null
+ },
+ {
+  "id": "robert-adams--influenced_by--ramana-maharshi",
+  "from": "robert-adams",
+  "to": "ramana-maharshi",
+  "type": "influenced_by",
+  "confidence": "medium",
+  "source": "https://www.robertadamsinfinityinstitute.org/",
+  "evidence": "the practices of Self Inquiry, and the I Am Meditation along with Devotional Surrender to the American audience after his confirmation visit with Ramana in India",
+  "note": "The visit itself is disputed."
+ },
+ {
+  "id": "robert-adams--studied_with--ramana-maharshi",
+  "from": "robert-adams",
+  "to": "ramana-maharshi",
+  "type": "studied_with",
+  "confidence": "unverified",
+  "source": null,
+  "evidence": null,
+  "note": "Claimed by Adams; never verified, and Ramana Ashram's The Mountain Path concluded he was not there. His institute cites an account by V. Ganesan supporting the visit."
+ },
+ {
+  "id": "rumi--studied_with--shams-tabrizi",
+  "from": "rumi",
+  "to": "shams-tabrizi",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Shams_Tabrizi",
+  "evidence": "Tradition holds that Shams taught Rumi in seclusion in Konya for a period of forty days",
+  "note": "traditional account"
+ },
+ {
+  "id": "rupert-spira--influenced_by--atmananda-krishna-menon",
+  "from": "rupert-spira",
+  "to": "atmananda-krishna-menon",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Rupert_Spira",
+  "evidence": "Francis Lucille, who introduced him to the teachings of Atmananda Krishna Menon",
+  "note": "through Lucille"
+ },
+ {
+  "id": "rupert-spira--influenced_by--nisargadatta-maharaj",
+  "from": "rupert-spira",
+  "to": "nisargadatta-maharaj",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Rupert_Spira",
+  "evidence": "he also immersed himself in the teachings of Sri Nisargadatta Maharaj and Ramana Maharshi",
+  "note": null
+ },
+ {
+  "id": "rupert-spira--influenced_by--ramana-maharshi",
+  "from": "rupert-spira",
+  "to": "ramana-maharshi",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Rupert_Spira",
+  "evidence": "he also immersed himself in the teachings of Sri Nisargadatta Maharaj and Ramana Maharshi",
+  "note": null
+ },
+ {
+  "id": "rupert-spira--influenced_by--rumi",
+  "from": "rupert-spira",
+  "to": "rumi",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Rupert_Spira",
+  "evidence": "Spira cites his spiritual journey as starting when, aged fifteen, he first discovered the work of the 13th-century Persian poet Rumi.",
+  "note": null
+ },
+ {
+  "id": "rupert-spira--studied_with--francis-lucille",
+  "from": "rupert-spira",
+  "to": "francis-lucille",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Rupert_Spira",
+  "evidence": "In 1997, Spira met his main teacher Francis Lucille",
+  "note": null
+ },
+ {
+  "id": "rupert-spira--studied_with--jiddu-krishnamurti",
+  "from": "rupert-spira",
+  "to": "jiddu-krishnamurti",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Rupert_Spira",
+  "evidence": "in the late 1970s, he attended the last teachings Jiddu Krishnamurti gave at Brockwood Park.",
+  "note": "attended talks"
+ },
+ {
+  "id": "ryan-burton--influenced_by--ramana-maharshi",
+  "from": "ryan-burton",
+  "to": "ramana-maharshi",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://www.afterawakening.com",
+  "evidence": "reading a single sentence by Ramana Maharshi",
+  "note": null
+ },
+ {
+  "id": "sailor-bob-adamson--studied_with--nisargadatta-maharaj",
+  "from": "sailor-bob-adamson",
+  "to": "nisargadatta-maharaj",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://www.sailorbobadamson.com/",
+  "evidence": "In 1976/77 he spent twelve months with Sri Nisargadatta Maharaj in Bombay",
+  "note": null
+ },
+ {
+  "id": "saja-fendel--influenced_by--ram-dass",
+  "from": "saja-fendel",
+  "to": "ram-dass",
+  "type": "influenced_by",
+  "confidence": "medium",
+  "source": "https://www.youtube.com/watch?v=PGZN8taqDK8",
+  "evidence": "His approach extends and complements his teachers Rupert Spira & Francis Lucille alongside his early teacher Ram Dass.",
+  "note": "early teacher; host organisation's description"
+ },
+ {
+  "id": "saja-fendel--studied_with--francis-lucille",
+  "from": "saja-fendel",
+  "to": "francis-lucille",
+  "type": "studied_with",
+  "confidence": "medium",
+  "source": "https://www.youtube.com/watch?v=PGZN8taqDK8",
+  "evidence": "His approach extends and complements his teachers Rupert Spira & Francis Lucille alongside his early teacher Ram Dass.",
+  "note": "host organisation's description"
+ },
+ {
+  "id": "saja-fendel--studied_with--rupert-spira",
+  "from": "saja-fendel",
+  "to": "rupert-spira",
+  "type": "studied_with",
+  "confidence": "medium",
+  "source": "https://www.youtube.com/watch?v=PGZN8taqDK8",
+  "evidence": "His approach extends and complements his teachers Rupert Spira & Francis Lucille alongside his early teacher Ram Dass.",
+  "note": "host organisation's description"
+ },
+ {
+  "id": "sam-harris--studied_with--papaji",
+  "from": "sam-harris",
+  "to": "papaji",
+  "type": "studied_with",
+  "confidence": "medium",
+  "source": "https://en.wikipedia.org/wiki/H._W._L._Poonja",
+  "evidence": "Sam Harris also visited Poonjaji several times in the early 1990s.",
+  "note": "visits"
+ },
+ {
+  "id": "sam-harris--studied_with--tulku-urgyen",
+  "from": "sam-harris",
+  "to": "tulku-urgyen",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Tulku_Urgyen_Rinpoche",
+  "evidence": "Author and neuroscientist Sam Harris was a student of Tulku Urgyen Rinpoche.",
+  "note": null
+ },
+ {
+  "id": "shankara--in_lineage_of--gaudapada",
+  "from": "shankara",
+  "to": "gaudapada",
+  "type": "in_lineage_of",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Gaudapada",
+  "evidence": "his ideas inspired others such as Adi Shankara who called him a Paramaguru (highest teacher).",
+  "note": "traditionally his teacher's teacher, via Govinda"
+ },
+ {
+  "id": "shodo-harada--in_lineage_of--hakuin",
+  "from": "shodo-harada",
+  "to": "hakuin",
+  "type": "in_lineage_of",
+  "confidence": "medium",
+  "source": "https://tns.commonweal.org/?p=473",
+  "evidence": "heir to the teachings of Rinzai sect Zen Buddhism as passed down in Japan from Hakuin and his successors.",
+  "note": null
+ },
+ {
+  "id": "shunryu-suzuki--in_lineage_of--dogen",
+  "from": "shunryu-suzuki",
+  "to": "dogen",
+  "type": "in_lineage_of",
+  "confidence": "medium",
+  "source": "https://www.guidestar.org/profile/23-7304793",
+  "evidence": "Jakusho Kwong-roshi is the 91st generation in the lineage of Shakyamuni Buddha and Eihei Dōgen Zenji transmitted through Shunryu Suzuki.",
+  "note": "lineage stated in the profile of his student's centre"
+ },
+ {
+  "id": "siddharameshwar-maharaj--studied_with--bhausaheb-maharaj",
+  "from": "siddharameshwar-maharaj",
+  "to": "bhausaheb-maharaj",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Siddharameshwar_Maharaj",
+  "evidence": "he was initiated into Inchagiri by his guru Shri Bhausaheb Maharaj",
+  "note": "initiated 1906"
+ },
+ {
+  "id": "swami-sarvapriyananda--in_lineage_of--ramakrishna",
+  "from": "swami-sarvapriyananda",
+  "to": "ramakrishna",
+  "type": "in_lineage_of",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Swami_Sarvapriyananda",
+  "evidence": "Sarvapriyananda received mantra initiation into the Ramakrishna Order from Swami Bhuteshananda",
+  "note": null
+ },
+ {
+  "id": "swami-sarvapriyananda--influenced_by--vivekananda",
+  "from": "swami-sarvapriyananda",
+  "to": "vivekananda",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Swami_Sarvapriyananda",
+  "evidence": "He has said that he was drawn to Ramakrishna and Swami Vivekananda from childhood.",
+  "note": null
+ },
+ {
+  "id": "taizan-maezumi--authorized_by--yasutani-hakuun",
+  "from": "taizan-maezumi",
+  "to": "yasutani-hakuun",
+  "type": "authorized_by",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Taizan_Maezumi",
+  "evidence": "completing kōan study under him[a] and receiving his inka (dharma transmission)[web 1] in 1970",
+  "note": "'him' is Yasutani; Maezumi also received inka from Koryu Osaka"
+ },
+ {
+  "id": "taizan-maezumi--studied_with--yasutani-hakuun",
+  "from": "taizan-maezumi",
+  "to": "yasutani-hakuun",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Taizan_Maezumi",
+  "evidence": "Also in 1967, Maezumi began the study of the Takuju koan-curriculum with Hakuun Yasutani, who had left the Soto-sect, completing kōan study under him",
+  "note": null
+ },
+ {
+  "id": "thich-nhat-hanh--in_lineage_of--linji",
+  "from": "thich-nhat-hanh",
+  "to": "linji",
+  "type": "in_lineage_of",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Th%C3%ADch_Nh%E1%BA%A5t_H%E1%BA%A1nh",
+  "evidence": "his primary teacher was Zen Master Thanh Quý Chân Thật, who was from the 41st generation of the Lâm Tế Zen school",
+  "note": "Lâm Tế is the Vietnamese Linji school; he received transmission from this teacher in 1966"
+ },
+ {
+  "id": "thomas-metzinger--influenced_by--jiddu-krishnamurti",
+  "from": "thomas-metzinger",
+  "to": "jiddu-krishnamurti",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://thomasmetzinger.com/wp-content/uploads/2024/06/Metzinger_MIT_Press_2024-1.pdf",
+  "evidence": "I had the chance to talk to Jiddu Krishnamurti all by myself",
+  "note": "one private talk in Gstaad around 1980; Wikipedia calls the meeting formative"
+ },
+ {
+  "id": "toni-packer--authorized_by--philip-kapleau",
+  "from": "toni-packer",
+  "to": "philip-kapleau",
+  "type": "authorized_by",
+  "confidence": "high",
+  "source": "https://www.springwatercenter.org/about/history/",
+  "evidence": "Toni Packer, who had been authorized to teach at the Rochester Zen Center",
+  "note": "Kapleau meant her to succeed him; she left in 1981 instead"
+ },
+ {
+  "id": "toni-packer--influenced_by--alan-watts",
+  "from": "toni-packer",
+  "to": "alan-watts",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://www.springwatercenter.org/teachers/toni-packer/",
+  "evidence": "Her interest in Zen was initially piqued by the writing of Alan Watts",
+  "note": "early interest, before her Zen training"
+ },
+ {
+  "id": "toni-packer--influenced_by--jiddu-krishnamurti",
+  "from": "toni-packer",
+  "to": "jiddu-krishnamurti",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://www.springwatercenter.org/teachers/toni-packer/",
+  "evidence": "After some time of deep self-questioning and contact with the work of J. Krishnamurti, Toni realized that she could no longer continue working within a traditional Buddhist context.",
+  "note": null
+ },
+ {
+  "id": "toni-packer--studied_with--philip-kapleau",
+  "from": "toni-packer",
+  "to": "philip-kapleau",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://www.springwatercenter.org/teachers/toni-packer/",
+  "evidence": "She began travelling to Rochester NY in 1967 to attend sesshin with Roshi Kapleau at the newly-formed Rochester Zen Center.",
+  "note": null
+ },
+ {
+  "id": "tony-parsons--studied_with--osho",
+  "from": "tony-parsons",
+  "to": "osho",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://batgap.com/transcript-of-interview-with-tony-parsons/",
+  "evidence": "You did spend a few years with Osho, didn’t you? Tony: Yeah, yeah, that was great.",
+  "note": "Parsons places this after a first awakening and before what he calls liberation."
+ },
+ {
+  "id": "tulku-urgyen--in_lineage_of--milarepa",
+  "from": "tulku-urgyen",
+  "to": "milarepa",
+  "type": "in_lineage_of",
+  "confidence": "medium",
+  "source": "https://en.wikipedia.org/wiki/Tulku_Urgyen_Rinpoche",
+  "evidence": "was a Buddhist master of the Kagyü and Nyingma lineages",
+  "note": "source names the Kagyu lineage, not Milarepa"
+ },
+ {
+  "id": "ug-krishnamurti--studied_with--jiddu-krishnamurti",
+  "from": "ug-krishnamurti",
+  "to": "jiddu-krishnamurti",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/U._G._Krishnamurti",
+  "evidence": "From 1947 to 1953, U.G. regularly attended talks given by Jiddu Krishnamurti in Madras",
+  "note": "Later rejected Jiddu Krishnamurti's teachings."
+ },
+ {
+  "id": "vivekananda--influenced_by--shankara",
+  "from": "vivekananda",
+  "to": "shankara",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Swami_Vivekananda",
+  "evidence": "Vivekananda thought that the essence of Hinduism was best expressed in Adi Shankara's Advaita Vedanta philosophy.",
+  "note": null
+ },
+ {
+  "id": "vivekananda--studied_with--ramakrishna",
+  "from": "vivekananda",
+  "to": "ramakrishna",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Swami_Vivekananda",
+  "evidence": "At the age of 18, he met Ramakrishna and became his devoted disciple",
+  "note": null
+ },
+ {
+  "id": "wayne-liquorman--authorized_by--ramesh-balsekar",
+  "from": "wayne-liquorman",
+  "to": "ramesh-balsekar",
+  "type": "authorized_by",
+  "confidence": "high",
+  "source": "https://batgap.com/wayne-liquorman/",
+  "evidence": "Wayne did not speak publicly until Ramesh asked him to do so in 1996.",
+  "note": null
+ },
+ {
+  "id": "wayne-liquorman--studied_with--ramesh-balsekar",
+  "from": "wayne-liquorman",
+  "to": "ramesh-balsekar",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://batgap.com/wayne-liquorman/",
+  "evidence": "when he met his first and final guru, Ramesh Balsekar, in September 1987",
+  "note": null
+ },
+ {
+  "id": "yasutani-hakuun--authorized_by--harada-daiun",
+  "from": "yasutani-hakuun",
+  "to": "harada-daiun",
+  "type": "authorized_by",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Hakuun_Yasutani",
+  "evidence": "received Dharma transmission in the Soto-tradition from Harada in 1943",
+  "note": null
+ },
+ {
+  "id": "yasutani-hakuun--in_lineage_of--dogen",
+  "from": "yasutani-hakuun",
+  "to": "dogen",
+  "type": "in_lineage_of",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Sanbo_Zen",
+  "evidence": "professed himself to be connected directly to Dōgen Zenji",
+  "note": "Yasutani's own claim on leaving the Soto school"
+ },
+ {
+  "id": "yasutani-hakuun--studied_with--harada-daiun",
+  "from": "yasutani-hakuun",
+  "to": "harada-daiun",
+  "type": "studied_with",
+  "confidence": "high",
+  "source": "https://en.wikipedia.org/wiki/Hakuun_Yasutani",
+  "evidence": "under Harada Daiun Sogaku, a Sōtō Rōshi who had also completed a Rinzai koan-curriculum",
+  "note": null
+ },
+ {
+  "id": "zubin-damania--influenced_by--angelo-dilullo",
+  "from": "zubin-damania",
+  "to": "angelo-dilullo",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://zdoggmd.com/awakening-1/",
+  "evidence": "And then having met Angelo, he is absolutely the real deal. And so, my own life is continuing to unfold in a way that I never would have guessed",
+  "note": null
+ },
+ {
+  "id": "zubin-damania--influenced_by--eckhart-tolle",
+  "from": "zubin-damania",
+  "to": "eckhart-tolle",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://zdoggmd.com/awakening-1/",
+  "evidence": "introduced me to this wacky, New Age-y book called “The Power of Now” by Eckhart Tolle, and I listened to it on audiobook, and I have never been the same.",
+  "note": null
+ }
+]

@@ -26,6 +26,8 @@ CACHE = ROOT / "data" / "raw" / "pages"
 # Sites that refuse automated visits, opened by hand in Chrome on the date given.
 OPENED_BY_HAND = {
     "https://www.opengatesangha.org": "2026-12-30",
+    "https://gangaji.org/": "2026-12-30",
+    "https://gangaji.org/about-gangaji": "2026-12-30",
     "https://pemachodronfoundation.org/": "2026-12-30",
     "https://www.simplyalwaysawake.com": "2026-12-30",
 }
@@ -83,6 +85,8 @@ def plain(text):
 
 
 def check_quote(r):
+    if r["source"] in OPENED_BY_HAND:  # the quote was copied from the page then
+        return None
     status, text = fetch(r["source"])
     if status != 200:
         return f"PAGE {status}", r["id"], r["source"]

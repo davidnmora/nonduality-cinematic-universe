@@ -1,1 +1,3370 @@
-[]
+[
+ {
+  "id": "abhinavagupta",
+  "name": "Abhinavagupta",
+  "born": 950,
+  "died": 1016,
+  "living": false,
+  "dates_note": "c. 950-1016",
+  "active_from": null,
+  "active_to": 1016,
+  "traditions": [
+   "kashmir-shaivism"
+  ],
+  "tier": "light",
+  "bio": "Philosopher, mystic and aesthetician from Kashmir. His Tantraloka is an encyclopedic treatise on the Trika and Kaula traditions, known today as Kashmir Shaivism; he also wrote on aesthetics.",
+  "bio_source": "https://en.wikipedia.org/wiki/Abhinavagupta",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Abhinavagupta"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Major author of Kashmir Shaivism"
+ },
+ {
+  "id": "adyashanti",
+  "name": "Adyashanti",
+  "born": 1962,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": 1996,
+  "active_to": 2023,
+  "traditions": [
+   "chan-zen",
+   "independent"
+  ],
+  "tier": "full",
+  "bio": "American spiritual teacher and author, born Stephen Gray. Studied Zen for many years before beginning to teach in 1996, and co-founded Open Gate Sangha. Retired from active teaching in 2023.",
+  "bio_source": "https://en.wikipedia.org/wiki/Adyashanti",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.opengatesangha.org"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@Adyashanti"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Adyashanti"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Major contemporary teacher; in the playlists"
+ },
+ {
+  "id": "ajahn-brahm",
+  "name": "Ajahn Brahm",
+  "born": 1951,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": 1983,
+  "active_to": null,
+  "traditions": [
+   "theravada"
+  ],
+  "tier": "light",
+  "bio": "British-born Theravada monk who trained under Ajahn Chah. He is abbot of Bodhinyana Monastery in Western Australia and spiritual director of the Buddhist Society of Western Australia.",
+  "bio_source": "https://en.wikipedia.org/wiki/Ajahn_Brahm",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://bswa.org/"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@BuddhistSocietyWA"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ajahn_Brahm"
+   }
+  ],
+  "controversy": null,
+  "why_included": "widely heard Theravada teacher"
+ },
+ {
+  "id": "ajahn-chah",
+  "name": "Ajahn Chah",
+  "born": 1918,
+  "died": 1992,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 1992,
+  "traditions": [
+   "theravada"
+  ],
+  "tier": "light",
+  "bio": "Thai monk of the Forest Tradition who founded two major monasteries and drew many Western disciples, among them Ajahn Sumedho.",
+  "bio_source": "https://en.wikipedia.org/wiki/Ajahn_Chah",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ajahn_Chah"
+   }
+  ],
+  "controversy": null,
+  "why_included": "teacher of Ajahn Brahm and many Westerners"
+ },
+ {
+  "id": "ajahn-mun",
+  "name": "Ajahn Mun Bhuridatta",
+  "born": 1870,
+  "died": 1949,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 1949,
+  "traditions": [
+   "theravada"
+  ],
+  "tier": "light",
+  "bio": "Thai monk who wandered and taught meditation, mainly in northeast Thailand. He is honored as a founding figure of the Thai Forest Tradition.",
+  "bio_source": "https://en.wikipedia.org/wiki/Ajahn_Mun",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ajahn_Mun"
+   }
+  ],
+  "controversy": null,
+  "why_included": "root teacher of the Thai Forest Tradition"
+ },
+ {
+  "id": "alan-watts",
+  "name": "Alan Watts",
+  "born": 1915,
+  "died": 1973,
+  "living": false,
+  "dates_note": null,
+  "active_from": 1932,
+  "active_to": 1973,
+  "traditions": [
+   "independent",
+   "chan-zen"
+  ],
+  "tier": "light",
+  "bio": "British-American writer and speaker known for interpreting Buddhist, Taoist and Hindu philosophy for Western audiences, in books such as The Way of Zen and in many recorded talks.",
+  "bio_source": "https://en.wikipedia.org/wiki/Alan_Watts",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://alanwatts.org/"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@AlanWattsOrg"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Alan_Watts"
+   }
+  ],
+  "controversy": null,
+  "why_included": "popular interpreter of Eastern thought"
+ },
+ {
+  "id": "alma-campiani",
+  "name": "Alma Campiani",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "independent"
+  ],
+  "tier": "light",
+  "bio": "A recurring co-host on Simply Always Awake, where Alma holds monthly live question-and-answer sessions on awakening and has appeared in a series on trauma and awakening with Angelo DiLullo.",
+  "bio_source": "https://www.youtube.com/watch?v=fdAirTc2vEE",
+  "links": [],
+  "controversy": null,
+  "why_included": "recurring co-host on Simply Always Awake"
+ },
+ {
+  "id": "anandamayi-ma",
+  "name": "Anandamayi Ma",
+  "born": 1896,
+  "died": 1982,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 1982,
+  "traditions": [
+   "hindu-other",
+   "bhakti"
+  ],
+  "tier": "light",
+  "bio": "Bengali Hindu saint, teacher and mystic with a wide following in India; some devotees revered her as an incarnation of the goddess Durga.",
+  "bio_source": "https://en.wikipedia.org/wiki/Anandamayi_Ma",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.anandamayi.org/"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Anandamayi_Ma"
+   }
+  ],
+  "controversy": null,
+  "why_included": "20th-century Hindu teacher"
+ },
+ {
+  "id": "angelo-dilullo",
+  "name": "Angelo DiLullo",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "independent"
+  ],
+  "tier": "full",
+  "bio": "Anaesthesiologist, author of Awake: It's Your Turn and founder of Simply Always Awake. Teaches inquiry-based awakening and the work that follows it. Describes a fundamental shift at age 24, after reading accounts in a Zen book.",
+  "bio_source": "https://artoflivingretreatcenter.org/teacher/angelo-dilullo",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.simplyalwaysawake.com"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@SimplyAlwaysAwake"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Runs Simply Always Awake"
+ },
+ {
+  "id": "ann-weiser-cornell",
+  "name": "Ann Weiser Cornell",
+  "born": 1949,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": 1980,
+  "active_to": null,
+  "traditions": [
+   "somatic",
+   "secular"
+  ],
+  "tier": "light",
+  "bio": "American author and teacher of Focusing, the method developed by Eugene Gendlin. She has taught it since 1980 and developed Inner Relationship Focusing.",
+  "bio_source": "https://en.wikipedia.org/wiki/Ann_Weiser_Cornell",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ann_Weiser_Cornell"
+   }
+  ],
+  "controversy": null,
+  "why_included": "teacher of Focusing"
+ },
+ {
+  "id": "arvis-joen-justi",
+  "name": "Arvis Joen Justi",
+  "born": null,
+  "died": null,
+  "living": null,
+  "dates_note": "birth year and current status not found",
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "chan-zen"
+  ],
+  "tier": "light",
+  "bio": "Lay Zen teacher who was asked to teach by Taizan Maezumi and taught from a living room in Los Gatos, California. Adyashanti studied with Justi and began teaching with Justi's approval in 1996.",
+  "bio_source": "https://www.commongroundmag.com/adyashantis-personal-path-to-enlightenment/",
+  "links": [],
+  "controversy": null,
+  "why_included": "teacher of Adyashanti"
+ },
+ {
+  "id": "atmananda-krishna-menon",
+  "name": "Atmananda Krishna Menon",
+  "born": 1883,
+  "died": 1959,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 1959,
+  "traditions": [
+   "advaita",
+   "direct-path"
+  ],
+  "tier": "light",
+  "bio": "Indian Advaita teacher from Kerala whose teachings became a foundation for the approach now called the Direct Path.",
+  "bio_source": "https://en.wikipedia.org/wiki/Atmananda_Krishna_Menon",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Atmananda_Krishna_Menon"
+   }
+  ],
+  "controversy": null,
+  "why_included": "source of the Direct Path"
+ },
+ {
+  "id": "bernadette-roberts",
+  "name": "Bernadette Roberts",
+  "born": 1931,
+  "died": 2017,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 2017,
+  "traditions": [
+   "christian"
+  ],
+  "tier": "light",
+  "bio": "Former Discalced Carmelite nun who wrote about the Christian contemplative path, including an experience of \"no-self\" beyond the unitive state, in The Experience of No-Self and The Path to No-Self.",
+  "bio_source": "https://en.wikipedia.org/wiki/Bernadette_Roberts",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Bernadette_Roberts"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Christian writer on no-self"
+ },
+ {
+  "id": "bhausaheb-maharaj",
+  "name": "Bhausaheb Maharaj",
+  "born": 1843,
+  "died": 1914,
+  "living": false,
+  "dates_note": "c. 1843 - c. 1914",
+  "active_from": null,
+  "active_to": 1914,
+  "traditions": [
+   "advaita",
+   "hindu-other"
+  ],
+  "tier": "light",
+  "bio": "Guru from Umadi who became a disciple of Nimbargi Maharaj and founded the Inchegeri Sampradaya, the lineage later followed by Siddharameshwar Maharaj and Nisargadatta Maharaj.",
+  "bio_source": "https://en.wikipedia.org/wiki/Bhausaheb_Maharaj",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Bhausaheb_Maharaj"
+   }
+  ],
+  "controversy": null,
+  "why_included": "teacher of Siddharameshwar Maharaj"
+ },
+ {
+  "id": "bodhidharma",
+  "name": "Bodhidharma",
+  "born": null,
+  "died": null,
+  "living": false,
+  "dates_note": "Semi-legendary; lived in the 5th or 6th century CE",
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "chan-zen",
+   "mahayana"
+  ],
+  "tier": "light",
+  "bio": "Semi-legendary Buddhist monk of the 5th or 6th century, traditionally credited with bringing Chan Buddhism to China and regarded as its first Chinese patriarch.",
+  "bio_source": "https://en.wikipedia.org/wiki/Bodhidharma",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Bodhidharma"
+   }
+  ],
+  "controversy": null,
+  "why_included": "First Chan patriarch"
+ },
+ {
+  "id": "britt-hartley",
+  "name": "Britt Hartley",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "secular",
+   "independent"
+  ],
+  "tier": "light",
+  "bio": "A religious deconstruction coach and author of No Nonsense Spirituality, who teaches secular spirituality that requires no belief. Describes being raised Mormon and losing that faith.",
+  "bio_source": "https://nononsensespirituality.com/about",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://nononsensespirituality.com/"
+   }
+  ],
+  "controversy": null,
+  "why_included": "guest on Simply Always Awake"
+ },
+ {
+  "id": "buddha",
+  "name": "The Buddha (Siddhartha Gautama)",
+  "born": -480,
+  "died": -400,
+  "living": false,
+  "dates_note": "Rough years; current consensus puts the death between 420 and 350 BCE, older scholarship c. 486/483 BCE",
+  "active_from": null,
+  "active_to": -400,
+  "traditions": [
+   "theravada",
+   "mahayana"
+  ],
+  "tier": "light",
+  "bio": "Wandering religious teacher in the eastern Gangetic plain who founded Buddhism. He taught and built a monastic order; traditional accounts say he attained awakening at Bodh Gaya.",
+  "bio_source": "https://en.wikipedia.org/wiki/The_Buddha",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Buddha"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Root of the Buddhist lineages"
+ },
+ {
+  "id": "buddhadasa",
+  "name": "Buddhadasa Bhikkhu",
+  "born": 1906,
+  "died": 1993,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 1993,
+  "traditions": [
+   "theravada"
+  ],
+  "tier": "light",
+  "bio": "Thai monk based at Suan Mokkh who taught emptiness and not-self, questioned ritual and traditional readings of rebirth, and attracted many international students.",
+  "bio_source": "https://en.wikipedia.org/wiki/Buddhadasa",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Buddhadasa"
+   }
+  ],
+  "controversy": null,
+  "why_included": "teacher of Dhammarato"
+ },
+ {
+  "id": "byron-katie",
+  "name": "Byron Katie",
+  "born": 1942,
+  "died": null,
+  "living": true,
+  "dates_note": "active_from is the year her account of The Work begins",
+  "active_from": 1986,
+  "active_to": null,
+  "traditions": [
+   "independent"
+  ],
+  "tier": "light",
+  "bio": "American speaker and author who teaches a method of self-inquiry called The Work.",
+  "bio_source": "https://en.wikipedia.org/wiki/Byron_Katie",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://thework.com/"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Byron_Katie"
+   }
+  ],
+  "controversy": null,
+  "why_included": "creator of The Work"
+ },
+ {
+  "id": "chogyam-trungpa",
+  "name": "Chogyam Trungpa",
+  "born": 1939,
+  "died": 1987,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 1987,
+  "traditions": [
+   "tibetan-buddhism"
+  ],
+  "tier": "light",
+  "bio": "Tibetan teacher holding Kagyu and Nyingma lineages who was among the first to bring Vajrayana to the West and originated the Shambhala tradition.",
+  "bio_source": "https://en.wikipedia.org/wiki/Ch%C3%B6gyam_Trungpa",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ch%C3%B6gyam_Trungpa"
+   }
+  ],
+  "controversy": {
+   "note": "CBC reported 2018 allegations of abuse against him and others in Shambhala, which it had not independently verified, and a former student's account of his sexual relationships with many students.",
+   "source": "https://www.cbc.ca/radiointeractives/tapestry/shambhala"
+  },
+  "why_included": "teacher of Pema Chodron"
+ },
+ {
+  "id": "chris-west",
+  "name": "Chris West",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "somatic",
+   "independent"
+  ],
+  "tier": "full",
+  "bio": "Founder of The School of Embodiment in Stroud, UK. Combines somatic healing, meditation and spiritual enquiry, teaching that awakening, nervous system healing and releasing repressed emotion belong to one path.",
+  "bio_source": "https://www.youtube.com/watch?v=xprm4t2d_nM",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.theschoolofembodiment.com"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@schoolofembodiment"
+   }
+  ],
+  "controversy": null,
+  "why_included": "School of Embodiment videos in the playlists"
+ },
+ {
+  "id": "culadasa",
+  "name": "Culadasa (John Yates)",
+  "born": null,
+  "died": 2021,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 2021,
+  "traditions": [
+   "insight",
+   "tibetan-buddhism",
+   "theravada"
+  ],
+  "tier": "light",
+  "bio": "Meditation teacher and former professor of physiology and neuroscience. He wrote The Mind Illuminated with co-authors and headed Dharma Treasure in Arizona.",
+  "bio_source": "https://batgap.com/culadasa-john-yates/",
+  "links": [
+   {
+    "label": "other",
+    "url": "https://batgap.com/culadasa-john-yates/"
+   }
+  ],
+  "controversy": null,
+  "why_included": "author of The Mind Illuminated"
+ },
+ {
+  "id": "dalai-lama",
+  "name": "14th Dalai Lama (Tenzin Gyatso)",
+  "born": 1935,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "tibetan-buddhism"
+  ],
+  "tier": "light",
+  "bio": "Head of Tibetan Buddhism and 1989 Nobel Peace Prize laureate. He teaches from classical Indian Buddhist texts of the Nalanda tradition and has long held dialogues between Buddhism and science.",
+  "bio_source": "https://en.wikipedia.org/wiki/14th_Dalai_Lama",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.dalailama.com/"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@DalaiLama"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/14th_Dalai_Lama"
+   }
+  ],
+  "controversy": {
+   "note": "In 2023 he apologised after a video showed him kissing a young boy on the lips at a public event, which drew widespread criticism.",
+   "source": "https://www.pbs.org/newshour/world/dalai-lama-issues-apology-after-video-of-him-kissing-child-on-the-lips-garners-criticism"
+  },
+  "why_included": "leading Tibetan Buddhist teacher"
+ },
+ {
+  "id": "daniel-ingram",
+  "name": "Daniel Ingram",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "insight",
+   "theravada"
+  ],
+  "tier": "light",
+  "bio": "Retired emergency physician and author of Mastering the Core Teachings of the Buddha. He teaches a pragmatic approach influenced by Mahasi Sayadaw and describes himself as an arahat, a claim some in the community criticize.",
+  "bio_source": "https://en.wikipedia.org/wiki/Daniel_Ingram_(author)",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.integrateddaniel.info/"
+   },
+   {
+    "label": "other",
+    "url": "https://www.mctb.org/"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Daniel_Ingram_(author)"
+   }
+  ],
+  "controversy": null,
+  "why_included": "pragmatic dharma author"
+ },
+ {
+  "id": "daniel-schmachtenberger",
+  "name": "Daniel Schmachtenberger",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "secular"
+  ],
+  "tier": "light",
+  "bio": "A founder of the Civilization Research Institute who writes and speaks on civilizational risk, collective sensemaking and the future of society.",
+  "bio_source": "https://civilizationemerging.com/about/",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://civilizationemerging.com/"
+   }
+  ],
+  "controversy": null,
+  "why_included": "in the playlists (Dharma Inquiry talk)"
+ },
+ {
+  "id": "david-berceli",
+  "name": "David Berceli",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "somatic"
+  ],
+  "tier": "light",
+  "bio": "Trauma specialist who created Tension & Trauma Releasing Exercises (TRE), a set of exercises that use shaking to release stress, and founded Trauma Recovery Services.",
+  "bio_source": "https://treglobal.org/about-dr-david-berceli/",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://treglobal.org/"
+   }
+  ],
+  "controversy": null,
+  "why_included": "creator of TRE"
+ },
+ {
+  "id": "dhammarato",
+  "name": "Dhammarato",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "theravada"
+  ],
+  "tier": "light",
+  "bio": "Lay Dhamma teacher who studied at Suan Mokkh in southern Thailand as a monk for about 20 years. He now teaches mainly by online calls and recorded talks.",
+  "bio_source": "https://opensanghafoundation.org/teachers/dhammarato/index.html",
+  "links": [
+   {
+    "label": "other",
+    "url": "https://opensanghafoundation.org/teachers/dhammarato/index.html"
+   }
+  ],
+  "controversy": null,
+  "why_included": "teacher in the Buddhadasa line"
+ },
+ {
+  "id": "dogen",
+  "name": "Dogen",
+  "born": 1200,
+  "died": 1253,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 1253,
+  "traditions": [
+   "chan-zen"
+  ],
+  "tier": "light",
+  "bio": "Japanese Zen monk who trained in China under Rujing, founded Eihei-ji and is regarded as founder of the Soto school. Known for promoting zazen and for the Shobogenzo.",
+  "bio_source": "https://en.wikipedia.org/wiki/D%C5%8Dgen",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/D%C5%8Dgen"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Founder of Soto Zen"
+ },
+ {
+  "id": "donald-hoffman",
+  "name": "Donald Hoffman",
+  "born": 1955,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "science"
+  ],
+  "tier": "light",
+  "bio": "American cognitive scientist, professor emeritus at UC Irvine, who argues in The Case Against Reality that evolved perception hides reality from us.",
+  "bio_source": "https://en.wikipedia.org/wiki/Donald_D._Hoffman",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Donald_D._Hoffman"
+   }
+  ],
+  "controversy": null,
+  "why_included": "consciousness researcher in the playlists"
+ },
+ {
+  "id": "douglas-harding",
+  "name": "Douglas Harding",
+  "born": 1909,
+  "died": 2007,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 2007,
+  "traditions": [
+   "independent"
+  ],
+  "tier": "light",
+  "bio": "English writer who developed the Headless Way, a set of experiments for seeing one's own true nature, and wrote On Having No Head (1961).",
+  "bio_source": "https://tricycle.org/magazine/douglas-harding-zen/",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://headless.org/"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@headlessway"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Douglas_Harding"
+   }
+  ],
+  "controversy": null,
+  "why_included": "originator of the Headless Way"
+ },
+ {
+  "id": "eckhart-tolle",
+  "name": "Eckhart Tolle",
+  "born": 1948,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "independent"
+  ],
+  "tier": "full",
+  "bio": "German-born spiritual teacher and author of The Power of Now and A New Earth. Teaches presence in the present moment, after what he describes as a spiritual awakening in 1977.",
+  "bio_source": "https://en.wikipedia.org/wiki/Eckhart_Tolle",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://eckharttolle.com"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@EckhartTolle"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Eckhart_Tolle"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Widely read presence teacher"
+ },
+ {
+  "id": "eli-jaxon-bear",
+  "name": "Eli Jaxon-Bear",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": 1990,
+  "active_to": null,
+  "traditions": [
+   "neo-advaita",
+   "advaita"
+  ],
+  "tier": "light",
+  "bio": "Teacher who met H. W. L. Poonja (Papaji) in India in 1990, teaches through the Leela Foundation and writes on self-realization and the Enneagram. Husband of Gangaji.",
+  "bio_source": "https://leela.org/biography/",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://leela.org/"
+   }
+  ],
+  "controversy": null,
+  "why_included": "husband of Gangaji; student of Papaji"
+ },
+ {
+  "id": "erik-ireland",
+  "name": "Erik Ireland",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": "active_from is the start of the podcast",
+  "active_from": 2019,
+  "active_to": null,
+  "traditions": [
+   "independent",
+   "secular"
+  ],
+  "tier": "light",
+  "bio": "A mindfulness teacher and storyteller who hosts the Listen To Sleep podcast, started in 2019, and wrote Awaken Your Myth, a book on seeing one's life as a hero's journey.",
+  "bio_source": "https://www.listentosleep.com/about/",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://awakenyourmyth.com/"
+   },
+   {
+    "label": "podcast",
+    "url": "https://www.listentosleep.com/"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@ListenToSleep"
+   }
+  ],
+  "controversy": null,
+  "why_included": "guest on Simply Always Awake"
+ },
+ {
+  "id": "eshwar",
+  "name": "Eshwar",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "independent"
+  ],
+  "tier": "light",
+  "bio": "A nonduality speaker who publishes under the name Sense Without Mind and has been interviewed on Simply Always Awake and joined its question-and-answer sessions.",
+  "bio_source": "https://www.youtube.com/watch?v=m3rjzE2tQLM",
+  "links": [
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@SenseWithOutMind"
+   }
+  ],
+  "controversy": null,
+  "why_included": "guest on Simply Always Awake"
+ },
+ {
+  "id": "francis-lucille",
+  "name": "Francis Lucille",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "advaita",
+   "direct-path"
+  ],
+  "tier": "light",
+  "bio": "Teacher of nonduality and longtime student of Jean Klein, whom he met in 1975. He teaches what he calls the direct path, in the tradition of Advaita Vedanta.",
+  "bio_source": "https://francislucille.com/",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://francislucille.com/"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@FrancisLucille"
+   }
+  ],
+  "controversy": null,
+  "why_included": "student of Jean Klein, teacher of Rupert Spira"
+ },
+ {
+  "id": "gangaji",
+  "name": "Gangaji",
+  "born": 1942,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": 1990,
+  "active_to": null,
+  "traditions": [
+   "neo-advaita",
+   "advaita"
+  ],
+  "tier": "full",
+  "bio": "American spiritual teacher and author, born Merle Antoinette (Toni) Roberson. She met H. W. L. Poonja (Papaji) in India in 1990; he gave her the name Gangaji and asked her to teach. Earlier she practiced Zen and Vipassana meditation and helped run a Tibetan Buddhist center. She holds satsang; her Gangaji Foundation also runs a prison program.",
+  "bio_source": "https://gangaji.org/about-gangaji",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://gangaji.org/"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@Gangaji-Video"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Gangaji"
+   }
+  ],
+  "controversy": null,
+  "why_included": "teacher in the Papaji line; two Simply Always Awake videos"
+ },
+ {
+  "id": "gaudapada",
+  "name": "Gaudapada",
+  "born": null,
+  "died": null,
+  "living": false,
+  "dates_note": "Floruit c. 6th century CE; estimates range from the early 6th to the 7th century",
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "advaita"
+  ],
+  "tier": "light",
+  "bio": "Early Advaita Vedanta philosopher, author or compiler of the Mandukya Karika. Details of the life are uncertain. Shankara refers to him as a highest teacher.",
+  "bio_source": "https://en.wikipedia.org/wiki/Gaudapada",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Gaudapada"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Early Advaita teacher"
+ },
+ {
+  "id": "geshe-dorji-damdul",
+  "name": "Geshe Dorji Damdul",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "tibetan-buddhism"
+  ],
+  "tier": "light",
+  "bio": "Tibetan Buddhist scholar with a Geshe Lharampa degree from Drepung Loseling and director of Tibet House, New Delhi, since 2011. He teaches Buddhist philosophy in dialogue with modern science.",
+  "bio_source": "https://brand.84000.co/about/person/ven-geshe-dorji-damdul",
+  "links": [
+   {
+    "label": "other",
+    "url": "https://studybuddhism.com/en/geshe-dorji-damdul"
+   },
+   {
+    "label": "other",
+    "url": "https://brand.84000.co/about/person/ven-geshe-dorji-damdul"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Tibetan Buddhist philosophy teacher"
+ },
+ {
+  "id": "greg-goode",
+  "name": "Greg Goode",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "direct-path"
+  ],
+  "tier": "light",
+  "bio": "Philosopher and author of books on the Direct Path inspired by Atmananda Krishna Menon, including Standing as Awareness, The Direct Path and After Awareness.",
+  "bio_source": "https://radiusfoundation.org/GregGoode/",
+  "links": [
+   {
+    "label": "other",
+    "url": "https://radiusfoundation.org/GregGoode/"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Direct Path author"
+ },
+ {
+  "id": "hafez",
+  "name": "Hafez",
+  "born": 1325,
+  "died": 1390,
+  "living": false,
+  "dates_note": "Approximate",
+  "active_from": null,
+  "active_to": 1390,
+  "traditions": [
+   "sufi"
+  ],
+  "tier": "light",
+  "bio": "Persian lyric poet from Shiraz whose collected poems are widely loved in Iran and often read for their mystical themes; how far they are mystical is debated.",
+  "bio_source": "https://en.wikipedia.org/wiki/Hafez",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hafez"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Persian mystical poet"
+ },
+ {
+  "id": "hakuin",
+  "name": "Hakuin Ekaku",
+  "born": 1686,
+  "died": 1769,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 1769,
+  "traditions": [
+   "chan-zen"
+  ],
+  "tier": "light",
+  "bio": "Japanese Zen teacher, painter and writer regarded as the reviver of the Rinzai school, with an emphasis on rigorous training that joins meditation and koan practice.",
+  "bio_source": "https://en.wikipedia.org/wiki/Hakuin_Ekaku",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hakuin_Ekaku"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Reviver of Rinzai Zen"
+ },
+ {
+  "id": "harada-daiun",
+  "name": "Harada Daiun Sogaku",
+  "born": 1871,
+  "died": 1961,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 1961,
+  "traditions": [
+   "chan-zen"
+  ],
+  "tier": "light",
+  "bio": "Japanese Soto Zen monk who also trained with Rinzai teachers and brought koan study into his teaching. The Harada-Yasutani line founded by his disciple Yasutani became a major Zen tradition in the West.",
+  "bio_source": "https://en.wikipedia.org/wiki/Harada_Daiun_Sogaku",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Harada_Daiun_Sogaku"
+   }
+  ],
+  "controversy": null,
+  "why_included": "teacher of Yasutani and Kapleau"
+ },
+ {
+  "id": "huineng",
+  "name": "Huineng",
+  "born": 638,
+  "died": 713,
+  "living": false,
+  "dates_note": "Traditional dates",
+  "active_from": null,
+  "active_to": 713,
+  "traditions": [
+   "chan-zen"
+  ],
+  "tier": "light",
+  "bio": "Semi-legendary but central figure of early Chan, known as the Sixth Patriarch. Associated with the Southern school of sudden awakening; the Platform Sutra is said to record his teaching.",
+  "bio_source": "https://en.wikipedia.org/wiki/Huineng",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Huineng"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Sixth Patriarch of Chan"
+ },
+ {
+  "id": "ibn-arabi",
+  "name": "Ibn Arabi",
+  "born": 1165,
+  "died": 1240,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 1240,
+  "traditions": [
+   "sufi"
+  ],
+  "tier": "light",
+  "bio": "Andalusian Muslim scholar, mystic and poet with wide influence on Sufi metaphysics. Associated with the doctrine of the unity of being (wahdat al-wujud).",
+  "bio_source": "https://en.wikipedia.org/wiki/Ibn_Arabi",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ibn_Arabi"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Sufi metaphysician of unity of being"
+ },
+ {
+  "id": "jakusho-kwong",
+  "name": "Jakusho Kwong",
+  "born": 1935,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": 1973,
+  "active_to": null,
+  "traditions": [
+   "chan-zen"
+  ],
+  "tier": "light",
+  "bio": "Chinese-American Soto Zen teacher who began studying with Shunryu Suzuki in 1960, completed Dharma transmission with Hoitsu Suzuki, and founded Sonoma Mountain Zen Center.",
+  "bio_source": "https://en.wikipedia.org/wiki/Jakusho_Kwong",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.smzc.org/"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Jakusho_Kwong"
+   }
+  ],
+  "controversy": null,
+  "why_included": "teacher of Adyashanti"
+ },
+ {
+  "id": "jean-klein",
+  "name": "Jean Klein",
+  "born": 1912,
+  "died": 1998,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 1998,
+  "traditions": [
+   "advaita",
+   "direct-path"
+  ],
+  "tier": "light",
+  "bio": "Berlin-born musicologist and physician who studied Advaita and yoga in India and then taught nonduality in Europe and the United States, and wrote several books.",
+  "bio_source": "https://en.wikipedia.org/wiki/Jean_Klein_(spiritual_teacher)",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Jean_Klein_(spiritual_teacher)"
+   }
+  ],
+  "controversy": null,
+  "why_included": "teacher of Francis Lucille"
+ },
+ {
+  "id": "jeff-foster",
+  "name": "Jeff Foster",
+  "born": 1980,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": 2006,
+  "active_to": null,
+  "traditions": [
+   "neo-advaita",
+   "independent"
+  ],
+  "tier": "light",
+  "bio": "English writer and speaker who describes a spiritual awakening in 2006. In 2011 he wrote that he no longer considered himself an Advaita or nonduality teacher.",
+  "bio_source": "https://en.wikipedia.org/wiki/Jeff_Foster_(spiritual_teacher)",
+  "links": [
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@LifeWithoutACentre"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Jeff_Foster_(spiritual_teacher)"
+   }
+  ],
+  "controversy": null,
+  "why_included": "author and speaker from the nonduality scene"
+ },
+ {
+  "id": "jiddu-krishnamurti",
+  "name": "Jiddu Krishnamurti",
+  "born": 1895,
+  "died": 1986,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 1986,
+  "traditions": [
+   "independent"
+  ],
+  "tier": "light",
+  "bio": "Indian-born speaker and writer who was groomed by Theosophists as a World Teacher, disbanded the order formed around him in 1929 and afterwards spoke widely, rejecting spiritual authority and organised paths.",
+  "bio_source": "https://en.wikipedia.org/wiki/Jiddu_Krishnamurti",
+  "links": [
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@KFoundation"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Jiddu_Krishnamurti"
+   }
+  ],
+  "controversy": null,
+  "why_included": "widely influential independent teacher"
+ },
+ {
+  "id": "jill-bolte-taylor",
+  "name": "Jill Bolte Taylor",
+  "born": 1959,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "science"
+  ],
+  "tier": "light",
+  "bio": "American neuroanatomist and author whose 1996 stroke and recovery are the subject of her book My Stroke of Insight and a widely viewed TED talk.",
+  "bio_source": "https://en.wikipedia.org/wiki/Jill_Bolte_Taylor",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Jill_Bolte_Taylor"
+   }
+  ],
+  "controversy": null,
+  "why_included": "interviewed on Simply Always Awake"
+ },
+ {
+  "id": "jim-newman",
+  "name": "Jim Newman",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "radical-nonduality"
+  ],
+  "tier": "light",
+  "bio": "American speaker who holds meetings about nonduality in the uncompromising or radical style associated with Tony Parsons.",
+  "bio_source": "https://www.awakeningcollective.org/jim-newman-non-duality.html",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.simply-this.com/"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@JimNewmanSimplyThis"
+   }
+  ],
+  "controversy": null,
+  "why_included": "radical nonduality speaker"
+ },
+ {
+  "id": "joan-tollifson",
+  "name": "Joan Tollifson",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": 1996,
+  "active_to": null,
+  "traditions": [
+   "independent",
+   "chan-zen",
+   "advaita"
+  ],
+  "tier": "full",
+  "bio": "Writer on nonduality and presence, with a background in Buddhism, Advaita and meditative inquiry. Author of books including Awake in the Heartland and Nothing to Grasp; has held meetings since 1996.",
+  "bio_source": "https://www.joantollifson.com/joan.html",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.joantollifson.com"
+   },
+   {
+    "label": "substack",
+    "url": "https://joantollifson.substack.com"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Nondual author and teacher"
+ },
+ {
+  "id": "john-of-the-cross",
+  "name": "John of the Cross",
+  "born": 1542,
+  "died": 1591,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 1591,
+  "traditions": [
+   "christian"
+  ],
+  "tier": "light",
+  "bio": "Spanish Carmelite priest, mystic and poet who helped Teresa of Avila found the Discalced Carmelites. His writings describe the soul's union with God.",
+  "bio_source": "https://en.wikipedia.org/wiki/John_of_the_Cross",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/John_of_the_Cross"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Christian mystic"
+ },
+ {
+  "id": "josh-putnam",
+  "name": "Josh Putnam",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "independent"
+  ],
+  "tier": "light",
+  "bio": "A former acting coach who offers non-dual guidance, satsang and one-to-one sessions under the name So Awake.",
+  "bio_source": "https://www.soawake.org/about-us",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.soawake.org"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@So-Awake-"
+   }
+  ],
+  "controversy": null,
+  "why_included": "guest on Simply Always Awake"
+ },
+ {
+  "id": "julian-of-norwich",
+  "name": "Julian of Norwich",
+  "born": 1343,
+  "died": null,
+  "living": false,
+  "dates_note": "c. 1343 - after 1416",
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "christian"
+  ],
+  "tier": "light",
+  "bio": "English anchoress who received a series of visions in 1373 and wrote about them in what is now known as Revelations of Divine Love.",
+  "bio_source": "https://en.wikipedia.org/wiki/Julian_of_Norwich",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Julian_of_Norwich"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Christian mystic"
+ },
+ {
+  "id": "kabir",
+  "name": "Kabir",
+  "born": null,
+  "died": null,
+  "living": false,
+  "dates_note": "Floruit 15th century; proposed spans include 1398-1448 and 1440-1518",
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "bhakti"
+  ],
+  "tier": "light",
+  "bio": "Indian devotional mystic poet and saint of Varanasi, a disciple of Ramananda by tradition, who criticised empty religious practice among Hindus and Muslims alike.",
+  "bio_source": "https://en.wikipedia.org/wiki/Kabir",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Kabir"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Bhakti poet of the formless God"
+ },
+ {
+  "id": "karl-renz",
+  "name": "Karl Renz",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "advaita",
+   "independent"
+  ],
+  "tier": "light",
+  "bio": "Teacher and painter based in Berlin who travels widely holding talks on nonduality, known for a humorous and irreverent style that offers no method.",
+  "bio_source": "https://www.spiritualteachers.org/?p=607",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.karlrenz.com/"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@karlrenz"
+   }
+  ],
+  "controversy": null,
+  "why_included": "contemporary nondual speaker"
+ },
+ {
+  "id": "kevin-schanilec",
+  "name": "Kevin Schanilec",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "insight",
+   "theravada"
+  ],
+  "tier": "full",
+  "bio": "Seattle-area author of the Simply The Seen website, which sets out an inquiry method for working through the Buddhist ten fetters. Spent many years meditating and studying, including time in a Buddhist order.",
+  "bio_source": "https://simplytheseen.com/about.html",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://simplytheseen.com"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Ten fetters method; interviewed Angelo DiLullo"
+ },
+ {
+  "id": "knowe-rata",
+  "name": "Knowe Rata",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "independent"
+  ],
+  "tier": "light",
+  "bio": "Runs a YouTube channel of short videos on consciousness, reality and nonduality, framed around awakening.",
+  "bio_source": "https://www.youtube.com/@KnoweRata",
+  "links": [
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@KnoweRata"
+   }
+  ],
+  "controversy": null,
+  "why_included": "YouTube channel in the playlists"
+ },
+ {
+  "id": "kogen",
+  "name": "Kogen",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "chan-zen",
+   "independent"
+  ],
+  "tier": "light",
+  "bio": "A former Zen monk who trained for over a dozen years, mostly in Japan and Korea, and now guides people in awakening and embodiment through See Your Nature, outside formal Zen institutions.",
+  "bio_source": "https://seeyournature.org/about",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://seeyournature.org/"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@See.Your.Nature"
+   }
+  ],
+  "controversy": null,
+  "why_included": "guest on Simply Always Awake"
+ },
+ {
+  "id": "laozi",
+  "name": "Laozi",
+  "born": null,
+  "died": null,
+  "living": false,
+  "dates_note": "Legendary; traditionally placed in the 6th century BCE, but modern scholars generally treat the biography as later invention",
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "independent"
+  ],
+  "tier": "light",
+  "bio": "Legendary Chinese sage to whom the Tao Te Ching, a founding text of Taoism, is attributed. Modern scholarship generally regards the book as the work of several writers.",
+  "bio_source": "https://en.wikipedia.org/wiki/Laozi",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Laozi"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Traditional author of the Tao Te Ching"
+ },
+ {
+  "id": "linji",
+  "name": "Linji Yixuan",
+  "born": null,
+  "died": 866,
+  "living": false,
+  "dates_note": "Born c. 806-820; life known mostly from later, partly legendary sources",
+  "active_from": null,
+  "active_to": 866,
+  "traditions": [
+   "chan-zen"
+  ],
+  "tier": "light",
+  "bio": "Tang-dynasty Chan teacher, student of Huangbo, regarded as founder of the Linji school (Rinzai in Japan). His Recorded Sayings, compiled and expanded by later followers, are a major Chan text.",
+  "bio_source": "https://en.wikipedia.org/wiki/Linji_Yixuan",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Linji_Yixuan"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Founder of the Linji/Rinzai line"
+ },
+ {
+  "id": "lisa-cairns",
+  "name": "Lisa Cairns",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "radical-nonduality",
+   "neo-advaita"
+  ],
+  "tier": "full",
+  "bio": "Speaker and writer on nonduality who runs live streams, meetings and retreats. Describes a sudden energetic shift in Bali in 2011, after which non-dual philosophy was understood beyond the intellect.",
+  "bio_source": "https://www.lisacairns.com/about-me",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.lisacairns.com"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@LisaCairns"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Nonduality teacher"
+ },
+ {
+  "id": "lisette-larkins",
+  "name": "Lisette Larkins",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "independent"
+  ],
+  "tier": "light",
+  "bio": "Author of The Hybrid Prophecy: A Call to Awaken, who has answered questions on awakening and nonduality alongside Angelo DiLullo on Simply Always Awake.",
+  "bio_source": "https://www.youtube.com/watch?v=hJO4dAuMyls",
+  "links": [],
+  "controversy": null,
+  "why_included": "guest on Simply Always Awake"
+ },
+ {
+  "id": "loch-kelly",
+  "name": "Loch Kelly",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": 2004,
+  "active_to": null,
+  "traditions": [
+   "tibetan-buddhism",
+   "independent"
+  ],
+  "tier": "light",
+  "bio": "American meditation teacher and psychotherapist who teaches nondual, direct methods of mindfulness and founded the Effortless Mindfulness Institute.",
+  "bio_source": "https://lochkelly.org/about",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://lochkelly.org/"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@LochKelly"
+   }
+  ],
+  "controversy": null,
+  "why_included": "teacher of nondual awareness practice"
+ },
+ {
+  "id": "longchenpa",
+  "name": "Longchenpa",
+  "born": 1308,
+  "died": 1364,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 1364,
+  "traditions": [
+   "tibetan-buddhism"
+  ],
+  "tier": "light",
+  "bio": "Tibetan scholar-yogi of the Nyingma school who systematized Dzogchen, the Great Perfection. Known for the Seven Treasuries and many other works.",
+  "bio_source": "https://en.wikipedia.org/wiki/Longchenpa",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Longchenpa"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Systematizer of Dzogchen"
+ },
+ {
+  "id": "mahasi-sayadaw",
+  "name": "Mahasi Sayadaw",
+  "born": 1904,
+  "died": 1982,
+  "living": false,
+  "dates_note": null,
+  "active_from": 1938,
+  "active_to": 1982,
+  "traditions": [
+   "theravada",
+   "insight"
+  ],
+  "tier": "light",
+  "bio": "Burmese monk and scholar whose method of noting-based vipassana, drawn from the Satipatthana Sutta, became highly influential in the modern insight meditation movement.",
+  "bio_source": "https://en.wikipedia.org/wiki/Mahasi_Sayadaw",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mahasi_Sayadaw"
+   }
+  ],
+  "controversy": null,
+  "why_included": "source of the Mahasi noting method"
+ },
+ {
+  "id": "maria-schonfeld",
+  "name": "Maria Schönfeld",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "independent"
+  ],
+  "tier": "light",
+  "bio": "A self-inquiry facilitator and musician who uses Byron Katie's The Work and other methods, and runs a free inquiry group on Zoom.",
+  "bio_source": "https://www.mariaschonfeld.com/about",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.mariaschonfeld.com"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@mariaschonfeld2709"
+   }
+  ],
+  "controversy": null,
+  "why_included": "guest on Simply Always Awake"
+ },
+ {
+  "id": "marpa",
+  "name": "Marpa Lotsawa",
+  "born": 1012,
+  "died": 1097,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 1097,
+  "traditions": [
+   "tibetan-buddhism"
+  ],
+  "tier": "light",
+  "bio": "Tibetan translator and teacher who brought Vajrayana teachings, including Mahamudra, from India to Tibet. Regarded as founder of the Kagyu lineage.",
+  "bio_source": "https://en.wikipedia.org/wiki/Marpa_Lotsawa",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Marpa_Lotsawa"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Founder of the Kagyu lineage"
+ },
+ {
+  "id": "meister-eckhart",
+  "name": "Meister Eckhart",
+  "born": 1260,
+  "died": 1328,
+  "living": false,
+  "dates_note": "c. 1260 - c. 1328",
+  "active_from": null,
+  "active_to": 1328,
+  "traditions": [
+   "christian"
+  ],
+  "tier": "light",
+  "bio": "German Dominican theologian, preacher and mystic. Late in life he was tried for heresy. His work has drawn renewed interest since the 19th century.",
+  "bio_source": "https://en.wikipedia.org/wiki/Meister_Eckhart",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Meister_Eckhart"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Christian mystic"
+ },
+ {
+  "id": "michael-taft",
+  "name": "Michael W. Taft",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "insight",
+   "secular"
+  ],
+  "tier": "full",
+  "bio": "Meditation teacher, author of The Mindful Geek and host of the Deconstructing Yourself podcast, drawing on Buddhist and Hindu Tantric practice. Co-founded the Alembic Center in Berkeley.",
+  "bio_source": "https://dynamic.wakingup.com/person/PEFF485",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://deconstructingyourself.com"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/channel/UCnKdQDH10tUQNhdyXhAy0Tw"
+   },
+   {
+    "label": "podcast",
+    "url": "https://deconstructingyourself.com"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Deconstructing Yourself"
+ },
+ {
+  "id": "michaela-carlin",
+  "name": "Michaela Carlin",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "independent"
+  ],
+  "tier": "light",
+  "bio": "Host of The Psychedelic Mom Podcast and a psychedelic facilitator and retreat leader whose work draws on non-dual pointing and somatic inquiry.",
+  "bio_source": "https://www.thepsychedelicmom.com/about",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.thepsychedelicmom.com"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/channel/UCOi4nhUhdZRyAN60V-Gh_OA"
+   }
+  ],
+  "controversy": null,
+  "why_included": "guest on Simply Always Awake"
+ },
+ {
+  "id": "milarepa",
+  "name": "Milarepa",
+  "born": 1052,
+  "died": 1135,
+  "living": false,
+  "dates_note": "Traditional dates; little is known of the historical person",
+  "active_from": null,
+  "active_to": 1135,
+  "traditions": [
+   "tibetan-buddhism"
+  ],
+  "tier": "light",
+  "bio": "Tibetan yogi and poet, student of Marpa and a major Kagyu figure, known for his songs of realization. His life story, much of it legendary, tells of a turn from killing to Buddhist practice.",
+  "bio_source": "https://en.wikipedia.org/wiki/Milarepa",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Milarepa"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Kagyu yogi and poet"
+ },
+ {
+  "id": "mingyur-rinpoche",
+  "name": "Yongey Mingyur Rinpoche",
+  "born": 1975,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "tibetan-buddhism"
+  ],
+  "tier": "light",
+  "bio": "Tibetan-Nepali teacher of the Karma Kagyu and Nyingma lineages, author of The Joy of Living, who leads the Tergar Meditation Community.",
+  "bio_source": "https://en.wikipedia.org/wiki/Yongey_Mingyur_Rinpoche",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://tergar.org/"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@mingyurrinpoche"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Yongey_Mingyur_Rinpoche"
+   }
+  ],
+  "controversy": null,
+  "why_included": "widely known Tibetan meditation teacher"
+ },
+ {
+  "id": "mira-funk",
+  "name": "Mira Funk",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "independent",
+   "chan-zen"
+  ],
+  "tier": "light",
+  "bio": "A psychotherapist and psychedelic guide in Oregon who founded Unjourneying, which works with nonduality and psychedelics. Describes long practice in Kwan Um Zen and other Buddhist styles.",
+  "bio_source": "https://www.unjourneying.com/mira-funk-credentials-psychedelic-therapist",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.unjourneying.com/"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@unjourneying"
+   }
+  ],
+  "controversy": null,
+  "why_included": "guest on Simply Always Awake"
+ },
+ {
+  "id": "mooji",
+  "name": "Mooji",
+  "born": 1954,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": 1999,
+  "active_to": null,
+  "traditions": [
+   "advaita",
+   "neo-advaita"
+  ],
+  "tier": "light",
+  "bio": "Jamaican-born teacher of Advaita who attended Papaji's satsangs in India from 1993. He holds satsang and retreats and founded the Monte Sahaja ashram in Portugal.",
+  "bio_source": "https://en.wikipedia.org/wiki/Mooji",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://mooji.org/"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@Mooji"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mooji"
+   }
+  ],
+  "controversy": null,
+  "why_included": "student of Papaji"
+ },
+ {
+  "id": "nagarjuna",
+  "name": "Nagarjuna",
+  "born": 150,
+  "died": 250,
+  "living": false,
+  "dates_note": "c. 150 - c. 250 CE, approximate",
+  "active_from": null,
+  "active_to": 250,
+  "traditions": [
+   "mahayana"
+  ],
+  "tier": "light",
+  "bio": "Mahayana philosopher and monk from South India, regarded as the founder of the Madhyamaka (Middle Way) school. Known for his writings on emptiness, above all the Mulamadhyamakakarika.",
+  "bio_source": "https://en.wikipedia.org/wiki/Nagarjuna",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Nagarjuna"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Philosopher of emptiness"
+ },
+ {
+  "id": "naropa",
+  "name": "Naropa",
+  "born": 956,
+  "died": 1040,
+  "living": false,
+  "dates_note": "Disputed: 956-1040 (Wylie) or 1016-1100 (Guenther)",
+  "active_from": null,
+  "active_to": 1040,
+  "traditions": [
+   "tibetan-buddhism",
+   "mahayana"
+  ],
+  "tier": "light",
+  "bio": "Indian Buddhist mahasiddha and disciple of Tilopa, associated with Nalanda and Vikramashila monasteries. Known for the Six Yogas of Naropa.",
+  "bio_source": "https://en.wikipedia.org/wiki/Naropa",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Naropa"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Kagyu lineage master"
+ },
+ {
+  "id": "neem-karoli-baba",
+  "name": "Neem Karoli Baba",
+  "born": 1900,
+  "died": 1973,
+  "living": false,
+  "dates_note": "birth c. 1900",
+  "active_from": null,
+  "active_to": 1973,
+  "traditions": [
+   "bhakti"
+  ],
+  "tier": "light",
+  "bio": "Hindu guru, devoted to Hanuman and called Maharaj-ji by followers, whose devotees included Ram Dass and Krishna Das.",
+  "bio_source": "https://en.wikipedia.org/wiki/Neem_Karoli_Baba",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://nkbashram.org/"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Neem_Karoli_Baba"
+   }
+  ],
+  "controversy": null,
+  "why_included": "teacher of Ram Dass"
+ },
+ {
+  "id": "nisargadatta-maharaj",
+  "name": "Nisargadatta Maharaj",
+  "born": 1897,
+  "died": 1981,
+  "living": false,
+  "dates_note": null,
+  "active_from": 1951,
+  "active_to": 1981,
+  "traditions": [
+   "advaita"
+  ],
+  "tier": "light",
+  "bio": "Bombay teacher of nonduality in the Inchagiri Sampradaya, known for attending to the sense \"I am\". The 1973 book I Am That, translated from his Marathi talks, brought him an international following.",
+  "bio_source": "https://en.wikipedia.org/wiki/Nisargadatta_Maharaj",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Nisargadatta_Maharaj"
+   }
+  ],
+  "controversy": null,
+  "why_included": "author of I Am That; teacher of many modern nondual teachers"
+ },
+ {
+  "id": "osho",
+  "name": "Osho (Rajneesh)",
+  "born": 1931,
+  "died": 1990,
+  "living": false,
+  "dates_note": null,
+  "active_from": 1951,
+  "active_to": 1990,
+  "traditions": [
+   "independent"
+  ],
+  "tier": "light",
+  "bio": "Indian teacher, born Chandra Mohan Jain and also known as Bhagwan Shree Rajneesh, who led the neo-sannyas movement with an ashram in Pune and, from 1981 to 1985, a commune in Oregon.",
+  "bio_source": "https://en.wikipedia.org/wiki/Rajneesh",
+  "links": [
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@oshointernational"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Rajneesh"
+   }
+  ],
+  "controversy": {
+   "note": "Pleaded guilty in 1985 to two counts of US immigration fraud; his secretary was convicted over a salmonella poisoning and an attempted murder linked to the Oregon commune.",
+   "source": "https://www.ebsco.com/research-starters/history/guru-bhagwan-shree-rajneesh-indicted-immigration-fraud"
+  },
+  "why_included": "influential and controversial teacher; Tony Parsons spent years with him"
+ },
+ {
+  "id": "padmasambhava",
+  "name": "Padmasambhava (Guru Rinpoche)",
+  "born": null,
+  "died": null,
+  "living": false,
+  "dates_note": "Semi-legendary; 8th-9th century",
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "tibetan-buddhism"
+  ],
+  "tier": "light",
+  "bio": "Semi-legendary tantric Buddhist master from India, also called Guru Rinpoche, credited in hagiographies with establishing Vajrayana in Tibet in the 8th century.",
+  "bio_source": "https://en.wikipedia.org/wiki/Padmasambhava",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Padmasambhava"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Root teacher of the Nyingma tradition"
+ },
+ {
+  "id": "pamela-olson",
+  "name": "Pamela Olson",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "independent"
+  ],
+  "tier": "light",
+  "bio": "An author and editor, known for the memoir Fast Times in Palestine, who makes videos exploring nonduality since discovering it in January 2024, and says they are not a nondual teacher.",
+  "bio_source": "https://www.youtube.com/@Pamela_Sinai",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://pamolson.org"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@Pamela_Sinai"
+   }
+  ],
+  "controversy": null,
+  "why_included": "guest on Simply Always Awake"
+ },
+ {
+  "id": "papaji",
+  "name": "H. W. L. Poonja (Papaji)",
+  "born": 1910,
+  "died": 1997,
+  "living": false,
+  "dates_note": "born 13 October 1910 or later",
+  "active_from": null,
+  "active_to": 1997,
+  "traditions": [
+   "advaita",
+   "neo-advaita"
+  ],
+  "tier": "light",
+  "bio": "Indian teacher known as Poonjaji or Papaji, who named Ramana Maharshi as his guru and held satsang in Lucknow. Many Western teachers, including Gangaji and Mooji, spent time with him.",
+  "bio_source": "https://en.wikipedia.org/wiki/H._W._L._Poonja",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://avadhuta.com/"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/H._W._L._Poonja"
+   }
+  ],
+  "controversy": null,
+  "why_included": "teacher of Gangaji, Mooji and others"
+ },
+ {
+  "id": "pema-chodron",
+  "name": "Pema Chodron",
+  "born": 1936,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "tibetan-buddhism"
+  ],
+  "tier": "light",
+  "bio": "American-born Buddhist nun, disciple of Chogyam Trungpa and author of many books. She was principal teacher at Gampo Abbey and resigned as a Shambhala acharya in 2020.",
+  "bio_source": "https://en.wikipedia.org/wiki/Pema_Ch%C3%B6dr%C3%B6n",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://pemachodronfoundation.org/"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Pema_Ch%C3%B6dr%C3%B6n"
+   }
+  ],
+  "controversy": null,
+  "why_included": "widely read Tibetan Buddhist teacher"
+ },
+ {
+  "id": "philip-kapleau",
+  "name": "Philip Kapleau",
+  "born": 1912,
+  "died": 2004,
+  "living": false,
+  "dates_note": null,
+  "active_from": 1965,
+  "active_to": 2004,
+  "traditions": [
+   "chan-zen"
+  ],
+  "tier": "light",
+  "bio": "American Zen teacher who trained in Japan from 1953, wrote The Three Pillars of Zen, and founded the Rochester Zen Center.",
+  "bio_source": "https://en.wikipedia.org/wiki/Philip_Kapleau",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.rzc.org/"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Philip_Kapleau"
+   }
+  ],
+  "controversy": null,
+  "why_included": "teacher of Toni Packer"
+ },
+ {
+  "id": "ram-dass",
+  "name": "Ram Dass",
+  "born": 1931,
+  "died": 2019,
+  "living": false,
+  "dates_note": null,
+  "active_from": 1968,
+  "active_to": 2019,
+  "traditions": [
+   "bhakti",
+   "hindu-other"
+  ],
+  "tier": "full",
+  "bio": "American psychologist and spiritual teacher, born Richard Alpert. After meeting his guru Neem Karoli Baba in India in 1967, taught devotion and service; wrote Be Here Now.",
+  "bio_source": "https://en.wikipedia.org/wiki/Ram_Dass",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.ramdass.org"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@BabaRamDass"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ram_Dass"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Be Here Now; in the playlists"
+ },
+ {
+  "id": "ramakrishna",
+  "name": "Ramakrishna",
+  "born": 1836,
+  "died": 1886,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 1886,
+  "traditions": [
+   "hindu-other",
+   "bhakti",
+   "advaita"
+  ],
+  "tier": "light",
+  "bio": "Bengali Hindu mystic who took instruction in several paths and religions, including Tantra and Vedanta. His chief disciple Vivekananda carried on his mission.",
+  "bio_source": "https://en.wikipedia.org/wiki/Ramakrishna",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ramakrishna"
+   }
+  ],
+  "controversy": null,
+  "why_included": "teacher of Vivekananda"
+ },
+ {
+  "id": "ramana-maharshi",
+  "name": "Ramana Maharshi",
+  "born": 1879,
+  "died": 1950,
+  "living": false,
+  "dates_note": null,
+  "active_from": 1896,
+  "active_to": 1950,
+  "traditions": [
+   "advaita"
+  ],
+  "tier": "light",
+  "bio": "Indian sage who lived at Arunachala in Tiruvannamalai and taught self-enquiry, the question \"Who am I?\". Many later nondual teachers trace their inspiration to him.",
+  "bio_source": "https://en.wikipedia.org/wiki/Ramana_Maharshi",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.gururamana.org/"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@SriRamanasramam"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ramana_Maharshi"
+   }
+  ],
+  "controversy": null,
+  "why_included": "teacher of Papaji; central figure of modern Advaita"
+ },
+ {
+  "id": "ramesh-balsekar",
+  "name": "Ramesh Balsekar",
+  "born": 1917,
+  "died": 2009,
+  "living": false,
+  "dates_note": null,
+  "active_from": 1982,
+  "active_to": 2009,
+  "traditions": [
+   "advaita",
+   "neo-advaita"
+  ],
+  "tier": "light",
+  "bio": "Former president of the Bank of India who became a disciple and translator of Nisargadatta Maharaj, wrote more than 20 books on Advaita and received visitors daily at his Mumbai home.",
+  "bio_source": "https://en.wikipedia.org/wiki/Ramesh_Balsekar",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://rameshbalsekar.com/"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ramesh_Balsekar"
+   }
+  ],
+  "controversy": null,
+  "why_included": "teacher of Wayne Liquorman"
+ },
+ {
+  "id": "raven-rise",
+  "name": "Raven Rise",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "independent"
+  ],
+  "tier": "full",
+  "bio": "Awakening coach and non-dual facilitator who works one-to-one with spiritual seekers and shares reflections on YouTube about self-inquiry, ego dissolution and integrating awakening.",
+  "bio_source": "https://www.ravenrise.com/about-5",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.ravenrise.com"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@RavenRiseCoaching"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Guest on Simply Always Awake"
+ },
+ {
+  "id": "richard-lang",
+  "name": "Richard Lang",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "independent"
+  ],
+  "tier": "light",
+  "bio": "Teacher of the Headless Way, the approach of Douglas Harding, whom he met in 1970. He coordinates the Shollond Trust, gives workshops and has written books on seeing who you really are.",
+  "bio_source": "https://headless.org/contact/richard-lang.htm",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://headless.org/"
+   }
+  ],
+  "controversy": null,
+  "why_included": "teaches Douglas Harding's Headless Way"
+ },
+ {
+  "id": "rick-archer",
+  "name": "Rick Archer",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": "active_from is the start of BatGap",
+  "active_from": 2009,
+  "active_to": null,
+  "traditions": [
+   "independent"
+  ],
+  "tier": "light",
+  "bio": "Interviewer and co-runner, with Irene Archer, of Buddha at the Gas Pump, an interview series on spiritual awakening that began in 2009. Previously spent many years teaching meditation.",
+  "bio_source": "https://batgap.com/about-us/",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://batgap.com/"
+   }
+  ],
+  "controversy": null,
+  "why_included": "host of Buddha at the Gas Pump"
+ },
+ {
+  "id": "robert-adams",
+  "name": "Robert Adams",
+  "born": 1928,
+  "died": 1997,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 1997,
+  "traditions": [
+   "advaita",
+   "neo-advaita"
+  ],
+  "tier": "light",
+  "bio": "American teacher who held satsang with a small group in California and emphasised self-enquiry. He said he had spent time with Ramana Maharshi; that account is disputed and unverified.",
+  "bio_source": "https://en.wikipedia.org/wiki/Robert_Adams_(spiritual_teacher)",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.robertadamsinfinityinstitute.org/"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Robert_Adams_(spiritual_teacher)"
+   }
+  ],
+  "controversy": null,
+  "why_included": "widely read American teacher of self-enquiry"
+ },
+ {
+  "id": "robert-rhyne",
+  "name": "Robert Rhyne",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "independent",
+   "theravada"
+  ],
+  "tier": "light",
+  "bio": "Posts guided meditations and dharma talks on his own YouTube channel, on themes such as breath, the body, impermanence and deconstructing the sense of self. Appears on Simply Always Awake to answer questions on inquiry.",
+  "bio_source": "https://www.youtube.com/@robertrhyne9660",
+  "links": [
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@robertrhyne9660"
+   }
+  ],
+  "controversy": null,
+  "why_included": "guest on Simply Always Awake"
+ },
+ {
+  "id": "rumi",
+  "name": "Rumi",
+  "born": 1207,
+  "died": 1273,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 1273,
+  "traditions": [
+   "sufi"
+  ],
+  "tier": "light",
+  "bio": "Persian Sufi mystic and poet whose followers formed the Mevlevi Order. Known for the Masnavi and the Divan of Shams of Tabriz.",
+  "bio_source": "https://en.wikipedia.org/wiki/Rumi",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Rumi"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Sufi poet"
+ },
+ {
+  "id": "rupert-spira",
+  "name": "Rupert Spira",
+  "born": 1960,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "direct-path",
+   "advaita"
+  ],
+  "tier": "full",
+  "bio": "English author, teacher and potter based in Oxford. Teaches what he calls the Direct Path, a non-dual approach holding that consciousness is the single reality underlying experience.",
+  "bio_source": "https://en.wikipedia.org/wiki/Rupert_Spira",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://rupertspira.com"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@rupertspira"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Rupert_Spira"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Leading direct-path teacher"
+ },
+ {
+  "id": "ryan-burton",
+  "name": "Ryan J. Burton",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "independent",
+   "theravada",
+   "tibetan-buddhism"
+  ],
+  "tier": "light",
+  "bio": "Meditation teacher who leads After Awakening, offering classes, retreats and one-to-one guidance. Describes a shift in 2018, with training mainly in Dhammakaya Theravada, Dzogchen, Vedanta and Zen.",
+  "bio_source": "https://www.afterawakening.com",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.afterawakening.com"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@afterawakening072"
+   }
+  ],
+  "controversy": null,
+  "why_included": "guest on Simply Always Awake"
+ },
+ {
+  "id": "sailor-bob-adamson",
+  "name": "Sailor Bob Adamson",
+  "born": 1928,
+  "died": 2025,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 2025,
+  "traditions": [
+   "advaita"
+  ],
+  "tier": "light",
+  "bio": "Australian nondual teacher who spent time with Nisargadatta Maharaj in Bombay in the 1970s and held meetings on nonduality afterwards.",
+  "bio_source": "https://www.sailorbobadamson.com/",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.sailorbobadamson.com/"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@sailorbobadamson"
+   }
+  ],
+  "controversy": null,
+  "why_included": "student of Nisargadatta Maharaj"
+ },
+ {
+  "id": "saja-fendel",
+  "name": "Saja Fendél",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "direct-path",
+   "independent"
+  ],
+  "tier": "full",
+  "bio": "Founder of The Thought Dojo, who shares on YouTube about awakening, unconditional happiness and integrating them into ordinary human life; The Thought Dojo is described as a contemplation studio.",
+  "bio_source": "https://www.youtube.com/watch?v=PGZN8taqDK8",
+  "links": [
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@sajafendel"
+   },
+   {
+    "label": "other",
+    "url": "https://www.skool.com/thethoughtdojo"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Videos in the playlists"
+ },
+ {
+  "id": "sam-harris",
+  "name": "Sam Harris",
+  "born": 1967,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "secular",
+   "science"
+  ],
+  "tier": "light",
+  "bio": "American author, philosopher and podcaster who writes on secular spirituality and meditation, including Dzogchen, and created the Waking Up app.",
+  "bio_source": "https://en.wikipedia.org/wiki/Sam_Harris",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.samharris.org/"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Sam_Harris"
+   }
+  ],
+  "controversy": null,
+  "why_included": "in the playlists; Waking Up"
+ },
+ {
+  "id": "satish-kumar",
+  "name": "Satish Kumar",
+  "born": 1936,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "independent"
+  ],
+  "tier": "light",
+  "bio": "Indian British activist and writer, a former Jain monk and peace walker, who founded programmes at Schumacher College and is editor emeritus of Resurgence & Ecologist.",
+  "bio_source": "https://en.wikipedia.org/wiki/Satish_Kumar",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Satish_Kumar"
+   }
+  ],
+  "controversy": null,
+  "why_included": "in the playlists"
+ },
+ {
+  "id": "shams-tabrizi",
+  "name": "Shams Tabrizi",
+  "born": 1185,
+  "died": 1248,
+  "living": false,
+  "dates_note": "Approximate",
+  "active_from": null,
+  "active_to": 1248,
+  "traditions": [
+   "sufi"
+  ],
+  "tier": "light",
+  "bio": "Iranian wandering dervish and poet, best known for his companionship with Rumi, whose life he changed after arriving in Konya.",
+  "bio_source": "https://en.wikipedia.org/wiki/Shams_Tabrizi",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Shams_Tabrizi"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Rumi's companion and teacher"
+ },
+ {
+  "id": "shankara",
+  "name": "Adi Shankara",
+  "born": 700,
+  "died": 750,
+  "living": false,
+  "dates_note": "8th century CE; c. 700-750 is favoured by recent scholarship, 788-820 was proposed earlier. Much of the biography is legendary",
+  "active_from": null,
+  "active_to": 750,
+  "traditions": [
+   "advaita"
+  ],
+  "tier": "light",
+  "bio": "Indian scholar-monk and teacher of Advaita Vedanta who wrote commentaries on the Brahma Sutras and other texts. Little is reliably known of his life; many accounts of it are later hagiography.",
+  "bio_source": "https://en.wikipedia.org/wiki/Adi_Shankara",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Adi_Shankara"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Central figure of Advaita Vedanta"
+ },
+ {
+  "id": "shinzen-young",
+  "name": "Shinzen Young",
+  "born": 1944,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "insight",
+   "secular"
+  ],
+  "tier": "light",
+  "bio": "American meditation teacher ordained as a Shingon monk in Japan in 1970. He draws on Theravada, Zen and Vajrayana practice and developed the Unified Mindfulness system.",
+  "bio_source": "https://en.wikipedia.org/wiki/Shinzen_Young",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Shinzen_Young"
+   }
+  ],
+  "controversy": null,
+  "why_included": "influential meditation teacher"
+ },
+ {
+  "id": "shodo-harada",
+  "name": "Shodo Harada",
+  "born": 1940,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": 1982,
+  "active_to": null,
+  "traditions": [
+   "chan-zen"
+  ],
+  "tier": "light",
+  "bio": "Japanese Rinzai Zen priest, calligrapher and head abbot of Sogen-ji in Okayama. He received Dharma transmission from Mumon Yamada in 1982 and also teaches in the United States and Europe.",
+  "bio_source": "https://en.wikipedia.org/wiki/Shodo_Harada",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://onedropzen.org/"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Shodo_Harada"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Rinzai teacher in the Hakuin line"
+ },
+ {
+  "id": "shunryu-suzuki",
+  "name": "Shunryu Suzuki",
+  "born": 1904,
+  "died": 1971,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 1971,
+  "traditions": [
+   "chan-zen"
+  ],
+  "tier": "light",
+  "bio": "Japanese Soto Zen monk who helped popularize Zen in the United States and founded the San Francisco Zen Center and Tassajara monastery.",
+  "bio_source": "https://en.wikipedia.org/wiki/Shunry%C5%AB_Suzuki",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Shunry%C5%AB_Suzuki"
+   }
+  ],
+  "controversy": null,
+  "why_included": "teacher of Jakusho Kwong"
+ },
+ {
+  "id": "siddharameshwar-maharaj",
+  "name": "Siddharameshwar Maharaj",
+  "born": 1888,
+  "died": 1936,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 1936,
+  "traditions": [
+   "advaita"
+  ],
+  "tier": "light",
+  "bio": "Guru of the Inchagiri Sampradaya, initiated by Bhausaheb Maharaj. He taught what is called the \"Bird's Way\" to self-discovery; his students included Nisargadatta Maharaj and Ranjit Maharaj.",
+  "bio_source": "https://en.wikipedia.org/wiki/Siddharameshwar_Maharaj",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Siddharameshwar_Maharaj"
+   }
+  ],
+  "controversy": null,
+  "why_included": "teacher of Nisargadatta Maharaj"
+ },
+ {
+  "id": "suzanne-chang",
+  "name": "Suzanne Chang",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "radical-nonduality",
+   "independent"
+  ],
+  "tier": "full",
+  "bio": "Speaks about nonduality through YouTube monologues, live meetings and one-to-one sessions, focusing on the unraveling of identity. Describes a long period of seeking that ended with the sense of a separate 'me' vanishing.",
+  "bio_source": "https://suzannechang.net/about/",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://suzannechang.net"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@suzanne-chang"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Nonduality YouTube channel in the playlists"
+ },
+ {
+  "id": "swami-sarvapriyananda",
+  "name": "Swami Sarvapriyananda",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "advaita"
+  ],
+  "tier": "light",
+  "bio": "Monk of the Ramakrishna Order who joined in 1994 and has led the Vedanta Society of New York since 2017, teaching Advaita Vedanta in widely viewed lectures.",
+  "bio_source": "https://www.vedantany.org/resident-minister",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.vedantany.org/"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@VedantaNY"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Swami_Sarvapriyananda"
+   }
+  ],
+  "controversy": null,
+  "why_included": "contemporary Advaita Vedanta teacher"
+ },
+ {
+  "id": "taizan-maezumi",
+  "name": "Taizan Maezumi",
+  "born": 1931,
+  "died": 1995,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 1995,
+  "traditions": [
+   "chan-zen"
+  ],
+  "tier": "light",
+  "bio": "Japanese Soto Zen priest who founded the Zen Center of Los Angeles. He combined shikantaza with koan study and named twelve Dharma successors, whose communities form the White Plum Asanga.",
+  "bio_source": "https://en.wikipedia.org/wiki/Taizan_Maezumi",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Taizan_Maezumi"
+   },
+   {
+    "label": "website",
+    "url": "https://zcla.org/"
+   }
+  ],
+  "controversy": {
+   "note": "The White Plum Asanga, the organisation of his successors, states that he struggled with alcoholism and was sexually inappropriate with students on several occasions.",
+   "source": "https://whiteplum.org/?p=1876"
+  },
+  "why_included": "teacher of Arvis Joen Justi"
+ },
+ {
+  "id": "teresa-of-avila",
+  "name": "Teresa of Avila",
+  "born": 1515,
+  "died": 1582,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 1582,
+  "traditions": [
+   "christian"
+  ],
+  "tier": "light",
+  "bio": "Spanish Carmelite nun, mystic and reformer who founded the Discalced Carmelites with John of the Cross. Her writings include The Way of Perfection and The Interior Castle.",
+  "bio_source": "https://en.wikipedia.org/wiki/Teresa_of_%C3%81vila",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Teresa_of_%C3%81vila"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Christian mystic"
+ },
+ {
+  "id": "thich-nhat-hanh",
+  "name": "Thich Nhat Hanh",
+  "born": 1926,
+  "died": 2022,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 2022,
+  "traditions": [
+   "chan-zen",
+   "mahayana"
+  ],
+  "tier": "light",
+  "bio": "Vietnamese Thien monk, poet, peace activist and author of The Miracle of Mindfulness. He founded the Plum Village tradition and had a wide influence on Buddhist practice in the West.",
+  "bio_source": "https://en.wikipedia.org/wiki/Th%C3%ADch_Nh%E1%BA%A5t_H%E1%BA%A1nh",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://plumvillage.org/"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Th%C3%ADch_Nh%E1%BA%A5t_H%E1%BA%A1nh"
+   }
+  ],
+  "controversy": null,
+  "why_included": "widely read Zen teacher"
+ },
+ {
+  "id": "thomas-metzinger",
+  "name": "Thomas Metzinger",
+  "born": 1958,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": 1985,
+  "active_to": null,
+  "traditions": [
+   "science",
+   "secular"
+  ],
+  "tier": "full",
+  "bio": "German philosopher of mind, professor emeritus at the University of Mainz. The Elephant and the Blind (2024) draws on more than 500 meditators' reports to study minimal phenomenal experience, or pure awareness, as the simplest form of consciousness. His earlier work, including The Ego Tunnel (2009), treats the self as a model the brain makes.",
+  "bio_source": "https://en.wikipedia.org/wiki/Thomas_Metzinger",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://thomasmetzinger.com/"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Thomas_Metzinger"
+   },
+   {
+    "label": "other",
+    "url": "https://mpe-project.info/"
+   },
+   {
+    "label": "other",
+    "url": "https://davidnmora.github.io/pure-consciousness/"
+   }
+  ],
+  "controversy": null,
+  "why_included": "David's request; author of The Elephant and the Blind"
+ },
+ {
+  "id": "tilopa",
+  "name": "Tilopa",
+  "born": 988,
+  "died": 1069,
+  "living": false,
+  "dates_note": "Approximate; 928-1009 also suggested",
+  "active_from": null,
+  "active_to": 1069,
+  "traditions": [
+   "tibetan-buddhism",
+   "mahayana"
+  ],
+  "tier": "light",
+  "bio": "Indian tantric mahasiddha of about the 10th century, known through hagiographies. Associated with Mahamudra teaching; Naropa is considered his main student.",
+  "bio_source": "https://en.wikipedia.org/wiki/Tilopa",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Tilopa"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Source of the Kagyu lineage"
+ },
+ {
+  "id": "tim-cliss",
+  "name": "Tim Cliss",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "radical-nonduality"
+  ],
+  "tier": "full",
+  "bio": "UK speaker and writer on radical nonduality, holding meetings under the name This Deafening Silence. Describes a moment of oneness on a hike, then years of intense seeking that ended in despair and then emptiness and peace.",
+  "bio_source": "https://timclissthis.com/about-tim",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://timclissthis.com"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@timclissnonduality"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Guest of Zubin's live streams"
+ },
+ {
+  "id": "toni-packer",
+  "name": "Toni Packer",
+  "born": 1927,
+  "died": 2013,
+  "living": false,
+  "dates_note": "born 5 July 1927 (Springwater Center); Wikipedia also gives April 1927. Centre formed on the last day of 1981; some pages say 1982.",
+  "active_from": 1976,
+  "active_to": 2013,
+  "traditions": [
+   "chan-zen",
+   "independent"
+  ],
+  "tier": "full",
+  "bio": "Berlin-born teacher of meditative inquiry. She trained in Zen with Philip Kapleau and began leading retreats in 1976, then left the Buddhist framework and formed what became Springwater Center, teaching there without Zen forms, rituals or titles.",
+  "bio_source": "https://www.springwatercenter.org/teachers/toni-packer/",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.springwatercenter.org/teachers/toni-packer/"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/channel/UCj858IadPMS_JfC3DKn4-AA"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Toni_Packer"
+   },
+   {
+    "label": "other",
+    "url": "https://tricycle.org/author/tonipacker/"
+   },
+   {
+    "label": "other",
+    "url": "https://www.lionsroar.com/remembering-meditation-teacher-toni-packer-1927-2013-2/"
+   }
+  ],
+  "controversy": null,
+  "why_included": "teacher of Joan Tollifson; founder of Springwater Center"
+ },
+ {
+  "id": "tony-parsons",
+  "name": "Tony Parsons",
+  "born": 1933,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "radical-nonduality"
+  ],
+  "tier": "light",
+  "bio": "London-born speaker whose uncompromising message, often called The Open Secret, holds that there is no separate self, path or personal doer. He holds meetings and residentials and has written several books.",
+  "bio_source": "https://batgap.com/tony-parsons/",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.theopensecret.com/"
+   }
+  ],
+  "controversy": null,
+  "why_included": "leading voice of radical nonduality"
+ },
+ {
+  "id": "tulku-urgyen",
+  "name": "Tulku Urgyen Rinpoche",
+  "born": 1920,
+  "died": 1996,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 1996,
+  "traditions": [
+   "tibetan-buddhism"
+  ],
+  "tier": "light",
+  "bio": "Tibetan master of the Kagyu and Nyingma lineages who lived at Nagi Gompa in Nepal and was known for Dzogchen teaching and pointing-out instruction.",
+  "bio_source": "https://en.wikipedia.org/wiki/Tulku_Urgyen_Rinpoche",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Tulku_Urgyen_Rinpoche"
+   }
+  ],
+  "controversy": null,
+  "why_included": "Dzogchen teacher, father of Mingyur Rinpoche"
+ },
+ {
+  "id": "ug-krishnamurti",
+  "name": "U. G. Krishnamurti",
+  "born": 1918,
+  "died": 2007,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 2007,
+  "traditions": [
+   "independent"
+  ],
+  "tier": "light",
+  "bio": "Indian self-described \"anti-guru\" who questioned the search for enlightenment and rejected the idea that anything could be taught in a spiritual context.",
+  "bio_source": "https://en.wikipedia.org/wiki/U._G._Krishnamurti",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/U._G._Krishnamurti"
+   }
+  ],
+  "controversy": null,
+  "why_included": "critic of spiritual seeking"
+ },
+ {
+  "id": "violet-synergy",
+  "name": "Violet Synergy",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "independent",
+   "somatic"
+  ],
+  "tier": "light",
+  "bio": "Publishes as Violet Synergy and Violet Richele: author of the poetry book Untethered, now offering one-to-one open inquiry, somatic and sound work through Soma Sanctuary. Describes an awakening journey toward knowing that love is one's true nature.",
+  "bio_source": "https://www.somasanctuaryspa.com/about-1",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://www.somasanctuaryspa.com/"
+   }
+  ],
+  "controversy": null,
+  "why_included": "guest on Simply Always Awake; guides meditations at its retreats"
+ },
+ {
+  "id": "vivekananda",
+  "name": "Swami Vivekananda",
+  "born": 1863,
+  "died": 1902,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 1902,
+  "traditions": [
+   "advaita",
+   "hindu-other"
+  ],
+  "tier": "light",
+  "bio": "Monk and chief disciple of Ramakrishna who founded the Ramakrishna Math and Mission and was a leading voice in bringing Vedanta to Western audiences.",
+  "bio_source": "https://en.wikipedia.org/wiki/Swami_Vivekananda",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://belurmath.org/"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Swami_Vivekananda"
+   }
+  ],
+  "controversy": null,
+  "why_included": "brought Vedanta to the West"
+ },
+ {
+  "id": "wayne-liquorman",
+  "name": "Wayne Liquorman",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": 1996,
+  "active_to": null,
+  "traditions": [
+   "advaita"
+  ],
+  "tier": "light",
+  "bio": "Teacher of nonduality who met Ramesh Balsekar in 1987, edited several of Balsekar's books and began speaking publicly in 1996 at Balsekar's request. Also wrote under the pen name Ram Tzu.",
+  "bio_source": "https://batgap.com/wayne-liquorman/",
+  "links": [
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@AdvaitaFellowship"
+   }
+  ],
+  "controversy": null,
+  "why_included": "student of Ramesh Balsekar"
+ },
+ {
+  "id": "yasutani-hakuun",
+  "name": "Yasutani Hakuun",
+  "born": 1885,
+  "died": 1973,
+  "living": false,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": 1973,
+  "traditions": [
+   "chan-zen"
+  ],
+  "tier": "light",
+  "bio": "Japanese Zen priest who received Dharma transmission from Harada Daiun Sogaku and in 1954 founded the Sanbo Kyodan, a lay Zen group combining Soto practice with koan study.",
+  "bio_source": "https://en.wikipedia.org/wiki/Hakuun_Yasutani",
+  "links": [
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hakuun_Yasutani"
+   }
+  ],
+  "controversy": {
+   "note": "Research by Brian Victoria, published in Tricycle, documented Yasutani's wartime support for Japanese militarism and antisemitic writing in a 1943 book.",
+   "source": "https://tricycle.org/magazine/yasutani-roshi-hardest-koan/"
+  },
+  "why_included": "teacher of Kapleau and Maezumi"
+ },
+ {
+  "id": "zubin-damania",
+  "name": "Zubin Damania",
+  "born": 1973,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "radical-nonduality",
+   "independent"
+  ],
+  "tier": "full",
+  "bio": "American internist and former Stanford hospitalist, known as ZDoggMD for medical parody videos, who founded the clinic Turntable Health. He now streams on nonduality as Zubin, describing himself as exploring the non-dual nature of consciousness.",
+  "bio_source": "https://en.wikipedia.org/wiki/Zubin_Damania",
+  "links": [
+   {
+    "label": "website",
+    "url": "https://zdoggmd.com/"
+   },
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@ZDoggMD"
+   },
+   {
+    "label": "wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Zubin_Damania"
+   }
+  ],
+  "controversy": null,
+  "why_included": "nonduality live streams; guest on Simply Always Awake"
+ },
+ {
+  "id": "zuckerabudi",
+  "name": "zuckerabudi",
+  "born": null,
+  "died": null,
+  "living": true,
+  "dates_note": null,
+  "active_from": null,
+  "active_to": null,
+  "traditions": [
+   "independent"
+  ],
+  "tier": "light",
+  "bio": "A YouTube channel with videos on nondual awareness, meditation and ego death, alongside a written guide.",
+  "bio_source": "https://www.youtube.com/@zuckerabudi",
+  "links": [
+   {
+    "label": "youtube",
+    "url": "https://www.youtube.com/@zuckerabudi"
+   }
+  ],
+  "controversy": null,
+  "why_included": "YouTube channel in the playlists"
+ }
+]
