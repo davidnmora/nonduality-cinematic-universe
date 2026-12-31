@@ -1,0 +1,102 @@
+# Plan
+
+## What it answers
+
+1. **Constellation:** who is connected to whom, through teaching, influence and shared conversations, and how has that changed over time?
+2. **Topics:** what are the big themes, who speaks to each, and what is worth watching first?
+3. **Suzanne Chang over time:** her channel as an evolving first-person record.
+4. **Character:** where do people sit on serious-playful, intellectual-visceral, structured-intuitive and past-present?
+
+## Who is in it
+
+About 100 people in two tiers.
+
+- **Full depth (~15):** every video, book and interview we can find. Starting list: Angelo DiLullo,
+  Suzanne Chang, Adyashanti, Raven Rise, Chris West, Joan Tollifson, Zubin, Eckhart Tolle, Rupert Spira,
+  Ram Dass, Saja Fendél, Michael Taft, Lisa Cairns, Tim Cliss, Kevin Schanilec.
+- **Light (~85):** short bio, links and key works. Drawn from the teachers of the first group, the
+  historical roots (Advaita, Zen, Theravada, Tibetan, Christian and Sufi mystics), guests on Simply Always Awake,
+  and the other people in the two playlists.
+
+Playlist clips that are not from teachers (comedy, music) stay with the playlists and do not become people.
+
+## Dataset
+
+Plain JSON in `data/`, checked against a schema on every build. The views read only these files.
+
+| File | One row is | Main fields |
+|---|---|---|
+| `people` | a person | id, name, born/died, active years, traditions, tier, bio, links |
+| `relations` | a link between two people | from, to, type, source URL, confidence, note |
+| `media` | a video, book, talk or article | id, type, title, date, length, URL, people and their roles, themes |
+| `themes` | a theme | id, name, description, parent |
+| `scores` | a person on an axis | person, axis, value, who set it (guess or corrected) |
+| `playlists` | a playlist entry | playlist, position, media id |
+
+Relation types are kept apart, because they are different claims:
+
+- **studied with:** a direct teacher
+- **authorized by:** formal transmission or permission to teach
+- **influenced by:** stated by the person, no direct study needed
+- **appeared with:** computed from shared media
+
+Every teaching or influence link needs a source URL. Without one it is marked unverified and drawn faintly.
+Hand corrections live in `data/overrides/`, so re-running the crawl never erases them.
+
+## Sources
+
+| Source | Gives | Tested 2026-12-30 |
+|---|---|---|
+| YouTube via yt-dlp | videos, dates, lengths, descriptions | Works; exact dates need one request per video |
+| YouTube captions | what was actually said | Refused (HTTP 429) on all 3 tries |
+| Buddha at the Gas Pump | interviews | API works |
+| Substack | Joan Tollifson's posts | API works |
+| Open Library | books and years | API works |
+| Wikidata | identifiers, dates, some teacher links | Search works |
+| Teachers' own sites | bios, lineage in their own words | By hand, per person |
+
+Large channels are listed in full, but exact dates and descriptions are fetched slowly in the background,
+most relevant videos first. Raw downloads and transcripts are git-ignored; the public repo holds facts, links and short quotes.
+
+## Themes
+
+1. Draft about 20 themes from titles and descriptions, such as inquiry, emotion and shadow work, the body,
+   no-self, free will, after awakening, and love.
+2. Tag each video or text with one to three themes, keeping the evidence for each tag.
+3. Check a random sample of 100 tags by hand before publishing.
+4. If captions become available, re-tag from what was said, starting with Suzanne and the full-depth group.
+
+## Views
+
+- **Constellation and lineage:** one network with two layouts, a free constellation and a timeline from
+  the roots to today. Links can be filtered by type. Click a person for bio, links and media.
+- **Character plots:** choose any two axes. An edit mode lets you drag people, then export the corrections
+  into `data/overrides/`. 3D comes last, if 2D leaves something to want.
+- **Topics:** themes by person, opening into the videos and books behind each cell.
+- **Suzanne over time:** her videos in order, with themes rising and falling. Her own titles, dates and short
+  linked quotes only. No stages, diagnoses or interpretation added by us.
+
+A shared person panel and search connect the four views.
+
+## Care with living people
+
+- Describe what people say and do; never rate how realized someone is.
+- Serious public controversies are noted briefly and only with solid sources.
+- No private information. Anyone who asks can be removed.
+
+## Stack
+
+- **Pipeline:** Python 3.12 and the current yt-dlp in `pipeline/`, one script per source.
+- **Site:** Svelte 5, Vite and d3 in `web/`, deployed to GitHub Pages from `main`.
+
+## Phases
+
+Each ends with a commit, a push and an updated PROGRESS.md.
+
+1. **Skeleton:** schema, validation, playlists imported, an empty site live on Pages.
+2. **People and relations:** the ~100 people and sourced links. Review the list before going deeper.
+3. **Constellation and lineage** live.
+4. **Media:** channels, books, interviews; appeared-with links computed. Slow caption attempt starts.
+5. **Character plots** live, with first-guess scores to correct.
+6. **Themes, topics view and Suzanne view** live.
+7. **Polish:** phone layout, performance, 3D if wanted.

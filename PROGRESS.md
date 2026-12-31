@@ -1,0 +1,18 @@
+# Progress
+
+**Done:** sources tested, plan written.
+
+**Next:** phase 1 (schema, playlist import, empty site on Pages).
+
+## Decisions
+
+- About 100 people in two tiers.
+- All four views are in the first version.
+- Themes come from titles and descriptions first; captions later if YouTube allows it.
+- The Suzanne view uses only her own words, with no interpretation added.
+
+## Notes
+
+- Use the current yt-dlp (2026.12.12 worked) with `--js-runtimes node`. The version pip installs on Python 3.9 is too old.
+- Flat playlist listings have no channel names or dates. YouTube's oEmbed gives channels, but returned 401 for 10 of the 105 playlist videos.
+- Channel sizes: Simply Always Awake 2,515 videos, 55 streams and 3,397 shorts; Chris West 468 videos, 8 streams and 119 shorts; Suzanne Chang 268 videos.
