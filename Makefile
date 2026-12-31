@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: setup playlists data sources dev site check
+.PHONY: setup playlists appearances data sources dev site check
 
 ## Python environment and web packages (Python 3.12, Node 26).
 setup:
@@ -10,6 +10,10 @@ setup:
 ## Refresh the two YouTube playlists (slow the first time: one request per video).
 playlists:
 	$(PY) pipeline/fetch_playlists.py
+
+## Credit people on shared videos and interviews, from the titles on a few shows' lists.
+appearances:
+	$(PY) pipeline/appearances.py
 
 ## Apply the hand corrections, validate everything and write the site's data (web/public/data/, not committed).
 data:

@@ -297,7 +297,7 @@
   "confidence": "high",
   "source": "https://www.youtube.com/watch?v=rkXTW3XfNW4",
   "evidence": "With endless gratitude for @SimplyAlwaysAwake, the friend who showed me the edge and let me know it was ok to just fall.",
-  "note": null
+  "note": "calls Angelo a friend"
  },
  {
   "id": "francis-lucille--authorized_by--jean-klein",
@@ -545,9 +545,9 @@
   "to": "toni-packer",
   "type": "studied_with",
   "confidence": "high",
-  "source": "https://www.joantollifson.com/recommend.html",
-  "evidence": "Toni was my main teacher (although she never used that word)",
-  "note": null
+  "source": "https://www.joantollifson.com/joan.html",
+  "evidence": "Joan spent time with many different teachers and was especially close with Toni Packer, a former Zen teacher",
+  "note": "on staff at Springwater for five years; calls Toni 'my teacher and friend'"
  },
  {
   "id": "john-of-the-cross--influenced_by--teresa-of-avila",
@@ -1240,6 +1240,16 @@
   "note": "Lâm Tế is the Vietnamese Linji school; he received transmission from this teacher in 1966"
  },
  {
+  "id": "thomas-metzinger--influenced_by--buddha",
+  "from": "thomas-metzinger",
+  "to": "buddha",
+  "type": "influenced_by",
+  "confidence": "high",
+  "source": "https://www.3-16am.co.uk/articles/all-about-the-ego-tunnel",
+  "evidence": "On his nightstand I found a copy of Georg Grimm’s Die Lehre des Buddho . Another turning point in my intellectual life",
+  "note": "through a book on the Buddha's teaching; says this led to reading Indian philosophy and travels in India"
+ },
+ {
   "id": "thomas-metzinger--influenced_by--jiddu-krishnamurti",
   "from": "thomas-metzinger",
   "to": "jiddu-krishnamurti",
@@ -1247,7 +1257,7 @@
   "confidence": "high",
   "source": "https://thomasmetzinger.com/wp-content/uploads/2024/06/Metzinger_MIT_Press_2024-1.pdf",
   "evidence": "I had the chance to talk to Jiddu Krishnamurti all by myself",
-  "note": "one private talk in Gstaad around 1980; Wikipedia calls the meeting formative"
+  "note": "one private talk in Gstaad around 1980, after about four years of practice; Wikipedia calls the meeting formative"
  },
  {
   "id": "toni-packer--authorized_by--philip-kapleau",

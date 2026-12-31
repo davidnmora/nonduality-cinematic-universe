@@ -862,10 +862,14 @@
    "independent",
    "secular"
   ],
-  "tier": "light",
-  "bio": "A mindfulness teacher and storyteller who hosts the Listen To Sleep podcast, started in 2019, and wrote Awaken Your Myth, a book on seeing one's life as a hero's journey.",
-  "bio_source": "https://www.listentosleep.com/about/",
+  "tier": "full",
+  "bio": "Mindfulness teacher and storyteller in Northern California. Hosts the Listen To Sleep podcast (since 2019) and wrote Awaken Your Myth, which reads one's own life as a hero's journey. In the short film Mountain Awakening (2022), describes 'a transformation where nothing changed but everything is different'.",
+  "bio_source": "https://erikireland.com",
   "links": [
+   {
+    "label": "website",
+    "url": "https://erikireland.com"
+   },
    {
     "label": "website",
     "url": "https://awakenyourmyth.com/"
@@ -880,7 +884,7 @@
    }
   ],
   "controversy": null,
-  "why_included": "guest on Simply Always Awake"
+  "why_included": "David's request; guest on Simply Always Awake"
  },
  {
   "id": "eshwar",
@@ -1341,7 +1345,7 @@
    "advaita"
   ],
   "tier": "full",
-  "bio": "Writer on nonduality and presence, with a background in Buddhism, Advaita and meditative inquiry. Author of books including Awake in the Heartland and Nothing to Grasp; has held meetings since 1996.",
+  "bio": "Writer on nonduality and presence, with a background in Buddhism, Advaita and meditative inquiry. Was on staff for five years at Springwater, Toni Packer's retreat center in New York, the subject of the first book, Bare-Bones Meditation. Later books include Awake in the Heartland and Nothing to Grasp. Has held meetings since 1996.",
   "bio_source": "https://www.joantollifson.com/joan.html",
   "links": [
    {
@@ -3036,7 +3040,7 @@
    "secular"
   ],
   "tier": "full",
-  "bio": "German philosopher of mind, professor emeritus at the University of Mainz. The Elephant and the Blind (2024) draws on more than 500 meditators' reports to study minimal phenomenal experience, or pure awareness, as the simplest form of consciousness. His earlier work, including The Ego Tunnel (2009), treats the self as a model the brain makes.",
+  "bio": "German philosopher of mind, professor emeritus at Mainz. The Elephant and the Blind (2024) draws on more than 500 meditators' reports to study minimal phenomenal experience, or pure awareness. Earlier work, including The Ego Tunnel, treats the self as a model the brain makes. Has meditated twice a day for over forty years.",
   "bio_source": "https://en.wikipedia.org/wiki/Thomas_Metzinger",
   "links": [
    {

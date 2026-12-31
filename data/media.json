@@ -73,7 +73,12 @@
   "length_seconds": 676,
   "url": "https://www.youtube.com/watch?v=Cmhr9tRfbCg",
   "publisher": "Geshe Dorji Damdul",
-  "people": [],
+  "people": [
+   {
+    "person": "geshe-dorji-damdul",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -106,7 +111,12 @@
   "length_seconds": 708,
   "url": "https://www.youtube.com/watch?v=Mv9HamBHqkE",
   "publisher": "Eckhart Tolle",
-  "people": [],
+  "people": [
+   {
+    "person": "eckhart-tolle",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -117,7 +127,12 @@
   "length_seconds": 513,
   "url": "https://www.youtube.com/watch?v=in1AsKSOKfk",
   "publisher": "Eckhart Tolle",
-  "people": [],
+  "people": [
+   {
+    "person": "eckhart-tolle",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -128,7 +143,12 @@
   "length_seconds": 1453,
   "url": "https://www.youtube.com/watch?v=0K5ypXyF3dY",
   "publisher": "Michael Taft Nondual Meditation",
-  "people": [],
+  "people": [
+   {
+    "person": "michael-taft",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -150,7 +170,12 @@
   "length_seconds": 1584,
   "url": "https://www.youtube.com/watch?v=HeFQwQmykkE",
   "publisher": "Michael Taft Nondual Meditation",
-  "people": [],
+  "people": [
+   {
+    "person": "michael-taft",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -161,7 +186,12 @@
   "length_seconds": 542,
   "url": "https://www.youtube.com/watch?v=GVoIxju59lc",
   "publisher": "Culadasa",
-  "people": [],
+  "people": [
+   {
+    "person": "culadasa",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -172,7 +202,12 @@
   "length_seconds": 546,
   "url": "https://www.youtube.com/watch?v=1J9LQbImU1c",
   "publisher": "Shinzen Videos",
-  "people": [],
+  "people": [
+   {
+    "person": "shinzen-young",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -183,7 +218,12 @@
   "length_seconds": 483,
   "url": "https://www.youtube.com/watch?v=_GiI6TJftXo",
   "publisher": "Dhammarato Dhamma",
-  "people": [],
+  "people": [
+   {
+    "person": "dhammarato",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -194,7 +234,12 @@
   "length_seconds": 2425,
   "url": "https://www.youtube.com/watch?v=-UjegcD2NOI",
   "publisher": "Culadasa Audio Archive",
-  "people": [],
+  "people": [
+   {
+    "person": "culadasa",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -205,7 +250,12 @@
   "length_seconds": 356,
   "url": "https://www.youtube.com/watch?v=rnDLgh6_SbQ",
   "publisher": "Baba Ram Dass",
-  "people": [],
+  "people": [
+   {
+    "person": "ram-dass",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -260,7 +310,12 @@
   "length_seconds": 495,
   "url": "https://www.youtube.com/watch?v=LbmKivRy78A",
   "publisher": "Adyashanti",
-  "people": [],
+  "people": [
+   {
+    "person": "adyashanti",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -271,7 +326,12 @@
   "length_seconds": 504,
   "url": "https://www.youtube.com/watch?v=oeormZ-v2AQ",
   "publisher": "Adyashanti",
-  "people": [],
+  "people": [
+   {
+    "person": "adyashanti",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -293,7 +353,12 @@
   "length_seconds": 487,
   "url": "https://www.youtube.com/watch?v=66lKbfFnweU",
   "publisher": "Adyashanti",
-  "people": [],
+  "people": [
+   {
+    "person": "adyashanti",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -337,7 +402,12 @@
   "length_seconds": 75,
   "url": "https://www.youtube.com/watch?v=olQPM2UF4H8",
   "publisher": "Adyashanti",
-  "people": [],
+  "people": [
+   {
+    "person": "adyashanti",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -359,7 +429,12 @@
   "length_seconds": 590,
   "url": "https://www.youtube.com/watch?v=oFwPnF6QMcY",
   "publisher": "Simply Always Awake",
-  "people": [],
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -370,7 +445,12 @@
   "length_seconds": 2838,
   "url": "https://www.youtube.com/watch?v=AIWC6oy8F9o",
   "publisher": "Simply Always Awake",
-  "people": [],
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -381,7 +461,12 @@
   "length_seconds": 3562,
   "url": "https://www.youtube.com/watch?v=gw7zpKQK7HY",
   "publisher": "Simply Always Awake",
-  "people": [],
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -392,7 +477,12 @@
   "length_seconds": 612,
   "url": "https://www.youtube.com/watch?v=nM73tEJUOjo",
   "publisher": "Simply Always Awake",
-  "people": [],
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -403,7 +493,12 @@
   "length_seconds": 1412,
   "url": "https://www.youtube.com/watch?v=xxPb6PedwdM",
   "publisher": "Simply Always Awake",
-  "people": [],
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -436,7 +531,12 @@
   "length_seconds": 972,
   "url": "https://www.youtube.com/watch?v=ulcszUGtgFE",
   "publisher": "Simply Always Awake",
-  "people": [],
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -458,7 +558,12 @@
   "length_seconds": 120,
   "url": "https://www.youtube.com/watch?v=2rlRcjJV0t8",
   "publisher": "Baba Ram Dass",
-  "people": [],
+  "people": [
+   {
+    "person": "ram-dass",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -469,7 +574,12 @@
   "length_seconds": 43,
   "url": "https://www.youtube.com/watch?v=mxiG2rFnkTI",
   "publisher": "Baba Ram Dass",
-  "people": [],
+  "people": [
+   {
+    "person": "ram-dass",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -491,7 +601,12 @@
   "length_seconds": 39,
   "url": "https://www.youtube.com/watch?v=1V8ont6zuDY",
   "publisher": "Simply Always Awake",
-  "people": [],
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -535,7 +650,12 @@
   "length_seconds": 405,
   "url": "https://www.youtube.com/watch?v=rkXTW3XfNW4",
   "publisher": "Erik Ireland / Listen To Sleep",
-  "people": [],
+  "people": [
+   {
+    "person": "erik-ireland",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -546,7 +666,12 @@
   "length_seconds": 2620,
   "url": "https://www.youtube.com/watch?v=BI7Dp6R5DMo",
   "publisher": "Simply Always Awake",
-  "people": [],
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -557,7 +682,12 @@
   "length_seconds": 58,
   "url": "https://www.youtube.com/watch?v=uYAiXjWguyw",
   "publisher": "Simply Always Awake",
-  "people": [],
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -568,7 +698,12 @@
   "length_seconds": 1240,
   "url": "https://www.youtube.com/watch?v=BSnVUBa89rI",
   "publisher": "Saja Fendél",
-  "people": [],
+  "people": [
+   {
+    "person": "saja-fendel",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -579,7 +714,12 @@
   "length_seconds": 438,
   "url": "https://www.youtube.com/watch?v=HNl1_XzC0o4",
   "publisher": "Saja Fendél",
-  "people": [],
+  "people": [
+   {
+    "person": "saja-fendel",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -590,7 +730,12 @@
   "length_seconds": 788,
   "url": "https://www.youtube.com/watch?v=siCUEW5w24M",
   "publisher": "Chris West",
-  "people": [],
+  "people": [
+   {
+    "person": "chris-west",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -601,7 +746,12 @@
   "length_seconds": 2242,
   "url": "https://www.youtube.com/watch?v=60k4XU07_M4",
   "publisher": "Saja Fendél",
-  "people": [],
+  "people": [
+   {
+    "person": "saja-fendel",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -612,7 +762,12 @@
   "length_seconds": 4891,
   "url": "https://www.youtube.com/watch?v=uyS0LgX3LPY",
   "publisher": "Simply Always Awake",
-  "people": [],
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -623,7 +778,16 @@
   "length_seconds": 3872,
   "url": "https://www.youtube.com/watch?v=kmUYR2Higcc",
   "publisher": "Simply Always Awake",
-  "people": [],
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "gangaji",
+    "role": "guest"
+   }
+  ],
   "themes": []
  },
  {
@@ -645,7 +809,12 @@
   "length_seconds": 181,
   "url": "https://www.youtube.com/watch?v=e8_DZLqYUFs",
   "publisher": "Chris West",
-  "people": [],
+  "people": [
+   {
+    "person": "chris-west",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -656,7 +825,12 @@
   "length_seconds": 34,
   "url": "https://www.youtube.com/watch?v=-XatF9KHCOI",
   "publisher": "Saja Fendél",
-  "people": [],
+  "people": [
+   {
+    "person": "saja-fendel",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -678,7 +852,12 @@
   "length_seconds": 516,
   "url": "https://www.youtube.com/watch?v=Rpxhw6NtuTw",
   "publisher": "Simply Always Awake",
-  "people": [],
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -689,7 +868,12 @@
   "length_seconds": 630,
   "url": "https://www.youtube.com/watch?v=q5UgkPIrlok",
   "publisher": "Simply Always Awake",
-  "people": [],
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -700,7 +884,12 @@
   "length_seconds": 151,
   "url": "https://www.youtube.com/watch?v=KvxQnYJkYis",
   "publisher": "Chris West",
-  "people": [],
+  "people": [
+   {
+    "person": "chris-west",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -711,7 +900,12 @@
   "length_seconds": 893,
   "url": "https://www.youtube.com/watch?v=L2BZ1dTs5dM",
   "publisher": "Chris West",
-  "people": [],
+  "people": [
+   {
+    "person": "chris-west",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -722,7 +916,12 @@
   "length_seconds": 489,
   "url": "https://www.youtube.com/watch?v=ey1a3yxQgrs",
   "publisher": "Simply Always Awake",
-  "people": [],
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -733,7 +932,12 @@
   "length_seconds": 654,
   "url": "https://www.youtube.com/watch?v=rP6ZggFgEWw",
   "publisher": "Simply Always Awake",
-  "people": [],
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -744,7 +948,12 @@
   "length_seconds": 1428,
   "url": "https://www.youtube.com/watch?v=sAt5RCuuCgM",
   "publisher": "Suzanne Chang",
-  "people": [],
+  "people": [
+   {
+    "person": "suzanne-chang",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -755,7 +964,12 @@
   "length_seconds": 461,
   "url": "https://www.youtube.com/watch?v=x10F96bL0AU",
   "publisher": "Suzanne Chang",
-  "people": [],
+  "people": [
+   {
+    "person": "suzanne-chang",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -766,7 +980,12 @@
   "length_seconds": 365,
   "url": "https://www.youtube.com/watch?v=HrrtB-dkM3w",
   "publisher": "Simply Always Awake",
-  "people": [],
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -777,7 +996,12 @@
   "length_seconds": 1763,
   "url": "https://www.youtube.com/watch?v=0hjQaDn2GVk",
   "publisher": "Suzanne Chang",
-  "people": [],
+  "people": [
+   {
+    "person": "suzanne-chang",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -788,7 +1012,12 @@
   "length_seconds": 1344,
   "url": "https://www.youtube.com/watch?v=jfTLapYnU0g",
   "publisher": "Suzanne Chang",
-  "people": [],
+  "people": [
+   {
+    "person": "suzanne-chang",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -799,7 +1028,12 @@
   "length_seconds": 455,
   "url": "https://www.youtube.com/watch?v=8i74u-fjXCs",
   "publisher": "Simply Always Awake",
-  "people": [],
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -810,7 +1044,12 @@
   "length_seconds": 933,
   "url": "https://www.youtube.com/watch?v=mrrIQ-FkC8g",
   "publisher": "Chris West",
-  "people": [],
+  "people": [
+   {
+    "person": "chris-west",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -832,7 +1071,12 @@
   "length_seconds": 456,
   "url": "https://www.youtube.com/watch?v=CmnWJoAq_as",
   "publisher": "Simply Always Awake",
-  "people": [],
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -843,7 +1087,12 @@
   "length_seconds": 1642,
   "url": "https://www.youtube.com/watch?v=QgfSeM9t2mw",
   "publisher": "Chris West",
-  "people": [],
+  "people": [
+   {
+    "person": "chris-west",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -865,7 +1114,16 @@
   "length_seconds": 2982,
   "url": "https://www.youtube.com/watch?v=WFlaEEpYUYw",
   "publisher": "Simply Always Awake",
-  "people": [],
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "eshwar",
+    "role": "guest"
+   }
+  ],
   "themes": []
  },
  {
@@ -876,7 +1134,12 @@
   "length_seconds": 657,
   "url": "https://www.youtube.com/watch?v=MtLt_pn3t9M",
   "publisher": "zuckerabudi",
-  "people": [],
+  "people": [
+   {
+    "person": "zuckerabudi",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -887,7 +1150,12 @@
   "length_seconds": 658,
   "url": "https://www.youtube.com/watch?v=3UdAVhv2_LA",
   "publisher": "zuckerabudi",
-  "people": [],
+  "people": [
+   {
+    "person": "zuckerabudi",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -909,7 +1177,12 @@
   "length_seconds": 1237,
   "url": "https://www.youtube.com/watch?v=5kllX2KjpKY",
   "publisher": "Simply Always Awake",
-  "people": [],
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -920,7 +1193,12 @@
   "length_seconds": 328,
   "url": "https://www.youtube.com/watch?v=pQC0hlI6WzA",
   "publisher": "Simply Always Awake",
-  "people": [],
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -931,7 +1209,12 @@
   "length_seconds": 879,
   "url": "https://www.youtube.com/watch?v=2nd0lYLK4Zs",
   "publisher": "Simply Always Awake",
-  "people": [],
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -942,7 +1225,12 @@
   "length_seconds": 1121,
   "url": "https://www.youtube.com/watch?v=uXuZWavSBpU",
   "publisher": "Simply Always Awake",
-  "people": [],
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -964,7 +1252,12 @@
   "length_seconds": 969,
   "url": "https://www.youtube.com/watch?v=AHyQ_afCd6M",
   "publisher": "Suzanne Chang",
-  "people": [],
+  "people": [
+   {
+    "person": "suzanne-chang",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -975,7 +1268,12 @@
   "length_seconds": 1180,
   "url": "https://www.youtube.com/watch?v=Kh_K_BeWunk",
   "publisher": "Suzanne Chang",
-  "people": [],
+  "people": [
+   {
+    "person": "suzanne-chang",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -986,7 +1284,12 @@
   "length_seconds": 245,
   "url": "https://www.youtube.com/watch?v=2EvPjlduFuE",
   "publisher": "Knowe Rata",
-  "people": [],
+  "people": [
+   {
+    "person": "knowe-rata",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -997,7 +1300,12 @@
   "length_seconds": 343,
   "url": "https://www.youtube.com/watch?v=NjMYMvjLwJw",
   "publisher": "Maria Schönfeld",
-  "people": [],
+  "people": [
+   {
+    "person": "maria-schonfeld",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -1008,7 +1316,12 @@
   "length_seconds": 67,
   "url": "https://www.youtube.com/watch?v=I2bm-peau-M",
   "publisher": "Knowe Rata",
-  "people": [],
+  "people": [
+   {
+    "person": "knowe-rata",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -1019,7 +1332,12 @@
   "length_seconds": 133,
   "url": "https://www.youtube.com/watch?v=Qkz2Us_8DWM",
   "publisher": "Zubin",
-  "people": [],
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -1030,7 +1348,12 @@
   "length_seconds": 63,
   "url": "https://www.youtube.com/watch?v=YVNn_oSin9Y",
   "publisher": "Chris West",
-  "people": [],
+  "people": [
+   {
+    "person": "chris-west",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -1041,7 +1364,12 @@
   "length_seconds": 362,
   "url": "https://www.youtube.com/watch?v=j9iPqY5hx8I",
   "publisher": "Knowe Rata",
-  "people": [],
+  "people": [
+   {
+    "person": "knowe-rata",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -1052,7 +1380,12 @@
   "length_seconds": 176,
   "url": "https://www.youtube.com/watch?v=ntXYcpWq52I",
   "publisher": "Chris West",
-  "people": [],
+  "people": [
+   {
+    "person": "chris-west",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -1074,7 +1407,12 @@
   "length_seconds": 5217,
   "url": "https://www.youtube.com/watch?v=HrpWawKPWXc",
   "publisher": "Zubin",
-  "people": [],
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -1085,7 +1423,12 @@
   "length_seconds": 3455,
   "url": "https://www.youtube.com/watch?v=3a7MRel2g1E",
   "publisher": "Suzanne Chang",
-  "people": [],
+  "people": [
+   {
+    "person": "suzanne-chang",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -1096,7 +1439,12 @@
   "length_seconds": 1036,
   "url": "https://www.youtube.com/watch?v=nOoFJTDvfj4",
   "publisher": "Chris West",
-  "people": [],
+  "people": [
+   {
+    "person": "chris-west",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -1107,7 +1455,12 @@
   "length_seconds": 193,
   "url": "https://www.youtube.com/watch?v=fbggfir1mB8",
   "publisher": "Simply Always Awake",
-  "people": [],
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -1129,7 +1482,12 @@
   "length_seconds": 120,
   "url": "https://www.youtube.com/watch?v=aRS66XD3evs",
   "publisher": "Zubin",
-  "people": [],
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "speaker"
+   }
+  ],
   "themes": []
  },
  {
@@ -1151,7 +1509,2396 @@
   "length_seconds": 6047,
   "url": "https://www.youtube.com/watch?v=0-SagRrj-1U",
   "publisher": "Zubin",
-  "people": [],
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "suzanne-chang",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:aSnxckyqN0o",
+  "type": "video",
+  "title": "Michaela Carlin on Double Barrel Non-Duality",
+  "date": null,
+  "length_seconds": 6328,
+  "url": "https://www.youtube.com/watch?v=aSnxckyqN0o",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "michaela-carlin",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:b9WZGEnJAVo",
+  "type": "video",
+  "title": "Double Barrel with Kogen and Angelo",
+  "date": null,
+  "length_seconds": 7573,
+  "url": "https://www.youtube.com/watch?v=b9WZGEnJAVo",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "kogen",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:-lG_CXuf-JA",
+  "type": "video",
+  "title": "Maria Schönfeld and Angelo Answer Your Non-Duality Questions",
+  "date": null,
+  "length_seconds": 6742,
+  "url": "https://www.youtube.com/watch?v=-lG_CXuf-JA",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "maria-schonfeld",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:t4ej8Oouv2Y",
+  "type": "video",
+  "title": "Erik Ireland Joins Me for Some Non-Duality Fun",
+  "date": null,
+  "length_seconds": 7577,
+  "url": "https://www.youtube.com/watch?v=t4ej8Oouv2Y",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "erik-ireland",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:K2BP2p2PvLE",
+  "type": "video",
+  "title": "Slow Way Down and Look at What's Happening (with Raven Rise)",
+  "date": null,
+  "length_seconds": 4122,
+  "url": "https://www.youtube.com/watch?v=K2BP2p2PvLE",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "raven-rise",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:5E_B0J7yH10",
+  "type": "video",
+  "title": "Unjourneying with Mira Funk",
+  "date": null,
+  "length_seconds": 5834,
+  "url": "https://www.youtube.com/watch?v=5E_B0J7yH10",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "mira-funk",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:9k6gIOMmbTg",
+  "type": "video",
+  "title": "Trauma and Awakening (with Alma Campiani) -- Part 6",
+  "date": null,
+  "length_seconds": 4517,
+  "url": "https://www.youtube.com/watch?v=9k6gIOMmbTg",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "alma-campiani",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:uWC5OqeNJhI",
+  "type": "video",
+  "title": "Trauma and Awakening (with Alma Campiani) -- Part 5",
+  "date": null,
+  "length_seconds": 3842,
+  "url": "https://www.youtube.com/watch?v=uWC5OqeNJhI",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "alma-campiani",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:hp_4RaExNME",
+  "type": "video",
+  "title": "Trauma and Awakening (with Alma Campiani) -- Part 4",
+  "date": null,
+  "length_seconds": 3863,
+  "url": "https://www.youtube.com/watch?v=hp_4RaExNME",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "alma-campiani",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:zYddzMGVwcE",
+  "type": "video",
+  "title": "Trauma and Awakening (with Alma Campiani) -- Part 3",
+  "date": null,
+  "length_seconds": 4338,
+  "url": "https://www.youtube.com/watch?v=zYddzMGVwcE",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "alma-campiani",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:8UjGXXKm2B0",
+  "type": "video",
+  "title": "\"When Thoughts Get Too Subtle for Inquiry\" -- Double Barrel Non-Duality with Robert Rhyne",
+  "date": null,
+  "length_seconds": 4646,
+  "url": "https://www.youtube.com/watch?v=8UjGXXKm2B0",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "robert-rhyne",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:mjiDjk7-7ww",
+  "type": "video",
+  "title": "Trauma and Awakening (with Alma Campiani) -- Part 2",
+  "date": null,
+  "length_seconds": 5443,
+  "url": "https://www.youtube.com/watch?v=mjiDjk7-7ww",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "alma-campiani",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:XnuRHi8KhFg",
+  "type": "video",
+  "title": "Trauma and Awakening (with Alma Campiani) -- Part 1",
+  "date": null,
+  "length_seconds": 4758,
+  "url": "https://www.youtube.com/watch?v=XnuRHi8KhFg",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "alma-campiani",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:nhX9mDPILU8",
+  "type": "video",
+  "title": "The Cosmic Sigh of Relief (Maria Schönfeld interview)",
+  "date": null,
+  "length_seconds": 5719,
+  "url": "https://www.youtube.com/watch?v=nhX9mDPILU8",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "maria-schonfeld",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:YOOGMWLQM2c",
+  "type": "video",
+  "title": "Double Barrel Non-Duality with Raven Rise!",
+  "date": null,
+  "length_seconds": 3321,
+  "url": "https://www.youtube.com/watch?v=YOOGMWLQM2c",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "raven-rise",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:hj9o05pZwhE",
+  "type": "video",
+  "title": "Approaches to Dissociation and Other Questions with Pamela Olson",
+  "date": null,
+  "length_seconds": 2871,
+  "url": "https://www.youtube.com/watch?v=hj9o05pZwhE",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "pamela-olson",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:YgTcn3mMiAk",
+  "type": "video",
+  "title": "Double Barrel Non Duality With Pamela Olson",
+  "date": null,
+  "length_seconds": 3749,
+  "url": "https://www.youtube.com/watch?v=YgTcn3mMiAk",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "pamela-olson",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:DkN5CGhuRQI",
+  "type": "video",
+  "title": "Double Barrel Non-Duality with Michaela (The Psychedelic Mom)",
+  "date": null,
+  "length_seconds": 4260,
+  "url": "https://www.youtube.com/watch?v=DkN5CGhuRQI",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "michaela-carlin",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:-cQGhSkVZuo",
+  "type": "video",
+  "title": "The Hero's Journey and Awakening Series with Erik Ireland (Trailer)",
+  "date": null,
+  "length_seconds": 181,
+  "url": "https://www.youtube.com/watch?v=-cQGhSkVZuo",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "erik-ireland",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:uekI5S7C4Zc",
+  "type": "video",
+  "title": "Double Barrel Non-Duality with Robert Rhyne",
+  "date": null,
+  "length_seconds": 2825,
+  "url": "https://www.youtube.com/watch?v=uekI5S7C4Zc",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "robert-rhyne",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:hJO4dAuMyls",
+  "type": "video",
+  "title": "Double Barrel Non-Duality with Lisette Larkins",
+  "date": null,
+  "length_seconds": 7929,
+  "url": "https://www.youtube.com/watch?v=hJO4dAuMyls",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "lisette-larkins",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:uUhnf8uUhwA",
+  "type": "video",
+  "title": "Double-Barrel Non-Duality with Lisa Cairns (Part 2)",
+  "date": null,
+  "length_seconds": 3773,
+  "url": "https://www.youtube.com/watch?v=uUhnf8uUhwA",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "lisa-cairns",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:7FD50hmiL7s",
+  "type": "video",
+  "title": "Double-Barrel Non Duality with Lisa Cairns",
+  "date": null,
+  "length_seconds": 3660,
+  "url": "https://www.youtube.com/watch?v=7FD50hmiL7s",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "lisa-cairns",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:YIvRdMdjoD8",
+  "type": "video",
+  "title": "This One Discovery Broke Therapy -- (Interview with Ann Weiser Cornell)",
+  "date": null,
+  "length_seconds": 2939,
+  "url": "https://www.youtube.com/watch?v=YIvRdMdjoD8",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "ann-weiser-cornell",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:4p5AH-F7LVM",
+  "type": "video",
+  "title": "\"No Script\" -- Britt Hartley Interview",
+  "date": null,
+  "length_seconds": 6138,
+  "url": "https://www.youtube.com/watch?v=4p5AH-F7LVM",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "britt-hartley",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:Stt7thdg1jk",
+  "type": "video",
+  "title": "The Headless Way  --  Interview with Richard Lang",
+  "date": null,
+  "length_seconds": 4012,
+  "url": "https://www.youtube.com/watch?v=Stt7thdg1jk",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "richard-lang",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:EZvHTcswlXw",
+  "type": "video",
+  "title": "Will You Venture Down to the Very Bottom?  (A Conversation with Gangaji)",
+  "date": null,
+  "length_seconds": 945,
+  "url": "https://www.youtube.com/watch?v=EZvHTcswlXw",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "gangaji",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:kiS3coDvFm8",
+  "type": "video",
+  "title": "Kogen Part 2 (Double Barrel Non-Duality)",
+  "date": null,
+  "length_seconds": 3960,
+  "url": "https://www.youtube.com/watch?v=kiS3coDvFm8",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "kogen",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:weBCqIlVLrQ",
+  "type": "video",
+  "title": "Double Barrel Non Duality with Kogen (Part 1)",
+  "date": null,
+  "length_seconds": 3412,
+  "url": "https://www.youtube.com/watch?v=weBCqIlVLrQ",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "kogen",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:MSJM2bOuZyY",
+  "type": "video",
+  "title": "The End of Specialness  (A Conversation with ZDoggMD)",
+  "date": null,
+  "length_seconds": 4928,
+  "url": "https://www.youtube.com/watch?v=MSJM2bOuZyY",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "zubin-damania",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:cUCoVCFpZ-w",
+  "type": "video",
+  "title": "Alma, Eshwar, and Mark Dropping Some Wisdom",
+  "date": null,
+  "length_seconds": 2898,
+  "url": "https://www.youtube.com/watch?v=cUCoVCFpZ-w",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "alma-campiani",
+    "role": "guest"
+   },
+   {
+    "person": "eshwar",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:Xj1UCbUDcpQ",
+  "type": "video",
+  "title": "Hero's Journey with Erik Ireland (Part 1)",
+  "date": null,
+  "length_seconds": 815,
+  "url": "https://www.youtube.com/watch?v=Xj1UCbUDcpQ",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "erik-ireland",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:dlhKwIcFYTU",
+  "type": "video",
+  "title": "Poetry Party... with Violet Synergy!",
+  "date": null,
+  "length_seconds": 2981,
+  "url": "https://www.youtube.com/watch?v=dlhKwIcFYTU",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "violet-synergy",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:3T_y4QwSV_c",
+  "type": "video",
+  "title": "Releasing Trauma (with David Berceli)",
+  "date": null,
+  "length_seconds": 5194,
+  "url": "https://www.youtube.com/watch?v=3T_y4QwSV_c",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "david-berceli",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:WUOFMcWpEcQ",
+  "type": "video",
+  "title": "Double Barrel Non-Duality with Suzanne Chang!!",
+  "date": null,
+  "length_seconds": 7204,
+  "url": "https://www.youtube.com/watch?v=WUOFMcWpEcQ",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "suzanne-chang",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:37I5MeEyzQM",
+  "type": "video",
+  "title": "🍀 Double Barrel Non-Duality with Erik Ireland !!! 🍀",
+  "date": null,
+  "length_seconds": 6076,
+  "url": "https://www.youtube.com/watch?v=37I5MeEyzQM",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "erik-ireland",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:4AqqR7BqDX0",
+  "type": "video",
+  "title": "Alma Returns!",
+  "date": null,
+  "length_seconds": 4911,
+  "url": "https://www.youtube.com/watch?v=4AqqR7BqDX0",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "alma-campiani",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:c0jgffC7guY",
+  "type": "video",
+  "title": "When the Whole Family Wakes Up -- With ZDoggMD",
+  "date": null,
+  "length_seconds": 4133,
+  "url": "https://www.youtube.com/watch?v=c0jgffC7guY",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "zubin-damania",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:9AdC0Vq7rus",
+  "type": "video",
+  "title": "The End of Suffering -- Fetters 9 and 10 With Kevin Schanilec",
+  "date": null,
+  "length_seconds": 2907,
+  "url": "https://www.youtube.com/watch?v=9AdC0Vq7rus",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "kevin-schanilec",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:7udqf3V_RCI",
+  "type": "video",
+  "title": "\"It Does Become Delicious After a While...\" Interview with Suzanne Chang",
+  "date": null,
+  "length_seconds": 3709,
+  "url": "https://www.youtube.com/watch?v=7udqf3V_RCI",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "suzanne-chang",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:D51MXkQvLTU",
+  "type": "video",
+  "title": "ZDoggMD joins me for Double-Barrel Non-Duality",
+  "date": null,
+  "length_seconds": 7151,
+  "url": "https://www.youtube.com/watch?v=D51MXkQvLTU",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "zubin-damania",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:9tRvIsY7QOo",
+  "type": "video",
+  "title": "What Happens When the Illusion of Self Ends? -- (8th Fetter with Kevin Schanilec)",
+  "date": null,
+  "length_seconds": 2308,
+  "url": "https://www.youtube.com/watch?v=9tRvIsY7QOo",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "kevin-schanilec",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:L8VON9uYBs8",
+  "type": "video",
+  "title": "Form is Emptiness -- Fetter 7 with Kevin Schanilec",
+  "date": null,
+  "length_seconds": 2718,
+  "url": "https://www.youtube.com/watch?v=L8VON9uYBs8",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "kevin-schanilec",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:r9r8X-ag9vc",
+  "type": "video",
+  "title": "Double Barrel Non-Duality Number 4 (Guest: Josh Putnam)",
+  "date": null,
+  "length_seconds": 7429,
+  "url": "https://www.youtube.com/watch?v=r9r8X-ag9vc",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "josh-putnam",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:fAROq9fe39I",
+  "type": "video",
+  "title": "The Illusion of Separation Dissolves -- Fetter 6 with Kevin Schanilec",
+  "date": null,
+  "length_seconds": 3648,
+  "url": "https://www.youtube.com/watch?v=fAROq9fe39I",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "kevin-schanilec",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:eye33kD4uSI",
+  "type": "video",
+  "title": "Breaking the Chains of Suffering -- Fetters 4 & 5 with Kevin Schanilec",
+  "date": null,
+  "length_seconds": 3474,
+  "url": "https://www.youtube.com/watch?v=eye33kD4uSI",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "kevin-schanilec",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:oPuobp2S_lI",
+  "type": "video",
+  "title": "Journey to an Ocean of Interconnection: An Interview with Dr. Jill Bolte Taylor!",
+  "date": null,
+  "length_seconds": 3110,
+  "url": "https://www.youtube.com/watch?v=oPuobp2S_lI",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "jill-bolte-taylor",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:2fs2bf4xwVM",
+  "type": "video",
+  "title": "Double Barrel Non-Duality #3 -- Violet Synergy!",
+  "date": null,
+  "length_seconds": 7711,
+  "url": "https://www.youtube.com/watch?v=2fs2bf4xwVM",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "violet-synergy",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:fdAirTc2vEE",
+  "type": "video",
+  "title": "Double Barrel Non-Duality #2: Alma Returns!",
+  "date": null,
+  "length_seconds": 6396,
+  "url": "https://www.youtube.com/watch?v=fdAirTc2vEE",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "alma-campiani",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:QDWayJsVAfw",
+  "type": "video",
+  "title": "Interview with Rick Archer of Buddha at the Gas Pump!",
+  "date": null,
+  "length_seconds": 4673,
+  "url": "https://www.youtube.com/watch?v=QDWayJsVAfw",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "rick-archer",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:m3rjzE2tQLM",
+  "type": "video",
+  "title": "Double Barrel Non-Duality -- (Episode 1: Eshwar)",
+  "date": null,
+  "length_seconds": 6865,
+  "url": "https://www.youtube.com/watch?v=m3rjzE2tQLM",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "eshwar",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:t2NW3XLIpZw",
+  "type": "video",
+  "title": "Everything Was Becoming More and More Beautiful -- Interview with Lisa Cairns",
+  "date": null,
+  "length_seconds": 4682,
+  "url": "https://www.youtube.com/watch?v=t2NW3XLIpZw",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "lisa-cairns",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:K1uAi-dHsxU",
+  "type": "stream",
+  "title": "Me and Dr Z",
+  "date": null,
+  "length_seconds": 4240,
+  "url": "https://www.youtube.com/watch?v=K1uAi-dHsxU",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "zubin-damania",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:qz_XNuUH5i0",
+  "type": "stream",
+  "title": "Live with ZDogg",
+  "date": null,
+  "length_seconds": 5086,
+  "url": "https://www.youtube.com/watch?v=qz_XNuUH5i0",
+  "publisher": "Simply Always Awake",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "zubin-damania",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:f3u3RBbH37Y",
+  "type": "video",
+  "title": "Sharing This Message Could Get You Punched | Radical Non-duality w/Tim Cliss",
+  "date": null,
+  "length_seconds": 4724,
+  "url": "https://www.youtube.com/watch?v=f3u3RBbH37Y",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "tim-cliss",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:u0bly3iNk5o",
+  "type": "video",
+  "title": "The Only True Compassion (w/ Tim Cliss)",
+  "date": null,
+  "length_seconds": 3755,
+  "url": "https://www.youtube.com/watch?v=u0bly3iNk5o",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "tim-cliss",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:iBVaW88D8Z4",
+  "type": "video",
+  "title": "A Zen Monk on the Secret To Freedom (CLIP) | w/Kogen Czarnik",
+  "date": null,
+  "length_seconds": 490,
+  "url": "https://www.youtube.com/watch?v=iBVaW88D8Z4",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "kogen",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:igXRg4mkZxQ",
+  "type": "video",
+  "title": "See Your Nature...And Be Free (w/Zen monk Kogen Czarnik)",
+  "date": null,
+  "length_seconds": 6062,
+  "url": "https://www.youtube.com/watch?v=igXRg4mkZxQ",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "kogen",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:SE4ZZHvdXMY",
+  "type": "video",
+  "title": "Meditations for Non Dual Integration (w/Mira Funk, LCSW)",
+  "date": null,
+  "length_seconds": 6835,
+  "url": "https://www.youtube.com/watch?v=SE4ZZHvdXMY",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "mira-funk",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:zpAcaeW23H4",
+  "type": "video",
+  "title": "Psychedelics For Non-Dual Integration (w/Mira Funk, LCSW)",
+  "date": null,
+  "length_seconds": 15160,
+  "url": "https://www.youtube.com/watch?v=zpAcaeW23H4",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "mira-funk",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:MADCosJAnCU",
+  "type": "video",
+  "title": "A Doctor's Psychedelic UnJourney (w/Mira Funk, LCSW) | 5-MEO, N,N-DMT, Salvia Divinorum",
+  "date": null,
+  "length_seconds": 6178,
+  "url": "https://www.youtube.com/watch?v=MADCosJAnCU",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "mira-funk",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:9HMy2PLcMPI",
+  "type": "video",
+  "title": "No-Nonsense Spirituality (w/Britt Hartley)",
+  "date": null,
+  "length_seconds": 7413,
+  "url": "https://www.youtube.com/watch?v=9HMy2PLcMPI",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "britt-hartley",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:WlrsKRpS6JM",
+  "type": "video",
+  "title": "How To Deconstruct The Illusion Of Self (w/Eshwar Segobind)",
+  "date": null,
+  "length_seconds": 1137,
+  "url": "https://www.youtube.com/watch?v=WlrsKRpS6JM",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "eshwar",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:UvwWlVWG3z8",
+  "type": "video",
+  "title": "From Taint To Truth: An Alcoholic's Awakening (w/Eshwar Segobind) #nonduality",
+  "date": null,
+  "length_seconds": 7565,
+  "url": "https://www.youtube.com/watch?v=UvwWlVWG3z8",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "eshwar",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:Ns_dQRxzheA",
+  "type": "video",
+  "title": "See And Be Seen – For The First Time (w/Dr. Angelo DiLullo)",
+  "date": null,
+  "length_seconds": 4928,
+  "url": "https://www.youtube.com/watch?v=Ns_dQRxzheA",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "angelo-dilullo",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:sCMUMBFo0Qk",
+  "type": "video",
+  "title": "2 Docs Talk After 8 Days Of Silence (w/Dr. Angelo DiLullo)",
+  "date": null,
+  "length_seconds": 2955,
+  "url": "https://www.youtube.com/watch?v=sCMUMBFo0Qk",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "angelo-dilullo",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:dTZHcy0uX3M",
+  "type": "video",
+  "title": "Your Senses Are Gates To Awakening (w/Dr. Angelo DiLullo)",
+  "date": null,
+  "length_seconds": 2667,
+  "url": "https://www.youtube.com/watch?v=dTZHcy0uX3M",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "angelo-dilullo",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:e8-a2xytlR4",
+  "type": "video",
+  "title": "Flow States, The Hero's Journey, & Redemptive Love (w/Dr. Angelo DiLullo)",
+  "date": null,
+  "length_seconds": 3449,
+  "url": "https://www.youtube.com/watch?v=e8-a2xytlR4",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "angelo-dilullo",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:WuPgZ9QYxZY",
+  "type": "video",
+  "title": "Why Can't I Wake Up? 3 Barriers To Awakening (w/Dr. Angelo DiLullo)",
+  "date": null,
+  "length_seconds": 3780,
+  "url": "https://www.youtube.com/watch?v=WuPgZ9QYxZY",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "angelo-dilullo",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:KMdzV19pyQs",
+  "type": "video",
+  "title": "Who Are You? Using Self-Inquiry To Wake Up (w/ Dr. Angelo DiLullo)",
+  "date": null,
+  "length_seconds": 2739,
+  "url": "https://www.youtube.com/watch?v=KMdzV19pyQs",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "angelo-dilullo",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:_7aIgHoydP8",
+  "type": "video",
+  "title": "Saving Civilization: Healthcare, Tech, Democracy (w/Daniel Schmachtenberger)",
+  "date": null,
+  "length_seconds": 9306,
+  "url": "https://www.youtube.com/watch?v=_7aIgHoydP8",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "daniel-schmachtenberger",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:i2PWDqMm0mc",
+  "type": "video",
+  "title": "Will Awakening Ruin Your Life? (w/Dr. Angelo DiLullo)",
+  "date": null,
+  "length_seconds": 3169,
+  "url": "https://www.youtube.com/watch?v=i2PWDqMm0mc",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "angelo-dilullo",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:p0irqY4j0WM",
+  "type": "video",
+  "title": "Emotion & Emotional Repression (w/Dr. Angelo DiLullo)",
+  "date": null,
+  "length_seconds": 2960,
+  "url": "https://www.youtube.com/watch?v=p0irqY4j0WM",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "angelo-dilullo",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:gbezCWitG_E",
+  "type": "video",
+  "title": "What Happens AFTER Awakening? | Awakening, Explained Ep. 5 (w/Dr. Angelo DiLullo)",
+  "date": null,
+  "length_seconds": 2555,
+  "url": "https://www.youtube.com/watch?v=gbezCWitG_E",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "angelo-dilullo",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:r0og3nrsNC8",
+  "type": "video",
+  "title": "Reality Unfiltered | Awakening, Explained Ep. 4 (w/Dr. Angelo DiLullo)",
+  "date": null,
+  "length_seconds": 5015,
+  "url": "https://www.youtube.com/watch?v=r0og3nrsNC8",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "angelo-dilullo",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:ESoRgbX9kFM",
+  "type": "video",
+  "title": "Exploring Attention | Awakening, Explained Ep. 3 (w/Dr. Angelo DiLullo)",
+  "date": null,
+  "length_seconds": 2200,
+  "url": "https://www.youtube.com/watch?v=ESoRgbX9kFM",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "angelo-dilullo",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:IG3_XYauqQs",
+  "type": "video",
+  "title": "How To Wake Up | Awakening, Explained Ep. 2 (w/Dr. Angelo DiLullo)",
+  "date": null,
+  "length_seconds": 5727,
+  "url": "https://www.youtube.com/watch?v=IG3_XYauqQs",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "angelo-dilullo",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:CLtDXk35AWY",
+  "type": "video",
+  "title": "What Is Awakening? | Awakening, Explained Ep. 1 (w/Dr. Angelo DiLullo)",
+  "date": null,
+  "length_seconds": 6112,
+  "url": "https://www.youtube.com/watch?v=CLtDXk35AWY",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "angelo-dilullo",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:dd6CQCbk2ro",
+  "type": "video",
+  "title": "The Case Against Reality | Prof. Donald Hoffman on Conscious Agent Theory",
+  "date": null,
+  "length_seconds": 6760,
+  "url": "https://www.youtube.com/watch?v=dd6CQCbk2ro",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "donald-hoffman",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:hrV1D0GFNgg",
+  "type": "stream",
+  "title": "The Realest Fake Thing That Never Was (with Eshwar Segobind)",
+  "date": null,
+  "length_seconds": 6386,
+  "url": "https://www.youtube.com/watch?v=hrV1D0GFNgg",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "eshwar",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:p3AWH2bh2-M",
+  "type": "stream",
+  "title": "Awakening & Beyond, LIVE Q+A w/Dr. Angelo DiLullo",
+  "date": null,
+  "length_seconds": 5671,
+  "url": "https://www.youtube.com/watch?v=p3AWH2bh2-M",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "angelo-dilullo",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:BEzPvFkklwg",
+  "type": "stream",
+  "title": "Awakening, Consciousness, And More, LIVE (w/Dr. Angelo DiLullo)",
+  "date": null,
+  "length_seconds": 4917,
+  "url": "https://www.youtube.com/watch?v=BEzPvFkklwg",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "angelo-dilullo",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:Gd1CUSBXC5Q",
+  "type": "stream",
+  "title": "Awakening Q+A LIVE w/Dr.Angelo DiLullo",
+  "date": null,
+  "length_seconds": 7738,
+  "url": "https://www.youtube.com/watch?v=Gd1CUSBXC5Q",
+  "publisher": "Zubin",
+  "people": [
+   {
+    "person": "zubin-damania",
+    "role": "host"
+   },
+   {
+    "person": "angelo-dilullo",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:0DuABzitqN0",
+  "type": "video",
+  "title": "Death of self, collapse of all structures & going to the darkest places (w/ ZDoggMD)",
+  "date": null,
+  "length_seconds": 1043,
+  "url": "https://www.youtube.com/watch?v=0DuABzitqN0",
+  "publisher": "Suzanne Chang",
+  "people": [
+   {
+    "person": "suzanne-chang",
+    "role": "host"
+   },
+   {
+    "person": "zubin-damania",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:kogen-czarnik",
+  "type": "interview",
+  "title": "751. Kogen Czarnik",
+  "date": "2026-03-26",
+  "length_seconds": null,
+  "url": "https://batgap.com/kogen-czarnik/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "kogen",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:swami-sarvapriyananda-2",
+  "type": "interview",
+  "title": "745. Swami Sarvapriyananda",
+  "date": "2026-01-01",
+  "length_seconds": null,
+  "url": "https://batgap.com/swami-sarvapriyananda-2/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "swami-sarvapriyananda",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:jill-bolte-taylor",
+  "type": "interview",
+  "title": "682. Jill Bolte Taylor",
+  "date": "2023-05-17",
+  "length_seconds": null,
+  "url": "https://batgap.com/jill-bolte-taylor/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "jill-bolte-taylor",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:rick-archer-interviewed-by-angelo-dilullo",
+  "type": "interview",
+  "title": "672. Rick Archer Interviewed by Angelo Dilullo",
+  "date": "2022-12-21",
+  "length_seconds": null,
+  "url": "https://batgap.com/rick-archer-interviewed-by-angelo-dilullo/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "angelo-dilullo",
+    "role": "host"
+   },
+   {
+    "person": "rick-archer",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:angelo-dilullo",
+  "type": "interview",
+  "title": "641. Angelo Dilullo",
+  "date": "2022-04-07",
+  "length_seconds": null,
+  "url": "https://batgap.com/angelo-dilullo/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "angelo-dilullo",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:swami-sarvapriyananda-ethical-foundations-of-nondual-spirituality",
+  "type": "interview",
+  "title": "575. Swami Sarvapriyananda – Ethical Foundations of Nondual Spirituality",
+  "date": "2020-11-09",
+  "length_seconds": null,
+  "url": "https://batgap.com/swami-sarvapriyananda-ethical-foundations-of-nondual-spirituality/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "swami-sarvapriyananda",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:donald-hoffman",
+  "type": "interview",
+  "title": "549. Donald Hoffman",
+  "date": "2020-05-10",
+  "length_seconds": null,
+  "url": "https://batgap.com/donald-hoffman/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "donald-hoffman",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:swami-sarvapriyananda",
+  "type": "interview",
+  "title": "445. Swami Sarvapriyananda",
+  "date": "2018-03-13",
+  "length_seconds": null,
+  "url": "https://batgap.com/swami-sarvapriyananda/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "swami-sarvapriyananda",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:shinzen-young-2",
+  "type": "interview",
+  "title": "375. Shinzen Young, 2nd Interview",
+  "date": "2016-12-08",
+  "length_seconds": null,
+  "url": "https://batgap.com/shinzen-young-2/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "shinzen-young",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:adyashanti-susanne-marie-falling-away-self",
+  "type": "interview",
+  "title": "371. Adyashanti and Susanne Marie on the Falling Away of Self",
+  "date": "2016-11-15",
+  "length_seconds": null,
+  "url": "https://batgap.com/adyashanti-susanne-marie-falling-away-self/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "adyashanti",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:loch-kelly",
+  "type": "interview",
+  "title": "305. Loch Kelly",
+  "date": "2015-08-31",
+  "length_seconds": null,
+  "url": "https://batgap.com/loch-kelly/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "loch-kelly",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:rupert-spira-2nd-interview",
+  "type": "interview",
+  "title": "259. Rupert Spira, 2nd Interview",
+  "date": "2014-11-05",
+  "length_seconds": null,
+  "url": "https://batgap.com/rupert-spira-2nd-interview/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "rupert-spira",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:adyashanti-francis-bennett-resurrecting-jesus",
+  "type": "interview",
+  "title": "255. Adyashanti and Francis Bennett on “Resurrecting Jesus”",
+  "date": "2014-10-31",
+  "length_seconds": null,
+  "url": "https://batgap.com/adyashanti-francis-bennett-resurrecting-jesus/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "adyashanti",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:shinzen-young",
+  "type": "interview",
+  "title": "246. Shinzen Young",
+  "date": "2014-08-18",
+  "length_seconds": null,
+  "url": "https://batgap.com/shinzen-young/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "shinzen-young",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:richard-lang",
+  "type": "interview",
+  "title": "237. Richard Lang",
+  "date": "2014-06-25",
+  "length_seconds": null,
+  "url": "https://batgap.com/richard-lang/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "richard-lang",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:daniel-ingram",
+  "type": "interview",
+  "title": "235. Daniel Ingram",
+  "date": "2014-06-16",
+  "length_seconds": null,
+  "url": "https://batgap.com/daniel-ingram/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "daniel-ingram",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:whos-driving-the-dreambus-a-conversation-with-tim-freke-and-lisa-cairns",
+  "type": "interview",
+  "title": "184. Who’s Driving the Dreambus? – Tim Freke and Lisa Cairns",
+  "date": "2013-07-26",
+  "length_seconds": null,
+  "url": "https://batgap.com/whos-driving-the-dreambus-a-conversation-with-tim-freke-and-lisa-cairns/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "lisa-cairns",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:eli-jaxon-bear-2",
+  "type": "interview",
+  "title": "170. Eli Jaxon-Bear, 2nd Interview",
+  "date": "2013-04-18",
+  "length_seconds": null,
+  "url": "https://batgap.com/eli-jaxon-bear-2/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "eli-jaxon-bear",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:francis-lucille",
+  "type": "interview",
+  "title": "147. Francis Lucille",
+  "date": "2012-12-02",
+  "length_seconds": null,
+  "url": "https://batgap.com/francis-lucille/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "francis-lucille",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:eli-jaxon-bear",
+  "type": "interview",
+  "title": "109. Eli Jaxon-Bear",
+  "date": "2012-02-06",
+  "length_seconds": null,
+  "url": "https://batgap.com/eli-jaxon-bear/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "eli-jaxon-bear",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:tony-parsons",
+  "type": "interview",
+  "title": "107. Tony Parsons",
+  "date": "2012-02-03",
+  "length_seconds": null,
+  "url": "https://batgap.com/tony-parsons/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "tony-parsons",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:lisa_cairns",
+  "type": "interview",
+  "title": "104. Lisa Cairns",
+  "date": "2012-01-18",
+  "length_seconds": null,
+  "url": "https://batgap.com/lisa_cairns/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "lisa-cairns",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:greg-goode",
+  "type": "interview",
+  "title": "103. Greg Goode",
+  "date": "2012-01-04",
+  "length_seconds": null,
+  "url": "https://batgap.com/greg-goode/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "greg-goode",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:rupert-spira",
+  "type": "interview",
+  "title": "95. Rupert Spira",
+  "date": "2011-11-08",
+  "length_seconds": null,
+  "url": "https://batgap.com/rupert-spira/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "rupert-spira",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:jeff-foster",
+  "type": "interview",
+  "title": "94. Jeff Foster",
+  "date": "2011-11-03",
+  "length_seconds": null,
+  "url": "https://batgap.com/jeff-foster/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "jeff-foster",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:gangaji",
+  "type": "interview",
+  "title": "92. Gangaji",
+  "date": "2011-10-19",
+  "length_seconds": null,
+  "url": "https://batgap.com/gangaji/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "gangaji",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:joan-tollifson",
+  "type": "interview",
+  "title": "86. Joan Tollifson",
+  "date": "2011-09-06",
+  "length_seconds": null,
+  "url": "https://batgap.com/joan-tollifson/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "joan-tollifson",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:adyashanti",
+  "type": "interview",
+  "title": "85. Adyashanti",
+  "date": "2011-08-31",
+  "length_seconds": null,
+  "url": "https://batgap.com/adyashanti/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "adyashanti",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "batgap:wayne-liquorman",
+  "type": "interview",
+  "title": "79. Wayne Liquorman",
+  "date": "2011-07-25",
+  "length_seconds": null,
+  "url": "https://batgap.com/wayne-liquorman/",
+  "publisher": "Buddha at the Gas Pump",
+  "people": [
+   {
+    "person": "rick-archer",
+    "role": "host"
+   },
+   {
+    "person": "wayne-liquorman",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:E8EKKieJJcI",
+  "type": "video",
+  "title": "The Moment Everything Changed: A Conversation About Awakening with Alma",
+  "date": null,
+  "length_seconds": 3394,
+  "url": "https://www.youtube.com/watch?v=E8EKKieJJcI",
+  "publisher": "Erik Ireland / Listen To Sleep",
+  "people": [
+   {
+    "person": "erik-ireland",
+    "role": "host"
+   },
+   {
+    "person": "alma-campiani",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:1-hsPcPsWcc",
+  "type": "video",
+  "title": "What If Everything You Fear Is Actually Calling You? - Crossing the Threshold with Angelo Dilullo",
+  "date": null,
+  "length_seconds": 3331,
+  "url": "https://www.youtube.com/watch?v=1-hsPcPsWcc",
+  "publisher": "Erik Ireland / Listen To Sleep",
+  "people": [
+   {
+    "person": "erik-ireland",
+    "role": "host"
+   },
+   {
+    "person": "angelo-dilullo",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:0lfdyMzG2qY",
+  "type": "video",
+  "title": "Your Journey Begins Here - Awakening & The Hero’s Journey - Episode 2 Trailer with Angelo Dillulo",
+  "date": null,
+  "length_seconds": 132,
+  "url": "https://www.youtube.com/watch?v=0lfdyMzG2qY",
+  "publisher": "Erik Ireland / Listen To Sleep",
+  "people": [
+   {
+    "person": "erik-ireland",
+    "role": "host"
+   },
+   {
+    "person": "angelo-dilullo",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:_VyTzxMc8S4",
+  "type": "video",
+  "title": "Breaking Free: Addiction, Identity & the Path to Spiritual Awakening with Eshwar Segobind",
+  "date": null,
+  "length_seconds": 4097,
+  "url": "https://www.youtube.com/watch?v=_VyTzxMc8S4",
+  "publisher": "Erik Ireland / Listen To Sleep",
+  "people": [
+   {
+    "person": "erik-ireland",
+    "role": "host"
+   },
+   {
+    "person": "eshwar",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:U6aQGLtKV88",
+  "type": "video",
+  "title": "Transform Your Life with Loch Kelly: Mindfulness, Awareness, and Sleep Tips | Deep Dive Interview",
+  "date": null,
+  "length_seconds": 3308,
+  "url": "https://www.youtube.com/watch?v=U6aQGLtKV88",
+  "publisher": "Erik Ireland / Listen To Sleep",
+  "people": [
+   {
+    "person": "erik-ireland",
+    "role": "host"
+   },
+   {
+    "person": "loch-kelly",
+    "role": "guest"
+   }
+  ],
+  "themes": []
+ },
+ {
+  "id": "yt:FRZVjpOY-Sw",
+  "type": "video",
+  "title": "Beyond the Story: Josh Putnam on Embracing Non-Duality",
+  "date": null,
+  "length_seconds": 3218,
+  "url": "https://www.youtube.com/watch?v=FRZVjpOY-Sw",
+  "publisher": "Erik Ireland / Listen To Sleep",
+  "people": [
+   {
+    "person": "erik-ireland",
+    "role": "host"
+   },
+   {
+    "person": "josh-putnam",
+    "role": "guest"
+   }
+  ],
   "themes": []
  }
 ]

@@ -4,6 +4,7 @@ Usage: python pipeline/build.py            (writes web/public/data/)
 """
 import json
 import sys
+from itertools import combinations
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
@@ -54,6 +55,32 @@ def apply_overrides(tables, overrides):
         {**m, "people": [p for p in m.get("people", []) if p["person"] not in gone]} for m in out["media"]
     ]
     return out, problems
+
+
+def appearances(media):
+    """One appeared_with link per pair of people credited on the same video or interview."""
+    shared = {}
+    for m in media:
+        ids = sorted({c["person"] for c in m["people"] if c["role"] in ("speaker", "host", "guest")})
+        for pair in combinations(ids, 2):
+            shared.setdefault(pair, []).append(m)
+    links = []
+    for (a, b), items in sorted(shared.items()):
+        # An undated item is no evidence of being recent, so prefer the latest dated one as the source.
+        shown = max(items, key=lambda m: m["date"] or "")
+        links.append(
+            {
+                "id": f"{a}--appeared_with--{b}",
+                "from": a,
+                "to": b,
+                "type": "appeared_with",
+                "confidence": "high",
+                "source": shown["url"],
+                "evidence": shown["title"][:300],
+                "note": f"{len(items)} times" if len(items) > 1 else None,
+            }
+        )
+    return links
 
 
 def check_schema(tables):
@@ -119,6 +146,7 @@ def main():
     raw = {name: load(DATA / f"{name}.json", []) for name in KEYS}
     overrides = {name: load(DATA / "overrides" / f"{name}.json", {}) for name in KEYS}
     tables, problems = apply_overrides(raw, overrides)
+    tables["relations"] += appearances(tables["media"])
     problems += check_schema(tables)
     if not problems:  # reference checks assume well-formed rows
         problems += check_references(tables)
