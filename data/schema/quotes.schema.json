@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One row per short quote, three to five per person.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "person",
+      "text",
+      "attribution",
+      "work",
+      "date",
+      "source"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*/[1-9]$",
+        "description": "person/number"
+      },
+      "person": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "text": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 350,
+        "description": "Exact words from the source"
+      },
+      "attribution": {
+        "enum": [
+          "own_words",
+          "translated",
+          "attributed"
+        ],
+        "description": "attributed: tradition or a later book credits it to them, but it cannot be confirmed"
+      },
+      "work": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Book, talk or page it comes from, with translator if any"
+      },
+      "date": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+      },
+      "source": {
+        "type": "string",
+        "pattern": "^https?://\\S+$"
+      }
+    }
+  }
+}

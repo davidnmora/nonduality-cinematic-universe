@@ -29,6 +29,7 @@ Plain JSON in `data/`, checked against a schema on every build. The views read o
 | `people` | a person | id, name, born/died, active years, traditions, tier, bio, links |
 | `relations` | a link between two people | from, to, type, source URL, confidence, note |
 | `media` | a video, book, talk or article | id, type, title, date, length, URL, people and their roles, themes |
+| `quotes` | a short quote | person, exact text, work, date, source URL, own words / translated / attributed |
 | `themes` | a theme | id, name, description, parent |
 | `scores` | a person on an axis | person, axis, value, who set it (guess or corrected) |
 | `playlists` | a playlist entry | playlist, position, media id |
@@ -69,7 +70,8 @@ most relevant videos first. Raw downloads and transcripts are git-ignored; the p
 ## Views
 
 - **Constellation and lineage:** one network with two layouts, a free constellation and a timeline from
-  the roots to today. Links can be filtered by type. Click a person for bio, links and media.
+  the roots to today. Links can be filtered by type. Click a person for bio, quotes, links
+  and media.
 - **Character plots:** choose any two axes. An edit mode lets you drag people, then export the corrections
   into `data/overrides/`. 3D comes last, if 2D leaves something to want.
 - **Topics:** themes by person, opening into the videos and books behind each cell.
@@ -96,7 +98,8 @@ Each ends with a commit, a push and an updated PROGRESS.md.
 1. **Skeleton:** schema, validation, playlists imported, an empty site live on Pages.
 2. **People and relations:** the ~100 people and sourced links. Review the list before going deeper.
 3. **Constellation and lineage** live.
-4. **Media:** channels, books, interviews; appeared-with links computed. Slow caption attempt starts.
+4. **Media and quotes:** channels, books, interviews; appeared-with links computed. Three to five quotes per person
+   that give the gist of their teaching, each checked word for word against its source. Slow caption attempt starts.
 5. **Character plots** live, with first-guess scores to correct.
 6. **Themes, topics view and Suzanne view** live.
 7. **Polish:** phone layout, performance, 3D if wanted.

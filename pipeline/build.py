@@ -17,6 +17,7 @@ KEYS = {
     "relations": lambda r: r["id"],
     "media": lambda r: r["id"],
     "themes": lambda r: r["id"],
+    "quotes": lambda r: r["id"],
     "scores": lambda r: f"{r['person']}/{r['axis']}",
     "playlists": lambda r: f"{r['playlist']}/{r['position']}",
 }
@@ -47,7 +48,8 @@ def apply_overrides(tables, overrides):
     # Removing a person removes every trace of them.
     gone = {k for k, v in overrides.get("people", {}).items() if v is None}
     out["relations"] = [r for r in out["relations"] if not gone & {r.get("from"), r.get("to")}]
-    out["scores"] = [s for s in out["scores"] if s.get("person") not in gone]
+    for name in ("scores", "quotes"):
+        out[name] = [row for row in out[name] if row.get("person") not in gone]
     out["media"] = [
         {**m, "people": [p for p in m.get("people", []) if p["person"] not in gone]} for m in out["media"]
     ]
@@ -103,6 +105,9 @@ def check_references(t):
         need(x["parent"] is None or x["parent"] in themes, f"themes[{x['id']}]: unknown parent {x['parent']}")
     for s in t["scores"]:
         need(s["person"] in people, f"scores: unknown person {s['person']}")
+    for q in t["quotes"]:
+        need(q["person"] in people, f"quotes[{q['id']}]: unknown person {q['person']}")
+        need(q["id"].startswith(q["person"] + "/"), f"quotes[{q['id']}]: id does not match its person")
     for p in t["playlists"]:
         need(p["media"] in media, f"playlists: unknown media {p['media']}")
     return problems
