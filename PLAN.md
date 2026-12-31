@@ -94,8 +94,8 @@ A shared person panel and search connect the four views.
 - Who: everyone in full depth, then the best connected of the rest. Not everyone needs one; a dot stays a dot.
 - Photo choice: one clear face, near frontal, eyes open and visible, even light, sharp, whole head and hair in frame, no microphone or
   hand in front. Colour before black-and-white. A relaxed, dignified expression.
-- Source: Wikimedia Commons or another free licence first, then the person's own site or channel. Every photo keeps its source, author
-  and licence, shown on the site.
+- Source: the best photo from anywhere; licences do not limit the choice (David, 2026-12-30: has permission, and fair use). Every photo keeps
+  its source, and its author when known, shown on the site.
 - People from before photography get a traditional portrait or statue, labelled as one. Never a generated or altered face.
 - Check by eye that each photo is the right person; many names here are shared.
 

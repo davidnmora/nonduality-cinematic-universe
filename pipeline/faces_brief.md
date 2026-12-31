@@ -18,13 +18,12 @@ Save each image as `data/raw/faces/<person>-1.jpg` (or `-2`; keep the real exten
 - Colour before black-and-white. A relaxed, characteristic, dignified expression; never mid-blink, mocking or unwell.
 - Adults only: no childhood photos.
 
-## Where to look, in order
+## Where to look
 
-1. Wikimedia Commons: the person's Wikipedia page image, their Wikidata image (P18), then their Commons category. Ask for a width of about 1280
-   px (`https://commons.wikimedia.org/wiki/Special:FilePath/<name>?width=1280`). Copy licence and author from the file page.
-2. The person's own or organisation's site or press page, or their book publisher's author page. `license`: "used with credit; no free photo found".
-3. Their own YouTube channel picture or a clear video thumbnail (`https://i.ytimg.com/vi/<id>/maxresdefault.jpg`). Interviews on Buddha at the
-   Gas Pump also have photos.
+Anywhere on the open web; take the photo that cuts out best. Licences do not limit the choice (David has permission and relies on fair use):
+write "used with permission or fair use" in `license` unless the page states a free licence. Always record the page, and the author when named.
+Good places: the person's own or organisation's site, publisher and event pages, interviews, Wikimedia Commons (ask for
+`https://commons.wikimedia.org/wiki/Special:FilePath/<name>?width=1280`), clear video stills (`https://i.ytimg.com/vi/<id>/maxresdefault.jpg`).
 Never: AI-generated or AI-altered images, stock sites with watermarks, private social media, or fan art.
 
 People from before photography: one well-known traditional portrait or statue with a readable face, from Commons, `kind` painting or statue.
