@@ -89,6 +89,35 @@ most relevant videos first. Raw downloads and transcripts are git-ignored; the p
 
 A shared person panel and search connect the four views.
 
+## Search
+
+Finding a person is a key feature. Today the box is the browser's own suggestion list: it looks different in every browser, shows
+names only, and nothing on the page moves until a full name is picked. It becomes our own component, `Search.svelte`, in the same place on every view.
+
+**The menu**
+- Opens on typing. Each row has the face (or a dot in the stream's colour), the name with the matching letters marked, and a line with
+  years and traditions. On focus with nothing typed, it offers the widely known people.
+- Matches ignore accents and case, and look at names, other names (ZDoggMD, Poonja, Stephen Gray) and traditions. Order: names that start with the
+  text, then words within names, then other names, then traditions; widely known people first within each. A small spelling slip still
+  finds the person when nothing matches exactly. Other names go in a new `aliases` field in `people`.
+- Up and Down move through it, Enter chooses, Escape closes the menu first and clears the text second, and `/` puts the cursor in the box from anywhere.
+  Built as an ARIA combobox, so screen readers announce the rows and their number. With no match it says so.
+- Someone hidden by the *Men* and *Women* boxes is still listed, marked as hidden; choosing them ticks both boxes.
+
+**The page, while typing**
+- Every match stays at full strength and gets its name; everyone else fades, and nobody moves or disappears, so the eye keeps its place.
+  The row under the cursor or the arrow keys is singled out, as if hovered in the drawing.
+- Constellation and timeline: links fade unless they join two matches. Character: other dots and names fade. Topics: other rows fade, and the
+  first match scrolls into view. Leaving: other names and entries fade. Everyone: the list filters, and its own separate filter box goes away.
+  Suzanne over time: only the menu, as the view has one person.
+- Choosing someone opens their panel in the current view and ends the fading; clearing the text brings everything back.
+
+**How:** `Atlas.svelte` holds the text and works out one set of matching ids in `web/src/lib/search.ts`, passed to every view beside `shown`.
+`shown` still removes people; the new set only fades them. It stands beside the existing hover focus rather than replacing it.
+
+**Done when:** typing stays smooth with everyone on the map, it works by keyboard alone and by touch, the menu is not cut off by the panel or a phone's
+keyboard, and light and dark both look right.
+
 ## Faces
 
 - Who: everyone in full depth, then the best connected of the rest. Not everyone needs one; a dot stays a dot.
@@ -125,4 +154,5 @@ Each ends with a commit, a push and an updated PROGRESS.md.
    and beside names, with a switch to turn them off. See *Faces* below.
 6. **Character plots** live, with first-guess scores to correct.
 7. **Themes, topics view and Suzanne view** live.
-8. **Polish:** phone layout, performance, 3D if wanted.
+8. **Search:** a real menu, and the page highlighting matches as you type. See *Search* above.
+9. **Polish:** phone layout, performance, 3D if wanted.
