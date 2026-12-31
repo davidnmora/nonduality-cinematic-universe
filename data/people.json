@@ -4268,38 +4268,5 @@
   ],
   "controversy": null,
   "why_included": "nonduality live streams; guest on Simply Always Awake"
- },
- {
-  "id": "zuckerabudi",
-  "name": "zuckerabudi",
-  "born": null,
-  "died": null,
-  "living": true,
-  "dates_note": null,
-  "gender": null,
-  "gender_source": null,
-  "active_from": null,
-  "active_from_guess": {
-   "year": 2025,
-   "kind": "video",
-   "source": "https://www.youtube.com/watch?v=0e7WPtbPvk8",
-   "evidence": "2025-07-06: Time Doesn’t Exist - The Past and Future Are Now"
-  },
-  "active_to": null,
-  "traditions": [
-   "independent"
-  ],
-  "tier": "light",
-  "major": false,
-  "bio": "A YouTube channel with videos on nondual awareness, meditation and ego death, alongside a written guide.",
-  "bio_source": "https://www.youtube.com/@zuckerabudi",
-  "links": [
-   {
-    "label": "youtube",
-    "url": "https://www.youtube.com/@zuckerabudi"
-   }
-  ],
-  "controversy": null,
-  "why_included": "YouTube channel in the playlists"
  }
 ]

@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA, RAW = ROOT / "data", ROOT / "data" / "raw"
 PLAYLISTS = {"waking-up": "PL6oJ6o8OuPTYSqw-rnuaRPUU3ETQfM_jE", "awake": "PLaBsdXfc0aws"}
-DROPPED = {"2EvPjlduFuE", "I2bm-peau-M", "j9iPqY5hx8I"}  # in a playlist, but left out of the map at David's request
+DROPPED = {"2EvPjlduFuE", "I2bm-peau-M", "j9iPqY5hx8I", "MtLt_pn3t9M", "3UdAVhv2_LA"}  # in a playlist, but left out of the map at David's request
 YTDLP = [str(Path(sys.executable).parent / "yt-dlp"), "--js-runtimes", "node", "--no-warnings"]
 
 

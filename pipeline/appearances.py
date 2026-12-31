@@ -31,7 +31,6 @@ OWN_CHANNELS = {  # publisher of a playlist video: the person speaking
     "Geshe Dorji Damdul": "geshe-dorji-damdul", "Maria Schönfeld": "maria-schonfeld",
     "Michael Taft Nondual Meditation": "michael-taft", "Shinzen Videos": "shinzen-young",
     "Simply Always Awake": "angelo-dilullo", "Suzanne Chang": "suzanne-chang", "Zubin": "zubin-damania",
-    "zuckerabudi": "zuckerabudi",
 }
 ALIASES = {  # how titles name people, when not by the full name; first names alone only where unmistakable
     "angelo-dilullo": r"\bangelo dil+ul+o\b", "alma-campiani": r"\balma\b", "eshwar": r"\beshwar\b", "kogen": r"\bkogen\b", "michael-taft": r"\bmichael (w\. )?taft\b",

@@ -2830,29 +2830,5 @@
   "axis": "traditional-freeform",
   "value": 0.65,
   "set_by": "guess"
- },
- {
-  "person": "zuckerabudi",
-  "axis": "serious-playful",
-  "value": 0.2,
-  "set_by": "guess"
- },
- {
-  "person": "zuckerabudi",
-  "axis": "intellectual-visceral",
-  "value": -0.15,
-  "set_by": "guess"
- },
- {
-  "person": "zuckerabudi",
-  "axis": "structured-intuitive",
-  "value": 0.2,
-  "set_by": "guess"
- },
- {
-  "person": "zuckerabudi",
-  "axis": "traditional-freeform",
-  "value": 0.65,
-  "set_by": "guess"
  }
 ]
