@@ -89,6 +89,16 @@ most relevant videos first. Raw downloads and transcripts are git-ignored; the p
 
 A shared person panel and search connect the four views.
 
+## Faces
+
+- Who: everyone in full depth, then the best connected of the rest. Not everyone needs one; a dot stays a dot.
+- Photo choice: one clear face, near frontal, eyes open and visible, even light, sharp, whole head and hair in frame, no microphone or
+  hand in front. Colour before black-and-white. A relaxed, dignified expression.
+- Source: Wikimedia Commons or another free licence first, then the person's own site or channel. Every photo keeps its source, author
+  and licence, shown on the site.
+- People from before photography get a traditional portrait or statue, labelled as one. Never a generated or altered face.
+- Check by eye that each photo is the right person; many names here are shared.
+
 ## Care with living people
 
 - Describe what people say and do; never rate how realized someone is.
@@ -110,6 +120,9 @@ Each ends with a commit, a push and an updated PROGRESS.md.
 3. **Constellation and lineage** live. First, finish the `paths` table for everyone, then show leaving the tradition in the timeline.
 4. **Media and quotes:** channels, books, interviews; appeared-with links computed. Three to five quotes per person
    that give the gist of their teaching, each checked word for word against its source. Slow caption attempt starts.
-5. **Character plots** live, with first-guess scores to correct.
-6. **Themes, topics view and Suzanne view** live.
-7. **Polish:** phone layout, performance, 3D if wanted.
+5. **Faces:** a transparent PNG cutout of the head for the major people, made as in `foundational-billboard-hits-data/images`
+   (same matte, crop and eye line) and used as in `pop-music-collaboration-network`: heads in place of dots, in the person panel
+   and beside names, with a switch to turn them off. See *Faces* below.
+6. **Character plots** live, with first-guess scores to correct.
+7. **Themes, topics view and Suzanne view** live.
+8. **Polish:** phone layout, performance, 3D if wanted.

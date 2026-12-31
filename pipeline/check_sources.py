@@ -1,8 +1,8 @@
-"""Check that every relation's quote really is on the page it cites, and that every other URL opens.
+"""Check that every quote (links, paths and people's own) really is on the page it cites, and that every other URL opens.
 
 Usage: python pipeline/check_sources.py [folder-or-file ...]
 
-Reads data/ by default, or research files holding {"people": [...], "relations": [...]}.
+Reads data/ by default, or research files holding {"people": [...], "relations": [...], "quotes": [...]}.
 Pages are cached in data/raw/pages/, so a re-run only fetches what is new.
 """
 import hashlib
@@ -115,6 +115,11 @@ def check_quote(r):
     return "NO QUOTE", r["id"], f"{r['source']} :: {r['evidence']}"
 
 
+def as_evidence(quote):
+    """A person's quote, in the shape check_quote reads."""
+    return {"id": quote["id"], "source": quote["source"], "evidence": quote["text"]}
+
+
 def check_url(item):
     owner, url = item
     if url in OPENED_BY_HAND:
@@ -130,11 +135,12 @@ def main():
         for f in files:
             d = json.loads(f.read_text())
             people += d["people"]
-            relations += d["relations"]
+            relations += d["relations"] + [as_evidence(q) for q in d.get("quotes", [])]
     else:
         people = json.loads((ROOT / "data/people.json").read_text())
         relations = json.loads((ROOT / "data/relations.json").read_text())
         relations += json.loads((ROOT / "data/paths.json").read_text())  # quoted the same way
+        relations += [as_evidence(q) for q in json.loads((ROOT / "data/quotes.json").read_text())]
     urls = [
         (p["id"], u)
         for p in people

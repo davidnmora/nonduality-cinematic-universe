@@ -8,10 +8,26 @@
 - Early part of phase 4: `make appearances` credits people on 122 shared videos and interviews (Simply Always Awake, Zubin, Suzanne
   Chang, Chris West, Listen To Sleep, Buddha at the Gas Pump), going by titles. Most of those YouTube videos have no date yet.
 - Phase 3: four tabs on the site: constellation, timeline (each tradition a stream, with open water between them), leaving the tradition, and
-  everyone. A person panel is shared by all, and the address holds the view and person (`#timeline/toni-packer`).
+  everyone. Clicking the selected person, empty space or Escape deselects. A person panel is shared by all, and the address holds the view and person (`#timeline/toni-packer`).
   `data/paths.json` has 228 sourced ties for 102 of 125 people: 10 left a tradition, 10 more teach outside theirs, 68 teach within one, 37 not on record.
 
-**Next:** phase 4, media and quotes.
+**Next** (nothing below has been started; the briefs are ready)
+
+1. **Add Karuna** (Hub for the Heart), asked for by David: a related teacher, not "nonduality" as such, who works with childhood trauma. Light
+   tier. David says Karuna studied directly with Ram Dass and is influenced by Carl Jung and J. Krishnamurti.
+   - Site: https://hubfortheheart.com/about-karuna-cptsd-healing/ (says "in-depth study of nondual philosophy", taught Direct Path meditation).
+     Channel: https://www.youtube.com/@HubfortheHeart (142 videos).
+   - Ram Dass, sourced in captions: `qWEfjqN32Zw`, "as well as my beloved ramdas I would sit with rondas and suddenly all my insecurities and
+     my judgments would just melt". The same video and `ErfmteUzfpI` also name Joan Halifax, Jack Kornfield and Paul Muller-Ortega.
+   - Jung and Krishnamurti: not found in the 90 videos with captions read so far (`data/raw/hub-captions/`, not committed); about 50 videos
+     are unread. Without a source, mark them `unverified` and say in the note that they come from David. Carl Jung is not on the map yet and needs a light entry.
+2. **Phase 4, quotes and books:** the brief is `pipeline/quotes_brief.md`. Plan: three Sonnet agents (modern, Buddhist, the rest), then merge
+   into `data/quotes.json` and `data/media.json` and show both in the person panel. `make sources` already checks quotes.
+3. **Phase 5, faces:** asked for by David; see *Faces* in PLAN.md. The brief for choosing photos is `pipeline/faces_brief.md`. Plan: two Sonnet agents
+   (about 40 living, about 50 past) save photos to `data/raw/faces/`; then reuse the pipeline in
+   `../pop-music-meta-folder/foundational-billboard-hits-data/images` (`detect`, `parse`, `compose`, the Swift `faceprobe`; its `.venv` has the
+   packages and both models are downloaded), export 256 px WebP and a credits file, and draw them as `web/src/lib/faces.ts` does in
+   `../pop-music-meta-folder/pop-music-collaboration-network`.
 
 ## Reviewed by David (2026-12-30)
 
@@ -47,7 +63,7 @@
 
 ## Decisions
 
-- About 100 people in two tiers. Toni Packer (Joan Tollifson's teacher), Gangaji, Erik Ireland and Thomas Metzinger (*The Elephant and the Blind*) are in full depth, at David's request. `../pure-consciousness` (his interactive version of the book) has the full text and themes as JSON, useful in phases 4 and 6.
+- About 100 people in two tiers. Toni Packer (Joan Tollifson's teacher), Gangaji, Erik Ireland and Thomas Metzinger (*The Elephant and the Blind*) are in full depth, at David's request. `../pure-consciousness` (his interactive version of the book) has the full text and themes as JSON, useful in phases 4 and 7.
 - All four views are in the first version.
 - Themes come from titles and descriptions first; captions later if YouTube allows it.
 - Every person gets 3-5 short quotes showing the gist of their teaching (collected in phase 4, after the people list is reviewed). Famous misquotes of Rumi, the Buddha and others are the main trap, so each quote needs a traceable source.
@@ -64,6 +80,7 @@
 
 ## Notes
 
+- Testing in headless Chrome: a tab opened with `background: true` draws no frames, so mouse events hang. Open it in the foreground; headless never takes focus.
 - Use the current yt-dlp (2026.12.12 worked) with `--js-runtimes node`. The version pip installs on Python 3.9 is too old.
 - Channel sizes: Simply Always Awake 2,515 videos, 55 streams and 3,397 shorts; Chris West 468 videos, 8 streams and 119 shorts; Suzanne Chang 268 videos.
 - Flat playlist listings now do include channel names (2026-12-30). Dates still need one request per video.
