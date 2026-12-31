@@ -12,8 +12,8 @@
 
 About 100 people in two tiers.
 
-- **Full depth (~17):** every video, book and interview we can find. Starting list: Angelo DiLullo,
-  Suzanne Chang, Adyashanti, Raven Rise, Chris West, Joan Tollifson, Toni Packer, Zubin, Eckhart Tolle, Rupert Spira,
+- **Full depth (~18):** every video, book and interview we can find. Starting list: Angelo DiLullo,
+  Suzanne Chang, Adyashanti, Raven Rise, Chris West, Joan Tollifson, Toni Packer, Gangaji, Zubin, Eckhart Tolle, Rupert Spira,
   Ram Dass, Saja Fendél, Michael Taft, Lisa Cairns, Tim Cliss, Kevin Schanilec, Thomas
   Metzinger.
 - **Light (~90):** short bio, links and key works. Drawn from the teachers of the first group, the
