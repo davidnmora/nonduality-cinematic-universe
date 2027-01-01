@@ -307,6 +307,10 @@ rows to about five, which makes the film about a fifth smaller on a desktop; pho
 
 *Done when* the numbers above hold in the real layout, no face is covered more than now in the opening view, and it still runs at 60 frames a second.
 
+**Changed on 2027-01-01 (David):** the Multiverse is seen from about 50 degrees up. The chosen person's bubble is a carousel of their lines (arrows only there), and every bubble keeps the spot it first
+found. While someone is chosen, a click on anything but a person or a work only lets go of them. *Modern* has no landmark. Teaching lines are thinner. Nothing on the page leads to the old map: `About.svelte` holds the
+bio, quotes, works, path, sources and credits on the card, `Plain.svelte` lists everyone where there is no 3D, and *Suzanne over time* has its own page at `/suzanne/`. A `pick` book always floats beside its author.
+
 ## One site
 
 The Universe becomes `/` (David). Before the old tabs go, what only they have must move:

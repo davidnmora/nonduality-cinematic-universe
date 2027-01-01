@@ -122,24 +122,8 @@ function landmark(id: IslandId, r: number): BufferGeometry[] {
         boulder(-r * 0.6, back * 0.78, 0.6, id + 1),
         boulder(r * 0.74, back * 0.55, 0.8, id + 2),
       ];
-    case 'modern': {
-      // Where a teaching is given these days: an armchair, a side table, flowers.
-      const seat = color.clone().lerp(PAPER, 0.15);
-      const petals = [[0, 0], [-0.4, 0.15], [0.4, 0.1], [0.1, 0.45], [-0.2, 0.5]].map(([x, y], i) =>
-        tint(new IcosahedronGeometry(0.28, 0).translate(3.4 + x, 3.6 + y, back), i % 2 ? new Color('#f3a0b8') : SNOW, 0));
-      return [
-        tint(new BoxGeometry(3.4, 1.1, 2.4).translate(0, 1, back), seat),
-        tint(new BoxGeometry(3.6, 4, 0.8).translate(0, 2.4, back - 1.3), seat),
-        tint(new BoxGeometry(0.8, 2.1, 2.7).translate(-2, 1.25, back), seat),
-        tint(new BoxGeometry(0.8, 2.1, 2.7).translate(2, 1.25, back), seat),
-        tint(new CylinderGeometry(0.9, 0.9, 0.14, 16).translate(3.6, 1.9, back), WOOD),
-        tint(new CylinderGeometry(0.12, 0.3, 1.9, 8).translate(3.6, 0.95, back), WOOD),
-        tint(new CylinderGeometry(0.34, 0.2, 1.1, 10).translate(3.4, 2.5, back), STONE),
-        ...petals,
-      ];
-    }
-    // Nothing here, so that nobody behind is hidden.
-    case 'open': case 'advaita':
+    // Just people.
+    case 'open': case 'advaita': case 'modern':
       return [];
   }
 }
@@ -210,13 +194,13 @@ export async function buildIslands(islands: Island[]) {
     const raised = RAISED[island.id];
     if (island.id === GROUNDED) {
       board.position.set(0, groundAt(island, island.center.x, island.center.z + island.radius * 0.76) + 0.5, island.radius * 0.76);
-      board.rotation.x = -0.75;
+      board.rotation.x = -0.9;
     } else if (raised) {
       board.position.set(...raised, -island.radius * 0.86 + LANDMARK_FRONT);
-      board.rotation.x = -0.2;
+      board.rotation.x = -0.6;
     } else {
       board.position.set(0, -1.5, island.radius * 1.14);
-      board.rotation.x = -0.35;
+      board.rotation.x = -0.75;
     }
     g.add(board);
     for (const [text, high, y] of [[island.name, 2, 0], [island.aside, 1.3, -1.12]] as const) {

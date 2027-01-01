@@ -147,8 +147,8 @@ export interface Dataset {
   playlists: { playlist: string; position: number; media: string }[];
 }
 
-/** The data folder, seen from either page: the Universe page is one folder down. */
-const DATA = location.pathname.replace(/(\/universe)?\/[^/]*$/, '/data/');
+/** The data folder, seen from any page: the Universe and Suzanne's are one folder down. */
+const DATA = location.pathname.replace(/(\/universe|\/suzanne)?\/[^/]*$/, '/data/');
 
 export const faceUrl = (f: Face) => `${DATA}faces/${f.person}.webp`;
 

@@ -26,7 +26,7 @@ export function painted(count: number) {
           vPaint = iPaint; vGrown = iGrown; vGlow = iGlow; vAt = position.xz;
           float far = -(viewMatrix * vec4(iB, 1.)).z;
           // Thin at the teacher, thick at the student, and never thinner than the screen can show.
-          float width = max(mix(.045, iGlow.w > .5 ? .2 : .1, position.x) * iGlow.z, far * (iGlow.w > .5 ? .0016 * iGlow.z : .0011));
+          float width = max(mix(iGlow.w > .5 ? .036 : .045, iGlow.w > .5 ? .15 : .1, position.x) * iGlow.z, far * (iGlow.w > .5 ? .0013 * iGlow.z : .0011));
           gl_Position = projectionMatrix * vec4(ribbonPoint(iA, iB, iC, width), 1.);
           if (iGlow.x < .004) gl_Position = vec4(2., 2., 2., 1.);
         }`,

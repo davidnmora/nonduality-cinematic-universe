@@ -23,7 +23,8 @@ export function worksOf(data: Dataset, person: string, theme: string | null): Me
   const on = (m: Media) => Number(theme !== null && m.themes.some((t) => t.theme === theme));
   const all = data.media.filter((m) => spoken(m).includes(person)).sort((a, b) => on(b) - on(a) || compare(a, b));
   // Books have no views to be sorted by: without a favourite among them they would never be seen.
-  const books = all.filter((m) => m.type === 'book').slice(0, 3);
+  const shelf = all.filter((m) => m.type === 'book');
+  const books = [...shelf.filter((m) => m.pick), ...shelf.filter((m) => !m.pick).slice(0, 3)];
   const first = all.filter((m) => !books.includes(m)).slice(0, TITLED - books.length);
   const titled = [...first, ...books].sort((a, b) => on(b) - on(a) || all.indexOf(a) - all.indexOf(b));
   return [...titled, ...all.filter((m) => !titled.includes(m))];

@@ -10,6 +10,8 @@ export interface Line extends Quote {
 export interface Turn {
   id: number;
   line: Line;
+  /** For the chosen person: which of their lines this is, from 0, and how many there are to leaf through. */
+  deck?: { at: number; of: number };
 }
 
 interface Speech extends Turn {
@@ -38,6 +40,9 @@ export class Voices {
   /** How often a line was heard, so that the others get their turn. */
   private heard = new Map<string, number>();
   private subject: Subject = { person: null, theme: null, lines: [] };
+  /** All the chosen person's lines, in the order they are leafed through. */
+  private deck: Line[] = [];
+  private at = 0;
   private clock = 0;
   /** When the subject is due to speak; Infinity once they have. */
   private next = Infinity;
@@ -51,13 +56,23 @@ export class Voices {
   /** Drop what is being said, and hear this subject after a while. */
   turnTo(subject: Subject, wait: number) {
     this.subject = subject;
+    this.deck = subject.person ? this.shuffle(subject.person) : [];
+    this.at = 0;
     this.next = this.clock + wait;
     this.set([]);
   }
 
-  /** The chosen person says something else, now. */
-  more() {
-    this.next = this.clock;
+  /** The chosen person says it again, if they are not saying anything. */
+  again() {
+    if (!this.turns.length) this.next = this.clock;
+  }
+
+  /** On to another of the chosen person's lines, in the same bubble; after the last comes the first. */
+  leaf(by: number) {
+    const [turn] = this.turns;
+    if (!turn || !this.deck.length) return;
+    this.at = (this.at + by + this.deck.length) % this.deck.length;
+    this.set([{ ...this.speech(this.deck[this.at]), id: turn.id }]);
   }
 
   /** Nothing more, until someone is asked again. */
@@ -90,14 +105,14 @@ export class Voices {
     if (this.clock < this.next) return;
     this.next = Infinity;
     const { person, lines } = this.subject;
-    const due = person ? [this.pick(person)] : lines.map((id) => this.lines.find((l) => l.id === id));
+    const due = person ? [this.deck[this.at]] : lines.map((id) => this.lines.find((l) => l.id === id));
     const said = due.flatMap((line) => (line ? [this.speech(line)] : []));
     if (said.length) this.set(said);
   }
 
   private speech(line: Line): Speech {
     this.heard.set(line.id, (this.heard.get(line.id) ?? 0) + 1);
-    return { id: ++this.count, line, from: this.clock };
+    return { id: ++this.count, line, from: this.clock, ...(this.deck.length && { deck: { at: this.at, of: this.deck.length } }) };
   }
 
   private set(turns: Speech[]) {
@@ -106,17 +121,12 @@ export class Voices {
     this.changed(turns);
   }
 
-  /** One of their lines: on the theme if there is one, rather funny than not, rather short than long, and not the same again. */
-  private pick(person: string): Line | null {
+  /** Their lines: on the theme first if there is one, rather funny than not, rather short than long, and those already heard last. */
+  private shuffle(person: string): Line[] {
     const { theme } = this.subject;
-    let best: Line | null = null;
-    let top = -Infinity;
-    for (const line of this.byPerson.get(person) ?? []) {
-      let score = Math.random() * 1.6 - (this.heard.get(line.id) ?? 0) * 5 - line.text.length / 140;
-      if (line.tone && FUNNY.has(line.tone)) score += 1.2;
-      if (theme && !line.themes.includes(theme)) score -= 6;
-      if (score > top) [best, top] = [line, score];
-    }
-    return best;
+    const score = (line: Line) =>
+      Math.random() * 1.6 - (this.heard.get(line.id) ?? 0) * 5 - line.text.length / 140
+      + (line.tone && FUNNY.has(line.tone) ? 1.2 : 0) - (theme && !line.themes.includes(theme) ? 6 : 0);
+    return (this.byPerson.get(person) ?? []).map((line) => ({ line, score: score(line) })).sort((a, b) => b.score - a.score).map((x) => x.line);
   }
 }

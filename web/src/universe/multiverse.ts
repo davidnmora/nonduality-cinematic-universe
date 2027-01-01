@@ -34,7 +34,7 @@ const NAMES: Partial<Record<IslandId, { name?: string; aside?: string }>> = {
 export const GROUNDED: StreamId = 'advaita';
 
 /** Those whose cliffs are behind the islands in front: their names hang before their landmarks, this far right and up. */
-export const RAISED: Partial<Record<IslandId, [number, number]>> = { theravada: [0, 4.6], tibetan: [0.4, 5.1], mystics: [0, 5.5], modern: [0, 5] };
+export const RAISED: Partial<Record<IslandId, [number, number]>> = { theravada: [0, 4.6], tibetan: [0.4, 5.1], mystics: [0, 5.5] };
 
 /** He came before the traditions that claim him, so he has a tiny island to himself. */
 const ALONE = { id: 'source', person: 'buddha', radius: 2.5 } as const;

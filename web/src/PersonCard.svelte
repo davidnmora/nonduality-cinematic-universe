@@ -1,54 +1,16 @@
 <script lang="ts">
   import ExternalLink from './ExternalLink.svelte';
   import Face from './Face.svelte';
-  import { checkedOn, KINDS, lifespan, offersOf, type Dataset, type Path, type Person, type Relation, type RelationType } from './lib/data';
+  import { checkedOn, KINDS, lifespan, offersOf, type Dataset, type Path, type Person, type Relation } from './lib/data';
   import { traditionName } from './lib/streams';
+  import { pathOf, relationsOf, tieName } from './lib/ties';
   import { ENOUGH, watchFirst } from './lib/topics';
 
   let { data, person: p, ties, view }: { data: Dataset; person: Person; ties: Path[]; view: string } = $props();
 
-  // How each link type reads from the student's side and from the teacher's side.
-  const OUT: Record<RelationType, string> = {
-    student_of: 'Their teacher',
-    spent_time_with: 'Spent time with',
-    authorized_by: 'Asked or authorized to teach by',
-    influenced_by: 'Influenced by',
-    in_lineage_of: 'In the lineage of',
-    close_friend: 'Close friend of',
-    appeared_with: 'Appeared with',
-  };
-  const IN: Record<RelationType, string> = {
-    student_of: 'Teacher of',
-    spent_time_with: 'Spent time with them',
-    authorized_by: 'Asked or authorized to teach',
-    influenced_by: 'Influenced',
-    in_lineage_of: 'Lineage leads to',
-    close_friend: 'Close friend of',
-    appeared_with: 'Appeared with',
-  };
-  const TIE: Record<Path['tie'], string> = {
-    raised_in: 'Raised in',
-    trained_in: 'Trained in',
-    left: 'Left',
-    teaches_in: 'Teaches in',
-    teaches_outside: 'Teaches outside',
-  };
-  const ORDER: Path['tie'][] = ['raised_in', 'trained_in', 'left', 'teaches_in', 'teaches_outside'];
-
   const names = $derived(new Map(data.people.map((x) => [x.id, x.name])));
-  const path = $derived(
-    ties.toSorted((a, b) => (a.year !== null && b.year !== null && a.year - b.year) || ORDER.indexOf(a.tie) - ORDER.indexOf(b.tie)),
-  );
-  const both = Object.keys(OUT).filter((t) => OUT[t as RelationType] === IN[t as RelationType]);
-  const relations = $derived([
-    ...Map.groupBy(
-      data.relations
-        .filter((r) => r.from === p.id || r.to === p.id)
-        .map((r) => ({ r, other: r.from === p.id ? r.to : r.from, label: (r.from === p.id ? OUT : IN)[r.type] }))
-        .sort((a, b) => Number(both.includes(a.r.type)) - Number(both.includes(b.r.type)) || Number(a.r.from !== p.id) - Number(b.r.from !== p.id) || Object.keys(OUT).indexOf(a.r.type) - Object.keys(OUT).indexOf(b.r.type)),
-      (x) => x.label,
-    ),
-  ]);
+  const path = $derived(pathOf(ties));
+  const relations = $derived(relationsOf(data, p.id));
   const media = $derived(
     data.media
       .filter((m) => m.people.some((x) => x.person === p.id))
@@ -142,7 +104,7 @@
     <h3>Path</h3>
     <ol>
       {#each path as t (t.id)}
-        <li>{p.living === false ? TIE[t.tie].replace('Teaches', 'Taught') : TIE[t.tie]} {traditionName(t.tradition)}{t.year ? `, ${t.year}` : ''} {@render source(t)}</li>
+        <li>{tieName(t.tie, p.living)} {traditionName(t.tradition)}{t.year ? `, ${t.year}` : ''} {@render source(t)}</li>
       {/each}
     </ol>
   {/if}

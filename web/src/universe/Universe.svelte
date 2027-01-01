@@ -1,10 +1,12 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import ExternalLink from '../ExternalLink.svelte';
+  import About from './About.svelte';
   import Advert from './Advert.svelte';
   import Bubble from './Bubble.svelte';
   import Clip from './Clip.svelte';
   import Phone from './Phone.svelte';
+  import Plain from './Plain.svelte';
   import Murmur from './Murmur.svelte';
   import Questions from './Questions.svelte';
   import Warning from './Warning.svelte';
@@ -46,8 +48,6 @@
   const JOKE_SEEN = 'universe-joke-seen';
   /** Kept once someone has seen the origin story, or enough of it. */
   const STORY = 'universe-story';
-  /** How many works the card lists. */
-  const LISTED = 12;
   const USUAL: Axes = { x: 'traditional-freeform', y: 'serious-playful' };
 
   let canvas: HTMLCanvasElement;
@@ -223,8 +223,6 @@
   }) : []);
   const claim = $derived(chosen && theme ? dwellers?.claim(chosen, theme.id) : null);
   const works = $derived(chosen && data && worksOf ? worksOf(data, chosen, theme?.id ?? null) : []);
-  /** The same person on the map, in the view that matches this one. */
-  const onMap = $derived(`../#${{ multiverse: 'constellation', together: 'constellation', convergence: 'constellation', cinema: 'constellation', advert: 'constellation', timeline: 'timeline', power: 'vibes', tribes: 'vibes', assemble: 'topics' }[place]}/${chosen}${theme ? `/${theme.id}` : ''}`);
   const yearName = $derived(
     journey.beyond < 0 ? 'Before the beginning' : journey.beyond > 0 ? 'The future' : journey.year >= 2026 ? 'Today' : journey.year < 0 ? `${-journey.year} BCE` : `${journey.year}`,
   );
@@ -340,6 +338,7 @@
     const probe = document.createElement('canvas').getContext('webgl2');
     if (!probe) {
       status = 'no3d';
+      loadDataset().then((all) => (data = all), () => (status = 'failed'));
       return;
     }
     probe.getExtension('WEBGL_lose_context')?.loseContext();
@@ -413,9 +412,9 @@
   {#if status === 'loading'}
     <p class="notice nothing" role="status"><span>There is nothing to load...</span> <span>and no one to load it for...</span></p>
   {:else if status === 'no3d' || status === 'failed'}
-    <div class="notice" role="alert">
-      <p>{status === 'no3d' ? 'This browser cannot draw in 3D.' : 'The universe did not load. Reload the page to try again.'}</p>
-      <p><a href="../">See everyone on the map instead</a></p>
+    <div class={['notice', { listed: data }]}>
+      <p role="alert">{status === 'no3d' ? 'This browser cannot draw in 3D.' : 'The universe did not load. Reload the page to try again.'}</p>
+      {#if data}<Plain {data} />{/if}
     </div>
   {:else}
     {#if !showtime && place !== 'convergence'}<div class="find">
@@ -446,7 +445,7 @@
           onfocusout={() => (world!.held = false)}
           {@attach (el) => world!.hang(turn.id, turn.line.person, el)}
         >
-          <Bubble line={turn.line} name={people.get(turn.line.person)?.name ?? ''} ondismiss={() => world!.dismiss(turn.id)} />
+          <Bubble {turn} name={people.get(turn.line.person)?.name ?? ''} onleaf={(by) => world!.leaf(by)} ondismiss={() => world!.dismiss(turn.id)} />
         </div>
       {/each}
       {#each murmurs as m (m.id)}
@@ -564,7 +563,6 @@
             <span>Work with {person.name}<small>{offers.length === 1 ? 'One way' : `${offers.length} ways`}{offers.some((x) => x.free) ? (offers.every((x) => x.free) ? ', free' : ', some free') : ''}</small></span>
           </button>
         {/if}
-        <button class="again" onclick={() => world?.more()}>Say something else</button>
         {#if GIGGLERS.includes(person.id)}<button class="again" onclick={giggle}>{Math.round((GIGGLES.to - GIGGLES.from) / 60)} minutes of Angelo and Christina laughing</button>{/if}
         {#if place === 'tribes' && tribeOf.has(person.id)}<p><b>{tribeOf.get(person.id)!.name}</b> {tribeOf.get(person.id)!.traits.join(', ')}</p>{/if}
         {#if stats.length}
@@ -586,13 +584,7 @@
             </p>
           {/if}
         {/each}
-        {#if works.length}
-          <details>
-            <summary>{works.length === 1 ? 'Their one work here' : works.length > LISTED ? `First ${LISTED} of ${works.length} works` : `All ${works.length} works`}</summary>
-            <ul>{#each works.slice(0, LISTED) as w (w.id)}<li><ExternalLink href={w.url}>{w.title}</ExternalLink></li>{/each}</ul>
-          </details>
-        {/if}
-        <p class="more"><a href={onMap}>Bio, quotes and works on the map</a> · <ExternalLink href={person.bio_source}>Source</ExternalLink></p>
+        <About data={data!} {person} {works} onchoose={choose} />
       </article>
       {#if calling === person.id && offers.length}
         <Phone {offers} name={person.name} face={face ? faceUrl(face) : null} bind:el={phone} onclose={() => (calling = null)} />
@@ -702,7 +694,7 @@
   .nothing span { opacity: 0; animation: nothing 0.5s 0.1s forwards; }
   .nothing span + span { animation-delay: 0.8s; }
   @keyframes nothing { to { opacity: 1; } }
-  .notice a { color: var(--gold); pointer-events: auto; }
+  .listed { display: block; padding-top: 6rem; overflow: auto; pointer-events: auto; }
   article {
     position: absolute; z-index: 2; right: 1.6rem; top: 50%; transform: translateY(-50%) rotate(-0.6deg); width: min(23rem, 38vw); box-sizing: border-box; max-height: calc(100% - 9.5rem); overflow: auto;
     padding: 1.3rem 1.4rem 1.1rem; color: var(--ink); background: var(--paper); border: 3px solid var(--ink); outline: 5px solid var(--paper); box-shadow: 0 18px 60px #05040fcc;
@@ -729,11 +721,6 @@
   .ring:hover, .ring[aria-expanded='true'] { color: var(--ink); background: var(--gold); }
   .ring:hover svg, .ring[aria-expanded='true'] svg { stroke: var(--ink); }
   .ring:hover small, .ring[aria-expanded='true'] small { color: var(--ink); }
-  details { margin-top: 0.7rem; }
-  summary { cursor: pointer; }
-  details ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
-  .more { font-size: 0.98rem; }
-  article :global(a) { color: #8a4d10; }
   .close { position: absolute; top: 0.4rem; right: 0.6rem; font: 1.7rem/1 system-ui; color: var(--ink); background: none; border: 0; cursor: pointer; padding: 0.3rem; }
   :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   article :focus-visible { outline-color: #8a4d10; }

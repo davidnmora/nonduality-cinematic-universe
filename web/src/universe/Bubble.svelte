@@ -1,12 +1,14 @@
 <script lang="ts">
   import ExternalLink from '../ExternalLink.svelte';
-  import type { Line } from './voices';
+  import type { Turn } from './voices';
 
-  /** One line of someone's own, over their head. The world sets its place and draws its tail. */
-  let { line, name, ondismiss }: { line: Line; name: string; ondismiss: () => void } = $props();
+  /** One line of someone's own, over their head; the chosen person's can be leafed through. The world sets its place and draws its tail. */
+  let { turn, name, onleaf, ondismiss }: { turn: Turn; name: string; onleaf: (by: number) => void; ondismiss: () => void } = $props();
+  const line = $derived(turn.line);
+  const deck = $derived(turn.deck && turn.deck.of > 1 ? turn.deck : null);
 </script>
 
-<div class="bubble">
+<div class={['bubble', { deck }]}>
   <div class="paper" aria-hidden="true"><i></i><svg><path class="tail" /></svg></div>
   <blockquote>
     {#if line.context}<p class="context">{line.context}</p>{/if}
@@ -14,8 +16,15 @@
     <footer>
       {#if line.attribution === 'attributed'}Attributed to{' '}{/if}<b>{name}</b> · <ExternalLink href={line.source}>{line.work ?? 'Source'}</ExternalLink>
     </footer>
+    {#if deck}
+      <div class="leaf">
+        <button aria-label="Previous quote" onclick={() => onleaf(-1)}>‹</button>
+        <span>{deck.at + 1} of {deck.of}</span>
+        <button aria-label="Next quote" onclick={() => onleaf(1)}>›</button>
+      </div>
+    {/if}
   </blockquote>
-  <button aria-label="Dismiss this quote" onclick={ondismiss}>×</button>
+  <button class="close" aria-label="Dismiss this quote" onclick={ondismiss}>×</button>
 </div>
 
 <style>
@@ -28,7 +37,12 @@
   footer { margin-top: 0.2rem; font-size: 0.8rem; line-height: 1.15; color: #574e5e; }
   footer :global(a) { color: #7a420b; }
   b { font: 400 0.88rem 'Londrina Solid', sans-serif; letter-spacing: 0.03em; color: #1c1826; }
-  button { position: absolute; top: 0; right: 0; width: 1.6rem; height: 1.6rem; padding: 0; font: 1.15rem/1 system-ui; color: #1c1826; background: none; border: 0; cursor: pointer; }
+  /* As wide for every quote, and the arrows at the bottom, so that they stay under the finger. */
+  .deck blockquote { width: min(15.5rem, 70vw); }
+  .leaf { display: flex; align-items: center; justify-content: space-between; margin: 0.3rem -1rem 0 -0.2rem; padding-top: 0.25rem; border-top: 1.5px dashed #1c182655; font-size: 0.85rem; color: #574e5e; }
+  .leaf button { width: 2.4rem; height: 1.9rem; padding: 0 0 0.2rem; font: 1.5rem/1 system-ui; color: #1c1826; background: #ffcf6b; border: 1.5px solid #1c1826; border-radius: 9px 12px 8px 13px / 12px 8px 13px 9px; cursor: pointer; }
+  .leaf button:hover { color: #1c1826; background: #ffe0a0; }
+  .close { position: absolute; top: 0; right: 0; width: 1.6rem; height: 1.6rem; padding: 0; font: 1.15rem/1 system-ui; color: #1c1826; background: none; border: 0; cursor: pointer; }
   button:hover { color: #8a4d10; }
   button:focus-visible { outline: 3px solid #8a4d10; outline-offset: -3px; border-radius: 8px; }
   svg { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }

@@ -104,7 +104,14 @@ interface Bubble {
   person: string;
   at: { x: number; y: number } | null;
   goal: { x: number; y: number };
+  /** The place it keeps beside its speaker's head: how far across, as a part of its width, and how far up (see SPOTS_UP). */
+  spot: { dx: number; up: number; settled: boolean } | null;
+  /** How tall it was last drawn. */
+  high: number;
 }
+
+/** How far over the middle of a head of this radius the bottom of a bubble this high may be; the last is beside it and below it. */
+const SPOTS_UP = [(r: number) => r + 20, (r: number) => r + 60, (r: number) => r + 120, (r: number) => r + 200, (_: number, h: number) => h * 0.4 - h, (r: number, h: number) => -r - h - 30];
 
 /** When the oldest lands on the first visit to the islands, and how long until the newest does, in seconds. */
 const FIRST = 2.6;
@@ -250,7 +257,7 @@ export class World {
     this.controls = new OrbitControls(this.camera, canvas);
     Object.assign(this.controls, {
       enableDamping: true, dampingFactor: 0.07, rotateSpeed: 0.45, zoomSpeed: 0.8, screenSpacePanning: true,
-      minDistance: 7, maxDistance: 125, minPolarAngle: 0.75, maxPolarAngle: 1.75, minAzimuthAngle: -1.15, maxAzimuthAngle: 1.15,
+      minDistance: 7, maxDistance: 125, minPolarAngle: 0.45, maxPolarAngle: 1.75, minAzimuthAngle: -1.15, maxAzimuthAngle: 1.15,
       mouseButtons: { LEFT: MOUSE.PAN, MIDDLE: MOUSE.DOLLY, RIGHT: MOUSE.ROTATE },
       touches: { ONE: TOUCH.PAN, TWO: TOUCH.DOLLY_ROTATE },
     });
@@ -283,7 +290,7 @@ export class World {
     const manner = new Map();
     this.islands = {
       at, manner, scenery,
-      view: { target: new Vector3(0, -3.5, 1.6), wide: 33, high: 25.6, rise: 0.69 },
+      view: { target: new Vector3(0, -3.5, 3.6), wide: 33, high: 31, rise: 1.25 },
       bounds: { low: new Vector3(-34, -12, -33), high: new Vector3(34, 18, 33), far: 125 },
     };
     this.poster = { ...this.islands, manner: new Map(data.people.map((p) => [p.id, { bare: true }])), at: groupPose(data, home), view: { target: new Vector3(0, 10, 4), wide: 27, high: 14, rise: 0.02 } };
@@ -372,7 +379,7 @@ export class World {
     const theme = scene.place === 'assemble' ? scene.theme : null;
     if (moved || visits || person !== this.chosen) {
       const lines = island && !person ? WELCOME[island].slice(0, this.narrow ? 1 : 2) : [];
-      this.voices!.turnTo({ person, theme, lines }, first ? 5 : 1.2);
+      this.voices!.turnTo({ person, theme, lines }, first ? 5 : person ? 1.9 : 1.2);
       this.held = false;
       this.theme = theme;
       this.reveal(person, TITLED);
@@ -620,7 +627,7 @@ export class World {
     this.dark.value = 0.05;
     const buddha = at.get('buddha')!.clone();
     this.cut(this.frameOf({ target: buddha.add(new Vector3(0, 1.3, 0)), wide: 5, high: 3.6, rise: 0.16 }));
-    const half: View = { target: new Vector3(this.narrow ? -10 : -3, -3, 1), wide: 31, high: 22, rise: 0.6 };
+    const half: View = { target: new Vector3(this.narrow ? -10 : -3, -3, 1), wide: 31, high: 24, rise: 1.1 };
     this.shots = [
       { at: 1.6, view: half, seconds: rises.get('zen')! - 0.2 },
       { at: rises.get('tibetan')! - 0.6, view, seconds: 7 },
@@ -736,7 +743,7 @@ export class World {
     const { center, radius: own } = this.land!.islands.find((i) => i.id === id)!;
     // Not so close to the tiniest that its tree and its name are cut off.
     const radius = Math.max(own, 6.4);
-    this.aim(this.frameOf({ target: center.clone().add(new Vector3(0, radius * 0.12, 0)), wide: radius * 1.2, high: radius * 0.85, rise: 0.5 }), seconds);
+    this.aim(this.frameOf({ target: center.clone().add(new Vector3(0, radius * 0.12, 0)), wide: radius * 1.2, high: radius * 1.02, rise: 0.9 }), seconds);
   }
 
   /** Bring the camera to a tribe. */
@@ -794,7 +801,7 @@ export class World {
     }
     // Where the ties show, from higher up, and far enough away to hold their teachers and students there.
     const landed = this.tied;
-    offset.y = landed ? MathUtils.clamp(offset.y, 0.36, 0.5) : MathUtils.clamp(offset.y, 0.2, 0.34);
+    offset.y = this.current === this.islands ? MathUtils.clamp(offset.y, 0.55, 0.7) : landed ? MathUtils.clamp(offset.y, 0.36, 0.5) : MathUtils.clamp(offset.y, 0.2, 0.34);
     const near = landed ? this.threads!.taught(person).map((id) => this.current!.at.get(id)!.distanceTo(this.current!.at.get(person)!)).filter((d) => d < 9) : [];
     const distance = (this.narrow ? 19 : this.small ? 15 : 13) + Math.max(0, ...near.map((d) => d - 2.5)) * 1.1;
     offset.normalize().multiplyScalar(distance);
@@ -804,7 +811,7 @@ export class World {
     const half = Math.tan(MathUtils.degToRad(FOV / 2)) * distance;
     const right = new Vector3(0, 1, 0).cross(offset).normalize();
     if (!this.narrow) target.addScaledVector(right, half * this.camera.aspect * 0.28);
-    else target.y -= half * 0.36;
+    else target.y -= half * 0.27;
     this.aim({ target, offset }, this.crowd!.flying > 60 ? 3.4 : 1.7);
   }
 
@@ -835,7 +842,7 @@ export class World {
 
   /** Put a bubble of the page under the world's care, for as long as it exists. */
   hang(id: number | string, person: string, el: HTMLElement) {
-    this.bubbles.set(id, { el, person, at: null, goal: { x: 0, y: 0 } });
+    this.bubbles.set(id, { el, person, at: null, goal: { x: 0, y: 0 }, spot: null, high: 0 });
     this.looked = -1;
     // Scrolling over someone's words still moves the world.
     el.addEventListener('wheel', (e) => {
@@ -857,9 +864,9 @@ export class World {
     this.voices?.dismiss(id);
   }
 
-  /** Let the chosen person say something else. */
-  more() {
-    this.voices?.more();
+  /** To the chosen person's next quote, or the one before. */
+  leaf(by: number) {
+    this.voices?.leaf(by);
   }
 
   /** Where someone's head is on the screen, and its size there. */
@@ -910,6 +917,11 @@ export class World {
         continue;
       }
       const { x, y, r } = this.headOf(b.person);
+      // Another quote is taller or shorter: it keeps its place by the head, at once.
+      if (b.el.offsetHeight !== b.high) {
+        b.high = b.el.offsetHeight;
+        if (b.at && b.spot) b.at = { ...(b.goal = this.placed(b, b.spot, x, y, r)) };
+      }
       if (!b.at) {
         b.at = { ...b.goal };
       } else {
@@ -923,7 +935,20 @@ export class World {
     }
   }
 
-  /** Find each bubble the nearest place where it covers no speaker and no other bubble, the oldest first. */
+  /** Where a bubble is when it keeps to this spot by a head, inside the free part of the window. */
+  private placed({ el }: Bubble, { dx, up }: { dx: number; up: number }, x: number, y: number, r: number) {
+    const { room } = this;
+    const [w, h] = [el.offsetWidth, el.offsetHeight];
+    return {
+      x: MathUtils.clamp(x + dx * w, room.left, Math.max(room.left, room.right - w)),
+      y: MathUtils.clamp(y - SPOTS_UP[up](r, h) - h, room.top, Math.max(room.top, room.bottom - h)),
+    };
+  }
+
+  /**
+   * Find each bubble the nearest place where it covers no speaker and no other bubble, the oldest first. Then it stays there:
+   * it looks for another only once the camera has come to rest, or when it would cover its speaker's face.
+   */
   private arrangeBubbles() {
     const { room } = this;
     const film = this.quiet ? this.kept() : null;
@@ -934,19 +959,28 @@ export class World {
     for (const { b, x, y, r, f } of heads) {
       if (!this.quiet && !this.present.has(f.person.id)) continue;
       const [w, h] = [b.el.offsetWidth, b.el.offsetHeight];
+      const face = { left: x - r, right: x + r, top: y - r, bottom: y + r };
+      const kept = b.spot && !this.quiet && (b.spot.settled || this.shot) ? this.placed(b, b.spot, x, y, r) : null;
+      if (kept && overlap(face, { left: kept.x, top: kept.y, right: kept.x + w, bottom: kept.y + h }) < r * r * 1.4) {
+        // A head that only sways does not move its words.
+        if (Math.hypot(kept.x - b.goal.x, kept.y - b.goal.y) > 14 || this.shot) b.goal = kept;
+        taken.push({ left: b.goal.x - 8, top: b.goal.y - 8, right: b.goal.x + w + 8, bottom: b.goal.y + h + 8 });
+        continue;
+      }
       let best = Infinity;
       for (const dx of [-0.32, -0.68, 0, -1, 0.35, -1.35, 0.9, -1.9]) {
-        for (const up of [r + 20, r + 60, r + 120, r + 200, h * 0.4 - h, -r - h - 30]) {
-          const left = MathUtils.clamp(x + dx * w, room.left, Math.max(room.left, room.right - w));
-          const top = MathUtils.clamp(y - up - h, room.top, Math.max(room.top, room.bottom - h));
+        for (const up of SPOTS_UP.keys()) {
+          const { x: left, y: top } = this.placed(b, { dx, up }, x, y, r);
           const at = { left, top, right: left + w, bottom: top + h };
           let cost = Math.hypot(left + w / 2 - x, top + h - (y - r)) * 1.1 + (b.at ? Math.hypot(left - b.goal.x, top - b.goal.y) * 0.25 : 0);
+          // Words belong over a head; beside it or below only when there is no room.
+          if (!this.quiet && top + h > y - r) cost += 260;
           if (film) cost += overlap(at, film) * 9;
           for (const t of taken) cost += overlap(at, t) * 0.6;
           for (const [l, r2, t, b2] of this.works?.boxes ?? []) cost += overlap(at, { left: l, right: r2, top: t, bottom: b2 }) * 0.12;
           for (const o of heads) cost += overlap(at, { left: o.x - o.r, right: o.x + o.r, top: o.y - o.r, bottom: o.y + o.r * 1.1 }) * 0.5;
           for (const o of others) cost += overlap(at, { left: o.x - o.r, right: o.x + o.r, top: o.y - o.r, bottom: o.y + o.r * 1.1 }) * 0.06;
-          if (cost < best) (best = cost), (b.goal = { x: left, y: top });
+          if (cost < best) (best = cost), (b.goal = { x: left, y: top }), (b.spot = { dx, up, settled: !this.shot });
         }
       }
       taken.push({ left: b.goal.x - 8, top: b.goal.y - 8, right: b.goal.x + w + 8, bottom: b.goal.y + h + 8 });
@@ -1143,9 +1177,10 @@ export class World {
     });
     on('pointermove', (e) => {
       if (e.pointerType === 'mouse' && !e.buttons) {
-        const near = relic(e);
+        // While someone is chosen, a click on anything but a person or a work only lets go of them.
+        const near = this.chosen ? null : relic(e);
         const work = near || this.quiet ? null : workUnder(e);
-        const island = near || work || this.quiet || under(e) ? null : landUnder(e);
+        const island = near || work || this.quiet || this.chosen || under(e) ? null : landUnder(e);
         lands()?.point(island as never);
         this.report.near(near !== null || island !== null);
         if (near || this.quiet) return;
@@ -1170,21 +1205,23 @@ export class World {
     });
     on('pointerup', (e) => {
       if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 7) {
-        const near = relic(e);
+        const near = this.chosen ? null : relic(e);
         const work = near || this.quiet ? null : workUnder(e);
         if (near) this.report.touch(near === 'here' ? null : near);
         else if (this.quiet) return void (down = null);
         else if (work) window.open(work.url, '_blank', 'noopener');
         else {
           const person = under(e);
-          const island = person ? null : landUnder(e);
+          const island = person || this.chosen ? null : landUnder(e);
           if (island) this.report.visit(island);
           else if (person && person === this.chosen) {
             // Back to someone who was left behind.
-            if (!this.astray) return void (down = null);
-            this.meet(person);
-            this.reveal(person, TITLED);
-            this.more();
+            if (this.astray) {
+              this.meet(person);
+              this.reveal(person, TITLED);
+            }
+            // And to words that were dismissed.
+            this.voices!.again();
           } else this.report.choose(person);
         }
       }
