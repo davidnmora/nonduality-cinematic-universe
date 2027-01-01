@@ -453,13 +453,13 @@ export class World {
     this.report.murmur(murmurs);
   }
 
-  /** What no bubble may cover: the film, or the artefact before that. */
+  /** What no bubble may cover: the film, or before that the artefact and the words under it. */
   private kept(): Box | null {
     const film = this.report.film();
     if (film || !this.hall?.running || !['descent', 'ready'].includes(this.hall.phase)) return film;
     const { width, height } = this.size;
     const half = Math.min(width * 0.3, height * 0.27);
-    return { left: width / 2 - half, right: width / 2 + half, top: height * 0.5 - half, bottom: height * 0.5 + half };
+    return { left: width / 2 - half, right: width / 2 + half, top: height * 0.5 - half, bottom: height * 0.83 };
   }
 
   /** The crowd, in awe. */

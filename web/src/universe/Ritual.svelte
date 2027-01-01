@@ -62,10 +62,10 @@
     <p class="asked">{question.text}</p>
   {/if}
 
-  <div class="narrator" role="status">
+  <div class={['narrator', { low: still && phase === 'offering' }]} role="status">
     {#key phase}
       {#each lines[phase] ?? [] as [text, at, lasts] (text)}
-        <p class={{ stays: !lasts }} style:--at="{at}s" style:--lasts="{lasts ?? 1}s">{text}</p>
+        <p class={{ stays: !lasts }} style:--at="{at}s" style:--lasts="{lasts ?? 1}s"><span>{text}</span></p>
       {/each}
     {/key}
   </div>
@@ -129,21 +129,23 @@
     color: #ffcf6b; text-shadow: 0 0 60px #ff9c3a80, 0 0 8px #05040f; animation: hang 4s both;
   }
   @keyframes hang { from { opacity: 0; transform: scale(1.18); letter-spacing: 0.08em; } 22% { opacity: 1; } 86% { opacity: 1; } to { opacity: 0; transform: scale(1); } }
-  /* The question stays in the upper bar to the end, and the narrator speaks from the lower one, like subtitles. */
+  /* The question stays in the upper bar to the end. The narrator speaks in the middle of the picture, where people look, and right under an artefact once there is one. */
   .asked {
     position: absolute; inset: 0 0 auto; height: var(--bar); display: grid; place-content: center; margin: 0; padding: 0 1rem; font: 900 clamp(1.3rem, min(3.6vw, 5.6dvh), 3.2rem)/1 'Londrina Solid', sans-serif;
     letter-spacing: 0.03em; text-transform: uppercase; text-wrap: balance; color: #ffcf6b; animation: arise 0.9s backwards;
   }
-  .narrator { position: absolute; left: 0; right: 0; bottom: 0; height: var(--bar); display: grid; align-items: center; font-size: clamp(1.3rem, min(2.4vw, 4dvh), 1.9rem); line-height: 1.2; }
+  .narrator { position: absolute; inset: var(--bar) 0; display: grid; align-content: center; font-size: clamp(1.6rem, min(3.4vw, 5.6dvh), 2.8rem); line-height: 1.2; }
+  .narrator.low { top: auto; bottom: 0; height: var(--bar); font-size: clamp(1rem, 2.2dvh, 1.3rem); }
+  .in-descent .narrator, .ready { --under: calc(var(--bar) + 0.84 * (100dvh - 2 * var(--bar))); top: var(--under); bottom: auto; }
   .narrator p { grid-area: 1 / 1; margin: 0; padding: 0 1.2rem; text-wrap: balance; animation: say var(--lasts) var(--at) both; }
   /* Right under the gift, which convergence.ts draws: its lower edge is this far down the picture, in every window. */
   .gift { position: absolute; left: 0; right: 0; top: calc(var(--bar) + 0.775 * (100dvh - 2 * var(--bar)) + 0.5rem); margin: 0; padding: 0 1rem; font-size: clamp(1.25rem, min(2.4vw, 4dvh), 1.9rem); line-height: 1.2; text-wrap: balance; animation: say var(--lasts) var(--at) both; }
-  .gift span { padding: 0.1em 0.6em; background: #0b0a18c0; border-radius: 0.5em; box-decoration-break: clone; }
+  .gift span, .narrator span { padding: 0.1em 0.6em; background: #0b0a18c0; border-radius: 0.5em; box-decoration-break: clone; }
   .narrator .stays { animation: arise 0.8s var(--at) both; }
   .in-descent .narrator p { font: 900 clamp(2rem, 4.6vw, 3.6rem)/1 'Londrina Solid', sans-serif; text-transform: uppercase; color: #ffcf6b; }
   @keyframes say { 0%, 100% { opacity: 0; } 12%, 88% { opacity: 1; } }
   @keyframes arise { from { opacity: 0; } }
-  .ready { position: absolute; left: 0; right: 0; bottom: 0; height: var(--bar); display: grid; place-content: center; animation: arise 0.8s backwards; }
+  .ready { position: absolute; left: 0; right: 0; display: grid; place-content: center; animation: arise 0.8s backwards; }
   button {
     padding: 0.55rem 1rem 0.6rem; font: 400 1.12rem/1 'Londrina Solid', sans-serif; letter-spacing: 0.03em; color: #1c1826; background: #f7efdd; cursor: pointer;
     border: 2.5px solid #1c1826; box-shadow: 0 0 0 3px #f7efdd; border-radius: 9px 12px 8px 13px / 12px 8px 13px 9px;
@@ -172,9 +174,9 @@
     /* On a phone the bars are slivers, so the words go inside the picture. */
     .ritual { --bar: 6.5dvh; }
     .asked { top: calc(var(--bar) + 0.8rem); height: auto; }
-    .narrator { bottom: calc(var(--bar) + 4.2rem); height: auto; align-items: end; }
+    .narrator.low { bottom: calc(var(--bar) + 4.2rem); height: auto; }
+    .in-descent .narrator, .ready { --under: calc(var(--bar) + 0.74 * (100dvh - 2 * var(--bar))); }
     .after { font-size: 1.2rem; }
-    .ready { bottom: calc(var(--bar) + 4.4rem); height: auto; }
     .corner { left: 1rem; right: 1rem; bottom: calc(var(--bar) + 0.8rem); height: auto; justify-content: center; }
     .film button { bottom: calc(var(--bar) + 5.6rem); }
     .tall { width: min(80vw, 32dvh); }
