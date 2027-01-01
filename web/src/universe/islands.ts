@@ -1,7 +1,7 @@
 /** The seven islands: painted paper ground, hatched rock below, and one landmark each. */
 import {
-  BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, Group, IcosahedronGeometry, LatheGeometry, PlaneGeometry, SphereGeometry, TorusGeometry, Vector2,
-  type Vector3,
+  BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, Group, IcosahedronGeometry, LatheGeometry, PlaneGeometry, Raycaster, SphereGeometry, TorusGeometry, Vector2,
+  Vector3, type Mesh, type PerspectiveCamera,
 } from 'three';
 import type { StreamId } from '../lib/streams';
 import { cutout, plate, tint } from './cutout';
@@ -149,19 +149,47 @@ function landmark(id: StreamId, r: number): BufferGeometry[] {
 
 export async function buildIslands(islands: Island[]) {
   const group = new Group();
+  const parts: { id: StreamId; body: Group; signs: { mesh: Mesh; half: { x: number; y: number } }[] }[] = [];
   for (const island of islands) {
     const g = new Group();
     g.position.copy(island.center);
-    g.add(ground(island), cutout(landmark(island.id, island.radius)));
-    const sign = await plate(island.name, PAINT[island.id].clone().lerp(PAPER, 0.5), 1.8);
-    sign.position.set(0, -2, island.radius + 1.2);
-    g.add(sign);
-    if (island.aside) {
-      const aside = await plate(island.aside, PAPER, 1.35);
-      aside.position.set(0, -3.6, island.radius + 1.2);
-      g.add(aside);
+    const body = new Group().add(ground(island), cutout(landmark(island.id, island.radius)));
+    g.add(body);
+    const color = PAINT[island.id].clone().lerp(PAPER, 0.5);
+    const signs: (typeof parts)[number]['signs'] = [];
+    for (const [text, high, y] of [[island.name, 1.8, -2], [island.aside, 1.45, -3.05]] as const) {
+      if (!text) continue;
+      const mesh = await plate(text, color, high);
+      mesh.position.set(0, y, island.radius + 1.2);
+      mesh.geometry.computeBoundingBox();
+      const { x } = mesh.geometry.boundingBox!.max;
+      // The lettering fills about two thirds of its plate's height.
+      signs.push({ mesh, half: { x, y: high * 0.36 } });
+      g.add(mesh);
     }
+    parts.push({ id: island.id, body, signs });
     group.add(g);
   }
-  return group;
+
+  const ray = new Raycaster();
+  /** The island under a point on the screen: its ground, its landmark or its name. */
+  const pick = (x: number, y: number, camera: PerspectiveCamera, size: { width: number; height: number }): StreamId | null => {
+    const unit = size.height / 2 / Math.tan((camera.fov * Math.PI) / 360);
+    for (const { id, signs } of parts) {
+      for (const { mesh, half } of signs) {
+        const v = mesh.getWorldPosition(new Vector3());
+        const scale = unit / v.distanceTo(camera.position);
+        v.project(camera);
+        if (v.z < 1 && Math.abs((v.x * 0.5 + 0.5) * size.width - x) < half.x * scale && Math.abs((0.5 - v.y * 0.5) * size.height - y) < Math.max(12, half.y * scale)) return id;
+      }
+    }
+    ray.setFromCamera(new Vector2((x / size.width) * 2 - 1, 1 - (y / size.height) * 2), camera);
+    const hits = parts.flatMap(({ id, body }) => ray.intersectObject(body).slice(0, 1).map((hit) => ({ id, away: hit.distance })));
+    return hits.sort((a, b) => a.away - b.away)[0]?.id ?? null;
+  };
+  /** The island under the pointer: its name grows a little. */
+  const point = (id: StreamId | null) => {
+    for (const part of parts) for (const { mesh } of part.signs) mesh.scale.setScalar(part.id === id ? 1.1 : 1);
+  };
+  return { group, pick, point };
 }

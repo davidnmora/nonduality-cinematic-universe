@@ -3,14 +3,16 @@ import {
   AdditiveBlending, CanvasTexture, CylinderGeometry, DoubleSide, Group, InstancedBufferGeometry, LatheGeometry, LinearMipmapLinearFilter, MathUtils, Mesh, PlaneGeometry,
   ShaderMaterial, SRGBColorSpace, Vector2, Vector3, type BufferAttribute, type Color, type IUniform,
 } from 'three';
-import type { Dataset, Quote } from '../lib/data';
+import { faceUrl, type Dataset, type Quote } from '../lib/data';
 import type { StreamId } from '../lib/streams';
 import type { Arrangement, Manner, View } from './arrangement';
 import { artefact, type Artefact } from './artefact';
+import { keepsake } from './atlas';
 import { cutout, tint } from './cutout';
 import type { Crowd, Mood } from './figures';
-import { offeringOf, READING, SKY } from './letterbox';
+import { GIFT, GIFTS, programme, READING, SKY } from './letterbox';
 import { chance, clock, GOLD, HASH, PAINT, PAPER } from './look';
+import { PROPS } from './propArt';
 import type { QuestionId } from './questions';
 import { live, ribbon, RIBBON } from './ribbon';
 import { shaft } from './stage';
@@ -53,15 +55,11 @@ const MOOD: Partial<Record<Phase, Mood>> = { offering: 'offer', strain: 'strain'
 const ease = (t: number) => t * t * (3 - 2 * t);
 const within = (t: number, a: number, b: number) => ease(MathUtils.clamp((t - a) / (b - a), 0, 1));
 
-/** Three have something of their own to give, by seconds into an offering of a given length. One of them needs a moment. Ritual.svelte says so at the same times. */
-const GIFTS: Record<string, (t: number, whole: number) => number> = {
-  'kat-van-oudheusden': (t, whole) => within(t - whole * 0.08, 1.2, 4.2),
-  'ram-dass': (t, whole) => {
-    const s = t - whole * 0.3;
-    return 0.1 * (within(s, 3.6, 4.4) - within(s, 4.8, 5.2)) + 0.16 * (within(s, 5.5, 6.2) - within(s, 6.4, 6.8)) + within(s, 7, 9.4);
-  },
-  'douglas-harding': (t, whole) => within(t - whole * 0.55, 6.4, 9.6),
-};
+/** How far a gift is on its way from the giver to the middle of the picture, and from there into the light, by seconds since it began. One of them is hard to part with. */
+const given = (person: string, t: number) => ({
+  out: within(t, 0, 1.3) - (person === 'ram-dass' ? 0.5 * (within(t, 1.9, 2.3) - within(t, 2.7, 3.1)) : 0),
+  up: within(t, GIFT - 1.1, GIFT - 0.1),
+});
 
 export class Convergence {
   readonly arrangement: Arrangement;
@@ -76,6 +74,11 @@ export class Convergence {
   /** How much of the height a black bar covers. */
   readonly bar = { value: 0 };
   private words: Mesh<InstancedBufferGeometry, ShaderMaterial> | null = null;
+  /** What each giver has to give, as one large picture. */
+  private gifts = new Map<string, Mesh<PlaneGeometry, ShaderMaterial>>();
+  /** 1 while a gift has the picture to itself and the lines wait. */
+  private hushed = { value: 0 };
+  private plan = programme(false);
   private things = new Map<QuestionId, Artefact>();
   private thing: Artefact | null = null;
   private beam: Mesh;
@@ -87,7 +90,7 @@ export class Convergence {
   /** The artefact was there at once. */
   again = false;
 
-  constructor(data: Dataset, home: Map<string, StreamId>, private strength: number, private small: boolean, private changed: (phase: Phase) => void) {
+  constructor(private data: Dataset, home: Map<string, StreamId>, private strength: number, private small: boolean, private changed: (phase: Phase) => void) {
     const at = new Map<string, Vector3>();
     const manner = new Map<string, Manner>(data.people.map((p) => [p.id, { bare: true }]));
     const wedges = new Map<StreamId, [number, number]>();
@@ -164,7 +167,7 @@ export class Convergence {
 
   /** Seconds the offering takes: long enough to read what rises. */
   private get offering() {
-    return offeringOf(this.narrow);
+    return this.plan.whole;
   }
 
   /** Where the artefact is, for whoever wants to touch it; null while there is none. */
@@ -183,6 +186,8 @@ export class Convergence {
   /** Begin with a question; `again` goes straight to an artefact already found. */
   begin(question: QuestionId, lines: Quote[], again: boolean) {
     this.again = again;
+    this.plan = programme(this.narrow);
+    if (!this.gifts.size) this.wrap();
     this.thing?.group.removeFromParent();
     if (!this.things.has(question)) this.things.set(question, artefact(question));
     this.thing = this.things.get(question)!;
@@ -237,11 +242,24 @@ export class Convergence {
     this.pull.value = phase === 'strain' && !still ? t : 0;
     if (this.words) this.words.visible = phase === 'offering' || (phase === 'strain' && !still);
     crowd.offering.to.copy(MEET).setY(MEET.y + LOW);
-    for (const [person, gift] of Object.entries(GIFTS)) {
-      const now = phase === 'offering' ? gift(t, this.offering) : phase === 'strain' || (phase === 'silence' && !still) ? 1 : phase === 'descent' ? 1 - within(t, 1, 3) : 0;
+    let hushed = 0;
+    GIFTS.forEach(({ person }, i) => {
+      const since = phase === 'offering' && !still ? t - this.plan.gifts[i] : -1;
+      const on = since > 0 && since < GIFT;
+      const gift = this.gifts.get(person);
+      if (gift) {
+        gift.visible = on;
+        const { out, up } = given(person, since);
+        Object.assign(gift.material.uniforms.uWay, { value: new Vector2(out, up) });
+      }
+      if (since > -0.5 && since < GIFT - 0.4) hushed = 1;
+      // The picture of it goes up, so it is no longer in their hand. The degree never was.
+      if (person === 'zubin-damania') return;
+      const now = phase === 'offering' ? Number(since > 0) : phase === 'strain' || (phase === 'silence' && !still) ? 1 : phase === 'descent' ? 1 - within(t, 1, 3) : 0;
       if (now > 0) crowd.offering.along.set(person, now);
       else crowd.offering.along.delete(person);
-    }
+    });
+    this.hushed.value += (hushed - this.hushed.value) * (1 - Math.exp(-dt * 5));
 
     // The artefact comes down slowly, turning, and waits.
     const here = risen >= PHASES.indexOf('descent');
@@ -342,6 +360,53 @@ export class Convergence {
     return mesh;
   }
 
+  /** Make the pictures of the gifts, once, while the question is being asked. */
+  private wrap() {
+    for (const { person } of GIFTS) {
+      const face = this.data.faces.find((f) => f.person === person);
+      const art = PROPS[person === 'zubin-damania' ? '_degree' : person].art;
+      const source = person === 'douglas-harding' && face ? faceUrl(face) : `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="768" height="768" viewBox="-4 -4 108 108">${art}</svg>`)}`;
+      const from = this.arrangement.at.get(person)!;
+      const mesh = new Mesh(new PlaneGeometry(1, 1), new ShaderMaterial({
+        transparent: true, depthWrite: false, depthTest: false,
+        uniforms: { ...clock, uMap: { value: null }, uFrom: { value: new Vector3(from.x, from.y - LOW + 1.6, from.z) }, uWay: { value: new Vector2() }, uBar: this.bar },
+        vertexShader: /* glsl */ `
+          uniform vec3 uFrom; uniform vec2 uWay; uniform float uBar, uTime; varying vec2 vUv; varying float vShown;
+          void main() {
+            vUv = uv;
+            vec3 from = (modelViewMatrix * vec4(uFrom, 1.)).xyz;
+            vec3 meet = (modelViewMatrix * vec4(0., ${MEET.y.toFixed(1)}, 0., 1.)).xyz;
+            // The middle of the picture, as near as the lines are.
+            const float deep = 12.;
+            vec2 half_ = deep / vec2(projectionMatrix[0][0], projectionMatrix[1][1]);
+            vec3 middle = vec3(0., sin(uTime * 1.6) * .01 * half_.y, -deep);
+            float large = min(half_.x * 1.7, half_.y * 2. * (1. - 2. * uBar) * .78);
+            vec3 view = mix(mix(from, middle, uWay.x), meet, uWay.y);
+            float size = mix(mix(1.6, large, uWay.x), large * .2, uWay.y);
+            float a = sin(uTime * 1.3) * .06 + uWay.y * 5.;
+            view.xy += mat2(cos(a), sin(a), -sin(a), cos(a)) * position.xy * size;
+            vShown = smoothstep(0., .12, uWay.x) * (1. - smoothstep(.8, 1., uWay.y));
+            gl_Position = projectionMatrix * vec4(view, 1.);
+          }`,
+        fragmentShader: /* glsl */ `
+          uniform sampler2D uMap; varying vec2 vUv; varying float vShown;
+          void main() {
+            gl_FragColor = texture2D(uMap, vUv) * vec4(1., 1., 1., vShown);
+            #include <colorspace_fragment>
+          }`,
+      }));
+      mesh.frustumCulled = false;
+      mesh.renderOrder = 7;
+      mesh.visible = false;
+      // A face fills only the middle of its picture.
+      keepsake(source, person === 'douglas-harding' && face ? [0.2, 0.14, 0.62] : undefined).then((picture) => {
+        mesh.material.uniforms.uMap.value = picture;
+        this.gifts.set(person, mesh);
+        this.group.add(mesh);
+      }, (error) => console.error('A gift could not be drawn', error));
+    }
+  }
+
   /** The lines, lettered on one sheet, and when each of them rises. */
   private letter(lines: Quote[]) {
     if (this.words) {
@@ -401,17 +466,17 @@ export class Convergence {
       const from = this.arrangement.at.get(lines[line].person)!;
       iFrom.array.set([from.x, from.y - LOW + 1.6, from.z], i * 3);
       const x = (i - stay) / (count - stay);
-      iTime.array.set(i < stay ? [READING.first + i * READING.every, READING.rise] : [0.3 + 4 * (1 - (1 - x) ** 1.6), 1.1 - 0.5 * x], i * 2);
+      iTime.array.set(i < stay ? [this.plan.lines[i], READING.rise] : [0.3 + 4 * (1 - (1 - x) ** 1.6), 1.1 - 0.5 * x], i * 2);
       iSlot.array.set(i < stay ? [...sky[i], 1] : [0, 0, 0], i * 3);
       iCell.array[i] = line;
     }
     for (const [name, attribute] of Object.entries({ iFrom, iTime, iSlot, iCell })) geometry.setAttribute(name, attribute);
     const material = new ShaderMaterial({
       transparent: true, depthWrite: false, depthTest: false,
-      uniforms: { ...clock, uMap: { value: texture }, uRead: this.reading, uPull: this.pull, uBar: this.bar },
+      uniforms: { ...clock, uMap: { value: texture }, uRead: this.reading, uPull: this.pull, uBar: this.bar, uHushed: this.hushed },
       vertexShader: /* glsl */ `
         attribute vec3 iFrom, iSlot; attribute vec2 iTime; attribute float iCell;
-        uniform float uRead, uPull, uBar, uTime; varying vec2 vUv; varying float vShown, vFast;
+        uniform float uRead, uPull, uBar, uTime, uHushed; varying vec2 vUv; varying float vShown, vFast;
         void main() {
           float stays = iSlot.z;
           vec3 from = (modelViewMatrix * vec4(iFrom, 1.)).xyz;
@@ -431,7 +496,7 @@ export class Convergence {
             // Scales with its distance on the way, so that it seems to grow as it comes near.
             view = mix(mix(from, slot, rise), meet, pull);
             size = mix(mix(wide * .5, wide, rise), wide * .25, pull);
-            vShown = smoothstep(0., .25, u) * (1. - smoothstep(.75, 1., pull));
+            vShown = smoothstep(0., .25, u) * (1. - smoothstep(.75, 1., pull)) * (1. - .8 * uHushed);
             vFast = pull;
           } else {
             float e = pow(clamp(u, 0., 1.), 1.6);

@@ -19,7 +19,7 @@
     <li class={{ seen: answered.includes(q.id), linked: linked === q.id }}>
       <button class="ask" onclick={() => onask(q.id, false)}>
         <span>{q.text}</span>
-        <b>{answered.includes(q.id) ? 'Combine their powers again' : 'Combine their powers'}</b>
+        <b>{answered.includes(q.id) ? 'Converge again' : 'Converge'}</b>
       </button>
       {#if answered.includes(q.id)}
         <p><i>✓ Seen</i> <button class="open" onclick={() => onask(q.id, true)}>Open {q.artefact}</button></p>

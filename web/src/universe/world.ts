@@ -17,7 +17,7 @@ import { Cinema } from './cinema';
 import { Convergence, type Phase } from './convergence';
 import { bar, NARROW } from './letterbox';
 import { chance, clock } from './look';
-import { groupPose, multiverse } from './multiverse';
+import { groupPose, multiverse, WELCOME, type Island } from './multiverse';
 import { ERAS, FUTURE, heading, overRiver, river, STOPS, type River } from './river';
 import { LIGHT, light, paintSky, stars } from './sky';
 import { Stage, type Dwellers, type QuoteTheme } from './stage';
@@ -31,6 +31,8 @@ import { TITLED, Works, worksOf } from './works';
 const FOV = 35;
 /** Seconds of pointing at someone, or of being close to them, before their works appear; and before they go again. */
 const LINGER = 0.9;
+/** And how long before they say something. */
+const PONDER = 1.8;
 const LEAVE = 0.6;
 /** How close the camera is to someone when it counts as close. */
 const CLOSE = 17;
@@ -69,7 +71,9 @@ export interface Report {
   ritual(phase: Phase): void;
   /** The visitor reaches for the artefact, or for one on its pedestal. */
   touch(question: QuestionId | null): void;
-  /** The artefact under the pointer. */
+  /** The visitor chooses an island. */
+  visit(island: StreamId): void;
+  /** An artefact or an island under the pointer. */
   near(is: boolean): void;
   /** What the crowd murmurs. Not anyone's words. */
   murmur(murmurs: Murmur[]): void;
@@ -104,6 +108,8 @@ export type Place = 'multiverse' | 'timeline' | 'power' | 'assemble' | 'together
 export interface Scene {
   place: Place;
   person: string | null;
+  /** For the Multiverse: the island being visited. */
+  island: StreamId | null;
   theme: string | null;
   axes: Axes;
   /** For the Convergence: what is asked, and whether the answer is already known. */
@@ -156,6 +162,8 @@ export class World {
   private threads: Threads | null = null;
   private data: Dataset | null = null;
   private islands: Arrangement | null = null;
+  private land: (Awaited<ReturnType<typeof buildIslands>> & { islands: Island[] }) | null = null;
+  private island: StreamId | null = null;
   private poster: Arrangement | null = null;
   private river: River | null = null;
   private board: Board | null = null;
@@ -183,8 +191,10 @@ export class World {
   private looked = -1;
   private theme: string | null = null;
   /** Who has the visitor's attention without being chosen, and since when. */
-  private attention: { person: string | null; since: number } = { person: null, since: 0 };
+  private attention: { person: string | null; since: number; heard: boolean } = { person: null, since: 0, heard: false };
   private under: string | null = null;
+  /** Who was speaking a moment ago. */
+  private spoke: string | null = null;
   private nextAct = 4;
   /** The chosen person has yet to do their thing. */
   private firstAct = false;
@@ -231,13 +241,14 @@ export class World {
     const [heads, names, props, land, water] = await Promise.all([
       headAtlas(data.people, data.faces), nameAtlas(data.people.map(shortName)), propAtlas(PROPS, this.small), buildIslands(islands), river(data, home, this.canvas.clientWidth < 720),
     ]);
-    const ground = new Group().add(land, this.relics.group);
+    const ground = new Group().add(land.group, this.relics.group);
+    this.land = { ...land, islands };
     const { relics } = this;
     const scenery: Scenery = {
       group: ground,
       show(t) {
         relics.group.scale.setScalar(Math.max(0.001, t));
-        land.children.forEach((island, i) => {
+        land.group.children.forEach((island, i) => {
           const e = 1 - (1 - MathUtils.clamp(t * 1.6 - i * 0.1, 0, 1)) ** 3;
           island.scale.setScalar(Math.max(0.001, e));
           island.position.copy(islands[i].center).y -= (1 - e) * 30;
@@ -261,7 +272,7 @@ export class World {
     scene.background = paintSky(renderer, this.small ? 768 : 1536);
     this.crowd = new Crowd(data, personas, home, heads, names, props, PROPS);
     this.works = new Works(props);
-    this.voices = new Voices(linesOf(data.quotes, banter, tags), data.relations, (turns) => this.report.talk(turns));
+    this.voices = new Voices(linesOf(data.quotes, banter, tags), (turns) => this.report.talk(turns));
     this.threads = new Threads(data.relations, home, this.small ? 0.4 : 1);
     this.backdrop.sun.add(light(this.dark));
     this.backdrop.sun.position.copy(LIGHT);
@@ -333,12 +344,16 @@ export class World {
         this.ask(ritual, scene.again);
       }
     }
-    const { person } = scene;
+    const { person, island } = scene;
+    const visits = island !== this.island;
+    this.island = island;
     const theme = scene.place === 'assemble' ? scene.theme : null;
-    if (moved || person !== this.chosen) {
-      this.voices!.turnTo({ person, theme }, person ? 1.2 : first ? 7 : 5);
+    if (moved || visits || person !== this.chosen) {
+      const lines = island && !person ? WELCOME[island].slice(0, this.narrow ? 1 : 2) : [];
+      this.voices!.turnTo({ person, theme, lines }, first ? 5 : 1.2);
+      this.held = false;
       this.theme = theme;
-      this.attention = { person: null, since: this.now };
+      this.attention = { person: null, since: this.now, heard: false };
       this.reveal(person, TITLED);
       this.report.hover(null);
       // Once there, they do their thing.
@@ -350,8 +365,9 @@ export class World {
       this.threads.choose(person);
       this.light(null);
       if (person) this.vanish(false);
-    } else if (!moved) return;
+    } else if (!moved && !visits) return;
     if (person) this.meet(person);
+    else if (island) this.approach(island, first ? 5.5 : 2);
     else if (moved && !first && scene.place !== 'convergence') this.aim(this.view(), 3.4);
     if (moved && scene.place === 'advert' && !this.still) this.sweep();
   }
@@ -564,6 +580,12 @@ export class World {
     else this.aim(this.view(), 1.8);
   }
 
+  /** Bring the camera to an island. */
+  approach(id: StreamId, seconds = 2) {
+    const { center, radius } = this.land!.islands.find((i) => i.id === id)!;
+    this.aim(this.frameOf({ target: center.clone().add(new Vector3(0, radius * 0.12, 0)), wide: radius * 1.2, high: radius * 0.85, rise: 0.3 }), seconds);
+  }
+
   /** Light some people and dim the rest; null goes back to the chosen person's circle, or everyone. */
   light(people: Set<string> | null) {
     const circle = this.chosen ? new Set([this.chosen, ...this.threads!.around(this.chosen)]) : null;
@@ -603,13 +625,17 @@ export class World {
     this.works!.show(person ? this.crowd!.figures[this.crowd!.index.get(person)!] : null, person ? worksOf(this.data!, person, this.theme).slice(0, most) : []);
   }
 
-  /** With nobody chosen, a few works appear for whoever is pointed at, or stood close to, for a while. */
+  /** With nobody chosen, a few works appear for whoever is pointed at, or stood close to, for a while. Only who is pointed at speaks. */
   private linger() {
     if (!this.works || !this.crowd || this.chosen || this.quiet || this.works.pointed) return;
     const person = this.shot || this.crowd.vanished ? null : (this.under ?? this.closest());
-    if (person !== this.attention.person) this.attention = { person, since: this.now };
-    if (person === this.works.owner) return;
+    if (person !== this.attention.person) this.attention = { person, since: this.now, heard: false };
     const waited = this.now - this.attention.since;
+    if (person && person === this.under && waited > PONDER && !this.attention.heard) {
+      this.attention.heard = true;
+      this.voices?.overhear(person);
+    }
+    if (person === this.works.owner) return;
     if (person && waited > LINGER) this.reveal(person, 4);
     else if (this.works.owner && waited > LEAVE) this.reveal(null, 0);
   }
@@ -640,6 +666,12 @@ export class World {
     this.voices?.hush(on || this.quiet);
   }
 
+  /** Take one bubble away. */
+  dismiss(id: number) {
+    this.held = false;
+    this.voices?.dismiss(id);
+  }
+
   /** Let the chosen person say something else. */
   more() {
     this.voices?.more();
@@ -668,15 +700,13 @@ export class World {
       }
       this.arrangeBubbles();
     }
-    const speaks = voices.update(dt, {
-      present: this.present,
-      apart: (a, b) => crowd.figures[crowd.index.get(a)!].at.distanceTo(crowd.figures[crowd.index.get(b)!].at),
-      most: this.narrow ? (this.chosen ? 1 : 2) : 3,
-    }, this.held);
+    voices.update(dt, this.held);
     const { speaker } = voices;
     crowd.voiced = new Set(voices.turns.map((t) => t.line.person));
     crowd.speaker = speaker ? crowd.figures[crowd.index.get(speaker)!] : null;
-    if (speaks && (speaks === 'zhuangzi' || (speaks !== this.chosen && Math.random() < 0.4))) crowd.perform(speaks, this.now + 0.8);
+    // Mid-sentence Zhuangzi is not sure which one is talking.
+    if (speaker === 'zhuangzi' && this.spoke !== speaker) crowd.perform(speaker, this.now + 0.8);
+    this.spoke = speaker;
     this.murmur();
     if (this.now > this.nextAct && this.present.size && !this.hall?.running) {
       const someone = [...this.present][Math.floor(Math.random() * this.present.size)];
@@ -686,7 +716,14 @@ export class World {
       this.nextAct = this.now + (this.chosen ? 3 : 0.7);
     }
     const k = this.still ? 1 : 1 - Math.exp(-dt * 9);
-    for (const b of this.bubbles.values()) {
+    for (const [id, b] of this.bubbles) {
+      // Words wait, unseen, while whoever says them is out of the picture or behind a panel.
+      const seen = typeof id === 'string' || this.present.has(b.person);
+      b.el.style.visibility = seen ? 'visible' : 'hidden';
+      if (!seen) {
+        b.at = null;
+        continue;
+      }
       const { x, y, r } = this.headOf(b.person);
       if (!b.at) {
         b.at = { ...b.goal };
@@ -696,7 +733,6 @@ export class World {
       }
       const [w, h] = [b.el.offsetWidth, b.el.offsetHeight];
       b.el.style.transform = `translate(${b.at.x.toFixed(1)}px, ${b.at.y.toFixed(1)}px)`;
-      b.el.style.visibility = 'visible';
       b.el.querySelector('.tail')?.setAttribute('d', tail(x - b.at.x, y - b.at.y, r, w, h));
       b.el.querySelector('.puffs')?.setAttribute('d', puffs(x - b.at.x, y - b.at.y, r, w, h));
     }
@@ -708,8 +744,10 @@ export class World {
     const film = this.quiet ? this.kept() : null;
     const taken: Box[] = [];
     const heads = [...this.bubbles.values()].map((b) => ({ b, ...this.headOf(b.person) }));
+    const others = this.quiet ? [] : [...this.present].filter((id) => !heads.some((h) => h.b.person === id)).map((id) => this.headOf(id));
     const overlap = (a: Box, b: Box) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
-    for (const { b, x, y, r } of heads) {
+    for (const { b, x, y, r, f } of heads) {
+      if (!this.quiet && !this.present.has(f.person.id)) continue;
       const [w, h] = [b.el.offsetWidth, b.el.offsetHeight];
       let best = Infinity;
       for (const dx of [-0.32, -0.68, 0, -1, 0.35, -1.35, 0.9, -1.9]) {
@@ -722,6 +760,7 @@ export class World {
           for (const t of taken) cost += overlap(at, t) * 0.6;
           for (const [l, r2, t, b2] of this.works?.boxes ?? []) cost += overlap(at, { left: l, right: r2, top: t, bottom: b2 }) * 0.12;
           for (const o of heads) cost += overlap(at, { left: o.x - o.r, right: o.x + o.r, top: o.y - o.r, bottom: o.y + o.r * 1.1 }) * 0.5;
+          for (const o of others) cost += overlap(at, { left: o.x - o.r, right: o.x + o.r, top: o.y - o.r, bottom: o.y + o.r * 1.1 }) * 0.06;
           if (cost < best) (best = cost), (b.goal = { x: left, y: top });
         }
       }
@@ -880,6 +919,11 @@ export class World {
       const box = this.canvas.getBoundingClientRect();
       return this.works?.pick(e.clientX - box.left, e.clientY - box.top) ?? null;
     };
+    const landUnder = (e: PointerEvent) => {
+      if (this.current !== this.islands || !this.land) return null;
+      const box = this.canvas.getBoundingClientRect();
+      return this.land.pick(e.clientX - box.left, e.clientY - box.top, this.camera, this.size);
+    };
     const riding = () => this.current !== null && this.current === this.river;
     this.canvas.addEventListener('wheel', this.wheel, { passive: false });
     this.stop.push(() => this.canvas.removeEventListener('wheel', this.wheel));
@@ -905,9 +949,11 @@ export class World {
     on('pointermove', (e) => {
       if (e.pointerType === 'mouse' && !e.buttons) {
         const near = relic(e);
-        this.report.near(near !== null);
+        const work = near || this.quiet ? null : workUnder(e);
+        const island = near || work || this.quiet || under(e) ? null : landUnder(e);
+        this.land?.point(island);
+        this.report.near(near !== null || island !== null);
         if (near || this.quiet) return;
-        const work = workUnder(e);
         if (this.works) this.works.pointed = work;
         this.report.hover(work);
         this.under = work ? null : under(e);
@@ -922,6 +968,8 @@ export class World {
     on('pointerleave', () => {
       if (this.works) this.works.pointed = null;
       this.under = null;
+      this.land?.point(null);
+      this.report.near(false);
       this.report.hover(null);
       this.report.point(null);
     });
@@ -932,7 +980,12 @@ export class World {
         if (near) this.report.touch(near === 'here' ? null : near);
         else if (this.quiet) return void (down = null);
         else if (work) window.open(work.url, '_blank', 'noopener');
-        else this.report.choose(under(e));
+        else {
+          const person = under(e);
+          const island = person ? null : landUnder(e);
+          if (island) this.report.visit(island);
+          else this.report.choose(person);
+        }
       }
       down = null;
     });

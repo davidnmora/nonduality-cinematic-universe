@@ -28,6 +28,17 @@ const NAMES: Partial<Record<StreamId, { name: string; aside?: string }>> = {
   open: { name: 'Pathless path', aside: '(or whatever)' },
 };
 
+/** What visitors to an island hear: two lines each, picked by hand, by their ids in the quotes and the banter. */
+export const WELCOME: Record<StreamId, [string, string]> = {
+  theravada: ['buddha/2', 'ajahn-brahm/b3'],
+  tibetan: ['pema-chodron/3', 'tulku-urgyen/2'],
+  mystics: ['rumi/4', 'teresa-of-avila/b2'],
+  zen: ['shunryu-suzuki/1', 'thich-nhat-hanh/b2'],
+  open: ['alan-watts/b4', 'douglas-harding/1'],
+  modern: ['tony-parsons/1', 'papaji/1'],
+  advaita: ['ram-dass/1', 'ramana-maharshi/3'],
+};
+
 /** Island centres: the constellation's places, spread so that no two islands touch. Those further back float higher. */
 const PLACES: Record<StreamId, [number, number, number]> = {
   theravada: [-24, 7, -15],

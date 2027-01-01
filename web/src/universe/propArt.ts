@@ -72,6 +72,13 @@ const cobra = (turn: number, reach: number) => {
 };
 
 export const PROPS: Record<string, Prop> = {
+  /** Offered at the Convergence, and nowhere else. */
+  _degree: hand(
+    1, [50, 90],
+    p('M5 15 L95 13 L96 86 L4 88Z', WOOD), p('M13 23 L87 21 L88 78 L12 80Z', CREAM, 3),
+    word(50, 39, 14, 62, 'MEDICAL DEGREE'), p('M24 47 H76 M29 54 H71', 'none', 2.5, SLATE), word(36, 71, 13, 26, 'M.D.'),
+    p('M66 66 L61 84 L68 80 L72 86 L75 66Z', RED, 2.5), c(70, 64, 8, GOLD, 3), p('M66 64 l3 3 l5 -6', 'none', 2.5),
+  ),
   _sockA: hand(
     1.25, [50, 92],
     p('M36 96 L34 56 Q14 52 12 34 Q12 12 38 12 Q66 10 70 30 L70 96Z', BLUE), p('M14 40 Q30 46 48 38', 'none', 4), p('M35 72 H70 M35 84 H70', 'none', 6, CREAM), c(30, 14, 8, CREAM, 3.5), c(48, 12, 8, CREAM, 3.5), dot(27, 15, 3.4), dot(45, 13, 3.4),

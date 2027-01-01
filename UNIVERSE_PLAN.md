@@ -58,8 +58,8 @@ Changing arrangement never changes page. Figures crouch, leap and fly in curved 
 
 And one hidden filter, **"Show only separate selves"**: everyone vanishes. "0 results."
 
-**Speaking.** Choose a person and they speak. Choose a theme and the crowd starts talking about it. When someone
-speaks, a neighbour with a quote on the same theme answers, for up to four turns. At most three bubbles show at once.
+**Speaking.** People speak only when asked: choose someone, or point at them for two seconds. Choose an island (its ground or its name) and the camera
+goes there, with two lines picked by hand (`WELCOME` in `multiverse.ts`).
 All of it is picked from tagged quotes in the data; nothing is generated live.
 
 **Media.** Choose a person, or stay close to one, and their works float beside them: books with titled spines, small TVs with video thumbnails,
@@ -72,14 +72,14 @@ view can be shared.
 ## The Convergence
 
 David's idea (2026-12-31): everyone combines their spiritual energy to distill all their insight into a single artefact, which answers one great question.
-It replaces the two hidden shrines. A button that glows a little too seriously, **"Combine their powers"**, starts it. It lives in *(There's no one to) Assemble!*, beside the themes (David, 2026-12-31).
+It replaces the two hidden shrines. A button that glows a little too seriously, **"Converge & unlock the deepest truths"**, starts it. It lives in *(There's no one to) Assemble!*, under the stage (David, 2026-12-31).
 
 1. **The question.** The visitor picks one of the three great questions (table below). The sky dims and the question hangs
    there in huge letters. The narrator: "Twenty-five centuries of insight. One hundred and twenty masters. What if they
    combined it all... into a single answer?"
 2. **The gathering.** All fly in and form rings by tradition. One arrives on foot; everyone waits.
 3. **The offering.** Each stream sends up a beam in its own color, and real one-line quotes rise into the light, faster and
-   faster, until they blur. Some offer what they have: Kat a forkful of cake, Ram Dass a cookie (reluctantly), Harding his head.
+   faster, until they blur. In between, four offer what they have: Kat cake, Harding his head, Ram Dass cookies (reluctantly), Zubin his medical degree.
 4. **The strain.** Capes whip, the ground shakes, the music climbs. The beams fuse, blinding white. Then silence.
 5. **The artefact.** It descends slowly, turning, in a shaft of light. All kneel. "Touch it, if you are ready."
 6. **The truth.** The visitor touches it and it opens.
@@ -98,8 +98,8 @@ The crowd watches in worship, murmuring in awe ("It was never about the breakfas
 These lines are ours, so they come in a different, wobbly thought bubble. When it ends, everyone sits in silence for a
 moment, nods, and flies home changed. Nothing has changed.
 
-Afterwards the artefacts rest on pedestals at the edge of the world, to replay without the ritual. The ritual takes about 55
-seconds (45 on a phone), can be skipped, and has its own link for sharing. With reduced motion it is a series of still cards.
+Afterwards the artefacts rest on pedestals at the edge of the world, to replay without the ritual. The ritual takes about 70
+seconds (64 on a phone), can be skipped, and has its own link for sharing. With reduced motion it is a series of still cards.
 
 The touch in step 5 is also practical: browsers may block sound that does not follow a click. All three videos allow embedding.
 They must play in a visible YouTube player, with no bubble over it, and YouTube may show an ad first. If one is ever removed,
@@ -170,7 +170,7 @@ dwells on a theme; `voices.ts` who says what and who answers; `Bubble.svelte` on
 `convergence.ts` the ritual step by step, `questions.ts` the questions, films and murmurs, `artefact.ts` the artefacts, `relics.ts` their pedestals, `score.ts` its sound (all synthesized), `Ritual.svelte` its text and film;
 `cinema.ts` and `films.ts` the cinema, `Advert.svelte` the advert, `Clip.svelte` a YouTube player that stops where told. An arrangement (`arrangement.ts`) is places, manners (bouncing, tea), scenery that folds in and out, and a view; `World.show` moves between them.
 
-**Addresses:** `#multiverse/rumi`, `#timeline/kabir`, `#assemble/-/death`, `#power/-/time.serious-playful.structured-intuitive` (across, back, height), `#together`,
+**Addresses:** `#multiverse/rumi`, `#timeline/kabir`, `#assemble/-/death`, `#multiverse/-/zen` (an island), `#power/-/time.serious-playful.structured-intuitive` (across, back, height), `#together`,
 `#convergence/-/self` (or `enlightenment`, `awake`; with `.again` the artefact is there at once), `#cinema/-/puppets`, `#advert`. The `-` stands for no person.
 
 **Decided in phase 3:** the river flows away from the camera toward the light, one current per stream, wider for more people. It comes in
@@ -197,6 +197,11 @@ After David's first look (2026-12-31): reading the quotes is part of the experie
 until the film is over and the narrator in the lower one. All three questions always show as cards (`Questions.svelte`); those answered are marked as seen, and each keeps its own *What went into it*, every line
 with its source (`universe-insight`). The sound is to be holy, choir, organ and bells, not an engine. The lines rising are short ones from `quotes.json`, one per person, in a new order each time. In the cinema everyone faces the visitor; Zubin and Suzanne have sock puppets.
 The advert plays only 0:20 to 0:37 of the boring clip. There is no *See it all* button (David): choosing the current arrangement again goes back to the whole of it, or to the start of the timeline.
+
+**Changed after David's second look (2026-12-31); where this differs from the decisions above, this holds:** the crowd no longer talks by itself and nobody answers anybody, which was too chaotic. Bubbles are smaller, see-through until
+pointed at, and have an × to dismiss them. In Assemble the title and the areas of topics are page elements over the stage ("There's no one to learn but.. Pick a topic to be taught"). In the Convergence fewer
+lines rise (six, four on a phone) and they take turns with the four gifts, each of which flies up large and has the picture to itself while the lines dim (`GIFTS` and `programme` in `letterbox.ts`). At the end
+*I've seen enough*, beside the sound button under the cards, goes back to the stage and not to the Multiverse.
 
 **From David (2026-12-31, later):** less movement: works hold still, capes barely stir. the loading line "There is nothing to load... and no one to load it for..." shows for at least 2 seconds on a first visit, on purpose, and after that only while the page loads (a flag in `localStorage`). The search says "There is no one to
 search for". On this page only: Abrahamic is "Making Abraham nonproud", Open water is "Pathless path (or whatever)" (`NAMES` in `multiverse.ts`); *Assemble!* is "(There's no one to) Assemble!",

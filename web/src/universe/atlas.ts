@@ -78,6 +78,33 @@ export async function headAtlas(people: Person[], faces: Face[]): Promise<Atlas>
   return finish(sheet, columns, rows);
 }
 
+/** One thing large, on a picture of its own, with the cream edge and some light behind it. `crop` is the part of the source to show, from 0 to 1. */
+export async function keepsake(source: string, [left, top, part]: [number, number, number] = [0, 0, 1]): Promise<CanvasTexture> {
+  const size = 768;
+  const img = new Image();
+  img.src = source;
+  await img.decode();
+  const [sheet, g] = canvas(size, size);
+  const [thing, t] = canvas(size, size);
+  const [edge, e] = canvas(size, size);
+  const room = size * 0.7;
+  const w = img.naturalWidth;
+  t.drawImage(img, left * w, top * w, part * w, part * w, (size - room) / 2, (size - room) / 2, room, room);
+  e.drawImage(thing, 0, 0);
+  e.globalCompositeOperation = 'source-in';
+  e.fillStyle = '#fffaf0';
+  e.fillRect(0, 0, size, size);
+  const light = g.createRadialGradient(size / 2, size / 2, size * 0.12, size / 2, size / 2, size / 2);
+  light.addColorStop(0, '#ffd98ae0');
+  light.addColorStop(0.5, '#ffb84d60');
+  light.addColorStop(1, '#ffb84d00');
+  g.fillStyle = light;
+  g.fillRect(0, 0, size, size);
+  for (let a = 0; a < 20; a++) g.drawImage(edge, 9 * Math.cos((a / 10) * Math.PI), 9 * Math.sin((a / 10) * Math.PI));
+  g.drawImage(thing, 0, 0);
+  return finish(sheet, 1, 1).texture;
+}
+
 export const LABEL = { width: 512, height: 64 };
 
 export async function nameAtlas(names: string[]): Promise<Atlas & { widths: number[] }> {

@@ -1,5 +1,7 @@
 /** The music of the Convergence: drone, choir, organ and bells, made on the spot with Web Audio, and cut to nothing at its height. */
 
+import { GIFT } from './letterbox';
+
 export type Moment = 'question' | 'gathering' | 'offering' | 'strain' | 'silence' | 'descent' | 'ready' | 'truth' | 'after' | 'off';
 
 /** The seven voices of the offering, D minor from the bottom up, as MIDI notes. */
@@ -116,7 +118,7 @@ export class Score {
   private moment: Moment = 'off';
 
   /** `which` colours the end: 'enlightenment' is a huge ancient book in chains (deep bell), 'self' is a humming golden orb (a beating hum). */
-  constructor(private which: 'enlightenment' | 'self', private offering = 31.5, context?: BaseAudioContext) {
+  constructor(private which: 'enlightenment' | 'self', private plan: { lines: number[]; gifts: number[]; whole: number }, context?: BaseAudioContext) {
     try {
       const ctx = context ?? new AudioContext();
       this.master = ctx.createGain();
@@ -278,14 +280,17 @@ export class Score {
     return g;
   }
 
-  /** Calm and wide, while quotes are read: a voice for each tradition, a bowl every three seconds, a heartbeat near the end. */
+  /** Calm and wide, while quotes are read: a voice for each tradition, a bowl for every line and gift, a heartbeat near the end. */
   private gather(scene: Part, t: number) {
     const mouth = this.mouth(scene, t);
-    const gap = this.offering / CHOIR.length;
+    const { lines, gifts, whole } = this.plan;
+    const gap = whole / CHOIR.length;
     CHOIR.forEach((note, i) => this.choir(scene, mouth, [note], t + i * gap, 0.04, Math.min(3, gap)));
     const bowls = [62, 69, 65, 72, 67, 74, 69];
-    for (let i = 0; 1 + i * 3 < this.offering; i++) scene.sample(this.bowl, t + 1 + i * 3, 0.075, hz(bowls[i % bowls.length]) / 220);
-    for (let s = (this.offering * 2) / 3; s < this.offering + 20; s += 2) {
+    lines.forEach((at, i) => scene.sample(this.bowl, t + at, 0.075, hz(bowls[i % bowls.length]) / 220));
+    // A gift gets a brighter one, as it goes into the light.
+    for (const at of gifts) scene.sample(this.bowl, t + at + GIFT - 1.1, 0.06, hz(81) / 220);
+    for (let s = (whole * 2) / 3; s < whole + 20; s += 2) {
       const g = this.swell(scene.in, t + s, 0.05, 0.08, t + s + 0.7);
       scene.osc('sine', hz(38), t + s, g, 1, t + s + 0.7);
     }

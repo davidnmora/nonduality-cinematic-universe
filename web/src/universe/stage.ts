@@ -3,7 +3,7 @@ import { AdditiveBlending, CylinderGeometry, DoubleSide, Group, LatheGeometry, M
 import type { Dataset, Quote, Theme } from '../lib/data';
 import { share, table, type Row } from '../lib/topics';
 import { settle, type Arrangement } from './arrangement';
-import { cutout, discard, plate, tint } from './cutout';
+import { cutout, tint } from './cutout';
 import { chance, clock, GOLD, PAINT, PAPER } from './look';
 
 const LOW = -5;
@@ -67,11 +67,9 @@ export class Dwellers {
 
 export class Stage {
   private group = new Group();
-  private sign: Mesh | null = null;
   private beam: Mesh;
   private places: Map<string, Vector3>;
   private tea: Map<string, { tea: true }>;
-  private round = 0;
   private shown = 0;
 
   constructor(data: Dataset, private dwellers: Dwellers, strength: number) {
@@ -121,7 +119,6 @@ export class Stage {
         manner.delete(person);
       });
     });
-    void this.letter(theme?.name ?? 'Pick a theme');
     this.beam.visible = cast.length > 0;
     return {
       at,
@@ -138,16 +135,6 @@ export class Stage {
       view: { target: new Vector3(0, -1.6, 0), wide: 34, high: 16.5, rise: 0.4 },
       bounds: { low: new Vector3(-28, -8, -26), high: new Vector3(28, 14, 28), far: 125 },
     };
-  }
-
-  private async letter(text: string) {
-    const round = ++this.round;
-    const sign = await plate(text, GOLD, 3.4, [14, 26]);
-    if (round !== this.round) return discard(sign);
-    if (this.sign) discard(this.sign);
-    sign.position.set(0, 13.2, -6);
-    this.sign = sign;
-    this.group.add(sign);
   }
 }
 

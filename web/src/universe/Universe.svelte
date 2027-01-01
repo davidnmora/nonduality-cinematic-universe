@@ -11,7 +11,7 @@
   import { AXES, keyOf, loadDrafts, type AxisId } from '../lib/character';
   import { faceUrl, lifespan, loadDataset, table, type Dataset, type Media, type Quote } from '../lib/data';
   import { search } from '../lib/search';
-  import { drawn, groupOf, homeStream } from '../lib/streams';
+  import { drawn, groupOf, homeStream, STREAMS, type StreamId } from '../lib/streams';
   import { groups } from '../lib/topics';
   import type { Axes } from './board';
   import type { Phase } from './convergence';
@@ -27,7 +27,7 @@
     { id: 'multiverse', name: 'The Multiverse', hint: 'Drag to travel, scroll or pinch to come closer, choose anyone to meet them' },
     { id: 'timeline', name: 'The Illusion of Time(line)', hint: 'Scroll up or drag down to travel along the river, from the Buddha to today' },
     { id: 'power', name: 'Power Levels', hint: 'Choose what the axes stand for. The playful cannot keep still' },
-    { id: 'assemble', name: '(There’s no one to) Assemble!', hint: 'Pick a theme, and those who dwell on it take the stage' },
+    { id: 'assemble', name: '(There’s no one to) Assemble!', hint: 'Pick a topic, and those who dwell on it take the stage' },
   ];
   /** Places that are not arrangements of the map, and have a way in of their own. */
   const ELSEWHERE: Place[] = ['together', 'convergence', 'cinema', 'advert'];
@@ -50,7 +50,8 @@
   let pointed = $state<string | null>(null);
   let query = $state('');
   let touched = $state(false);
-  let picking = $state(false);
+  /** The area of topics that is open, on the stage. */
+  let area = $state<string | null>(null);
   let selfless = $state(false);
   let turns = $state.raw<Turn[]>([]);
   let hovered = $state.raw<Media | null>(null);
@@ -62,17 +63,18 @@
   let eras = $state.raw<{ name: string; from: number; to: number }[]>([]);
 
   // The address holds the arrangement, the person (- for none) and then the theme or the axes, so any view can be shared:
-  // #timeline/kabir, #assemble/-/death, #power/-/time.serious-playful
+  // #timeline/kabir, #assemble/-/death, #power/-/time.serious-playful, or the island: #multiverse/-/zen
   let hash = $state(location.hash);
   const parts = $derived(hash.slice(1).split('/'));
   const place = $derived<Place>(ELSEWHERE.find((p) => p === parts[0]) ?? PLACES.find((p) => p.id === parts[0])?.id ?? 'multiverse');
   const chosen = $derived(!['convergence', 'cinema', 'advert'].includes(place) && data?.people.some((p) => p.id === parts[1]) ? parts[1] : null);
   const theme = $derived(place === 'assemble' ? (data?.themes.find((t) => t.parent !== null && t.id === parts[2]) ?? null) : null);
+  const island = $derived(place === 'multiverse' && !chosen ? (STREAMS.find((s) => s.id === parts[2])?.id ?? null) : null);
   const axes = $derived.by((): Axes => {
     const [x, y, z] = place === 'power' ? (parts[2] ?? '').split('.').map((id) => AXES.find((a) => a.id === id)?.id) : [];
     return x && y && x !== y ? { x, y, z: z && z !== x && z !== y ? z : null } : USUAL;
   });
-  const extra = $derived(place === 'power' ? (axes === USUAL ? '' : [axes.x, axes.y, axes.z].filter(Boolean).join('.')) : place === 'assemble' ? (theme?.id ?? '') : (parts[2] ?? ''));
+  const extra = $derived(place === 'power' ? (axes === USUAL ? '' : [axes.x, axes.y, axes.z].filter(Boolean).join('.')) : place === 'assemble' ? (theme?.id ?? '') : place === 'multiverse' ? (island ?? '') : (parts[2] ?? ''));
 
   /** The great question, from #convergence/-/self; with `.again` its artefact is there at once. */
   const question = $derived(place === 'convergence' ? (QUESTIONS.find((q) => q.id === parts[2]?.split('.')[0]) ?? null) : null);
@@ -146,14 +148,14 @@
     touched = true;
   }
   const choose = (id: string | null) => {
-    if (id === chosen) return;
+    if (id === chosen && !island) return;
     if (id) bringBack();
-    go({ person: id });
+    go({ person: id, extra: place === 'multiverse' ? '' : undefined });
   };
 
   /** Go to an arrangement; from within it, back out to the whole of it, or to the start of the timeline. */
   function visit(to: Place) {
-    picking = to === 'assemble' && !theme;
+    area = null;
     if (to !== place) return go({ place: to });
     choose(null);
     world?.overview();
@@ -187,7 +189,7 @@
   );
 
   // While the question is being chosen, everyone waits at the stage.
-  $effect(() => world?.show({ place: place === 'convergence' && !ritual ? 'assemble' : place, person: chosen, theme: theme?.id ?? null, axes, question: ritual?.id ?? null, again }));
+  $effect(() => world?.show({ place: place === 'convergence' && !ritual ? 'assemble' : place, person: chosen, island, theme: theme?.id ?? null, axes, question: ritual?.id ?? null, again }));
   $effect(() => world?.screen(!!reel));
   $effect(() => world?.found(answered));
   $effect(() => {
@@ -253,10 +255,10 @@
   }
   function key(e: KeyboardEvent) {
     if (e.key !== 'Escape') return;
-    if (picking) picking = false;
+    if (area) area = null;
     else if (['convergence', 'cinema', 'advert'].includes(place)) go({ place: place === 'convergence' ? 'assemble' : 'multiverse' });
     else if (selfless) bringBack();
-    else if (chosen) choose(null);
+    else if (chosen || island) choose(null);
   }
 
   onMount(() => {
@@ -292,6 +294,7 @@
         },
         ritual: enter,
         touch: (id: QuestionId | null) => (id ? ask(id, true) : proceed('truth')),
+        visit: (id: StreamId) => (id === island ? world?.approach(id) : go({ person: null, extra: id })),
         near: (is: boolean) => (near = is),
         murmur: (list: Thought[]) => (murmurs = list),
         film: () => film?.getBoundingClientRect() ?? null,
@@ -352,7 +355,7 @@
       </div>
     {/if}
 
-    <div class="bubbles" aria-live={person ? 'polite' : 'off'}>
+    <div class="bubbles" aria-live={person || island ? 'polite' : 'off'}>
       {#each turns as turn (turn.id)}
         <!-- Pointing at a bubble only keeps it from leaving. -->
         <div
@@ -365,7 +368,7 @@
           onfocusout={() => (world!.held = false)}
           {@attach (el) => world!.hang(turn.id, turn.line.person, el)}
         >
-          <Bubble line={turn.line} name={people.get(turn.line.person)?.name ?? ''} />
+          <Bubble line={turn.line} name={people.get(turn.line.person)?.name ?? ''} ondismiss={() => world!.dismiss(turn.id)} />
         </div>
       {/each}
       {#each murmurs as m (m.id)}
@@ -377,7 +380,7 @@
       {#key ritual.id}
         <Ritual
           question={ritual} {phase} {still} {answered} count={people.size} {insight} name={(id) => people.get(id)?.name ?? ''}
-          bind:silent bind:film onnext={proceed} onskip={() => world?.skip()} onask={ask} onleave={() => go({ place: 'multiverse' })}
+          bind:silent bind:film onnext={proceed} onskip={() => world?.skip()} onask={ask} onleave={() => go({ place: 'assemble' })}
         />
       {/key}
     {:else if place === 'convergence'}
@@ -387,6 +390,26 @@
         <Questions {answered} {insight} name={(id) => people.get(id)?.name ?? ''} linked={question?.id} onask={ask} />
         <button class="minor" onclick={() => go({ place: 'assemble' })}>Some other time</button>
       </div>
+    {:else if place === 'assemble' && !person && !selfless}
+      <section class="teach" aria-label="Topics">
+        {#if !theme}<p>There’s no one to learn but..</p>{/if}
+        <h2>{theme?.name ?? 'Pick a topic to be taught'}</h2>
+        {#if theme}<p>{theme.description}</p>{/if}
+        <div class="areas">
+          {#each themes as g (g.id)}
+            <button class={{ holds: theme?.parent === g.id }} aria-expanded={area === g.id} aria-controls="topics" onclick={() => (area = area === g.id ? null : g.id)}>{g.name}</button>
+          {/each}
+        </div>
+        <div id="topics">
+          {#if area}
+            <div class="panel chips">
+              {#each themes.find((g) => g.id === area)?.themes ?? [] as t (t.id)}
+                <button aria-pressed={t.id === theme?.id} onclick={() => { area = null; go({ person: null, extra: t.id }); }}>{t.name}</button>
+              {/each}
+            </div>
+          {/if}
+        </div>
+      </section>
     {:else if place === 'advert'}
       <Advert oncinema={() => go({ place: 'cinema' })} onleave={() => go({ place: 'multiverse' })} />
     {:else if place === 'cinema'}
@@ -426,22 +449,8 @@
         </div>
       {:else if place === 'assemble'}
         <div class="beside">
-        <div class={['panel', 'themes', { open: picking }]}>
-          <button class="pick" aria-expanded={picking} onclick={() => (picking = !picking)}>{theme ? theme.name : 'Pick a theme'} <span aria-hidden="true">{picking ? '▾' : '▴'}</span></button>
-          {#if theme && !picking}
-            <p>{theme.description}</p>
-            <p class="fine">Closest to the top: the largest part of their videos, books and posts, as tagged by an AI, Claude. Then those with few works on file, by their quotes.</p>
-          {/if}
-          {#if picking}
-            {#each themes as g (g.id)}
-              <h3>{g.name}</h3>
-              <p class="chips">
-                {#each g.themes as t (t.id)}<button aria-pressed={t.id === theme?.id} onclick={() => { picking = false; go({ person: null, extra: t.id }); }}>{t.name}</button>{/each}
-              </p>
-            {/each}
-          {/if}
-        </div>
-        <button class="combine" onclick={() => { picking = false; go({ place: 'convergence', person: null }); }}>Combine their powers</button>
+        <button class="combine" onclick={() => { area = null; go({ place: 'convergence', person: null }); }}>Converge &amp; unlock the deepest truths</button>
+          {#if theme && !person}<p class="hint">Closest to the top: the largest part of their videos, books and posts, as tagged by an AI, Claude. Then those with few works on file, by their quotes.</p>{/if}
         </div>
       {/if}
       <nav aria-label="Arrangements" bind:this={nav}>
@@ -542,19 +551,27 @@
   .dock > :global(*) { pointer-events: auto; }
   nav { display: flex; flex-wrap: wrap; gap: 0.7rem; }
   nav span { width: 0.4rem; }
-  nav button, .nobody button, .pick, .ask .minor {
+  nav button, .nobody button, .areas button, .ask .minor {
     padding: 0.55rem 1rem 0.6rem; font: 400 1.12rem/1 'Londrina Solid', sans-serif; letter-spacing: 0.03em; color: var(--ink); background: var(--paper); cursor: pointer; white-space: nowrap;
     border: 2.5px solid var(--ink); box-shadow: 0 0 0 3px var(--paper); border-radius: 9px 12px 8px 13px / 12px 8px 13px 9px;
   }
-  nav button:hover, .nobody button:hover, nav button[aria-current] { background: var(--gold); }
+  nav button:hover, .nobody button:hover, .areas button:hover, .areas [aria-expanded='true'], .areas .holds, nav button[aria-current] { background: var(--gold); }
   nav button[aria-current] { box-shadow: 0 0 0 3px var(--gold); }
   .minor { color: var(--paper); background: #1c1826cc; border-color: var(--paper); box-shadow: none; }
   .minor:hover, .minor[aria-pressed='true'], nav .minor[aria-current] { color: var(--ink); background: var(--gold); }
   nav svg { width: 1.2em; height: 1.1em; margin: -0.2em 0.3em -0.2em -0.1em; vertical-align: baseline; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
   .away { opacity: 0; }
   header { transition: opacity 0.6s; }
-  .beside { display: flex; flex-wrap: wrap; align-items: end; gap: 1.1rem; width: 100%; pointer-events: none; }
-  .beside > * { pointer-events: auto; }
+  .beside { display: grid; justify-items: center; gap: 0.8rem; width: 100%; text-align: center; pointer-events: none; }
+  .beside .combine { pointer-events: auto; }
+  .beside .hint { max-width: 38rem; font-size: 0.9rem; line-height: 1.25; text-wrap: balance; }
+  /* Over the middle of the stage, where its sign would hang. */
+  .teach { position: absolute; z-index: 2; top: clamp(1rem, 8dvh, 6rem); left: 50%; transform: translateX(-50%); width: min(46rem, 100vw - 2rem); display: grid; justify-items: center; gap: 0.5rem; text-align: center; pointer-events: none; }
+  .teach p { margin: 0; text-wrap: balance; text-shadow: 0 0 8px #05040f, 0 0 3px #05040f; }
+  .teach h2 { font-size: clamp(1.9rem, 3.9vw, 3.5rem); color: var(--gold); text-shadow: 0 0 40px #ff9c3a80, 0 0 10px #05040f; }
+  .teach button { pointer-events: auto; }
+  .areas { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; margin-top: 0.4rem; }
+  #topics { margin-top: 0.4rem; }
   .combine {
     padding: 0.75rem 1.3rem 0.85rem; font: 900 1.45rem/1 'Londrina Solid', sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); cursor: pointer;
     background: radial-gradient(circle at 50% 30%, #fff6d8, var(--gold) 70%); border: 2.5px solid var(--ink); border-radius: 13px 9px 14px 10px / 10px 14px 9px 13px; animation: glow 2.6s ease-in-out infinite;
@@ -589,11 +606,7 @@
   .axes p { grid-column: 1 / -1; }
   select { min-width: 0; padding: 0.3rem 0.4rem; font: inherit; color: inherit; background: #fffaf0; border: 1.5px solid var(--ink); border-radius: 6px; }
   .axes p, .fine { font-size: 0.9rem; line-height: 1.25; color: #6b6170; }
-  .themes { width: min(21rem, 100%); max-height: calc(100dvh - 13rem); overflow: auto; }
-  .themes.open { width: min(44rem, 100%); }
-  .pick { padding: 0.2rem 0; background: none; border: 0; box-shadow: none; font-size: 1.4rem; }
-  h3 { margin: 0.7rem 0 0; font: 400 1rem/1 'Londrina Solid', sans-serif; letter-spacing: 0.04em; color: #8a4d10; }
-  .panel .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.35rem; }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; pointer-events: auto; }
   .chips button { padding: 0.25rem 0.7rem; font: inherit; color: inherit; background: #fffaf0; border: 1.5px solid var(--ink); border-radius: 9px 12px 8px 13px / 12px 8px 13px 9px; cursor: pointer; }
   .chips button:hover, .chips [aria-pressed='true'] { background: var(--gold); }
   .stats { display: grid; gap: 0.35rem; margin: 0.8rem 0 0; font-size: 0.95rem; }
@@ -643,7 +656,11 @@
     nav { flex-wrap: nowrap; width: calc(100% + 2rem); box-sizing: border-box; margin: -5px -1rem; padding: 5px 1rem; overflow-x: auto; scrollbar-width: none; }
     .axes { grid-template-columns: 1fr; gap: 0.4rem; }
     .axes label { grid-template-columns: 4rem 1fr; align-items: center; }
-    .themes { max-height: 55dvh; }
+    .teach { top: 8.4rem; gap: 0.35rem; }
+    .areas { gap: 0.6rem; }
+    .areas button { padding: 0.4rem 0.7rem 0.45rem; font-size: 1rem; }
+    .combine { font-size: 1.15rem; text-wrap: balance; }
+    .beside .hint { font-size: 0.82rem; }
     .films { gap: 0.35rem; width: 100%; font-size: 0.95rem; }
     .ask { gap: 0.8rem; }
     select { font-size: 16px; }

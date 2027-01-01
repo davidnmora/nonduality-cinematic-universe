@@ -3,7 +3,7 @@
   import type { Quote } from '../lib/data';
   import Clip from './Clip.svelte';
   import type { Phase } from './convergence';
-  import { NARROW, offeringOf } from './letterbox';
+  import { GIFT, GIFTS, NARROW, programme } from './letterbox';
   import Questions from './Questions.svelte';
   import { QUESTIONS, type Question, type QuestionId } from './questions';
   import { Score } from './score';
@@ -27,18 +27,14 @@
   } = $props();
 
   const left = $derived(QUESTIONS.filter((q) => q.id !== question.id && !answered.includes(q.id)));
-  /** How long the offering takes in this window. */
-  const offering = offeringOf(innerWidth < NARROW);
+  /** What rises when, in this window. */
+  const plan = programme(innerWidth < NARROW);
   const before = $derived(!['ready', 'truth', 'after'].includes(phase));
 
   /** The narrator, by phase: what is said, and from when to when in seconds. */
   const lines = $derived<Partial<Record<Phase, [string, number, number?][]>>>({
     gathering: [[`Twenty-five centuries of insight. ${count} masters.`, 0, 3], ['What if they combined it all... into a single answer?', 3, 3.5]],
-    offering: [
-      ['Kat van Oudheusden gives a piece of cake.', offering * 0.08 + 1, 4.5],
-      ['Ram Dass gives a bag of cookies. Reluctantly.', offering * 0.3 + 4, 5],
-      ['Douglas Harding gives a head. It was not in use.', offering * 0.55 + 6.4, 4.5],
-    ],
+    offering: GIFTS.map(({ text }, i) => [text, plan.gifts[i], GIFT]),
     strain: still ? [['The beams meet. It is very bright.', 0]] : [],
     silence: still ? [['Then silence.', 0]] : [],
     descent: [[`${question.artefact}.`, 1.6]],
@@ -46,7 +42,7 @@
 
   let score: Score | null = null;
   onMount(() => {
-    score = new Score(question.id === 'self' ? 'self' : 'enlightenment', offering);
+    score = new Score(question.id === 'self' ? 'self' : 'enlightenment', plan);
     score.mute(silent);
     score.to(phase);
     return () => score?.dispose();
@@ -83,7 +79,7 @@
       <div class={['frame', { tall: question.clip.tall }]} bind:this={film}>
         <Clip video={question.clip.video} title={question.clip.title} from={question.clip.from} to={question.clip.to} removed="The secret has been removed. This is also the secret." onend={() => onnext('after')} />
       </div>
-      <button onclick={() => onnext('after')}>I have seen enough</button>
+      <button onclick={() => onnext('after')}>I have seen the truth</button>
     </div>
   {:else if phase === 'after'}
     <div class="after">
@@ -91,18 +87,20 @@
       <p style:--at="3s">Nothing has changed.</p>
       <p class="remains" style:--at="4.8s">{left.length > 1 ? 'Two questions remain.' : left.length ? 'One question remains.' : 'No questions remain. Nor does anyone who was asking.'}</p>
       <div class="cards" style:--at="5.4s"><Questions {answered} {insight} {name} {onask} /></div>
+      <div class="ways" style:--at="5.4s">{@render sound()}<button onclick={onleave}>I’ve seen enough</button></div>
     </div>
   {/if}
 
-  <div class="corner">
-    <button class="minor" aria-pressed={silent} onclick={() => (silent = !silent)}>{silent ? 'Sound is off' : 'Sound is on'}</button>
+  {#snippet sound()}<button class="minor" aria-pressed={silent} onclick={() => (silent = !silent)}>{silent ? 'Sound is off' : 'Sound is on'}</button>{/snippet}
+  {#if phase !== 'after'}<div class="corner">
+    {@render sound()}
     {#if before}
       {#if still}<button onclick={() => onnext()}>Next</button>{/if}
       <button class="minor" onclick={onskip}>Skip the ritual</button>
     {:else}
-      <button class={{ minor: phase !== 'after' }} onclick={onleave}>{phase === 'after' ? 'Fly home' : 'Leave'}</button>
+      <button class="minor" onclick={onleave}>Leave</button>
     {/if}
-  </div>
+  </div>{/if}
 </div>
 
 <style>
@@ -154,6 +152,8 @@
   .after { background: radial-gradient(ellipse at 50% 50%, #05040fc0, transparent 65%); position: absolute; inset: var(--bar) 0; display: grid; align-content: safe center; justify-items: center; gap: 0.35rem; padding: 0.6rem 1rem; overflow: auto; pointer-events: auto; font-size: 1.4rem; }
   .after > * { margin: 0; animation: arise 0.9s var(--at) backwards; }
   .remains { font: 900 clamp(1.8rem, 4.4vw, 3.4rem)/1 'Londrina Solid', sans-serif; text-transform: uppercase; color: #ffcf6b; text-wrap: balance; }
+  .ways { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; padding: 0.9rem 0 0.4rem; }
+  .ways button:not(.minor) { background: #ffcf6b; }
   .cards { width: 100%; margin-top: 0.8rem; font-size: 1.06rem; }
   :focus-visible { outline: 3px solid #ffcf6b; outline-offset: 5px; }
   .still, .still * { animation: none !important; }
@@ -164,7 +164,7 @@
     .ritual { --bar: 6.5dvh; }
     .asked { top: calc(var(--bar) + 0.8rem); height: auto; }
     .narrator { bottom: calc(var(--bar) + 4.2rem); height: auto; align-items: end; }
-    .after { bottom: calc(var(--bar) + 4rem); font-size: 1.2rem; }
+    .after { font-size: 1.2rem; }
     .ready { bottom: calc(var(--bar) + 4.4rem); height: auto; }
     .corner { left: 1rem; right: 1rem; bottom: calc(var(--bar) + 0.8rem); height: auto; justify-content: center; }
     .film button { bottom: calc(var(--bar) + 5.6rem); }
