@@ -15,7 +15,7 @@ It is never on someone's pain, and there is still room for a line that lands.
 | Address | `/universe`, a second page in the same Vite project | Shares data, types and deploy; the current site's code and download do not grow |
 | 3D | Three.js for the world, Svelte for the text and controls over it | Real 3D flight, with text that stays sharp, selectable and readable by screen readers |
 | Current tabs covered | Constellation, Timeline, Vibes and Topics; no Suzanne tab | Topics is needed for the quote conversations |
-| Positions | Ties and age decide (phase 6); until then, the map's layout with depth added | The past is further away, and related people stand together |
+| Positions | Ties decide, and in Assemble and the cinema age too (phase 6); until then, the map's layout with depth added | Related people stand together |
 | New jokes and quotes | New files, not added to `quotes.json` | The current person cards show every row of `quotes.json`, so they would change |
 | Look | Paper and ink in space: hand-drawn bodies, props and lettering in a deep, cinematic cosmos (David, 2026-12-31) | Epic light on silly drawings is the joke |
 | Real words | A speech bubble holds only sourced words, one click from the source | Many of these people are alive; the real lines are funnier anyway. Invented jokes belong to the narrator and the crowd's awe only (David, 2026-12-31) |
@@ -220,14 +220,15 @@ Each ends in a commit and a deploy, and is recorded in `PROGRESS.md`. The page i
 3. **Arrangements.** Timeline, Power Levels, Assemble, search, shareable addresses.
 4. **Voices and things.** Bubbles, conversations, media, props and special moves.
 5. **The Convergence.** The ritual, both artefacts and the awe; then the paper cinema and the advert.
-6. **Who stands where.** Ties and age decide every arrangement: 6a the Multiverse, 6b Assemble, 6c the cinema. David looks after 6a, before the rest.
+6. **Who stands where.** 6a the Multiverse, by ties alone; 6b Assemble and 6c the cinema, by ties and age. David looks after 6a, before the rest.
 7. **One site.** The Universe moves to `/`, and the old tabs retire.
 8. **Intro.** Last of the big pieces, because it films the finished world. Includes the music.
 9. **Finish.** Phones, reduced motion, keyboard and speed.
 
 ## Who stands where
 
-Planned 2026-12-31 with David. **One rule for every arrangement: the past is further away, and people stand near those they are tied to.** Teaching counts
+Planned 2026-12-31 with David. **People stand near those they are tied to.** In the Multiverse nothing else counts: no sorting by age (David).
+In Assemble and the cinema, the past is also further away. Teaching counts
 most, then time spent together, then shared appearances (more for more of them: Angelo and Zubin have 21), then influence.
 
 **The Multiverse is the constellation** (David: no separate button). It already starts from the map's positions; what got lost is the *links*. Teaching
@@ -235,21 +236,17 @@ threads are faint, the low camera hides them behind heads, and influences and ap
 
 A prototype of the new placing, on the ground plane, with the islands where they are now:
 
-| | Now | New |
+| Typical distance | Now | New |
 |---|---|---|
-| Typical distance, teacher to student | 4.5 | 2.4 |
-| Teacher stands behind the student (29 pairs on one island) | 13 | 25 |
-| Older is further back, per island (1 is perfect) | -0.8 to 0.2 | 0.8 to 1.0 |
-| Typical distance, people who appeared together | 11.9 | 9.7 |
-
-Age and ties hardly compete, because teachers are mostly older: a lineage becomes a line that runs from the back of an island to its front.
+| Teacher to student | 4.5 | 2.3 |
+| People who spent time together | 8.2 | 4.3 |
+| Influence | 14.6 | 8.2 |
+| People who appeared together | 11.9 | 10.1 |
 
 **6a. The Multiverse**
-- Placing (`multiverse.ts`): depth follows the order of age within the island (`placedAt`), loosely, so that one generation can stand side by side. Ties decide
-  left and right, and ties to other islands pull people toward that shore. The prototype gave age 0.3 of the pull in depth.
+- Placing (`multiverse.ts`): ties alone decide, in both directions, and ties to other islands pull people toward that shore. Age plays no part.
 - Islands closer together, with less difference in height. Modern nonduality, the Pathless path and Advaita share the most ties (33, 20 and 10), so they stay neighbours.
-- Camera higher: `rise` from 0.2 to about 0.5. This shows depth, and so age, and threads over the ground instead of behind heads. Judge it by eye: faces must stay large.
-- Ground a little higher at the back of each island, so that the old masters look over the young.
+- Camera higher: `rise` from 0.2 to about 0.5. This shows who stands near whom in depth too, and threads over the ground instead of behind heads. Judge it by eye: faces must stay large.
 - Teaching threads much stronger: thicker, brighter, always on, a lower arc within an island, light running from teacher to student. Everything else stays off until asked for.
 - Pointing at someone lights their whole circle, each kind of tie in its own way, and dims everyone else, without moving the camera. Choosing someone backs the camera off enough to hold their
   teachers and students on the same island.
