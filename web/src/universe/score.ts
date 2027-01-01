@@ -115,6 +115,8 @@ export class Score {
   private dark?: Dark;
   private light?: Part;
   private ring?: Part;
+  /** What rings on through the white, and into the descent. */
+  private echo?: Part;
   private moment: Moment = 'off';
 
   /** `which` colours the end: 'enlightenment' is a huge ancient book in chains (deep bell), 'self' is a humming golden orb (a beating hum). */
@@ -155,7 +157,16 @@ export class Score {
     const t = at ?? ctx.currentTime + 0.01;
     this.ring?.end(t, 0.05);
     this.ring = undefined;
-    if (moment === 'silence') this.cut(t, 0.03);
+    if (!['descent', 'ready'].includes(moment)) {
+      this.echo?.end(t, 0.5);
+      this.echo = undefined;
+    }
+    if (moment === 'silence') {
+      // The choir stops, and one great bell is left ringing in the cathedral, so that nobody thinks the sound broke.
+      this.cut(t, 0.35);
+      this.echo = new Part(ctx, this.master, this.room, 1.1);
+      for (const [metal, note, level] of [[this.temple, 38, 0.42], [this.temple, 50, 0.2], [this.bowl, 62, 0.16], [this.bowl, 69, 0.1]] as const) this.echo.sample(metal, t, level, hz(note) / 220);
+    }
     else if (moment === 'truth') this.cut(t, 0.55);
     else if (moment === 'off') this.cut(t, 0.4);
     else if (moment === 'after') {
@@ -191,6 +202,7 @@ export class Score {
     if (!ctx) return;
     this.cut(ctx.currentTime, 0.4);
     this.ring?.end(ctx.currentTime, 0.4);
+    this.echo?.end(ctx.currentTime, 0.4);
     this.ctx = undefined;
     if (ctx instanceof AudioContext) setTimeout(() => void ctx.close().catch(() => {}), 500);
   }

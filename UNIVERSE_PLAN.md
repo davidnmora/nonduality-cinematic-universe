@@ -80,7 +80,7 @@ It replaces the two hidden shrines. A button that glows a little too seriously, 
 2. **The gathering.** All fly in and form rings by tradition. One arrives on foot; everyone waits.
 3. **The offering.** Each stream sends up a beam in its own color, and real one-line quotes rise into the light, faster and
    faster, until they blur. In between, four offer what they have: Kat cake, Harding his head, Ram Dass cookies (reluctantly), Zubin his medical degree.
-4. **The strain.** Capes whip, the ground shakes, the music climbs. The beams fuse, blinding white. Then silence.
+4. **The strain.** Capes whip, the ground shakes, the music climbs. The beams fuse, blinding white. Then one bell rings out through the white (David took full silence for a bug).
 5. **The artefact.** It descends slowly, turning, in a shaft of light. All kneel. "Touch it, if you are ready."
 6. **The truth.** The visitor touches it and it opens.
 
