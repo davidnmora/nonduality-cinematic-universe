@@ -8,7 +8,7 @@ export interface Film {
 }
 
 /** Why explore nonduality? Ordinary experience, reported by a guest at a retreat. */
-export const BORING: Film = { video: 'NIWQAUP0G_A', title: 'Where are All the Cool Things??, Simply Always Awake', from: 20, to: 37 };
+export const BORING: Film = { video: 'NIWQAUP0G_A', title: 'Where are All the Cool Things??, Simply Always Awake', from: 21, to: 37 };
 
 /** Zubin and Suzanne, at the end of a serious conversation: 1:21:59 to 1:22:31. */
 export const PUPPETS: Film = { video: '0-SagRrj-1U', title: 'It should have been puppets, Zubin and Suzanne Chang', from: 4919, to: 4951 };
