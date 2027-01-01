@@ -128,7 +128,7 @@ export class Crowd {
       return {
         person,
         at: new Vector3(),
-        scale: person.major ? 1.34 : 1,
+        scale: person.major ? 1.6 : 1,
         tone: 1,
         present: 1,
         idle: idles[Math.floor(chance(person.id, 3) * idles.length)],

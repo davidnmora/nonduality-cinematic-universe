@@ -83,7 +83,7 @@ export function multiverse(data: Dataset) {
     mine.forEach((p, i) => {
       // To begin with, like seeds in a sunflower.
       const [r, angle] = [Math.sqrt((i + 0.5) / mine.length) * (island.radius - 1.3), i * 2.39996];
-      members.set(p.id, { id: p.id, island, x: Math.cos(angle) * r, z: Math.sin(angle) * r, gap: (p.major ? 2.55 : 2) * ROOMY });
+      members.set(p.id, { id: p.id, island, x: Math.cos(angle) * r, z: Math.sin(angle) * r, gap: (p.major ? 3 : 2) * ROOMY });
     });
     return island;
   });

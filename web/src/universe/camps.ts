@@ -122,7 +122,7 @@ function seats({ people, radius }: Camp, major: Set<string>, pulls: ReturnType<t
       return { x: Math.sin(angle) * r, z: HEARTH - Math.cos(angle) * r * DEEP };
     });
   const spots = [...arc(n - inner, outer, 2.1), ...arc(inner, Math.max(2.4, outer - 2.2), 1.75)];
-  const all = people.map((id, i): Seat => ({ id, ...spots[i], gap: major.has(id) ? 2.55 : 2.1 }));
+  const all = people.map((id, i): Seat => ({ id, ...spots[i], gap: major.has(id) ? 2.8 : 2.1 }));
   const ties = pulls.filter((b) => people.includes(b.a) && people.includes(b.b));
   const strain = () => {
     const by = new Map(all.map((s) => [s.id, s]));
