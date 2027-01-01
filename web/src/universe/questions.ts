@@ -20,7 +20,7 @@ export const QUESTIONS: Question[] = [
     text: 'What is the secret to direct enlightenment?',
     artefact: 'The Final Scripture',
     themes: ['awakening', 'seeking', 'inquiry'],
-    clip: { video: 'yPhLlniGGVs', title: 'A Man Who Enjoys a Continental Breakfast, by Key & Peele', from: 160, to: 185 },
+    clip: { video: 'yPhLlniGGVs', title: 'A Man Who Enjoys a Continental Breakfast, by Key & Peele', from: 166, to: 185 },
     awe: [
       'It was never about the breakfast.', 'It was always about the breakfast.', 'And it is included. It was always included.', 'Every morning. It was there every morning.',
       'I have been skipping it.', 'Who is it that has breakfast?', 'So simple. So buffet.', 'He asked for nothing. He took two muffins.',
@@ -34,7 +34,7 @@ export const QUESTIONS: Question[] = [
     clip: { video: 'eKBbUdfvwrU', title: 'I’m Mr. Meeseeks, a Rick and Morty remix', from: 0 },
     awe: [
       'To arise. To serve. To vanish.', 'I, too, am Mr. Meeseeks.', 'So there never was a Meeseeks.', 'It gets one task, and then it is free.',
-      'I have been here for days.', 'He was never not blue.', 'Look at me. No. Look at who is looking at me.', 'It only wanted to be finished.',
+      'I have been here for days.', 'He was never not blue.', 'Look at me. No. Look at who is looking at me.', 'One holy “yessiree!” liberates all beings.',
     ],
   },
   {
@@ -59,5 +59,6 @@ export function offered(question: Question, quotes: Quote[], tags: { quote: stri
   const themes = new Map(tags.map((t) => [t.quote, t.themes]));
   const fit = quotes.filter((q) => q.text.length <= 112 && /^[A-Z]/.test(q.text) && themes.get(q.id)?.some((t) => question.themes.includes(t)));
   const mixed = fit.map((q) => ({ q, k: Math.random() })).sort((a, b) => a.k - b.k).map(({ q }) => q);
-  return [...new Map(mixed.map((q) => [q.person, q])).values()].slice(0, 32);
+  // Those that stay to be read come first, and are not too long.
+  return [...new Map(mixed.map((q) => [q.person, q])).values()].sort((a, b) => Number(a.text.length > 90) - Number(b.text.length > 90)).slice(0, 32);
 }

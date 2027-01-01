@@ -86,7 +86,7 @@ It replaces the two hidden shrines. A button that glows a little too seriously, 
 
 | The question | The artefact | The answer |
 |---|---|---|
-| **What is the secret to direct enlightenment?** | **The Final Scripture**, a huge book bound in chains | [Key & Peele, continental breakfast](https://www.youtube.com/watch?v=yPhLlniGGVs), 2:40 to 3:05 |
+| **What is the secret to direct enlightenment?** | **The Final Scripture**, a huge book bound in chains | [Key & Peele, continental breakfast](https://www.youtube.com/watch?v=yPhLlniGGVs), 2:46 to 3:05 |
 | **What is the nature of self and suffering?** | **The Unstruck Song**, a humming golden orb | [I'm Mr. Meeseeks](https://www.youtube.com/watch?v=eKBbUdfvwrU) |
 | **If awakening is so wonderful, why isn't everyone awake?** (David, 2026-12-31) | **The Borrowed Glasses**, huge, golden, and folded until touched | [Trying on a friend's glasses](https://www.youtube.com/watch?v=TDse7XKyFXY), 0:00 to 0:32, filmed upright: suddenly the world has features, and then back to the comfort of not seeing |
 
@@ -98,8 +98,8 @@ The crowd watches in worship, murmuring in awe ("It was never about the breakfas
 These lines are ours, so they come in a different, wobbly thought bubble. When it ends, everyone sits in silence for a
 moment, nods, and flies home changed. Nothing has changed.
 
-Afterwards the artefacts rest on pedestals at the edge of the world, to replay without the ritual. The ritual takes about 30
-seconds, can be skipped, and has its own link for sharing. With reduced motion it is a series of still cards.
+Afterwards the artefacts rest on pedestals at the edge of the world, to replay without the ritual. The ritual takes about 55
+seconds (45 on a phone), can be skipped, and has its own link for sharing. With reduced motion it is a series of still cards.
 
 The touch in step 5 is also practical: browsers may block sound that does not follow a click. All three videos allow embedding.
 They must play in a visible YouTube player, with no bubble over it, and YouTube may show an ad first. If one is ever removed,
@@ -191,8 +191,11 @@ drawn prop and one of 28 moves: the chosen person does theirs on arrival, others
 beside whoever is chosen, up to three of them books; four for someone pointed at for a second, or whom the camera is close to; the card lists the first twelve as links. Thumbnails come from YouTube, only for whoever's works are out.
 
 **Decided in phase 5:** a link to a question shows it with its button, because browsers allow no sound before a click. The crowd sits in a bowl, each stream a wedge in its colour, and the bowl
-goes dark so that the light and the lines can be seen. *What went into it*, at the end, lists every line that rose, with its source. Artefacts found are kept per browser (`universe-answers`), so the
-pedestals appear one by one. The lines rising are short ones from `quotes.json`, one per person, in a new order each time. In the cinema everyone faces the visitor; Zubin and Suzanne have sock puppets.
+goes dark so that the light and the lines can be seen. Artefacts found are kept per browser (`universe-answers`), so the pedestals appear one by one.
+After David's first look (2026-12-31): reading the quotes is part of the experience, so one rises from its speaker every 3 seconds, settles in the sky and stays until the strain draws them all into the light
+(nine on a desktop, six on a phone: `letterbox.ts`, which makes the offering 31.5 or 22.5 seconds); the rest rush by at the very end. The picture is 2.39 to 1 on a desktop, with the question in the upper bar
+until the film is over and the narrator in the lower one. All three questions always show as cards (`Questions.svelte`); those answered are marked as seen, and each keeps its own *What went into it*, every line
+with its source (`universe-insight`). The sound is to be holy, choir, organ and bells, not an engine. The lines rising are short ones from `quotes.json`, one per person, in a new order each time. In the cinema everyone faces the visitor; Zubin and Suzanne have sock puppets.
 The advert plays only 0:20 to 0:37 of the boring clip. There is no *See it all* button (David): choosing the current arrangement again goes back to the whole of it, or to the start of the timeline.
 
 **From David (2026-12-31, later):** less movement: works hold still, capes barely stir. the loading line "There is nothing to load... and no one to load it for..." shows for at least 2 seconds on a first visit, on purpose, and after that only while the page loads (a flag in `localStorage`). The search says "There is no one to

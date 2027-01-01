@@ -15,6 +15,7 @@ import { Crowd, type Persona } from './figures';
 import { buildIslands } from './islands';
 import { Cinema } from './cinema';
 import { Convergence, type Phase } from './convergence';
+import { bar, NARROW } from './letterbox';
 import { chance, clock } from './look';
 import { groupPose, multiverse } from './multiverse';
 import { ERAS, FUTURE, heading, overRiver, river, STOPS, type River } from './river';
@@ -162,7 +163,6 @@ export class World {
   private hall: Convergence | null = null;
   private cinema: Cinema | null = null;
   private relics = new Relics();
-  private banter: Quote[] = [];
   private tags: QuoteTheme[] = [];
   /** A film is on in the cinema. */
   private showing = false;
@@ -226,7 +226,6 @@ export class World {
   async load(data: Dataset, personas: Persona[], dwellers: Dwellers, banter: Quote[], tags: QuoteTheme[]) {
     const { renderer, scene } = this;
     this.data = data;
-    this.banter = banter;
     this.tags = tags;
     const { home, at, islands } = multiverse(data);
     const [heads, names, props, land, water] = await Promise.all([
@@ -301,7 +300,6 @@ export class World {
     if (moved) {
       this.key = key;
       const next = this.arrangement(scene);
-      const gathered = next === this.current;
       this.hall!.end(this.crowd);
       this.quiet = ['convergence', 'cinema', 'advert'].includes(scene.place);
       this.crowd.nameless = this.quiet;
@@ -332,10 +330,7 @@ export class World {
       else if (ritual) this.crowd.flyTo(next.at, this.now + (scene.again ? 0 : 1.6), 2.4, 9);
       else this.crowd.flyTo(next.at, this.now, 2.2);
       if (ritual) {
-        this.question = scene.question;
-        this.hall!.narrow = this.narrow;
-        this.hall!.begin(ritual, offered(QUESTIONS.find((q) => q.id === ritual)!, this.data!.quotes, this.tags), scene.again);
-        if (gathered && !scene.again) this.nextMurmur = Infinity;
+        this.ask(ritual, scene.again);
       }
     }
     const { person } = scene;
@@ -388,6 +383,17 @@ export class World {
     if (phase === 'silence' || phase === 'after' || phase === 'question') this.nextMurmur = Infinity;
     if (phase === 'after') this.say([]);
     this.report.ritual(phase);
+  }
+
+  /** The same question once more, in the same seats. */
+  repeat() {
+    if (this.hall?.running && this.question) this.ask(this.question, this.hall.again);
+  }
+
+  private ask(id: QuestionId, again: boolean) {
+    this.question = id;
+    this.hall!.narrow = this.narrow;
+    this.hall!.begin(id, offered(QUESTIONS.find((q) => q.id === id)!, this.data!.quotes, this.tags), again);
   }
 
   /** Straight to the artefact: everyone who is still on the way is there. */
@@ -490,7 +496,7 @@ export class World {
   }
 
   private get narrow() {
-    return this.size.width < 720;
+    return this.size.width < NARROW;
   }
 
   /** Where across the river the journey starts: a narrow window keeps to the Buddha's side. */
@@ -845,6 +851,7 @@ export class World {
   private resize = () => {
     const { clientWidth: width, clientHeight: height } = this.canvas.parentElement!;
     this.size = { width, height };
+    if (this.hall) this.hall.bar.value = bar(width, height);
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(width, height, false);

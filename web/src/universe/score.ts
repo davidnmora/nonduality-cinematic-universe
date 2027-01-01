@@ -1,9 +1,17 @@
-/** The music of the Convergence: trailer-sized, made on the spot with Web Audio, and cut to nothing at its height. */
+/** The music of the Convergence: drone, choir, organ and bells, made on the spot with Web Audio, and cut to nothing at its height. */
 
 export type Moment = 'question' | 'gathering' | 'offering' | 'strain' | 'silence' | 'descent' | 'ready' | 'truth' | 'after' | 'off';
 
-/** The seven voices of the choir, D minor from the bottom up, as MIDI notes. */
+/** The seven voices of the offering, D minor from the bottom up, as MIDI notes. */
 const CHOIR = [50, 57, 62, 65, 69, 74, 77];
+/** The strain: Dm, Bb, F, C and a shining D major with the ninth. Each step reaches higher than the last. */
+const STEPS = [
+  { at: 0, pedal: 26, organ: [50, 57], choir: [50, 57, 62] },
+  { at: 1.1, pedal: 34, organ: [46, 53], choir: [50, 58, 65, 70] },
+  { at: 2.1, pedal: 29, organ: [53, 60], choir: [53, 60, 65, 69, 77] },
+  { at: 3, pedal: 36, organ: [48, 55], choir: [52, 60, 67, 72, 76, 79] },
+  { at: 3.9, pedal: 26, organ: [50, 57, 66], choir: [50, 57, 66, 69, 74, 76, 81, 86] },
+];
 const hz = (note: number) => 440 * 2 ** ((note - 69) / 12);
 
 /** A group of sounds that can be faded out and thrown away together. */
@@ -44,22 +52,27 @@ class Part {
     return source;
   }
 
-  osc(type: OscillatorType, freq: number, at: number, to: AudioNode, level = 1, until?: number) {
+  osc(wave: PeriodicWave | OscillatorType, freq: number, at: number, to: AudioNode, level = 1, until?: number) {
     const o = this.ctx.createOscillator();
     const g = this.ctx.createGain();
-    o.type = type;
+    if (wave instanceof PeriodicWave) o.setPeriodicWave(wave);
+    else o.type = wave;
     o.frequency.value = freq;
     g.gain.value = level;
     o.connect(g).connect(to);
     return this.play(o, at, until, g);
   }
 
-  loop(buffer: AudioBuffer, at: number, to: AudioNode) {
+  /** Play a recording: a strike of a bell at some speed, or a loop. */
+  sample(buffer: AudioBuffer, at: number, level = 1, rate = 1, loop = false) {
     const s = this.ctx.createBufferSource();
+    const g = this.ctx.createGain();
     s.buffer = buffer;
-    s.loop = true;
-    s.connect(to);
-    return this.play(s, at);
+    s.loop = loop;
+    s.playbackRate.value = rate;
+    g.gain.value = level;
+    s.connect(g).connect(this.in);
+    return this.play(s, at, undefined, g);
   }
 
   end(at: number, fade: number) {
@@ -68,17 +81,25 @@ class Part {
     this.out.gain.setValueAtTime(1, at);
     this.out.gain.linearRampToValueAtTime(0, at + fade);
     for (const source of this.live) source.stop(at + fade + 0.02);
+    // Outlasts them all, so the group is not unplugged before its fade is over.
+    this.play(this.ctx.createConstantSource(), at, at + fade + 0.05);
   }
 }
 
-/** The rising half: drone, choir and pulse. `lift` is added, in cents, to every pitch and filter. */
+/** The first half: the drone stays, and each moment lays its own scene over it. */
 interface Dark {
   part: Part;
-  lift: ConstantSourceNode;
-  drone: BiquadFilterNode;
-  choir?: BiquadFilterNode;
-  beat?: Part;
+  drone: Part;
+  tone: BiquadFilterNode;
+  scene?: Part;
   risen?: boolean;
+}
+
+/** Where singers sing into, and the formant that makes them brighter. */
+interface Mouth {
+  in: GainNode;
+  bright: GainNode;
+  vibratos: GainNode[];
 }
 
 export class Score {
@@ -86,14 +107,16 @@ export class Score {
   private master!: GainNode;
   private volume!: GainNode;
   private room!: AudioBuffer;
-  private noise!: AudioBuffer;
+  private waves!: Record<'voice' | 'string' | 'organ', PeriodicWave>;
+  private bowl!: AudioBuffer;
+  private temple!: AudioBuffer;
   private dark?: Dark;
   private light?: Part;
   private ring?: Part;
   private moment: Moment = 'off';
 
   /** `which` colours the end: 'enlightenment' is a huge ancient book in chains (deep bell), 'self' is a humming golden orb (a beating hum). */
-  constructor(private which: 'enlightenment' | 'self', context?: BaseAudioContext) {
+  constructor(private which: 'enlightenment' | 'self', private offering = 31.5, context?: BaseAudioContext) {
     try {
       const ctx = context ?? new AudioContext();
       this.master = ctx.createGain();
@@ -102,10 +125,17 @@ export class Score {
       for (const [param, value] of [[limiter.threshold, -9], [limiter.knee, 6], [limiter.ratio, 20], [limiter.attack, 0.002], [limiter.release, 0.2]] as const) param.value = value;
       // The compressor adds make-up gain of its own; the volume takes it back.
       this.volume = ctx.createGain();
-      this.volume.gain.value = 0.76;
+      this.volume.gain.value = 0.84;
       this.master.connect(limiter).connect(this.volume).connect(ctx.destination);
-      this.room = buffer(ctx, 2.8, 2, (t) => (Math.random() * 2 - 1) * Math.exp(-t * 2.4) * Math.min(1, t * 60));
-      this.noise = buffer(ctx, 2, 1, () => Math.random() * 2 - 1);
+      // A cathedral: five seconds of tail, its hiss taken off.
+      let last = 0;
+      this.room = buffer(ctx, 5, 2, (t) => (last += 0.35 * (Math.random() * 2 - 1 - last)) * Math.exp(-t * 1.15) * Math.min(1, t * 30));
+      const wave = (parts: number[]) => ctx.createPeriodicWave(new Float32Array(parts.length + 1), new Float32Array([0, ...parts]));
+      const rolled = (n: number, power: number) => Array.from({ length: n }, (_, i) => (i + 1) ** -power);
+      this.waves = { voice: wave(rolled(20, 1.3)), string: wave(rolled(24, 1)), organ: wave([1, 0.5, 0.35, 0.25, 0, 0.14]) };
+      // Struck metal: [times the pitch, loudness, seconds of ring]. Near twins beat against each other.
+      this.bowl = struck(ctx, [[1, 0.5, 3], [1.006, 0.4, 3], [2.71, 0.2, 2], [2.73, 0.12, 2], [5.1, 0.06, 0.9]]);
+      this.temple = struck(ctx, [[0.5, 0.3, 3.5], [1, 0.4, 2.8], [1.19, 0.2, 2], [1.5, 0.12, 1.6], [2, 0.18, 1.4], [2.74, 0.1, 0.9], [3.76, 0.05, 0.6]]);
       this.ctx = ctx;
       this.wake();
     } catch {
@@ -129,29 +159,28 @@ export class Score {
     else if (moment === 'after') {
       this.cut(t, 0.3);
       this.ring = new Part(ctx, this.master, this.room, 0.5);
-      this.bell(this.ring, hz(81), t + 0.35, 0.11, 3);
+      this.ring.sample(this.bowl, t + 0.35, 0.16, hz(81) / 220);
     } else if (moment === 'descent' || moment === 'ready') {
       if (this.dark) this.cut(t, 0.8);
       this.light ??= this.heaven(t, moment === 'descent' ? 2 : 0.8);
     } else {
       if (this.light || this.dark?.risen) this.cut(t, 0.3);
       const dark = (this.dark ??= this.abyss(t));
-      dark.beat?.end(t, 0.15);
-      dark.beat = undefined;
-      if (moment === 'question') this.hit(dark.part, t, 0.75, 2.6);
+      dark.scene?.end(t, 1.2);
+      const scene = (dark.scene = new Part(ctx, dark.part.in));
+      if (moment === 'question') dark.part.sample(this.temple, t, 0.25, hz(38) / 220);
       else if (moment === 'gathering') {
-        dark.drone.frequency.setTargetAtTime(750, t, 2.2);
-        this.pulse(dark, t, () => 1.5, 0.28);
-      } else if (moment === 'offering') {
-        this.sing(dark, t, 1.3);
-        this.pulse(dark, t, (s) => Math.max(0.5, 1.3 - s * 0.08), 0.32);
-      } else this.strain(dark, t);
+        dark.tone.frequency.setTargetAtTime(1500, t, 2.5);
+        dark.part.sample(this.bowl, t, 0.11, hz(50) / 220);
+        scene.sample(this.bowl, t + 3.3, 0.08, hz(57) / 220);
+      } else if (moment === 'offering') this.gather(scene, t);
+      else this.strain(dark, scene, t);
     }
   }
 
   /** Short fade, keeps running. */
   mute(on: boolean): void {
-    if (this.ctx) this.volume.gain.setTargetAtTime(on ? 0 : 0.76, this.ctx.currentTime, 0.04);
+    if (this.ctx) this.volume.gain.setTargetAtTime(on ? 0 : 0.84, this.ctx.currentTime, 0.04);
   }
 
   /** Fade over ~0.4 s, then close the context. */
@@ -170,10 +199,119 @@ export class Score {
   }
 
   private cut(at: number, fade: number) {
-    this.dark?.beat?.end(at, fade);
+    this.dark?.scene?.end(at, fade);
+    this.dark?.drone.end(at, fade);
     this.dark?.part.end(at, fade);
     this.light?.end(at, fade);
     this.dark = this.light = undefined;
+  }
+
+  private abyss(t: number): Dark {
+    const ctx = this.ctx!;
+    const part = new Part(ctx, this.master, this.room, 0.6, 1.5, t);
+    const drone = new Part(ctx, part.in);
+    const tone = this.filter('lowpass', 700, drone.in);
+    const shimmer = this.filter('peaking', 900, tone, 5, 9);
+    this.wobble(drone, t, 0.07, 450, shimmer.frequency);
+    [[38, 0.055], [45, 0.03], [50, 0.021]].forEach(([note, level], i) => {
+      const string = ctx.createGain();
+      string.connect(shimmer);
+      this.wobble(drone, t + i * 1.4, 0.23, 0.3, string.gain);
+      for (const cents of [-4, 5]) drone.osc(this.waves.string, hz(note), t, string, level).detune.value = cents;
+    });
+    drone.osc('sine', hz(26), t, drone.in, 0.037);
+    return { part, drone, tone };
+  }
+
+  private wobble(part: Part, t: number, rate: number, depth: number, param: AudioParam) {
+    const g = this.ctx!.createGain();
+    g.gain.value = depth;
+    g.connect(param);
+    part.osc('sine', rate, t, g);
+  }
+
+  /** A soft 'ah': three formants side by side, and a little of the body underneath. */
+  private mouth(part: Part, t: number): Mouth {
+    const ctx = this.ctx!;
+    const into = ctx.createGain();
+    const formant = (type: BiquadFilterType, freq: number, q: number, level: number) => {
+      const g = ctx.createGain();
+      g.gain.value = level;
+      g.connect(part.in);
+      into.connect(this.filter(type, freq, g, q));
+      return g;
+    };
+    formant('lowpass', 450, 0.7, 0.4);
+    formant('bandpass', 700, 4, 1);
+    formant('bandpass', 1100, 5, 0.7);
+    const vibratos = [4.7, 5, 5.35].map((rate) => {
+      const depth = ctx.createGain();
+      depth.gain.value = 11;
+      part.osc('sine', rate, t, depth);
+      return depth;
+    });
+    return { in: into, bright: formant('bandpass', 2600, 7, 0.25), vibratos };
+  }
+
+  /** Two singers on each note, a little apart, sharing the three vibratos of about 5 Hz. */
+  private choir(part: Part, mouth: Mouth, notes: number[], t: number, level: number, attack: number, until?: number) {
+    notes.forEach((note, i) => {
+      const voice = this.swell(mouth.in, t, level, attack, until);
+      [-7, 8].forEach((cents, k) => {
+        const o = part.osc(this.waves.voice, hz(note), t, voice, 1, until);
+        o.detune.value = cents;
+        mouth.vibratos[(i + k) % 3].connect(o.detune);
+      });
+    });
+  }
+
+  /** A gain that rises from nothing, and falls back just before `until`. */
+  private swell(to: AudioNode, t: number, level: number, attack: number, until?: number) {
+    const g = this.ctx!.createGain();
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(level, t + attack);
+    if (until !== undefined) {
+      g.gain.setValueAtTime(level, until - 0.3);
+      g.gain.linearRampToValueAtTime(0, until);
+    }
+    g.connect(to);
+    return g;
+  }
+
+  /** Calm and wide, while quotes are read: a voice for each tradition, a bowl every three seconds, a heartbeat near the end. */
+  private gather(scene: Part, t: number) {
+    const mouth = this.mouth(scene, t);
+    const gap = this.offering / CHOIR.length;
+    CHOIR.forEach((note, i) => this.choir(scene, mouth, [note], t + i * gap, 0.04, Math.min(3, gap)));
+    const bowls = [62, 69, 65, 72, 67, 74, 69];
+    for (let i = 0; 1 + i * 3 < this.offering; i++) scene.sample(this.bowl, t + 1 + i * 3, 0.075, hz(bowls[i % bowls.length]) / 220);
+    for (let s = (this.offering * 2) / 3; s < this.offering + 20; s += 2) {
+      const g = this.swell(scene.in, t + s, 0.05, 0.08, t + s + 0.7);
+      scene.osc('sine', hz(38), t + s, g, 1, t + s + 0.7);
+    }
+  }
+
+  /** Organ and choir climb chord by chord, louder and brighter, with bells that crowd together at the top. */
+  private strain(dark: Dark, scene: Part, t: number) {
+    const top = t + 5.5;
+    dark.risen = true;
+    dark.drone.end(t, 1.4);
+    const mouth = this.mouth(scene, t);
+    mouth.bright.gain.setValueAtTime(0.2, t);
+    mouth.bright.gain.linearRampToValueAtTime(2, top);
+    scene.in.gain.setValueAtTime(1, t);
+    scene.in.gain.exponentialRampToValueAtTime(3.5, top);
+    STEPS.forEach((step, i) => {
+      const from = t + step.at;
+      const until = i + 1 < STEPS.length ? t + STEPS[i + 1].at + 0.25 : undefined;
+      this.choir(scene, mouth, step.choir, from, 0.04, 0.25, until);
+      const pipes = this.swell(scene.in, from, 1, 0.2, until);
+      for (const note of step.organ) scene.osc(this.waves.organ, hz(note), from, pipes, 0.032, until);
+      scene.osc(this.waves.organ, hz(step.pedal), from, pipes, 0.085, until);
+    });
+    for (const [at, note, level] of [[0, 50, 0.08], [1.1, 58, 0.09], [2.1, 53, 0.11], [3, 60, 0.12], [3.9, 62, 0.16], [4.5, 69, 0.13], [4.95, 74, 0.13], [5.25, 81, 0.13]]) {
+      scene.sample(this.temple, t + at, level, hz(note) / 220);
+    }
   }
 
   private filter(type: BiquadFilterType, freq: number, to: AudioNode, q = 0.7, gain = 0) {
@@ -186,155 +324,54 @@ export class Score {
     return f;
   }
 
-  private abyss(t: number): Dark {
-    const part = new Part(this.ctx!, this.master, this.room, 0.35, 1.2, t);
-    const lift = part.play(this.ctx!.createConstantSource(), t);
-    lift.offset.setValueAtTime(0, t);
-    const drone = this.filter('lowpass', 240, part.in);
-    lift.connect(drone.detune);
-    for (const [note, level] of [[26, 0.11], [38, 0.075], [45, 0.04], [53, 0.022]]) {
-      for (const cents of [-6, 7]) {
-        const o = part.osc('sawtooth', hz(note), t, drone, level);
-        o.detune.value = cents;
-        lift.connect(o.detune);
-      }
-    }
-    part.osc('sine', hz(38), t, part.in, 0.05);
-    return { part, lift, drone };
-  }
-
-  /** The choir, one voice every `gap` seconds, through two vowel formants. */
-  private sing(dark: Dark, t: number, gap: number) {
-    if (dark.choir) return;
-    const { part, lift } = dark;
-    const low = this.filter('lowpass', 1500, part.in);
-    const second = this.filter('peaking', 1150, low, 4, 8);
-    const first = (dark.choir = this.filter('peaking', 700, second, 3, 10));
-    for (const f of [low, second, first]) lift.connect(f.detune);
-    CHOIR.forEach((note, i) => {
-      const from = t + i * gap;
-      const voice = this.ctx!.createGain();
-      voice.gain.setValueAtTime(0, from);
-      voice.gain.linearRampToValueAtTime(0.028, from + Math.min(1, 0.2 + gap));
-      voice.connect(first);
-      const vibrato = this.ctx!.createGain();
-      vibrato.gain.value = 9;
-      part.osc('sine', 4.4 + i * 0.23, from, vibrato);
-      for (const [type, cents] of [['sawtooth', -11], ['sawtooth', 10], ['sine', 0]] as const) {
-        const o = part.osc(type, hz(note), from, voice);
-        o.detune.value = cents;
-        vibrato.connect(o.detune);
-        lift.connect(o.detune);
-      }
-    });
-  }
-
-  private strain(dark: Dark, t: number) {
-    const { part, lift } = dark;
-    const top = t + 5.5;
-    dark.risen = true;
-    this.sing(dark, t, 0.1);
-    lift.offset.setValueAtTime(0, t);
-    lift.offset.linearRampToValueAtTime(250, t + 2.5);
-    lift.offset.linearRampToValueAtTime(1200, top);
-    part.in.gain.setValueAtTime(1, t);
-    part.in.gain.exponentialRampToValueAtTime(4.5, top);
-    dark.drone.frequency.setValueAtTime(750, t);
-    dark.drone.frequency.exponentialRampToValueAtTime(2500, top);
-    dark.choir!.frequency.setValueAtTime(700, t);
-    dark.choir!.frequency.exponentialRampToValueAtTime(1500, top);
-    // Riser and rumble, both from the same noise.
-    for (const [type, from, to, q, level] of [['bandpass', 250, 7000, 1.4, 0.65], ['lowpass', 70, 140, 1, 0.3]] as const) {
-      const gain = this.ctx!.createGain();
-      gain.gain.setValueAtTime(0.004, t);
-      gain.gain.exponentialRampToValueAtTime(level, top);
-      gain.connect(part.in);
-      const band = this.filter(type, from, gain, q);
-      band.frequency.setValueAtTime(from, t);
-      band.frequency.exponentialRampToValueAtTime(to, top);
-      part.loop(this.noise, t, band);
-    }
-    this.pulse(dark, t, (s) => Math.max(0.11, 0.5 - s * 0.08), 0.22);
-  }
-
-  /** A low heartbeat whose spacing depends on the seconds gone by. Booked half a minute ahead. */
-  private pulse(dark: Dark, t: number, gap: (since: number) => number, level: number) {
-    const beat = (dark.beat = new Part(this.ctx!, dark.part.in));
-    for (let s = 0.05; s < 30; s += gap(s)) this.thud(beat, t + s, 82, 42, level, 0.5);
-  }
-
-  private thud(part: Part, t: number, from: number, to: number, level: number, length: number) {
-    const g = this.envelope(part.in, t, level, 0.008, length);
-    const o = part.osc('sine', from, t, g, 1, t + length);
-    o.frequency.setValueAtTime(from, t);
-    o.frequency.exponentialRampToValueAtTime(to, t + length * 0.5);
-  }
-
-  /** The one great blow that opens it all. */
-  private hit(part: Part, t: number, level: number, length: number) {
-    this.thud(part, t, 110, 36.7, level, length);
-    const g = this.envelope(part.in, t, level * 0.8, 0.004, 0.9);
-    part.loop(this.noise, t, this.filter('lowpass', 220, g)).stop(t + 0.9);
-  }
-
-  private envelope(to: AudioNode, t: number, level: number, attack: number, length: number) {
-    const g = this.ctx!.createGain();
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(level, t + attack);
-    g.gain.setTargetAtTime(0, t + attack, length / 5);
-    g.gain.setTargetAtTime(0, t + length * 0.85, length / 50);
-    g.connect(to);
-    return g;
-  }
-
-  private bell(part: Part, freq: number, t: number, level: number, length: number) {
-    for (const [ratio, share, last] of [[1, 1, 1], [2.01, 0.35, 0.6], [2.76, 0.2, 0.4], [5.4, 0.07, 0.2]]) {
-      const g = this.envelope(part.in, t, level * share, 0.006, length * last);
-      part.osc('sine', freq * ratio, t, g, 1, t + length * last);
-    }
-  }
-
-  /** The soft light after the silence: shimmer, a warm chord and bells in D major, looping for ever. */
+  /** The soft light after the silence: a hushed D major choir, high shimmer and bowls, looping for ever. */
   private heaven(t: number, attack: number) {
     const ctx = this.ctx!;
-    const part = new Part(ctx, this.master, this.room, 0.55, attack, t);
-    part.in.gain.value = 1.8;
-    [86, 90, 93, 98].forEach((note, i) => {
+    const part = new Part(ctx, this.master, this.room, 0.65, attack, t);
+    part.in.gain.value = 1.5;
+    this.choir(part, this.mouth(part, t), [50, 57, 66, 76], t, 0.022, 2);
+    [86, 90, 93].forEach((note, i) => {
       const trem = ctx.createGain();
-      trem.gain.value = 0.006;
+      trem.gain.value = 0.004;
       trem.connect(part.in);
-      const depth = ctx.createGain();
-      depth.gain.value = 0.004;
-      depth.connect(trem.gain);
-      part.osc('sine', 0.23 + i * 0.17, t, depth);
+      this.wobble(part, t, 0.23 + i * 0.17, 0.003, trem.gain);
       part.osc('sine', hz(note) + i * 0.4, t, trem);
     });
-    for (const note of [50, 57, 62, 66]) for (const cents of [-5, 6]) part.osc('triangle', hz(note), t, part.in, 0.012).detune.value = cents;
-    // Ten seconds of bells; what rings past the end wraps round to the start, so the loop has no seam.
-    const notes = [[0.3, 81, 0.07], [1.7, 86, 0.045], [2.6, 90, 0.035], [5.2, 88, 0.05], [7.4, 85, 0.035], [8.1, 81, 0.04]];
-    if (this.which === 'enlightenment') notes.push([0, 38, 0.11], [0, 50, 0.04]);
-    const bells = ctx.createBuffer(1, ctx.sampleRate * 10, ctx.sampleRate);
+    // Twelve seconds of bells; what rings past the end wraps round to the start, so the loop has no seam.
+    const notes = [[0.3, 69, 0.08], [3.3, 74, 0.055], [6.3, 78, 0.045], [9.3, 76, 0.055]].map((n) => [this.bowl, ...n] as const);
+    if (this.which === 'enlightenment') notes.push([this.temple, 0, 38, 0.16]);
+    const bells = ctx.createBuffer(1, ctx.sampleRate * 12, ctx.sampleRate);
     const data = bells.getChannelData(0);
-    for (const [start, note, level] of notes) {
+    for (const [metal, start, note, level] of notes) {
+      const strike = metal.getChannelData(0);
+      const rate = hz(note) / 220;
       const from = Math.round(start * ctx.sampleRate);
-      for (const [ratio, share, decay] of [[1, 1, 0.9], [2.01, 0.35, 0.6], [2.76, 0.2, 0.4]]) {
-        const step = (2 * Math.PI * hz(note) * ratio) / ctx.sampleRate;
-        for (let i = 0; i < ctx.sampleRate * 7; i++) {
-          const s = i / ctx.sampleRate;
-          data[(from + i) % data.length] += Math.sin(step * i) * level * share * Math.exp(-s / decay) * Math.min(1, s * 200);
-        }
+      for (let i = 0; i * rate < strike.length - 1; i++) {
+        const at = i * rate, j = Math.floor(at);
+        data[(from + i) % data.length] += (strike[j] + (strike[j + 1] - strike[j]) * (at - j)) * level;
       }
     }
-    part.loop(bells, t, part.in);
+    part.sample(bells, t, 1, 1, true);
     if (this.which === 'self') {
-      const hum = ctx.createGain();
-      hum.gain.setValueAtTime(0, t);
-      hum.gain.linearRampToValueAtTime(1, t + 3.5);
-      hum.connect(part.in);
+      const hum = this.swell(part.in, t, 1, 3.5);
       for (const [freq, level] of [[136.1, 0.06], [137.4, 0.05], [272.9, 0.012]]) part.osc('sine', freq, t, hum, level);
     }
     return part;
   }
+}
+
+/** One blow on a piece of metal at 220 Hz, eight seconds long, to be played faster or slower. */
+function struck(ctx: BaseAudioContext, partials: number[][]) {
+  const out = ctx.createBuffer(1, ctx.sampleRate * 8, ctx.sampleRate);
+  const data = out.getChannelData(0);
+  for (const [ratio, share, ring] of partials) {
+    const step = (2 * Math.PI * 220 * ratio) / ctx.sampleRate;
+    for (let i = 0; i < data.length; i++) {
+      const s = i / ctx.sampleRate;
+      data[i] += Math.sin(step * i) * share * Math.exp(-s / ring) * Math.min(1, s * 250) * (1 - i / data.length);
+    }
+  }
+  return out;
 }
 
 function buffer(ctx: BaseAudioContext, seconds: number, channels: number, sample: (t: number) => number) {

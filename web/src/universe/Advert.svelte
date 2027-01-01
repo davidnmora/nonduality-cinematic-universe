@@ -38,12 +38,12 @@
 
 <style>
   .advert { position: absolute; z-index: 2; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1.6rem; padding: 0 1rem; text-align: center; background: #05040f55; }
-  .bar { position: absolute; inset: 0 0 auto; height: 11dvh; background: #000; animation: close 1s backwards; }
+  .bar { position: absolute; inset: 0 0 auto; height: clamp(6.5dvh, calc((100dvh - 100vw / 2.39) / 2), 17dvh); background: #000; animation: close 1s backwards; }
   .low { inset: auto 0 0; }
   @keyframes close { from { height: 0; } }
   .card { margin: 0; font: 900 clamp(2.2rem, 6.4vw, 5.6rem)/1 'Londrina Solid', sans-serif; letter-spacing: 0.05em; text-transform: uppercase; text-wrap: balance; text-shadow: 0 0 50px #ffb84d90, 0 0 10px #05040f; animation: card 2.7s both; }
   @keyframes card { from { opacity: 0; transform: scale(0.94); } 18%, 82% { opacity: 1; } to { opacity: 0; transform: scale(1.05); } }
-  .frame { width: min(54rem, 94vw, 118dvh); aspect-ratio: 16 / 9; background: #000; box-shadow: 0 0 0 5px #f7efdd, 0 20px 80px #000; }
+  .frame { width: min(56rem, 94vw, 112dvh); aspect-ratio: 16 / 9; background: #000; box-shadow: 0 0 0 5px #f7efdd, 0 20px 80px #000; }
   .stamp { padding: 1.2rem 2rem 1.3rem; color: #ffcf6b; background: #1c1826e6; border: 5px solid #ffcf6b; border-radius: 12px 18px 10px 16px; transform: rotate(-4deg); animation: stamp 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
   @keyframes stamp { from { opacity: 0; transform: rotate(3deg) scale(2.4); } }
   .stamp p { margin: 0; font-size: clamp(1.2rem, 2.4vw, 1.8rem); }
@@ -54,7 +54,7 @@
     border: 2.5px solid #1c1826; box-shadow: 0 0 0 3px #f7efdd; border-radius: 9px 12px 8px 13px / 12px 8px 13px 9px;
   }
   button:hover, .gold { background: #ffcf6b; }
-  .skip { position: absolute; right: 1.4rem; bottom: 2.6dvh; color: #f7efdd; background: #1c1826; border-color: #f7efdd; box-shadow: none; }
+  .skip { position: absolute; right: 1.4rem; bottom: 2dvh; color: #f7efdd; background: #1c1826; border-color: #f7efdd; box-shadow: none; }
   .skip:hover { color: #1c1826; }
   :focus-visible { outline: 3px solid #ffcf6b; outline-offset: 5px; }
   @media (prefers-reduced-motion: reduce) { .bar, .card, .stamp { animation: none; } }

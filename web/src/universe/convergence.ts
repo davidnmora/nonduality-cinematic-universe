@@ -1,6 +1,6 @@
 /** The Convergence: a bowl of seats around an altar, light that rises from everyone, and the artefact it becomes. */
 import {
-  AdditiveBlending, CanvasTexture, CylinderGeometry, DoubleSide, Group, InstancedBufferGeometry, LatheGeometry, LinearFilter, MathUtils, Mesh, PlaneGeometry,
+  AdditiveBlending, CanvasTexture, CylinderGeometry, DoubleSide, Group, InstancedBufferGeometry, LatheGeometry, LinearMipmapLinearFilter, MathUtils, Mesh, PlaneGeometry,
   ShaderMaterial, SRGBColorSpace, Vector2, Vector3, type BufferAttribute, type Color, type IUniform,
 } from 'three';
 import type { Dataset, Quote } from '../lib/data';
@@ -9,6 +9,7 @@ import type { Arrangement, Manner, View } from './arrangement';
 import { artefact, type Artefact } from './artefact';
 import { cutout, tint } from './cutout';
 import type { Crowd, Mood } from './figures';
+import { offeringOf, READING, SKY } from './letterbox';
 import { chance, clock, GOLD, HASH, PAINT, PAPER } from './look';
 import type { QuestionId } from './questions';
 import { live, ribbon, RIBBON } from './ribbon';
@@ -17,7 +18,7 @@ import { shaft } from './stage';
 /** The ritual, step by step. The last three wait for the visitor. */
 export const PHASES = ['question', 'gathering', 'offering', 'strain', 'silence', 'descent', 'ready', 'truth', 'after'] as const;
 export type Phase = (typeof PHASES)[number];
-const SECONDS: Partial<Record<Phase, number>> = { question: 4, gathering: 6.5, offering: 10, strain: 5.5, silence: 2.5, descent: 5.5 };
+const SECONDS: Partial<Record<Phase, number>> = { question: 4, gathering: 6.5, strain: 5.5, silence: 2.5, descent: 5.5 };
 
 const LOW = -5;
 const ROWS = [8.6, 11.1, 13.6, 16.1, 18.6];
@@ -52,11 +53,14 @@ const MOOD: Partial<Record<Phase, Mood>> = { offering: 'offer', strain: 'strain'
 const ease = (t: number) => t * t * (3 - 2 * t);
 const within = (t: number, a: number, b: number) => ease(MathUtils.clamp((t - a) / (b - a), 0, 1));
 
-/** Three have something of their own to give, by seconds into the offering. One of them needs a moment. */
-const GIFTS: Record<string, (t: number) => number> = {
-  'kat-van-oudheusden': (t) => within(t, 1.2, 4.2),
-  'ram-dass': (t) => 0.1 * (within(t, 3.6, 4.4) - within(t, 4.8, 5.2)) + 0.16 * (within(t, 5.5, 6.2) - within(t, 6.4, 6.8)) + within(t, 7, 9.4),
-  'douglas-harding': (t) => within(t, 6.4, 9.6),
+/** Three have something of their own to give, by seconds into an offering of a given length. One of them needs a moment. Ritual.svelte says so at the same times. */
+const GIFTS: Record<string, (t: number, whole: number) => number> = {
+  'kat-van-oudheusden': (t, whole) => within(t - whole * 0.08, 1.2, 4.2),
+  'ram-dass': (t, whole) => {
+    const s = t - whole * 0.3;
+    return 0.1 * (within(s, 3.6, 4.4) - within(s, 4.8, 5.2)) + 0.16 * (within(s, 5.5, 6.2) - within(s, 6.4, 6.8)) + within(s, 7, 9.4);
+  },
+  'douglas-harding': (t, whole) => within(t - whole * 0.55, 6.4, 9.6),
 };
 
 export class Convergence {
@@ -66,6 +70,11 @@ export class Convergence {
   private t = 0;
   private group = new Group();
   private light: { go: IUniform<number>; power: IUniform<number>; out: IUniform<number> } = { go: { value: 0 }, power: { value: 0 }, out: { value: 0 } };
+  /** Seconds of reading, and seconds of everything being drawn into the light. */
+  private reading = { value: 0 };
+  private pull = { value: 0 };
+  /** How much of the height a black bar covers. */
+  readonly bar = { value: 0 };
   private words: Mesh<InstancedBufferGeometry, ShaderMaterial> | null = null;
   private things = new Map<QuestionId, Artefact>();
   private thing: Artefact | null = null;
@@ -75,6 +84,8 @@ export class Convergence {
   private opened = 0;
   private lit = 0;
   running = false;
+  /** The artefact was there at once. */
+  again = false;
 
   constructor(data: Dataset, home: Map<string, StreamId>, private strength: number, private small: boolean, private changed: (phase: Phase) => void) {
     const at = new Map<string, Vector3>();
@@ -148,7 +159,12 @@ export class Convergence {
   }
 
   get view() {
-    return VIEWS[this.phase];
+    return this.phase === 'offering' ? { ...VIEWS.offering, seconds: this.offering } : VIEWS[this.phase];
+  }
+
+  /** Seconds the offering takes: long enough to read what rises. */
+  private get offering() {
+    return offeringOf(this.narrow);
   }
 
   /** Where the artefact is, for whoever wants to touch it; null while there is none. */
@@ -166,6 +182,7 @@ export class Convergence {
 
   /** Begin with a question; `again` goes straight to an artefact already found. */
   begin(question: QuestionId, lines: Quote[], again: boolean) {
+    this.again = again;
     this.thing?.group.removeFromParent();
     if (!this.things.has(question)) this.things.set(question, artefact(question));
     this.thing = this.things.get(question)!;
@@ -203,21 +220,25 @@ export class Convergence {
     this.t += dt;
     const lamp = this.phase === 'after' ? 0.7 : ['descent', 'ready', 'truth'].includes(this.phase) ? 0.42 : 0.26;
     this.dusk.value += (lamp - this.dusk.value) * (still ? 1 : 1 - Math.exp(-dt * 1.4));
-    const lasts = SECONDS[this.phase];
+    const lasts = this.phase === 'offering' ? this.offering : SECONDS[this.phase];
     if (!still && lasts && this.t >= lasts) this.next();
     const { phase, light, thing } = this;
     const t = still ? 99 : this.t;
-    crowd.mood = MOOD[phase] ?? null;
-    crowd.gale = phase === 'strain' ? 0.35 + within(t, 0, 5) : phase === 'offering' ? within(t, 2, 10) * 0.35 : 0;
+    // Their arms go up only toward the end.
+    const part = Math.min(1, t / this.offering);
+    crowd.mood = phase === 'offering' && part < 0.6 ? null : (MOOD[phase] ?? null);
+    crowd.gale = phase === 'strain' ? 0.35 + within(t, 0, 5) : phase === 'offering' ? within(part, 0.5, 1) * 0.35 : 0;
 
     const risen = PHASES.indexOf(phase);
-    light.go.value = phase === 'offering' ? t : phase === 'strain' ? 10 + t : 0;
+    light.go.value = phase === 'offering' ? part * 10 : phase === 'strain' ? 10 + t : 0;
     light.power.value = phase === 'strain' ? within(t, 0, 5.2) : 0;
     light.out.value = phase === 'offering' || phase === 'strain' ? 1 : 0;
-    if (this.words) this.words.visible = !still && light.out.value > 0;
+    this.reading.value = phase === 'offering' ? t : phase === 'strain' ? 999 : 0;
+    this.pull.value = phase === 'strain' && !still ? t : 0;
+    if (this.words) this.words.visible = phase === 'offering' || (phase === 'strain' && !still);
     crowd.offering.to.copy(MEET).setY(MEET.y + LOW);
     for (const [person, gift] of Object.entries(GIFTS)) {
-      const now = phase === 'offering' ? gift(t) : phase === 'strain' || (phase === 'silence' && !still) ? 1 : phase === 'descent' ? 1 - within(t, 1, 3) : 0;
+      const now = phase === 'offering' ? gift(t, this.offering) : phase === 'strain' || (phase === 'silence' && !still) ? 1 : phase === 'descent' ? 1 - within(t, 1, 3) : 0;
       if (now > 0) crowd.offering.along.set(person, now);
       else crowd.offering.along.delete(person);
     }
@@ -321,7 +342,7 @@ export class Convergence {
     return mesh;
   }
 
-  /** The lines, lettered on one sheet, and when each of them rises: slowly at first, and in the end too fast to read. */
+  /** The lines, lettered on one sheet, and when each of them rises. */
   private letter(lines: Quote[]) {
     if (this.words) {
       this.words.removeFromParent();
@@ -354,59 +375,85 @@ export class Convergence {
       g.font = `${50 * unit}px "Patrick Hand"`;
       const wide = Math.min(w - 60 * unit, Math.max(...split.map((line) => g.measureText(line).width)));
       g.filter = `blur(${10 * unit}px)`;
-      g.fillStyle = '#0b0a18b0';
+      g.fillStyle = '#0b0a18e0';
       g.fillRect(x - wide / 2, y + 24 * unit, wide, 130 * unit);
       g.filter = 'none';
       split.forEach((line, k) => write(line, x, y + (split.length === 1 ? 74 : 40 + k * 54) * unit, `${50 * unit}px "Patrick Hand"`, '#fff6e2'));
-      write(this.names.get(q.person) ?? '', x, y + 142 * unit, `${31 * unit}px "Londrina Solid"`, '#ffcf6b');
+      write(this.names.get(q.person) ?? '', x, y + 142 * unit, `${36 * unit}px "Londrina Solid"`, '#ffcf6b');
     });
     const texture = new CanvasTexture(sheet);
-    Object.assign(texture, { colorSpace: SRGBColorSpace, minFilter: LinearFilter, generateMipmaps: false });
+    Object.assign(texture, { colorSpace: SRGBColorSpace, minFilter: LinearMipmapLinearFilter, anisotropy: 4, premultiplyAlpha: false });
 
-    const count = 46;
+    // The first few settle in the sky and stay. Behind them come the rest, at the very end, too fast to read.
+    const { size, at: sky } = SKY[this.narrow ? 'narrow' : 'wide'];
+    const stay = Math.min(sky.length, lines.length);
+    const count = stay + 30;
     const plane = new PlaneGeometry(1, 1);
     const geometry = new InstancedBufferGeometry();
     geometry.instanceCount = count;
     geometry.setIndex(plane.index);
     geometry.setAttribute('position', plane.attributes.position as BufferAttribute);
     geometry.setAttribute('uv', plane.attributes.uv as BufferAttribute);
-    const [iRise, iCell] = [live(count, 4), live(count, 1)];
-    // Around the front, far enough apart that the first few can be read.
-    const SIDES = this.narrow ? [0, 0.12, -0.1] : [-0.85, 0.8, -0.1, -1.2, 1.15, 0.3, -0.55];
+    const [iFrom, iTime, iSlot, iCell] = [live(count, 3), live(count, 2), live(count, 3), live(count, 1)];
     for (let i = 0; i < count; i++) {
-      const x = i / count;
-      iRise.array.set([14.4 * (1 - (1 - x) ** 3.1), MathUtils.lerp(4.4, 0.55, x ** 0.6), SIDES[i % SIDES.length] + (chance(`${i}`, 55) - 0.5) * 0.3, i], i * 4);
-      iCell.array[i] = i % lines.length;
+      const line = i % lines.length;
+      // From whoever's words they are.
+      const from = this.arrangement.at.get(lines[line].person)!;
+      iFrom.array.set([from.x, from.y - LOW + 1.6, from.z], i * 3);
+      const x = (i - stay) / (count - stay);
+      iTime.array.set(i < stay ? [READING.first + i * READING.every, READING.rise] : [0.3 + 4 * (1 - (1 - x) ** 1.6), 1.1 - 0.5 * x], i * 2);
+      iSlot.array.set(i < stay ? [...sky[i], 1] : [0, 0, 0], i * 3);
+      iCell.array[i] = line;
     }
-    geometry.setAttribute('iRise', iRise);
-    geometry.setAttribute('iCell', iCell);
+    for (const [name, attribute] of Object.entries({ iFrom, iTime, iSlot, iCell })) geometry.setAttribute(name, attribute);
     const material = new ShaderMaterial({
       transparent: true, depthWrite: false, depthTest: false,
-      uniforms: { uMap: { value: texture }, uGo: this.light.go },
+      uniforms: { ...clock, uMap: { value: texture }, uRead: this.reading, uPull: this.pull, uBar: this.bar },
       vertexShader: /* glsl */ `
-        attribute vec4 iRise; attribute float iCell; uniform float uGo; varying vec2 vUv; varying float vShown, vFast;
+        attribute vec3 iFrom, iSlot; attribute vec2 iTime; attribute float iCell;
+        uniform float uRead, uPull, uBar, uTime; varying vec2 vUv; varying float vShown, vFast;
         void main() {
-          float u = (uGo - iRise.x) / iRise.y;
-          float e = pow(clamp(u, 0., 1.), 1.7);
-          float angle = iRise.z + e * 1.6 * sign(iRise.z + .001);
-          float r = mix(9., .4, e);
-          vec3 p = vec3(sin(angle) * r, mix(4.6, ${MEET.y.toFixed(1)}, e), cos(angle) * r);
-          vFast = smoothstep(2.2, .7, iRise.y);
-          vShown = smoothstep(0., .14, u) * (1. - smoothstep(.72, 1., u));
+          float stays = iSlot.z;
+          vec3 from = (modelViewMatrix * vec4(iFrom, 1.)).xyz;
+          vec3 meet = (modelViewMatrix * vec4(0., ${MEET.y.toFixed(1)}, 0., 1.)).xyz;
+          // Places in the sky belong to the picture, not the world, so that the camera never carries them off.
+          const float deep = 12.;
+          vec2 half_ = deep / vec2(projectionMatrix[0][0], projectionMatrix[1][1]);
+          vec2 drift = vec2(sin(uTime * .31 + iCell * 2.), sin(uTime * .43 + iCell * 3.7)) * .004;
+          vec3 slot = vec3((vec2(iSlot.x, 1. - 2. * mix(uBar, 1. - uBar, iSlot.y)) + drift) * half_, -deep);
+          float wide = half_.x * 2. * ${size.toFixed(3)};
+          float u = ((stays > .5 ? uRead : uPull) - iTime.x) / iTime.y;
+          float rise = smoothstep(0., 1., clamp(u, 0., 1.));
+          // In the end all of them go into the light, one after another.
+          float pull = pow(clamp((uPull - .4 - iCell * .14) / 1.5, 0., 1.), 2.2);
+          vec3 view; float size;
+          if (stays > .5) {
+            // Scales with its distance on the way, so that it seems to grow as it comes near.
+            view = mix(mix(from, slot, rise), meet, pull);
+            size = mix(mix(wide * .5, wide, rise), wide * .25, pull);
+            vShown = smoothstep(0., .25, u) * (1. - smoothstep(.75, 1., pull));
+            vFast = pull;
+          } else {
+            float e = pow(clamp(u, 0., 1.), 1.6);
+            view = mix(from, meet, e) + vec3(0., 0., 3.);
+            size = mix(13., 2.5, e);
+            vShown = smoothstep(0., .2, u) * (1. - smoothstep(.7, 1., u));
+            vFast = 1.;
+          }
           vUv = vec2((mod(iCell, ${columns}.) + uv.x) / ${columns}., 1. - (floor(iCell / ${columns}.) + 1. - uv.y) / ${rows}.);
-          vec4 view = modelViewMatrix * vec4(p, 1.);
-          float size = ${this.narrow ? '4.6' : '2.5'} * (1. - .75 * e);
-          view.xy += position.xy * vec2(${(w / h).toFixed(3)}, 1. + vFast * 1.5) * size;
-          gl_Position = projectionMatrix * view;
-          if (u <= 0. || u >= 1.) gl_Position = vec4(2., 2., 2., 1.);
+          view.xy += position.xy * vec2(1., ${(h / w).toFixed(4)} * (1. + vFast)) * size;
+          gl_Position = projectionMatrix * vec4(view, 1.);
+          if (u <= 0. || vShown <= 0.) gl_Position = vec4(2., 2., 2., 1.);
         }`,
       fragmentShader: /* glsl */ `
         uniform sampler2D uMap; varying vec2 vUv; varying float vShown, vFast;
         void main() {
-          vec4 c = vec4(0.);
-          for (int i = 0; i < 5; i++) c += texture2D(uMap, vUv + vec2(0., (float(i) - 2.) * vFast * .09 / ${rows}.));
-          c /= 5.;
-          gl_FragColor = vec4(c.rgb / max(c.a, .001), c.a * vShown);
+          vec4 c = texture2D(uMap, vUv);
+          if (vFast > .02) {
+            c = vec4(0.);
+            for (int i = 0; i < 11; i++) c += texture2D(uMap, vUv + vec2(0., (float(i) - 5.) * vFast * .045 / ${rows}.)) / 11.;
+          }
+          gl_FragColor = vec4(c.rgb, c.a * vShown);
           #include <colorspace_fragment>
         }`,
     });

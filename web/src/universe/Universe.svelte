@@ -5,6 +5,7 @@
   import Bubble from './Bubble.svelte';
   import Clip from './Clip.svelte';
   import Murmur from './Murmur.svelte';
+  import Questions from './Questions.svelte';
   import Ritual from './Ritual.svelte';
   import Search from '../Search.svelte';
   import { AXES, keyOf, loadDrafts, type AxisId } from '../lib/character';
@@ -16,6 +17,7 @@
   import type { Phase } from './convergence';
   import type { Persona } from './figures';
   import { FILMS } from './films';
+  import { bar } from './letterbox';
   import { QUESTIONS, type QuestionId } from './questions';
   import type { Dwellers, QuoteTheme } from './stage';
   import type { Turn } from './voices';
@@ -30,6 +32,7 @@
   /** Places that are not arrangements of the map, and have a way in of their own. */
   const ELSEWHERE: Place[] = ['together', 'convergence', 'cinema', 'advert'];
   const ANSWERS = 'universe-answers';
+  const INSIGHT = 'universe-insight';
   /** On a first visit the joke on the loading screen gets at least this long, in milliseconds, however fast the page is. */
   const NOTHING_TO_LOAD = 2000;
   const JOKE_SEEN = 'universe-joke-seen';
@@ -79,6 +82,12 @@
   const ritual = $derived(question && (asked || again) ? question : null);
   let phase = $state<Phase>('question');
   let answered = $state.raw<QuestionId[]>(recall());
+  /** For every question answered, the lines that went into its artefact, by their ids. */
+  let offered = $state.raw<Partial<Record<QuestionId, string[]>>>(recallLines());
+  const insight = $derived.by(() => {
+    const byId = new Map(data?.quotes.map((q) => [q.id, q]));
+    return Object.fromEntries(Object.entries(offered).map(([id, lines]) => [id, lines.flatMap((l) => byId.get(l) ?? [])])) as Partial<Record<QuestionId, Quote[]>>;
+  });
   let murmurs = $state.raw<Thought[]>([]);
   let near = $state(false);
   let film = $state<HTMLElement>();
@@ -94,7 +103,23 @@
       return [];
     }
   }
+  function recallLines(): Partial<Record<QuestionId, string[]>> {
+    try {
+      return JSON.parse(localStorage.getItem(INSIGHT) ?? '{}') ?? {};
+    } catch {
+      return {};
+    }
+  }
+  function keep(key: string, value: string) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // Then it lasts until the page is closed.
+    }
+  }
   function ask(id: QuestionId, once: boolean) {
+    // The same one once more: the address stays as it is, so the world has to be told.
+    if (ritual?.id === id && again === once) return world?.repeat();
     asked = true;
     go({ place: 'convergence', person: null, extra: once ? `${id}.again` : id });
   }
@@ -103,13 +128,14 @@
   }
   function enter(to: Phase) {
     phase = to;
-    if (to !== 'after' || !question || answered.includes(question.id)) return;
-    answered = [...answered, question.id];
-    try {
-      localStorage.setItem(ANSWERS, answered.join(' '));
-    } catch {
-      // Then the pedestals stay until the page is closed.
+    if (to !== 'after' || !question) return;
+    if (!again) {
+      offered = { ...offered, [question.id]: world!.insight.map((q) => q.id) };
+      keep(INSIGHT, JSON.stringify(offered));
     }
+    if (answered.includes(question.id)) return;
+    answered = [...answered, question.id];
+    keep(ANSWERS, answered.join(' '));
   }
 
   function go(to: { place?: Place; person?: string | null; extra?: string }) {
@@ -182,6 +208,10 @@
   /** What the card, the heading and the controls leave free for faces and bubbles. */
   function room() {
     const narrow = innerWidth < 720;
+    if (ritual) {
+      const edge = bar(innerWidth, innerHeight) * innerHeight + 10;
+      return { left: 12, top: edge + (narrow ? 62 : 0), right: innerWidth - 12, bottom: innerHeight - edge };
+    }
     const panel = card?.getBoundingClientRect();
     const floor = dock?.getBoundingClientRect().top ?? innerHeight;
     return {
@@ -346,7 +376,7 @@
     {#if ritual}
       {#key ritual.id}
         <Ritual
-          question={ritual} {phase} {still} {answered} count={people.size} insight={again ? [] : (phase === 'after' ? world!.insight : [])} name={(id) => people.get(id)?.name ?? ''}
+          question={ritual} {phase} {still} {answered} count={people.size} {insight} name={(id) => people.get(id)?.name ?? ''}
           bind:silent bind:film onnext={proceed} onskip={() => world?.skip()} onask={ask} onleave={() => go({ place: 'multiverse' })}
         />
       {/key}
@@ -354,14 +384,7 @@
       <div class="ask">
         <h2>The Convergence</h2>
         <p>Everyone combines everything they have seen into one artefact. It can answer one great question.</p>
-        <div>
-          {#each question ? [question] : QUESTIONS as q (q.id)}
-            <div class="choice">
-              <button onclick={() => ask(q.id, false)}><span>{q.text}</span> <b>Combine their powers</b></button>
-              {#if answered.includes(q.id)}<button class="minor" onclick={() => ask(q.id, true)}>Skip the ritual, open {q.artefact}</button>{/if}
-            </div>
-          {/each}
-        </div>
+        <Questions {answered} {insight} name={(id) => people.get(id)?.name ?? ''} linked={question?.id} onask={ask} />
         <button class="minor" onclick={() => go({ place: 'assemble' })}>Some other time</button>
       </div>
     {:else if place === 'advert'}
@@ -540,14 +563,6 @@
   .ask { position: absolute; z-index: 2; inset: 0; display: grid; align-content: center; justify-items: center; gap: 1.2rem; padding: 1rem; overflow: auto; text-align: center; background: radial-gradient(ellipse at 50% 50%, #05040fee, #05040fa0); }
   .ask h2 { font-size: clamp(2.6rem, 7vw, 5.4rem); color: var(--gold); text-shadow: 0 0 50px #ff9c3a80; }
   .ask p { margin: 0; max-width: 34rem; font-size: 1.3rem; text-wrap: balance; }
-  .ask > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4rem; margin: 0.6rem 0; }
-  .choice { display: grid; align-content: start; gap: 0.8rem; justify-items: center; width: min(22rem, 100%); }
-  .choice button:first-child {
-    width: 100%; padding: 1.4rem 1.2rem 1.2rem; font: 900 1.85rem/1.02 'Londrina Solid', sans-serif; text-wrap: balance; color: var(--ink); background: var(--paper); cursor: pointer;
-    border: 3px solid var(--ink); box-shadow: 0 0 0 4px var(--paper); border-radius: 16px 10px 18px 11px / 11px 17px 10px 15px;
-  }
-  .choice button:first-child:hover { background: var(--gold); box-shadow: 0 0 0 4px var(--gold), 0 0 60px #ffb84daa; }
-  .choice b { display: block; margin: 0.8rem 0 0; font-size: 1.1rem; }
   .screen { position: absolute; z-index: 1; }
   .films { display: grid; gap: 0.5rem; width: min(16.5rem, 100%); font-size: 1rem; line-height: 1.25; }
   .films button { padding: 0.5rem 0.7rem; font: inherit; line-height: 1.2; text-align: left; color: inherit; background: #fffaf0; border: 1.5px dashed var(--ink); border-radius: 6px; cursor: pointer; }
@@ -631,7 +646,6 @@
     .themes { max-height: 55dvh; }
     .films { gap: 0.35rem; width: 100%; font-size: 0.95rem; }
     .ask { gap: 0.8rem; }
-    .choice button:first-child { font-size: 1.5rem; padding: 1rem; }
     select { font-size: 16px; }
     article { inset: auto 0.8rem 0.9rem; top: auto; width: auto; max-height: 52%; transform: rotate(-0.4deg); padding: 1rem 1.1rem 0.9rem; }
     .head { width: 4.4rem; height: 5rem; }
