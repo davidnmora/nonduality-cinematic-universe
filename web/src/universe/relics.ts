@@ -5,7 +5,7 @@ import { cutout, discard, plate, tint } from './cutout';
 import { GOLD, PAINT, PAPER } from './look';
 import { QUESTIONS, type QuestionId } from './questions';
 
-const SPOTS: Record<QuestionId, Vector3> = { enlightenment: new Vector3(-7, -5, 19.5), self: new Vector3(-13.5, -5.4, 20), awake: new Vector3(-19.5, -6.5, 20.3) };
+const SPOTS: Record<QuestionId, Vector3> = { enlightenment: new Vector3(-3, -5.6, 20), self: new Vector3(-8.8, -5.8, 20), awake: new Vector3(-14.6, -6, 20) };
 
 export class Relics {
   readonly group = new Group();

@@ -1,5 +1,5 @@
 /** Where everyone stands: seven floating islands, with people beside those they are tied to, and the group pose around the light. */
-import { Vector3 } from 'three';
+import { MathUtils, Vector3 } from 'three';
 import type { Dataset } from '../lib/data';
 import { homeStream, STREAMS, type StreamId } from '../lib/streams';
 import { settle } from './arrangement';
@@ -13,8 +13,6 @@ export interface Island {
   aside?: string;
   center: Vector3;
   radius: number;
-  /** How far round to the right its name hangs, as an angle; at the front if not given. */
-  sign?: number;
 }
 
 /** Height of the ground above an island's rim, so those at the back look over those in front. */
@@ -25,11 +23,13 @@ export const groundAt = (island: Island, x: number, z: number) => {
 };
 
 /** What this world calls them; the map keeps the plain names. */
-const NAMES: Partial<Record<StreamId, { name?: string; aside?: string; sign?: number }>> = {
+const NAMES: Partial<Record<StreamId, { name?: string; aside?: string }>> = {
   mystics: { name: 'Making Abraham nonproud' },
   open: { name: 'Pathless path', aside: '(or whatever)' },
-  advaita: { sign: 1.05 }, // clear of the buttons
 };
+
+/** Whose name lies on the ground at the front: its cliff is behind the page's buttons. */
+export const GROUNDED: StreamId = 'advaita';
 
 /** What visitors to an island hear: two lines each, picked by hand, by their ids in the quotes and the banter. */
 export const WELCOME: Record<StreamId, [string, string]> = {
@@ -44,13 +44,13 @@ export const WELCOME: Record<StreamId, [string, string]> = {
 
 /** Island centres. Streams with many ties between them are neighbours, and those further back float higher. */
 const PLACES: Record<StreamId, [number, number, number]> = {
-  theravada: [-16, 3.8, -15],
-  tibetan: [1, 3.5, -20.8],
-  mystics: [17.5, 3.4, -14.5],
-  zen: [-22, -2.5, 6.5],
+  theravada: [-15.5, 4, -15],
+  tibetan: [0.5, 2.8, -20.8],
+  mystics: [15.5, 4.4, -14.5],
+  zen: [-22.5, -2.5, 7.5],
   open: [0, 0, 0],
   modern: [21.5, -1.5, 4.5],
-  advaita: [11, -4.5, 20.5],
+  advaita: [11, -4.8, 20.5],
 };
 
 /** People take this much more room than they need, so that the ties between them can be seen. */
@@ -100,10 +100,11 @@ function gather(data: Dataset, members: Map<string, Member>, islands: Island[]) 
   const room = (rounds: number) => {
     for (const group of groups) {
       settle(group, (s, i) => {
-        const { radius } = group[i].island;
+        const { radius, id } = group[i].island;
         const k = (radius - 1.3) / Math.hypot(s.x, s.z);
         if (k < 1) [s.x, s.z] = [s.x * k, s.z * k];
-        s.z = Math.max(s.z, -radius * 0.4); // the landmark stands behind them
+        // In front of the landmark, and not so far back that they hide the name of an island behind; at the front there is room for names.
+        s.z = MathUtils.clamp(s.z, -radius * (id === 'open' || id === GROUNDED ? 0.55 : 0.4), radius * (id === GROUNDED ? 0.45 : 0.68));
       }, rounds);
     }
   };

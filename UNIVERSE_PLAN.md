@@ -240,16 +240,18 @@ As built, 6a against what was there before:
 | Typical distance | Before | Now |
 |---|---|---|
 | Teacher to student | 4.5 | 3.0 |
-| People who spent time together | 8.2 | 4.0 |
-| Influence | 14.6 | 10.8 |
+| People who spent time together | 8.2 | 3.2 |
+| Influence | 14.6 | 11.1 |
 | People who appeared together | 11.9 | 9.5 |
-| Longest teaching tie | 25.7 | 16.0 |
+| Longest teaching tie | 25.7 | 16.8 |
 
 People stand 1.3 times further apart than they need to (`ROOMY`), so that the ties between them can be seen; closer together, teacher and student came to 2.3.
 
 **6a. The Multiverse** (done 2026-12-31). Weights are in `bonds.ts`, for 6b and 6c too; placing is `gather` in `multiverse.ts`. "Spent time with" and "asked to teach" are painted like
 teaching, only thinner, since the card calls them teachers and students as well. Advaita moved to the front right, and the artefacts' pedestals to the front left. Painted ties show by themselves
 only here: in the advert they were a tangle.
+From David after a first look: no mountain on Advaita and no boats on the Pathless path, which hid what was behind them. An island's name is part of the scene: it hangs on the front cliff, and whatever is in front
+of it covers it, so places are chosen to keep all seven clear. Advaita's lies on the ground at the front, because the buttons cover its cliff. People keep off the back edges, where their heads would hide a name.
 - Placing (`multiverse.ts`): ties alone decide, in both directions, and ties to other islands pull people toward that shore. Age plays no part.
 - Islands closer together, with less difference in height. Modern nonduality, the Pathless path and Advaita share the most ties (33, 20 and 10), so they stay neighbours.
 - Camera higher: `rise` from 0.2 to about 0.5. This shows who stands near whom in depth too, and threads over the ground instead of behind heads. Judge it by eye: faces must stay large.

@@ -261,7 +261,7 @@ export class World {
     const manner = new Map();
     this.islands = {
       at, manner, scenery,
-      view: { target: new Vector3(0, -2.5, 1), wide: 33, high: 23.5, rise: 0.55 },
+      view: { target: new Vector3(0, -3.5, 1), wide: 33, high: 23.5, rise: 0.55 },
       bounds: { low: new Vector3(-34, -12, -33), high: new Vector3(34, 18, 33), far: 125 },
     };
     this.poster = { ...this.islands, manner: new Map(data.people.map((p) => [p.id, { bare: true }])), at: groupPose(data, home), view: { target: new Vector3(0, 10, 4), wide: 27, high: 14, rise: 0.02 } };

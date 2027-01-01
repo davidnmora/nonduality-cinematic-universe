@@ -6,7 +6,7 @@ import {
 import type { StreamId } from '../lib/streams';
 import { cutout, plate, tint } from './cutout';
 import { chance, INK, PAINT, PAPER } from './look';
-import { groundAt, type Island } from './multiverse';
+import { GROUNDED, groundAt, type Island } from './multiverse';
 
 const at = (g: BufferGeometry, x: number, y: number, z: number, turn = 0) => g.rotateY(turn).translate(x, y, z);
 
@@ -115,15 +115,6 @@ function landmark(id: StreamId, r: number): BufferGeometry[] {
         boulder(-r * 0.6, back * 0.78, 0.6, id + 1),
         boulder(r * 0.74, back * 0.55, 0.8, id + 2),
       ];
-    case 'open': {
-      const hull = new SphereGeometry(1, 16, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2).scale(1.9, 0.75, 0.8);
-      const boat = (x: number, z: number, turn: number) => [
-        tint(at(hull.clone(), x, 0.42, z, turn), WOOD),
-        tint(at(new CylinderGeometry(0.06, 0.06, 3, 6).translate(0, 1.4, 0), x, 0.4, z, turn), WOOD),
-        tint(at(new ConeGeometry(1, 2.2, 3).scale(1, 1, 0.12).translate(0.1, 1.9, 0), x, 0.4, z, turn), SNOW, 0),
-      ];
-      return [...boat(-r * 0.9, back * 0.7, 0.5), ...boat(r * 0.86, back * 0.78, -0.4)];
-    }
     case 'modern': {
       // Where a teaching is given these days: an armchair, a side table, flowers.
       const seat = color.clone().lerp(PAPER, 0.15);
@@ -140,12 +131,16 @@ function landmark(id: StreamId, r: number): BufferGeometry[] {
         ...petals,
       ];
     }
-    case 'advaita': {
-      const hill = new Color('#b8674a');
-      return [peak(0, back - 0.4, 6.4, 4.2, hill, null, 'arunachala'), peak(-4, back + 0.4, 3.2, 2.8, hill, null, 'foothill'), boulder(r * 0.7, back * 0.6, 0.8, id, hill), tint(new ConeGeometry(0.42, 1.3, 7).translate(0, 6.7, back - 0.4), new Color('#ffcf5a'), 0)];
-    }
+    // Nothing here, so that nobody behind is hidden.
+    case 'open': case 'advaita':
+      return [];
   }
 }
+
+const ornaments = (island: Island) => {
+  const parts = landmark(island.id, island.radius);
+  return parts.length ? [cutout(parts)] : [];
+};
 
 export async function buildIslands(islands: Island[]) {
   const group = new Group();
@@ -153,21 +148,33 @@ export async function buildIslands(islands: Island[]) {
   for (const island of islands) {
     const g = new Group();
     g.position.copy(island.center);
-    const body = new Group().add(ground(island), cutout(landmark(island.id, island.radius)));
+    const body = new Group().add(ground(island), ...ornaments(island));
     g.add(body);
     const color = PAINT[island.id].clone().lerp(PAPER, 0.5);
     const signs: (typeof parts)[number]['signs'] = [];
-    for (const [text, high, y] of [[island.name, 1.8, -2], [island.aside, 1.45, -3.05]] as const) {
+    // The name hangs on the cliff at the front, turned up a little, where nobody stands.
+    const board = new Group();
+    if (island.id === GROUNDED) {
+      board.position.set(0, groundAt(island, island.center.x, island.center.z + island.radius * 0.76) + 0.5, island.radius * 0.76);
+      board.rotation.x = -0.75;
+    } else {
+      board.position.set(0, -1.5, island.radius * 1.14);
+      board.rotation.x = -0.35;
+    }
+    g.add(board);
+    for (const [text, high, y] of [[island.name, 2, 0], [island.aside, 1.4, -1.15]] as const) {
       if (!text) continue;
-      const mesh = await plate(text, color, high);
-      const turn = island.sign ?? 0;
-      const out = island.radius + (turn ? 2.5 : 1.2); // beside the island it needs room for its own width
-      mesh.position.set(Math.sin(turn) * out, turn ? y + 2.2 : y, Math.cos(turn) * out);
+      const mesh = await plate(text, color, high, [9, 15], [900, 901], true);
+      mesh.position.y = y;
       mesh.geometry.computeBoundingBox();
       const { x } = mesh.geometry.boundingBox!.max;
+      // No wider than the cliff.
+      const fit = Math.min(1, (island.radius * 0.8) / x);
+      mesh.userData.fit = fit;
+      mesh.scale.setScalar(fit);
       // The lettering fills about two thirds of its plate's height.
-      signs.push({ mesh, half: { x, y: high * 0.36 } });
-      g.add(mesh);
+      signs.push({ mesh, half: { x: x * fit, y: high * 0.36 } });
+      board.add(mesh);
     }
     parts.push({ id: island.id, body, signs });
     group.add(g);
@@ -191,7 +198,7 @@ export async function buildIslands(islands: Island[]) {
   };
   /** The island under the pointer: its name grows a little. */
   const point = (id: StreamId | null) => {
-    for (const part of parts) for (const { mesh } of part.signs) mesh.scale.setScalar(part.id === id ? 1.1 : 1);
+    for (const part of parts) for (const { mesh } of part.signs) mesh.scale.setScalar(mesh.userData.fit * (part.id === id ? 1.1 : 1));
   };
   return { group, pick, point };
 }
