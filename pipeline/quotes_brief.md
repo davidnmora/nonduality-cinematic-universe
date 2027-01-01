@@ -22,7 +22,8 @@ Row shapes: `data/schema/quotes.schema.json` and `data/schema/media.schema.json`
 - `attribution`: `own_words` (their language), `translated`, or `attributed` (tradition or a later book credits it to them; true of most
   sayings of the Buddha, Bodhidharma, Laozi and the Zen ancestors). `work` names the book, talk or page, with the translator.
 - `source`: the page holding the words. YouTube captions are allowed when nothing written exists: they have no punctuation and mishear
-  names, so take a passage without errors and copy it exactly as captioned.
+  names, so take a passage without errors, put it in `verbatim` exactly as captioned, and tidy it in `text`: capitals and punctuation, no "um",
+  repeated words or false starts, small slips of grammar fixed. Keep the speaker's own words, voice and meaning; never add an idea.
 - `date` only when the source gives it. `id` is `person/1`, `person/2`, ... with the best quote first.
 - Two quotes, or none, is better than a doubtful third.
 

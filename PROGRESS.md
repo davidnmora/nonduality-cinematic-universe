@@ -133,6 +133,9 @@
    correct; a person who is added later must be put in a tribe there). Power Levels lost its height axis. *Deepest truths ever* is under the topics, opens a warning sign, and the three questions are glowing doors. Second round, same day: camps placed by kinship and no longer in rows, teaching ties, speech on
    pointing, works only for whoever is chosen, letting go by zooming out or moving away.
 
+28. **Quotes from YouTube captions are tidied**, at David's request (2026-12-31): capitals, punctuation, no "um", repeated words or false starts. Where the words themselves changed, the
+   caption is kept in `verbatim`, which `make sources` checks; it is not shown. Every other quote now starts with a capital and ends with a stop, its words untouched.
+
 **Next:** the Universe page; its plan and state are in `UNIVERSE_PLAN.md`.
 
 ## Reviewed by David (2026-12-30)

@@ -28,7 +28,13 @@
         "type": "string",
         "minLength": 10,
         "maxLength": 350,
-        "description": "Exact words from the source"
+        "description": "As shown. Words from writing are exact (the first capital and the last stop may be ours); speech from automatic captions is tidied"
+      },
+      "verbatim": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 350,
+        "description": "The words as captioned, when tidying changed them; make sources checks these"
       },
       "context": {
         "type": "string",

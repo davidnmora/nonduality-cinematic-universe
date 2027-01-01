@@ -132,8 +132,8 @@ def check_quote(r):
 
 
 def as_evidence(quote):
-    """A person's quote, in the shape check_quote reads."""
-    return {"id": quote["id"], "source": quote["source"], "evidence": quote["text"]}
+    """A person's quote, in the shape check_quote reads: as captioned, if the text shown was tidied."""
+    return {"id": quote["id"], "source": quote["source"], "evidence": quote.get("verbatim", quote["text"])}
 
 
 def check_url(item):

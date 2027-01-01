@@ -41,7 +41,7 @@ One JSON file, `data/research/humor-<group>.json`: `{"people": [], "quotes": [..
 - Captions: `captions(video_id, ytdlp)` in `pipeline/check_sources.py` downloads and caches them in `data/raw/captions/*.json3`, whose events have
   `tStartMs`. One download at a time, 10 seconds apart; after two refusals (429), stop downloading for good and use what is cached or written.
   Pick videos by title from `data/media.json` (blooper, funny, comedy, laughing, live, conversation). Captions mishear, so choose passages
-  without errors and copy them exactly as captioned.
+  without errors, copy them exactly as captioned into `verbatim`, and tidy them in `text` (see `quotes_brief.md`).
 
 ## Rules
 
