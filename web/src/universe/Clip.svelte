@@ -3,7 +3,7 @@
   import ExternalLink from '../ExternalLink.svelte';
 
   /**
-   * One part of one video, in YouTube's own player without its controls, from one second to another, over our own progress bar.
+   * One part of one video, in YouTube's own player without its control bar, from one second to another, over our own progress bar.
    * Mounted before it is `playing`, it gets ready out of sight: it plays without sound until there is a picture, and waits at the start.
    */
   interface Props {
@@ -23,7 +23,7 @@
   const ERRORS = [2, 100, 101, 150, 153];
 
   const src = $derived.by(() => {
-    const query = new URLSearchParams({ autoplay: '1', controls: '0', disablekb: '1', iv_load_policy: '3', enablejsapi: '1', playsinline: '1', rel: '0', start: `${Math.floor(from)}`, origin: location.origin });
+    const query = new URLSearchParams({ autoplay: '1', controls: '0', iv_load_policy: '3', enablejsapi: '1', playsinline: '1', rel: '0', start: `${Math.floor(from)}`, origin: location.origin });
     // Only how it begins: a clip that starts to play must not load again.
     if (!untrack(() => playing)) query.set('mute', '1');
     if (to !== undefined) query.set('end', `${Math.ceil(to)}`);
@@ -36,15 +36,13 @@
   let whole = $state(0);
   /** By the visitor, or by a browser that wants a click first. */
   let paused = $state(false);
-  let running = $state(false);
   const length = $derived(Math.max(0, (to ?? whole) - from));
   const gone = $derived(Math.min(length, Math.max(0, now - from)));
   const left = $derived(Math.ceil(length - gone));
   const clock = (s: number) => `${Math.floor(s / 60)}:${`${s % 60}`.padStart(2, '0')}`;
 
-  /** The clip that is on the page: starts with sound, or pauses. */
+  /** Starts the clip that is on the page, with sound. */
   let start = $state.raw<() => void>();
-  let pause = $state.raw<() => void>();
   $effect(() => {
     if (playing) start?.();
   });
@@ -56,7 +54,7 @@
     const early = !untrack(() => playing);
     let [heard, played, ended, primed] = [false, false, false, !early];
     now = whole = 0;
-    paused = running = false;
+    paused = false;
     let calls = 0;
     let timer = 0;
 
@@ -94,7 +92,6 @@
         return;
       }
       paused = s === 2;
-      running = s === 1 || s === 3;
       if (s === 1) played = true;
       if (s === 0 && played) end();
     };
@@ -126,9 +123,8 @@
     window.addEventListener('message', hear);
     frame.addEventListener('load', loaded);
     start = begin;
-    pause = () => command('pauseVideo');
     return () => {
-      start = pause = undefined;
+      start = undefined;
       clearInterval(timer);
       window.removeEventListener('message', hear);
       frame.removeEventListener('load', loaded);
@@ -150,8 +146,6 @@
       </div>
       <span class={{ paused }}>{paused ? 'Paused' : length ? clock(left) : ''}</span>
     </div>
-    <!-- Over YouTube's player, which would bring out its controls under a pointer. -->
-    <button aria-label={running ? 'Pause' : 'Play'} onclick={() => (running ? pause : start)?.()}></button>
   </div>
 {/if}
 
@@ -166,8 +160,6 @@
   /* Not at once: every clip that was waiting is paused for a moment. */
   .paused { animation: late 0.3s 0.8s backwards; }
   @keyframes late { from { opacity: 0; } }
-  button { position: absolute; inset: 0; padding: 0; background: none; border: 0; cursor: pointer; }
-  button:focus-visible { outline: 3px solid #ffcf6b; outline-offset: -3px; }
   .card {
     box-sizing: border-box; display: grid; place-content: center; justify-items: center; gap: 0.7rem; width: 100%; height: 100%; padding: 1rem 1.4rem; overflow: auto; text-align: center;
     color: #1c1826; background: #f7efdd; border: 2.5px solid #1c1826; border-radius: 13px 9px 14px 10px / 10px 14px 9px 13px; font: 1.06rem/1.4 'Patrick Hand', system-ui, sans-serif;
