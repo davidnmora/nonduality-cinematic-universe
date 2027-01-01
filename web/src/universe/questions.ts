@@ -43,7 +43,7 @@ export const QUESTIONS: Question[] = [
     artefact: 'The Borrowed Glasses',
     themes: ['seeing', 'awakening', 'fear-loss'],
     // Filmed upright. The rest of it is an announcement of a show.
-    clip: { video: 'TDse7XKyFXY', title: 'Never try on your friend’s glasses, by $20 Sandwich Comedy', from: 0, to: 32, tall: true },
+    clip: { video: 'TDse7XKyFXY', title: 'Never try on your friend’s glasses, by $20 Sandwich Comedy', from: 0, to: 28, tall: true },
     awe: [
       'To see. And then to hand them back.', 'I was offered those glasses. I said I was fine.', 'My face has always had features?', 'Kitchen or living room. Nobody has ever known.',
       'The black hole. So familiar. So cosy.', 'I only wanted to look good in them.', 'Thirty years I squinted, and called it practice.', 'Put them back. Put them back.',

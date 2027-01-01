@@ -88,7 +88,7 @@ It replaces the two hidden shrines. A button that glows a little too seriously, 
 |---|---|---|
 | **What is the secret to direct enlightenment?** | **The Final Scripture**, a huge book bound in chains | [Key & Peele, continental breakfast](https://www.youtube.com/watch?v=yPhLlniGGVs), 2:46 to 3:05 |
 | **What is the nature of self and suffering?** | **The Unstruck Song**, a humming golden orb | [I'm Mr. Meeseeks](https://www.youtube.com/watch?v=eKBbUdfvwrU) |
-| **If awakening is so wonderful, why isn't everyone awake?** (David, 2026-12-31) | **The Borrowed Glasses**, huge, golden, and folded until touched | [Trying on a friend's glasses](https://www.youtube.com/watch?v=TDse7XKyFXY), 0:00 to 0:32, filmed upright: suddenly the world has features, and then back to the comfort of not seeing |
+| **If awakening is so wonderful, why isn't everyone awake?** (David, 2026-12-31) | **The Borrowed Glasses**, huge, golden, and folded until touched | [Trying on a friend's glasses](https://www.youtube.com/watch?v=TDse7XKyFXY), 0:00 to 0:28, filmed upright: suddenly the world has features, and then back to the comfort of not seeing |
 
 Each question has its own offering: the quotes that rise into the light in step 3 are real ones on that question's themes
 (awakening, seeking and inquiry; no self, suffering and thoughts; seeing, awakening and fear). So the build-up is sincere, and the answer is not. After an
