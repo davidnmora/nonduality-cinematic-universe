@@ -116,9 +116,8 @@
     {#if before}
       {#if still}<button onclick={() => onnext()}>Next</button>{/if}
       <button class="minor" onclick={onskip}>Skip the ritual</button>
-    {:else}
-      <button class="minor" onclick={onleave}>Leave</button>
     {/if}
+    <button class="minor" onclick={onleave}>Exit</button>
   </div>{/if}
 </div>
 
@@ -196,7 +195,7 @@
     .narrator.low { bottom: calc(var(--bar) + 4.2rem); height: auto; }
     .in-descent .narrator, .in-theatre .narrator, .ready { --under: calc(var(--bar) + 0.74 * (100dvh - 2 * var(--bar))); }
     .after { font-size: 1.2rem; }
-    .corner { left: 1rem; right: 1rem; bottom: calc(var(--bar) + 0.8rem); height: auto; justify-content: center; }
+    .corner { left: 1rem; right: 1rem; bottom: calc(var(--bar) + 0.8rem); height: auto; flex-wrap: wrap; justify-content: center; }
     .film button { bottom: calc(var(--bar) + 5.6rem); }
   }
 </style>

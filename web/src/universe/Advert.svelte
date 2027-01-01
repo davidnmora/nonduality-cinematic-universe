@@ -43,7 +43,7 @@
     {/if}
   {/each}
   {#if scene}
-    <button class="skip" onclick={skip}>Skip</button>
+    <div class="corner"><button onclick={skip}>Skip</button><button onclick={onleave}>Exit</button></div>
   {:else}
     <div class="stamp" role="status">
       <p>Nonduality</p>
@@ -76,8 +76,9 @@
   }
   .buttons :global(a) { text-decoration: none; }
   button:hover, .buttons :global(a:hover), .gold { background: #ffcf6b; }
-  .skip { position: absolute; right: 1.4rem; bottom: 2dvh; color: #f7efdd; background: #1c1826; border-color: #f7efdd; box-shadow: none; }
-  .skip:hover { color: #1c1826; }
+  .corner { position: absolute; right: 1.4rem; bottom: 2dvh; display: flex; gap: 0.7rem; }
+  .corner button { color: #f7efdd; background: #1c1826; border-color: #f7efdd; box-shadow: none; }
+  .corner button:hover { color: #1c1826; }
   :focus-visible { outline: 3px solid #ffcf6b; outline-offset: 5px; }
   @media (prefers-reduced-motion: reduce) { .bar, .card, .stamp { animation: none; } }
 </style>
