@@ -131,23 +131,34 @@ export async function nameAtlas(names: string[]): Promise<Atlas & { widths: numb
   return { ...finish(sheet, columns, rows), widths };
 }
 
-/** One line of big lettering on its own picture, with its width over its height. */
+/** One line of big lettering on its own picture, with its width over its height. Words in brackets are smaller than their brackets, or "(" would read as a C. */
 export async function banner(text: string, color: string) {
   await document.fonts.load('900 120px "Londrina Solid"').catch(() => []);
   const [, probe] = canvas(1, 1);
-  const font = '900 120px "Londrina Solid"';
-  probe.font = font;
-  probe.letterSpacing = '6px';
-  const [el, g] = canvas(Math.ceil(probe.measureText(text.toUpperCase()).width) + 60, 170);
-  g.font = font;
-  g.letterSpacing = '6px';
+  const aside = /^\((.+)\)$/.exec(text.toUpperCase());
+  let width = 0;
+  const runs = (aside ? ['(', aside[1], ')'] : [text.toUpperCase()]).map((words, i) => {
+    const font = `900 ${aside && i === 1 ? 92 : 120}px "Londrina Solid"`;
+    probe.font = font;
+    probe.letterSpacing = '6px';
+    const x = width + 32;
+    width += probe.measureText(words).width + (aside && i < 2 ? 8 : 0);
+    return { words, font, x };
+  });
+  const [el, g] = canvas(Math.ceil(width) + 60, 170);
   g.textBaseline = 'middle';
   g.lineJoin = 'round';
   g.lineWidth = 30;
   g.strokeStyle = '#1c1826';
-  g.strokeText(text.toUpperCase(), 32, 90);
   g.fillStyle = color;
-  g.fillText(text.toUpperCase(), 32, 90);
+  // All the outlines first, so that none of them lies over a letter.
+  for (const ink of ['strokeText', 'fillText'] as const) {
+    for (const { words, font, x } of runs) {
+      g.font = font;
+      g.letterSpacing = '6px';
+      g[ink](words, x, 90);
+    }
+  }
   return { ...finish(el, 1, 1), ratio: el.width / el.height };
 }
 

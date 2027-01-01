@@ -24,12 +24,15 @@ export const groundAt = (island: Island, x: number, z: number) => {
 
 /** What this world calls them; the map keeps the plain names. */
 const NAMES: Partial<Record<StreamId, { name?: string; aside?: string }>> = {
-  mystics: { name: 'Making Abraham nonproud' },
+  mystics: { name: 'Abrahamic traditions', aside: '(barely)' },
   open: { name: 'Pathless path', aside: '(or whatever)' },
 };
 
 /** Whose name lies on the ground at the front: its cliff is behind the page's buttons. */
 export const GROUNDED: StreamId = 'advaita';
+
+/** The back row, whose cliffs are behind the islands in front: their names hang before their landmarks, this far right and up. */
+export const RAISED: Partial<Record<StreamId, [number, number]>> = { theravada: [0, 4.6], tibetan: [0.4, 5.1], mystics: [0, 5.5] };
 
 /** What visitors to an island hear: two lines each, picked by hand, by their ids in the quotes and the banter. */
 export const WELCOME: Record<StreamId, [string, string]> = {

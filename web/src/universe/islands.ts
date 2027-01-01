@@ -6,7 +6,7 @@ import {
 import type { StreamId } from '../lib/streams';
 import { cutout, plate, tint } from './cutout';
 import { chance, INK, PAINT, PAPER } from './look';
-import { GROUNDED, groundAt, type Island } from './multiverse';
+import { GROUNDED, RAISED, groundAt, type Island } from './multiverse';
 
 const at = (g: BufferGeometry, x: number, y: number, z: number, turn = 0) => g.rotateY(turn).translate(x, y, z);
 
@@ -174,6 +174,9 @@ export function picking<Id extends string>(parts: Part<Id>[]) {
   return { pick, point };
 }
 
+/** How far in front of a landmark's middle its island's name hangs. */
+const LANDMARK_FRONT = 1.7;
+
 export async function buildIslands(islands: Island[]) {
   const group = new Group();
   const parts: Part<StreamId>[] = [];
@@ -186,22 +189,26 @@ export async function buildIslands(islands: Island[]) {
     const signs: Part<StreamId>['signs'] = [];
     // The name hangs on the cliff at the front, turned up a little, where nobody stands.
     const board = new Group();
+    const raised = RAISED[island.id];
     if (island.id === GROUNDED) {
       board.position.set(0, groundAt(island, island.center.x, island.center.z + island.radius * 0.76) + 0.5, island.radius * 0.76);
       board.rotation.x = -0.75;
+    } else if (raised) {
+      board.position.set(...raised, -island.radius * 0.86 + LANDMARK_FRONT);
+      board.rotation.x = -0.2;
     } else {
       board.position.set(0, -1.5, island.radius * 1.14);
       board.rotation.x = -0.35;
     }
     g.add(board);
-    for (const [text, high, y] of [[island.name, 2, 0], [island.aside, 1.4, -1.15]] as const) {
+    for (const [text, high, y] of [[island.name, 2, 0], [island.aside, 1.3, -1.12]] as const) {
       if (!text) continue;
       const mesh = await plate(text, color, high, [9, 15], [900, 901], true);
       mesh.position.y = y;
       mesh.geometry.computeBoundingBox();
       const { x } = mesh.geometry.boundingBox!.max;
-      // No wider than the cliff.
-      const fit = Math.min(1, (island.radius * 0.8) / x);
+      // No wider than the cliff, or up in the air than the island.
+      const fit = Math.min(1, (island.radius * (raised ? 1.05 : 0.8)) / x);
       mesh.userData.fit = fit;
       mesh.scale.setScalar(fit);
       // The lettering fills about two thirds of its plate's height.
