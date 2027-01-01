@@ -1,6 +1,6 @@
 <script lang="ts">
   import Clip from './Clip.svelte';
-  import { BORING, PUPPETS, type Film } from './films';
+  import { BORING, CAKE, NOTHING, PUPPETS, type Film } from './films';
 
   /** Why explore nonduality? A trailer, with people who did. */
   let { onleave }: { onleave: () => void } = $props();
@@ -9,6 +9,9 @@
   const SCENES: ([string, number] | Film)[] = [
     ['Years of practice.', 2700], ['Total dedication.', 2700], ['And at the end of it all...', 2700], BORING,
     ['But you won’t be bored alone.', 3000], ['Meet teachers finding brilliant ways to convey the Ultimate Truth.', 4400], PUPPETS,
+    ['With teachers sharing powerful methods of taking action in life.', 4400], NOTHING,
+    ['With teachers who love to exert effort to share how they make sense of their own awakening journey...', 6000],
+    ['...especially when directly asked to, like Kat was here.', 3800], CAKE,
   ];
   const films = SCENES.flatMap((s, i) => (Array.isArray(s) ? [] : [i]));
   let step = $state(0);
@@ -38,7 +41,7 @@
   {:else}
     <div class="stamp" role="status">
       <p>Nonduality</p>
-      <p>All the cool things you expected aren’t here.</p>
+      <p>All the cool things you expected aren’t here. But there are puppets, the power of doing nothing, and awakenings that make no sense. And possibly cake.</p>
     </div>
     <div class="buttons">
       <button class="gold" onclick={onleave}>Explore it anyway</button>
@@ -57,8 +60,8 @@
   .frame { width: min(56rem, 94vw, 112dvh); aspect-ratio: 16 / 9; background: #000; box-shadow: 0 0 0 5px #f7efdd, 0 20px 80px #000; }
   .stamp { padding: 1.2rem 2rem 1.3rem; color: #ffcf6b; background: #1c1826e6; border: 5px solid #ffcf6b; border-radius: 12px 18px 10px 16px; transform: rotate(-4deg); animation: stamp 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
   @keyframes stamp { from { opacity: 0; transform: rotate(3deg) scale(2.4); } }
-  .stamp p { margin: 0; font-size: clamp(1.2rem, 2.4vw, 1.8rem); }
-  .stamp p:first-child { font: 900 clamp(3.2rem, 9vw, 7.5rem)/0.95 'Londrina Solid', sans-serif; text-transform: uppercase; }
+  .stamp p { max-width: 34ch; margin: 0 auto; text-wrap: balance; font-size: clamp(1.2rem, 2.4vw, 1.8rem); }
+  .stamp p:first-child { max-width: none; font: 900 clamp(3.2rem, 9vw, 7.5rem)/0.95 'Londrina Solid', sans-serif; text-transform: uppercase; }
   .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; margin-top: 0.8rem; }
   button {
     padding: 0.55rem 1rem 0.6rem; font: 400 1.12rem/1 'Londrina Solid', sans-serif; letter-spacing: 0.03em; color: #1c1826; background: #f7efdd; cursor: pointer;
