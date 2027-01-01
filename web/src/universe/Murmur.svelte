@@ -9,7 +9,7 @@
 <style>
   p {
     box-sizing: border-box; width: max-content; max-width: 12.5rem; margin: 0; padding: 0.5rem 0.95rem; text-align: center; text-wrap: balance; line-height: 1.2; font-size: 1rem;
-    color: #4a4058; background: #ece6fb; border: 2.5px dashed #4a4058; border-radius: 46% 54% 50% 50% / 58% 52% 48% 42%; animation: wobble 3.2s ease-in-out infinite, puff 0.5s;
+    color: #4a4058; background: #ece6fb; border: 2.5px dashed #4a4058; border-radius: 46% 54% 50% 50% / 58% 52% 48% 42%; animation: wobble 6s ease-in-out infinite, puff 1s;
   }
   svg { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
   path { fill: #ece6fb; stroke: #4a4058; stroke-width: 2; }

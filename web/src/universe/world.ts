@@ -468,7 +468,7 @@ export class World {
     const left = this.murmurs.filter((m) => this.now < m.until);
     if (left.length !== this.murmurs.length) this.say(left);
     if (this.now < this.nextMurmur || this.silent) return;
-    this.nextMurmur = this.now + 1.7 + Math.random() * 1.2;
+    this.nextMurmur = this.now + 2.8 + Math.random() * 1.6;
     const lines = this.hall.phase === 'truth' ? QUESTIONS.find((q) => q.id === this.question)!.awe : HUSHED;
     const film = this.kept();
     const free = [...this.present].filter((id) => {
@@ -479,7 +479,7 @@ export class World {
     const person = free[Math.floor(Math.random() * free.length)];
     if (!person || this.murmurs.length >= (this.narrow ? 2 : 4)) return;
     const text = lines[this.murmured++ % lines.length];
-    this.say([...this.murmurs, { id: `murmur-${this.murmured}`, person, text, until: this.now + 4.6 }]);
+    this.say([...this.murmurs, { id: `murmur-${this.murmured}`, person, text, until: this.now + 9 }]);
   }
 
   private raise(scenery: Scenery, t: number) {
