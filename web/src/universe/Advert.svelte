@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ExternalLink from '../ExternalLink.svelte';
   import Clip from './Clip.svelte';
   import { BORING, CAKE, NOTHING, PUPPETS, type Film } from './films';
 
@@ -15,8 +16,8 @@
   ];
   const films = SCENES.flatMap((s, i) => (Array.isArray(s) ? [] : [i]));
   let step = $state(0);
-  /** Gets ready while the words before it are up. At the end that is the first one, for whoever wants it again. */
-  const upcoming = $derived(films.find((i) => i > step) ?? films[0]);
+  /** Gets ready while the words before it are up. */
+  const upcoming = $derived(films.find((i) => i > step));
   const scene = $derived(SCENES[step]);
   const next = () => step++;
   /** On to the next film, or past the one that is on. */
@@ -50,7 +51,7 @@
     </div>
     <div class="buttons">
       <button class="gold" onclick={onleave}>Explore it anyway</button>
-      <button onclick={() => (step = films[0])}>Say that again</button>
+      <ExternalLink href="https://www.instagram.com/reels/">Get me out of here!</ExternalLink>
     </div>
   {/if}
 </div>
@@ -69,11 +70,12 @@
   .stamp p { max-width: 34ch; margin: 0 auto; text-wrap: balance; font-size: clamp(1.2rem, 2.4vw, 1.8rem); }
   .stamp p:first-child { max-width: none; font: 900 clamp(3.2rem, 9vw, 7.5rem)/0.95 'Londrina Solid', sans-serif; text-transform: uppercase; }
   .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; margin-top: 0.8rem; }
-  button {
+  button, .buttons :global(a) {
     padding: 0.55rem 1rem 0.6rem; font: 400 1.12rem/1 'Londrina Solid', sans-serif; letter-spacing: 0.03em; color: #1c1826; background: #f7efdd; cursor: pointer;
     border: 2.5px solid #1c1826; box-shadow: 0 0 0 3px #f7efdd; border-radius: 9px 12px 8px 13px / 12px 8px 13px 9px;
   }
-  button:hover, .gold { background: #ffcf6b; }
+  .buttons :global(a) { text-decoration: none; }
+  button:hover, .buttons :global(a:hover), .gold { background: #ffcf6b; }
   .skip { position: absolute; right: 1.4rem; bottom: 2dvh; color: #f7efdd; background: #1c1826; border-color: #f7efdd; box-shadow: none; }
   .skip:hover { color: #1c1826; }
   :focus-visible { outline: 3px solid #ffcf6b; outline-offset: 5px; }
