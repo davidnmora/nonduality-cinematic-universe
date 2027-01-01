@@ -6,6 +6,9 @@ export const ENOUGH = 8;
 
 export const spoken = (m: Media) => m.people.filter((x) => x.role !== 'subject').map((x) => x.person);
 
+/** A post on Substack: something to read, and it says so wherever it is shown. */
+export const onSubstack = (m: Media) => m.id.startsWith('substack:');
+
 export function groups(themes: Theme[]) {
   return themes.filter((t) => t.parent === null).map((g) => ({ ...g, themes: themes.filter((t) => t.parent === g.id) }));
 }

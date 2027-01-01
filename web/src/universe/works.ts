@@ -1,7 +1,7 @@
 /** What someone made, floating beside them: books, small televisions, microphones and loose pages. */
 import { CanvasTexture, DoubleSide, Group, Mesh, PerspectiveCamera, PlaneGeometry, ShaderMaterial, SRGBColorSpace, Vector3 } from 'three';
 import type { Dataset, Media } from '../lib/data';
-import { spoken, watchFirst } from '../lib/topics';
+import { onSubstack, spoken, watchFirst } from '../lib/topics';
 import type { Atlas } from './atlas';
 import type { Figure } from './figures';
 import { chance, PAINT } from './look';
@@ -263,6 +263,19 @@ function card(g: CanvasRenderingContext2D, work: Media, kind: Kind, picture: HTM
     const size = sheet.texture.image.width / sheet.columns;
     const cell = sheet.cells.get(kind) ?? 0;
     g.drawImage(sheet.sheet, (cell % sheet.columns) * size, Math.floor(cell / sheet.columns) * size, size, size, 106, 14, 300, 300);
+    if (onSubstack(work)) {
+      // A paper band around the page, in Substack's orange.
+      g.save();
+      g.translate(256, 176);
+      g.rotate(-0.07);
+      box(g, -142, -40, 284, 80, `${work.id}s`, '#ff6719', 5);
+      g.fillStyle = INK;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.font = '400 62px "Londrina Solid"';
+      g.fillText('Substack', 0, 3);
+      g.restore();
+    }
   }
   box(g, 16, 324, 480, 172, `${work.id}t`, PAPER, 5);
   g.fillStyle = INK;

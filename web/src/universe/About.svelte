@@ -2,6 +2,7 @@
   import ExternalLink from '../ExternalLink.svelte';
   import { lifespan, type Dataset, type Media, type Path, type Person, type Relation } from '../lib/data';
   import { traditionName } from '../lib/streams';
+  import { onSubstack } from '../lib/topics';
   import { pathOf, relationsOf, tieName } from '../lib/ties';
 
   /** Who someone is, in plain words, with everything on file about them folded away underneath. `works` come in the order to list them. */
@@ -25,7 +26,7 @@
   {#if r.note}<small>{r.note}</small>{/if}
 {/snippet}
 {#snippet item(m: Media)}
-  <li><ExternalLink href={m.url}>{m.title}</ExternalLink>{#if m.date}{' '}<small>{m.date.slice(0, 4)}</small>{/if}</li>
+  <li>{#if onSubstack(m)}<span class="substack">Substack</span>{' '}{/if}<ExternalLink href={m.url}>{m.title}</ExternalLink>{#if m.date}{' '}<small>{m.date.slice(0, 4)}</small>{/if}</li>
 {/snippet}
 
 <section>
@@ -108,6 +109,7 @@
   summary:hover { color: #8a4d10; }
   ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
   li { margin: 0.2rem 0; }
+  .substack { padding: 0 0.35rem; font: 400 0.88rem 'Londrina Solid', sans-serif; letter-spacing: 0.03em; color: #1c1826; background: #ff6719; border: 1.5px solid #1c1826; border-radius: 5px 7px 4px 8px; }
   h3 { margin: 0.6rem 0 0; font: 400 1rem 'Londrina Solid', sans-serif; letter-spacing: 0.04em; color: #8a4d10; }
   blockquote { margin: 0.5rem 0 0; padding: 0.45rem 0.7rem; background: #fffaf0; border: 1.5px solid #1c1826; border-radius: 9px 12px 8px 13px / 12px 8px 13px 9px; line-height: 1.25; }
   blockquote footer { margin-top: 0.15rem; font-size: 0.9rem; color: var(--muted); }
