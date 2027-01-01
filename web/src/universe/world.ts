@@ -15,6 +15,7 @@ import { Crowd, type Persona } from './figures';
 import { buildIslands } from './islands';
 import { Cinema } from './cinema';
 import { Convergence, type Phase } from './convergence';
+import { Descent } from './descent';
 import { bar, NARROW } from './letterbox';
 import { chance, clock, type IslandId } from './look';
 import { generations } from './bonds';
@@ -169,6 +170,7 @@ export class World {
   private bloom: UnrealBloomPass | null = null;
   private crowd: Crowd | null = null;
   private threads: Threads | null = null;
+  private descent: Descent | null = null;
   private data: Dataset | null = null;
   private islands: Arrangement | null = null;
   private land: (Awaited<ReturnType<typeof buildIslands>> & { islands: Island[] }) | null = null;
@@ -300,10 +302,11 @@ export class World {
     this.works = new Works(props);
     this.voices = new Voices(linesOf(data.quotes, banter, tags), (turns) => this.report.talk(turns));
     this.threads = new Threads(data.relations, home, this.small ? 0.4 : 1);
+    this.descent = new Descent(home, islands);
     this.backdrop.sun.add(light(this.dark));
     this.backdrop.sun.position.copy(LIGHT);
     this.backdrop.stars.add(stars(this.small ? 1800 : 3600, this.ratio));
-    scene.add(this.backdrop.sun, this.backdrop.stars, this.crowd.group, this.threads.mesh, this.works.group, this.hall.afloat, this.origin.group);
+    scene.add(this.backdrop.sun, this.backdrop.stars, this.crowd.group, this.threads.mesh, this.descent.mesh, this.works.group, this.hall.afloat, this.origin.group);
     if (!this.small) {
       const target = new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: 4 });
       this.composer = new EffectComposer(renderer, target);
@@ -345,6 +348,7 @@ export class World {
       this.say([]);
       this.settle(next, first);
       this.threads.ambient = ['multiverse', 'tribes'].includes(scene.place);
+      this.descent!.shown = scene.place === 'multiverse';
       this.crowd.clearance = next === this.river ? 14 : 0;
       this.crowd.within = scene.place === 'tribes' ? 54 : null;
       Object.assign(this.controls, { maxDistance: next.bounds.far, enabled: next !== this.river && !this.quiet });
@@ -749,7 +753,7 @@ export class World {
   light(people: Set<string> | null) {
     this.searching = people !== null;
     const who = this.chosen ?? this.threads?.pointed;
-    const circle = who ? new Set([who, ...this.threads!.around(who)]) : null;
+    const circle = who ? new Set([who, ...this.threads!.around(who), ...this.descent!.around(who)]) : null;
     this.crowd?.setFocus(people ?? circle, this.chosen);
   }
 
@@ -1006,7 +1010,10 @@ export class World {
     if (shake) this.camera.position.add(new Vector3(Math.sin(this.now * 61), Math.sin(this.now * 73 + 2), Math.sin(this.now * 47 + 4)).multiplyScalar(shake));
     this.camera.updateMatrixWorld();
     this.crowd?.update(this.now, dt, this.camera, this.size, this.still);
-    if (this.crowd) this.threads?.update(dt, this.crowd);
+    if (this.crowd && this.threads) {
+      this.threads.update(dt, this.crowd);
+      this.descent!.update(dt, this.crowd, this.chosen ?? this.threads.pointed, this.threads.hidden || this.threads.telling);
+    }
     this.preview(dt);
     this.stray();
     this.works?.update(this.now, dt, this.camera, this.size, this.still);

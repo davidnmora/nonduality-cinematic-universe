@@ -292,6 +292,7 @@ Built 2026-12-31, 25 seconds long. Where the proposal left things open, Claude d
 - **Strands of light** run from island to island, or from the Buddha, just before an island rises, and fade (`SOURCES`). They stand for a teaching that travels, not for ties between people: no link to the Buddha was added to the data.
   The Pathless path gets one each from Zen, Tibetan Buddhism and Advaita, where the teachers of people on it come from; Modern nonduality gets one from Advaita.
 - **Descent** (*in the lineage of*) shows during the story, then fades.
+- **From the Buddha** a strand to each of Theravada, Zen and Tibetan Buddhism stays after the story (David; `descent.ts`): they go to the island as a whole, and light for him and anyone at home there. They are not ties between people, and the data has none to add.
 - **On screen** are the year and the name of the newest island. Nobody speaks and there is no sound: words and music are to be settled with the intro's script.
 - Any click, key or scroll skips to the end and does nothing else. It plays once per browser (`universe-story` in `localStorage`), on a first visit to the whole Multiverse; *Origin story* beside the advert's button replays it.
   Links to a person or an island skip it. With reduced motion there is no story and no button.
