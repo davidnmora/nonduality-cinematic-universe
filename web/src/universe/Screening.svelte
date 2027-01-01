@@ -15,6 +15,10 @@
   } = $props();
 
   let playing = $state(false);
+  const hold = (el: HTMLElement) => {
+    film = el;
+    return () => void (film = undefined);
+  };
   onMount(() => {
     const seated = setTimeout(onopen, still ? 0 : 4300);
     const near = setTimeout(() => (playing = true), still ? 0 : 7000);
@@ -22,7 +26,7 @@
   });
 </script>
 
-{#if playing}<div class="screen" bind:this={film} {@attach pin}><Clip {...GIGGLES} onend={onleave} /></div>{/if}
+<div class={['screen', { waiting: !playing }]} inert={!playing} {@attach playing && hold} {@attach playing && pin}><Clip {...GIGGLES} {playing} onend={onleave} /></div>
 <div class="foot">
   <p>Christina Guimond tells Angelo an awakening story. It touches on thoughts of death. From <ExternalLink href="https://www.youtube.com/watch?v={GIGGLES.video}&t={GIGGLES.from}s">Simply Always Awake on YouTube</ExternalLink>.</p>
   <button onclick={onleave}>Compose yourself</button>
@@ -30,6 +34,7 @@
 
 <style>
   .screen { position: absolute; z-index: 1; background: #05040f; animation: lit 1s backwards; }
+  .waiting { inset: 0; opacity: 0; pointer-events: none; animation: none; }
   @keyframes lit { from { opacity: 0; } }
   .foot { position: absolute; z-index: 2; inset: auto 1rem max(1.2rem, env(safe-area-inset-bottom)); display: grid; justify-items: center; gap: 0.7rem; text-align: center; pointer-events: none; }
   .foot > :global(*) { pointer-events: auto; }

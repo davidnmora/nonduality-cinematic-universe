@@ -33,6 +33,14 @@
   const plan = programme(innerWidth < NARROW);
   const before = $derived(!['ready', 'theatre', 'screening', 'truth', 'after'].includes(phase));
 
+  /** The film gets ready out of sight while the artefact comes down. */
+  const showing = $derived(phase === 'truth');
+  const loading = $derived(['descent', 'ready', 'theatre', 'screening'].includes(phase));
+  const hold = (el: HTMLElement) => {
+    film = el;
+    return () => void (film = undefined);
+  };
+
   /** The narrator, by phase: what is said, and from when to when in seconds. */
   const lines = $derived<Partial<Record<Phase, [string, number, number?][]>>>({
     gathering: [[`Twenty-five centuries of insight. ${count} masters.`, 0, 3], ['What if they combined it all... into a single answer?', 3, 3.5]],
@@ -83,14 +91,16 @@
     <div class="ready">
       <button class="touch" onclick={() => onnext('theatre')}>Touch it, if you are ready</button>
     </div>
-  {:else if phase === 'truth'}
-    <div class="film">
-      <div class="screen" {@attach pin}><div class={['frame', { tall: question.clip.tall }]} bind:this={film}>
-        <Clip video={question.clip.video} title={question.clip.title} from={question.clip.from} to={question.clip.to} removed="The secret has been removed. This is also the secret." onend={() => onnext('after')} />
+  {/if}
+  {#if loading || showing}
+    <div class={['film', { waiting: !showing }]} inert={!showing}>
+      <div class="screen" {@attach showing && pin}><div class={['frame', { tall: question.clip.tall }]} {@attach showing && hold}>
+        <Clip video={question.clip.video} title={question.clip.title} from={question.clip.from} to={question.clip.to} playing={showing} removed="The secret has been removed. This is also the secret." onend={() => onnext('after')} />
       </div></div>
       <button onclick={() => onnext('after')}>I have seen the truth</button>
     </div>
-  {:else if phase === 'after'}
+  {/if}
+  {#if phase === 'after'}
     <div class="after">
       <p style:--at="1.2s">Everyone goes home changed.</p>
       <p style:--at="3s">Nothing has changed.</p>
@@ -162,6 +172,9 @@
   .film { position: absolute; inset: 0; }
   /* Lies over the screen in the world, which says where that is. It begins as white as the artefact left it. */
   .screen { position: absolute; display: grid; place-content: center; background: #05040f; pointer-events: auto; animation: lit 1.2s backwards; }
+  .waiting { opacity: 0; }
+  .waiting * { pointer-events: none; animation: none; }
+  .waiting .screen { inset: 0; }
   @keyframes lit { from { background: #fffaf0; } }
   .film button { position: absolute; left: 50%; bottom: calc(var(--bar) / 2); transform: translate(-50%, 50%); }
   .frame { position: absolute; inset: 0; margin: auto; animation: arise 0.7s 0.5s backwards; }

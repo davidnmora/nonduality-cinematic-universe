@@ -15,6 +15,8 @@
   ];
   const films = SCENES.flatMap((s, i) => (Array.isArray(s) ? [] : [i]));
   let step = $state(0);
+  /** Gets ready while the words before it are up. At the end that is the first one, for whoever wants it again. */
+  const upcoming = $derived(films.find((i) => i > step) ?? films[0]);
   const scene = $derived(SCENES[step]);
   const next = () => step++;
   /** On to the next film, or past the one that is on. */
@@ -32,10 +34,13 @@
   {#key step}
     {#if Array.isArray(scene)}
       <p class="card" role="status" style:--hold="{scene[1]}ms">{scene[0]}</p>
-    {:else if scene}
-      <div class="frame"><Clip {...scene} onend={next} /></div>
     {/if}
   {/key}
+  {#each SCENES as film, i (i)}
+    {#if !Array.isArray(film) && (i === step || i === upcoming)}
+      <div class={['frame', { waiting: i !== step }]} inert={i !== step}><Clip {...film} playing={i === step} onend={next} /></div>
+    {/if}
+  {/each}
   {#if scene}
     <button class="skip" onclick={skip}>Skip</button>
   {:else}
@@ -58,6 +63,7 @@
   .card { margin: 0; font: 900 clamp(2.2rem, 6.4vw, 5.6rem)/1 'Londrina Solid', sans-serif; letter-spacing: 0.05em; text-transform: uppercase; text-wrap: balance; text-shadow: 0 0 50px #ffb84d90, 0 0 10px #05040f; animation: card var(--hold) both; }
   @keyframes card { from { opacity: 0; transform: scale(0.94); } 18%, 82% { opacity: 1; } to { opacity: 0; transform: scale(1.05); } }
   .frame { width: min(56rem, 94vw, 112dvh); aspect-ratio: 16 / 9; background: #000; box-shadow: 0 0 0 5px #f7efdd, 0 20px 80px #000; }
+  .waiting { position: absolute; top: 0; left: 0; opacity: 0; pointer-events: none; }
   .stamp { padding: 1.2rem 2rem 1.3rem; color: #ffcf6b; background: #1c1826e6; border: 5px solid #ffcf6b; border-radius: 12px 18px 10px 16px; transform: rotate(-4deg); animation: stamp 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
   @keyframes stamp { from { opacity: 0; transform: rotate(3deg) scale(2.4); } }
   .stamp p { max-width: 34ch; margin: 0 auto; text-wrap: balance; font-size: clamp(1.2rem, 2.4vw, 1.8rem); }
