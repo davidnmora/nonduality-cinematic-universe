@@ -522,17 +522,11 @@
           {/each}
           <p>First guesses by an AI, Claude, at a manner of teaching. They say nothing about how deep or true it is.</p>
         </div>
-      {:else if place === 'tribes'}
-        <div class={{ panel: true, tribe: true, open: tribe }}>
-          <select aria-label="Tribe" value={tribe?.id ?? ''} onchange={(e) => go({ person: null, extra: e.currentTarget.value })}>
-            <option value="">{tribe ? 'All tribes' : 'Find a tribe'}</option>
-            {#each TRIBES as t (t.id)}<option value={t.id}>{t.name}</option>{/each}
-          </select>
-          {#if tribe}
-            <p><b>{tribe.traits.join(' · ')}</b></p>
-            <p>{tribe.about}</p>
-          {/if}
-          <p class="guess">Grouped by an AI, Claude, by manner of teaching and lineage. Nobody was asked.</p>
+      {:else if tribe}
+        <div class="panel tribe" role="status">
+          <h2>{tribe.name}</h2>
+          <p><b>{tribe.traits.join(' · ')}</b></p>
+          <p>{tribe.about}</p>
         </div>
       {/if}
       <nav aria-label="Arrangements" bind:this={nav}>
@@ -690,13 +684,9 @@
   .axes label { display: grid; gap: 0.15rem; }
   .axes p { grid-column: 1 / -1; }
   select { min-width: 0; padding: 0.3rem 0.4rem; font: inherit; color: inherit; background: #fffaf0; border: 1.5px solid var(--ink); border-radius: 6px; }
+  .tribe { width: min(24rem, 100%); }
+  .tribe p { margin: 0.25rem 0 0; }
   .axes p { font-size: 0.9rem; line-height: 1.25; color: #6b6170; }
-  .tribe { display: flex; gap: 0.2rem 0.8rem; align-items: center; max-width: 100%; }
-  .tribe p { margin: 0; }
-  .tribe:not(.open) { width: min(27rem, 100%); }
-  .tribe .guess { font-size: 0.9rem; line-height: 1.25; color: #6b6170; }
-  .open { display: grid; justify-items: start; width: min(24rem, 100%); }
-  .open select { font: 900 1.45rem/1.1 'Londrina Solid', sans-serif; }
   .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; pointer-events: auto; }
   .chips button { padding: 0.25rem 0.7rem; font: inherit; color: inherit; background: #fffaf0; border: 1.5px solid var(--ink); border-radius: 9px 12px 8px 13px / 12px 8px 13px 9px; cursor: pointer; }
   .chips button:hover, .chips [aria-pressed='true'] { background: var(--gold); }
