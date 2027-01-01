@@ -65,7 +65,7 @@ goes there, with two lines picked by hand (`WELCOME` in `multiverse.ts`).
 All of it is picked from tagged quotes in the data; nothing is generated live.
 
 **Media.** Choose a person, or stay close to one, and their works float beside them: books with titled spines, small TVs with video thumbnails,
-microphones for podcasts. The top eight are titled, by the same "watch first" order as now, and the rest are in the card's list and on the map.
+microphones for podcasts. The top eight (four on a phone, so that titles can be read) are titled, by the same "watch first" order as now, and the rest are in the card's list and on the map.
 With a theme chosen, works on that theme come forward. A click opens the work.
 
 **Search and links.** Type a name and the camera flies there. The address holds arrangement, person and theme, so any

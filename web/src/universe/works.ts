@@ -8,7 +8,9 @@ import { chance, PAINT } from './look';
 
 export const TITLED = 8;
 const WIDE = 512;
-const HIGH = 448;
+const HIGH = 512;
+/** Drawn at twice the size, so that titles stay sharp on fine screens. */
+const FINE = 2;
 const INK = '#1c1826';
 const PAPER = '#f7efdd';
 
@@ -43,7 +45,10 @@ interface Showing {
 
 const quad = new PlaneGeometry(WIDE / HIGH, 1);
 /** Beside someone, left and right of the body: how far out and how far up. The space over the head is for words. */
-const SPOTS = [[-1.75, 1.75], [1.75, 1.75], [-1.75, 0.5], [1.75, 0.5], [-3.02, 1.6], [3.02, 1.6], [-3.02, 0.35], [3.02, 0.35]] as const;
+const SPOTS = [[-2.08, 2.3], [2.08, 2.3], [-2.08, 0.35], [2.08, 0.35], [-4.06, 2.15], [4.06, 2.15], [-4.06, 0.2], [4.06, 0.2]] as const;
+/** On a narrow screen: fewer, so that they can be as large, beside the head and above the card. */
+const NARROW_SPOTS = [[-1.95, 2.75], [1.95, 2.75], [-1.95, 1.1], [1.95, 1.1]] as const;
+export const TITLED_NARROW = NARROW_SPOTS.length;
 /** From further away than this, works are drawn larger, so that they can be read. */
 const NEAR = 13;
 
@@ -93,24 +98,27 @@ export class Works {
     const { owner } = this.now;
     const narrow = viewport.width < 720;
     const away = owner.at.distanceTo(camera.position);
-    const k = Math.max(1, (away / NEAR) * (narrow ? 0.62 : 0.8));
+    // A squarer window has less room beside the person.
+    const fit = narrow ? 1 : Math.min(1, Math.max(0.75, viewport.width / viewport.height / 1.6));
+    const k = Math.max(1, (away / NEAR) * (narrow ? 0.62 : 0.8)) * fit;
+    const spots = narrow ? NARROW_SPOTS : SPOTS;
     const perUnit = viewport.height / 2 / Math.tan((camera.fov * Math.PI) / 360);
     const right = new Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
     const up = new Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
     const v = owner.at.clone().project(camera);
     // Near an edge of the picture all of them keep to the other side.
-    const edge = (3.7 * k * perUnit) / away / (viewport.width / 2);
+    const edge = (5 * k * perUnit) / away / (viewport.width / 2);
     const side = narrow || this.items.length > 4 ? 0 : v.x - edge < -1 ? 1 : v.x + edge > 1 ? -1 : 0;
     this.items.forEach((item, i) => {
-      const [x, y] = side ? [side * (i % 2 ? 3.02 : 1.75), SPOTS[i][1]] : SPOTS[i];
+      const [x, y] = side ? [side * (i % 2 ? 4.06 : 2.08), SPOTS[i][1]] : spots[i % spots.length];
       const e = Math.min(1, Math.max(0, this.seen * 1.7 - i * 0.09));
       const shown = e * e * (3 - 2 * e);
       item.grown += ((item.work === this.pointed ? 1 : 0) - item.grown) * (1 - Math.exp(-dt * 8));
-      const size = (narrow ? 0.76 : 1.08) * k * (1 + item.grown * 0.18);
+      const size = (narrow ? 1.58 : 1.9) * k * (1 + item.grown * 0.18);
       const bob = still ? 0 : Math.sin(now * 0.7 + i * 1.9) * 0.035;
       item.mesh.position.copy(owner.at)
-        .addScaledVector(right, x * (narrow ? 0.73 : 1) * k)
-        .addScaledVector(up, (y * (narrow ? 0.8 : 1) + bob - (1 - shown) * 0.12) * k);
+        .addScaledVector(right, x * k)
+        .addScaledVector(up, (y + bob - (1 - shown) * 0.12) * k);
       item.mesh.scale.setScalar(size);
       item.mesh.quaternion.copy(camera.quaternion);
       item.mesh.rotateZ((chance(item.work.id, 3) - 0.5) * 0.12 * (1 - item.grown));
@@ -134,13 +142,14 @@ export class Works {
 
   private paint(work: Media, material: ShaderMaterial) {
     const el = document.createElement('canvas');
-    [el.width, el.height] = [WIDE, HIGH];
+    [el.width, el.height] = [WIDE * FINE, HIGH * FINE];
     const g = el.getContext('2d')!;
+    g.scale(FINE, FINE);
     const kind = kindOf(work);
     const draw = (picture: HTMLImageElement | null) => (kind === '_book' ? book(g, work) : card(g, work, kind, picture, this.sheet));
     const texture = new CanvasTexture(el);
     texture.colorSpace = SRGBColorSpace;
-    texture.anisotropy = 4;
+    texture.anisotropy = 8;
     void Promise.all(['400 34px "Londrina Solid"', '400 27px "Patrick Hand"'].map((f) => document.fonts.load(f))).catch(() => []).then(() => {
       draw(null);
       material.uniforms.uMap.value = texture;
@@ -254,13 +263,21 @@ function card(g: CanvasRenderingContext2D, work: Media, kind: Kind, picture: HTM
     const cell = sheet.cells.get(kind) ?? 0;
     g.drawImage(sheet.sheet, (cell % sheet.columns) * size, Math.floor(cell / sheet.columns) * size, size, size, 106, 14, 300, 300);
   }
-  box(g, 22, 324, 468, 104, `${work.id}t`, PAPER, 5);
+  box(g, 16, 324, 480, 172, `${work.id}t`, PAPER, 5);
   g.fillStyle = INK;
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  g.font = '400 36px "Patrick Hand"';
-  const lines = wrap(g, work.title, 440, 2);
-  lines.forEach((l, i) => g.fillText(l, 256, 378 + (i - (lines.length - 1) / 2) * 41));
+  g.font = '400 56px "Patrick Hand"';
+  const lines = wrap(g, work.title, 456, 3);
+  // The pen is thin: an outline in the same ink keeps it from going faint when the card is small.
+  g.lineWidth = 2.6;
+  g.lineJoin = 'round';
+  g.strokeStyle = INK;
+  lines.forEach((l, i) => {
+    const y = 412 + (i - (lines.length - 1) / 2) * 53;
+    g.strokeText(l, 256, y);
+    g.fillText(l, 256, y);
+  });
 }
 
 const cardMaterial = () =>
@@ -274,7 +291,8 @@ const cardMaterial = () =>
     fragmentShader: /* glsl */ `
       uniform sampler2D uMap; uniform float uShown; varying vec2 vUv;
       void main() {
-        vec4 c = texture2D(uMap, vUv);
+        // A finer mipmap than usual: the usual one blurs the titles.
+        vec4 c = texture2D(uMap, vUv, -.8);
         float a = clamp((c.a - .5) / max(fwidth(c.a), .0001) + .5, 0., 1.);
         if (a < .02) discard;
         gl_FragColor = vec4(min(c.rgb, vec3(.93)), a * uShown);

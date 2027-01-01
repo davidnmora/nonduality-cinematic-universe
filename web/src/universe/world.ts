@@ -30,7 +30,7 @@ import { Relics } from './relics';
 import { Threads } from './threads';
 import type { TribeId } from './tribes';
 import { linesOf, Voices, type Turn } from './voices';
-import { TITLED, Works, worksOf } from './works';
+import { TITLED, TITLED_NARROW, Works, worksOf } from './works';
 
 const FOV = 35;
 /** The year shown is that of the water this far ahead of the camera's stop. */
@@ -804,7 +804,7 @@ export class World {
   }
 
   private reveal(person: string | null, most: number) {
-    this.works!.show(person ? this.crowd!.figures[this.crowd!.index.get(person)!] : null, person ? worksOf(this.data!, person, this.theme).slice(0, most) : []);
+    this.works!.show(person ? this.crowd!.figures[this.crowd!.index.get(person)!] : null, person ? worksOf(this.data!, person, this.theme).slice(0, this.narrow ? Math.min(most, TITLED_NARROW) : most) : []);
   }
 
   /** Whoever travels far enough from the chosen person leaves their words and works behind; they stay chosen, with their circle lit. Back with them, the works return. */
