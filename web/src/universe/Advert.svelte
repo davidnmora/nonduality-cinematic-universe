@@ -9,9 +9,9 @@
   const SCENES: ([string, number] | Film)[] = [
     ['Years of practice.', 2700], ['Total dedication.', 2700], ['And at the end of it all...', 2700], BORING,
     ['But you won’t be bored alone.', 3000], ['Meet teachers finding brilliant ways to convey the Ultimate Truth.', 4400], PUPPETS,
-    ['With teachers sharing powerful methods of taking action in life.', 4400], NOTHING,
-    ['With teachers who love to exert effort to share how they make sense of their own awakening journey...', 6000],
-    ['...especially when directly asked to, like Kat was here.', 3800], CAKE,
+    ['Learn powerful methods for taking action in your life.', 4000], NOTHING,
+    ['With teachers who have made sense of their own awakening process, and love to share it.', 5600],
+    ['Like here, when Kat was directly asked to share it:', 3800], CAKE,
   ];
   const films = SCENES.flatMap((s, i) => (Array.isArray(s) ? [] : [i]));
   let step = $state(0);
@@ -46,7 +46,7 @@
   {:else}
     <div class="stamp" role="status">
       <p>Nonduality</p>
-      <p>All the cool things you expected aren’t here. But there are puppets, the power of doing nothing, and awakenings that make no sense. And possibly cake.</p>
+      <p>All the cool things aren’t here. Do nothing. Make sense of nothing. But possibly eat cake.</p>
     </div>
     <div class="buttons">
       <button class="gold" onclick={onleave}>Explore it anyway</button>
