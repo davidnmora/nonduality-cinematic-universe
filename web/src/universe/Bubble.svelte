@@ -7,7 +7,6 @@
 </script>
 
 <div class="bubble">
-  <!-- The paper is see-through as a whole, tail and all; the words on it are not. -->
   <div class="paper" aria-hidden="true"><i></i><svg><path class="tail" /></svg></div>
   <blockquote>
     {#if line.context}<p class="context">{line.context}</p>{/if}
@@ -21,8 +20,7 @@
 
 <style>
   .bubble { position: relative; animation: pop 0.3s cubic-bezier(0.2, 1.5, 0.4, 1); }
-  .paper { position: absolute; inset: 0; opacity: 0.8; transition: opacity 0.2s; }
-  .bubble:hover .paper, .bubble:focus-within .paper { opacity: 1; }
+  .paper { position: absolute; inset: 0; }
   i { position: absolute; inset: 0; background: #fffaf0; border: 2px solid #1c1826; border-radius: 16px 12px 17px 11px / 12px 16px 11px 15px; }
   blockquote { position: relative; box-sizing: border-box; width: max-content; max-width: min(15.5rem, 70vw); margin: 0; padding: 0.4rem 1.5rem 0.4rem 0.65rem; font-size: 0.98rem; color: #1c1826; }
   p { margin: 0; line-height: 1.18; text-wrap: pretty; }
