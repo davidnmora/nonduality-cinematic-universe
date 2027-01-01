@@ -10,6 +10,7 @@
   import Ritual from './Ritual.svelte';
   import Screening from './Screening.svelte';
   import Search from '../Search.svelte';
+  import { sharedWorks } from './bonds';
   import { AXES, keyOf, loadDrafts, type AxisId } from '../lib/character';
   import { faceUrl, lifespan, loadDataset, offersOf, table, type Dataset, type Media, type Quote } from '../lib/data';
   import { search } from '../lib/search';
@@ -186,6 +187,19 @@
   const ties = $derived(data ? drawn(data.relations) : []);
   const teachers = $derived(ties.filter((t) => t.from === chosen && ['teacher', 'time'].includes(groupOf(t))).map((t) => people.get(t.to)!));
   const students = $derived(ties.filter((t) => t.to === chosen && ['teacher', 'time'].includes(groupOf(t))).map((t) => people.get(t.from)!));
+  const shared = $derived(data ? sharedWorks(data) : () => 0);
+  /** The rest of their circle, each with its name on the card. */
+  const circle = $derived.by(() => {
+    const of = (type: string, to: 'from' | 'to') => ties.filter((t) => t.type === type && t[to === 'to' ? 'from' : 'to'] === chosen).map((t) => people.get(t[to])!);
+    const beside = [...of('appeared_with', 'to'), ...of('appeared_with', 'from')].sort((a, b) => shared(chosen!, b.id) - shared(chosen!, a.id));
+    return [
+      ['Influenced by', of('influenced_by', 'to')],
+      ['Influence on', of('influenced_by', 'from')],
+      ['In the lineage of', of('in_lineage_of', 'to')],
+      ['Close friends', [...of('close_friend', 'to'), ...of('close_friend', 'from')]],
+      ['Appeared with', beside],
+    ] as const;
+  });
   const home = $derived(new Map(data?.people.map((p) => [p.id, homeStream(p, data!.paths.filter((t) => t.person === p.id))])));
   const everyone = $derived(new Set(people.keys()));
   const results = $derived(data ? search(data.people, query) : []);
@@ -510,7 +524,7 @@
             {#if claim.works}{claim.works.on} of {claim.works.of} tagged works{claim.works.on ? '' : '. Here for the tea'}{:else if claim.lines}{claim.lines} {claim.lines === 1 ? 'quote' : 'quotes'} on file{:else}Nothing on file. Here for the tea{/if}
           </p>
         {/if}
-        {#each [['Teachers', teachers], ['Students', students]] as const as [title, list] (title)}
+        {#each [['Teachers', teachers], ['Students', students], ...circle] as const as [title, list] (title)}
           {#if list.length}
             <p class="ties"><b>{title}</b>
               {#each list as p (p.id)}<button onclick={() => choose(p.id)}>{p.name}</button>{/each}

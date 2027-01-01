@@ -160,7 +160,9 @@ export async function buildIslands(islands: Island[]) {
     for (const [text, high, y] of [[island.name, 1.8, -2], [island.aside, 1.45, -3.05]] as const) {
       if (!text) continue;
       const mesh = await plate(text, color, high);
-      mesh.position.set(0, y, island.radius + 1.2);
+      const turn = island.sign ?? 0;
+      const out = island.radius + (turn ? 2.5 : 1.2); // beside the island it needs room for its own width
+      mesh.position.set(Math.sin(turn) * out, turn ? y + 2.2 : y, Math.cos(turn) * out);
       mesh.geometry.computeBoundingBox();
       const { x } = mesh.geometry.boundingBox!.max;
       // The lettering fills about two thirds of its plate's height.

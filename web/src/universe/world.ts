@@ -193,6 +193,9 @@ export class World {
   /** Who has the visitor's attention without being chosen, and since when. */
   private attention: { person: string | null; since: number; heard: boolean } = { person: null, since: 0, heard: false };
   private under: string | null = null;
+  /** How long the pointer has been on someone else than whose circle is lit. */
+  private wait = 0;
+  private searching = false;
   /** Who was speaking a moment ago. */
   private spoke: string | null = null;
   private nextAct = 4;
@@ -258,8 +261,8 @@ export class World {
     const manner = new Map();
     this.islands = {
       at, manner, scenery,
-      view: { target: new Vector3(0, 1.6, -3), wide: 42, high: 26, rise: 0.2 },
-      bounds: { low: new Vector3(-45, -14, -34), high: new Vector3(45, 24, 26), far: 125 },
+      view: { target: new Vector3(0, -2.5, 1), wide: 33, high: 23.5, rise: 0.55 },
+      bounds: { low: new Vector3(-34, -12, -33), high: new Vector3(34, 18, 33), far: 125 },
     };
     this.poster = { ...this.islands, manner: new Map(data.people.map((p) => [p.id, { bare: true }])), at: groupPose(data, home), view: { target: new Vector3(0, 10, 4), wide: 27, high: 14, rise: 0.02 } };
     this.river = water;
@@ -317,7 +320,7 @@ export class World {
       this.crowd.nameless = this.quiet;
       this.say([]);
       this.settle(next, first);
-      this.threads.ambient = ['multiverse', 'together', 'advert'].includes(scene.place);
+      this.threads.ambient = scene.place === 'multiverse';
       this.crowd.clearance = next === this.river ? 14 : 0;
       Object.assign(this.controls, { maxDistance: next.bounds.far, enabled: next !== this.river && !this.quiet });
       if (next === this.river) this.rail = { s: STOPS[0], goal: STOPS[0], side: this.bank, sideGoal: this.bank };
@@ -625,13 +628,26 @@ export class World {
   /** Bring the camera to an island. */
   approach(id: StreamId, seconds = 2) {
     const { center, radius } = this.land!.islands.find((i) => i.id === id)!;
-    this.aim(this.frameOf({ target: center.clone().add(new Vector3(0, radius * 0.12, 0)), wide: radius * 1.2, high: radius * 0.85, rise: 0.3 }), seconds);
+    this.aim(this.frameOf({ target: center.clone().add(new Vector3(0, radius * 0.12, 0)), wide: radius * 1.2, high: radius * 0.85, rise: 0.5 }), seconds);
   }
 
   /** Light some people and dim the rest; null goes back to the chosen person's circle, or everyone. */
   light(people: Set<string> | null) {
-    const circle = this.chosen ? new Set([this.chosen, ...this.threads!.around(this.chosen)]) : null;
+    this.searching = people !== null;
+    const who = this.chosen ?? this.threads?.pointed;
+    const circle = who ? new Set([who, ...this.threads!.around(who)]) : null;
     this.crowd?.setFocus(people ?? circle, this.chosen);
+  }
+
+  /** On the islands, pointing at someone for a moment lights everyone they are tied to. */
+  private preview(dt: number) {
+    if (!this.threads) return;
+    const who = this.current === this.islands && !this.chosen && !this.quiet && !this.searching && !this.shot ? this.under : null;
+    this.wait = who === this.threads.pointed ? 0 : this.wait + dt;
+    if (this.wait < 0.18) return;
+    this.wait = 0;
+    this.threads.pointed = who;
+    if (!this.searching) this.light(null);
   }
 
   /** Show only separate selves. */
@@ -653,8 +669,11 @@ export class World {
       Object.assign(this.rail, { goal: MathUtils.clamp(s - 6, ...STOPS), sideGoal: MathUtils.clamp(across * 0.6, -11, 11) });
       offset.copy(heading(s)).negate();
     }
-    offset.y = MathUtils.clamp(offset.y, 0.2, 0.34);
-    const distance = this.narrow ? 19 : this.small ? 15 : 13;
+    // On the islands from higher up, and far enough away to hold their teachers and students there.
+    const landed = this.current === this.islands;
+    offset.y = landed ? MathUtils.clamp(offset.y, 0.36, 0.5) : MathUtils.clamp(offset.y, 0.2, 0.34);
+    const near = landed ? this.threads!.taught(person).map((id) => this.current!.at.get(id)!.distanceTo(this.current!.at.get(person)!)).filter((d) => d < 9) : [];
+    const distance = (this.narrow ? 19 : this.small ? 15 : 13) + Math.max(0, ...near.map((d) => d - 2.5)) * 1.1;
     offset.normalize().multiplyScalar(distance);
     const half = Math.tan(MathUtils.degToRad(FOV / 2)) * distance;
     const right = new Vector3(0, 1, 0).cross(offset).normalize();
@@ -678,7 +697,9 @@ export class World {
       this.voices?.overhear(person);
     }
     if (person === this.works.owner) return;
-    if (person && waited > LINGER) this.reveal(person, 4);
+    // Seen from afar, the works of whoever is pointed at would cover their circle.
+    const afar = person !== null && this.current === this.islands && this.headOf(person).r < 30;
+    if (person && waited > LINGER && !afar) this.reveal(person, 4);
     else if (this.works.owner && waited > LEAVE) this.reveal(null, 0);
   }
 
@@ -864,6 +885,7 @@ export class World {
     this.camera.updateMatrixWorld();
     this.crowd?.update(this.now, dt, this.camera, this.size, this.still);
     if (this.crowd) this.threads?.update(dt, this.crowd);
+    this.preview(dt);
     this.linger();
     this.works?.update(this.now, dt, this.camera, this.size, this.still);
     if (this.crowd && this.works) this.crowd.covered = this.works.boxes;

@@ -165,7 +165,8 @@ all 607 lines have themes (`data/quote_themes.json`, brief in `pipeline/quote_th
 2026-12-31. Phase 3 is built and live: all four arrangements, search, shareable addresses and "Show only separate selves" (at the foot of the search menu).
 Phase 4 is built and live: bubbles and conversations, everyone's prop and a move, and works that float beside people.
 Phase 5 is built and live: the Convergence with its three questions, the paper cinema and the advert (*Why explore nonduality?*).
-**Next: phase 6, who stands where** (see *Who stands where* below), then the move to `/`, then the intro. Measured at 60 frames a second in every arrangement on David's laptop; phone size checked in a desktop browser only, not yet on a real phone.
+Phase 6a is built and live: the Multiverse goes by ties (see *Who stands where* below).
+**Next: David looks at 6a, then 6b and 6c**, then the move to `/`, then the intro. Measured at 60 frames a second in every arrangement on David's laptop; phone size checked in a desktop browser only, not yet on a real phone.
 
 **Where things are** (`web/src/universe/`): `Universe.svelte` the page and card; `world.ts` camera, loop and pointer; `multiverse.ts` who stands where, and the group
 pose; `figures.ts` everyone's bodies, flight, names and pointing; `poses.ts` the poses; `ribbon.ts` the pen line that limbs and threads share; `atlas.ts` heads and
@@ -234,16 +235,21 @@ most, then time spent together, then shared appearances (more for more of them: 
 **The Multiverse is the constellation** (David: no separate button). It already starts from the map's positions; what got lost is the *links*. Teaching
 threads are faint, the low camera hides them behind heads, and influences and appearances show only for someone chosen, when the camera is too close to see where they lead.
 
-A prototype of the new placing, on the ground plane, with the islands where they are now:
+As built, 6a against what was there before:
 
-| Typical distance | Now | New |
+| Typical distance | Before | Now |
 |---|---|---|
-| Teacher to student | 4.5 | 2.3 |
-| People who spent time together | 8.2 | 4.3 |
-| Influence | 14.6 | 8.2 |
-| People who appeared together | 11.9 | 10.1 |
+| Teacher to student | 4.5 | 3.0 |
+| People who spent time together | 8.2 | 4.0 |
+| Influence | 14.6 | 10.8 |
+| People who appeared together | 11.9 | 9.5 |
+| Longest teaching tie | 25.7 | 16.0 |
 
-**6a. The Multiverse**
+People stand 1.3 times further apart than they need to (`ROOMY`), so that the ties between them can be seen; closer together, teacher and student came to 2.3.
+
+**6a. The Multiverse** (done 2026-12-31). Weights are in `bonds.ts`, for 6b and 6c too; placing is `gather` in `multiverse.ts`. "Spent time with" and "asked to teach" are painted like
+teaching, only thinner, since the card calls them teachers and students as well. Advaita moved to the front right, and the artefacts' pedestals to the front left. Painted ties show by themselves
+only here: in the advert they were a tangle.
 - Placing (`multiverse.ts`): ties alone decide, in both directions, and ties to other islands pull people toward that shore. Age plays no part.
 - Islands closer together, with less difference in height. Modern nonduality, the Pathless path and Advaita share the most ties (33, 20 and 10), so they stay neighbours.
 - Camera higher: `rise` from 0.2 to about 0.5. This shows who stands near whom in depth too, and threads over the ground instead of behind heads. Judge it by eye: faces must stay large.

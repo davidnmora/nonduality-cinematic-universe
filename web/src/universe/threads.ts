@@ -1,9 +1,9 @@
-/** Links between people as threads of light, running from teacher to student. */
-import { AdditiveBlending, DoubleSide, Mesh, ShaderMaterial, Vector3, type InstancedBufferGeometry } from 'three';
+/** Links between people: teaching as painted ribbons with light running from teacher to student, the rest as threads of light. */
+import { CustomBlending, DoubleSide, OneFactor, OneMinusSrcAlphaFactor, Mesh, ShaderMaterial, Vector3, type InstancedBufferGeometry } from 'three';
 import { drawn, groupOf, type StreamId, type Tie } from '../lib/streams';
 import type { Relation } from '../lib/data';
 import type { Crowd } from './figures';
-import { chance, clock, PAINT } from './look';
+import { chance, clock, PAINT, PAPER } from './look';
 import { ribbon, RIBBON } from './ribbon';
 
 export class Threads {
@@ -12,6 +12,8 @@ export class Threads {
   private geometry: InstancedBufferGeometry;
   private glow: Float32Array;
   private chosen: string | null = null;
+  /** Someone pointed at, whose circle shows while nobody is chosen. */
+  pointed: string | null = null;
   /** Whether teaching ties show while nobody is chosen. */
   ambient = true;
   hidden = false;
@@ -21,35 +23,45 @@ export class Threads {
     this.ties = drawn(relations);
     const n = this.ties.length;
     this.glow = new Float32Array(n);
-    this.geometry = ribbon(n, { iA: 3, iB: 3, iC: 3, iPaint: 3, iGlow: 3 });
-    this.ties.forEach((t, i) => PAINT[home.get(t.to)!].toArray(this.geometry.attributes.iPaint.array, i * 3));
+    this.geometry = ribbon(n, { iA: 3, iB: 3, iC: 3, iPaint: 3, iGlow: 4 });
+    // The green of the pathless is lost on its own ground, so there the ties are pale.
+    this.ties.forEach((t, i) => PAINT[home.get(t.to)!].clone().lerp(PAPER, home.get(t.to) === 'open' ? 0.6 : 0).toArray(this.geometry.attributes.iPaint.array, i * 3));
     this.mesh = new Mesh(
       this.geometry,
       new ShaderMaterial({
         side: DoubleSide,
         transparent: true,
         depthWrite: false,
-        blending: AdditiveBlending,
+        // Paint covers what is behind it and light adds to it, in one go.
+        blending: CustomBlending, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor,
         uniforms: clock,
         vertexShader: /* glsl */ `
-          attribute vec3 iA, iB, iC, iPaint, iGlow; varying vec3 vPaint, vGlow; varying vec2 vAt;
+          attribute vec3 iA, iB, iC, iPaint; attribute vec4 iGlow; varying vec3 vPaint; varying vec4 vGlow; varying vec2 vAt;
           ${RIBBON}
           void main() {
             vPaint = iPaint; vGlow = iGlow; vAt = position.xz;
             float far = -(viewMatrix * vec4(iB, 1.)).z;
             // Thin at the teacher, thick at the student, and never thinner than the screen can show.
-            float width = max(mix(.035, .12, position.x) * iGlow.z, far * .0011);
+            float width = max(mix(.045, iGlow.w > .5 ? .2 : .1, position.x) * iGlow.z, far * (iGlow.w > .5 ? .0016 * iGlow.z : .0011));
             gl_Position = projectionMatrix * vec4(ribbonPoint(iA, iB, iC, width), 1.);
             if (iGlow.x < .004) gl_Position = vec4(2., 2., 2., 1.);
           }`,
         fragmentShader: /* glsl */ `
-          uniform float uTime; varying vec3 vPaint, vGlow; varying vec2 vAt;
+          uniform float uTime; varying vec3 vPaint; varying vec4 vGlow; varying vec2 vAt;
           void main() {
             float core = 1. - vAt.y * vAt.y;
             float run = fract(vAt.x - uTime * .22 - vGlow.y);
             float pulse = pow(run, 14.) * 1.6;
             vec3 color = mix(vPaint, vec3(1., .9, .7), .25 + pulse * .2) * (core * .75 + pulse * core) * vGlow.x;
-            gl_FragColor = vec4(color, 1.);
+            float cover = 0.;
+            if (vGlow.w > .5) {
+              // Paint with an inked edge, so that it shows on pale ground as well as in the dark.
+              float edge = smoothstep(.62, .74, abs(vAt.y));
+              vec3 paint = mix(vPaint * 1.15 + .12, vec3(1., .95, .8), min(1., pulse * .6));
+              cover = min(1., vGlow.x);
+              color = mix(paint, vec3(.012, .009, .02), edge) * cover;
+            }
+            gl_FragColor = vec4(color, cover);
             #include <colorspace_fragment>
           }`,
       }),
@@ -67,15 +79,21 @@ export class Threads {
     return new Set(this.ties.filter((t) => t.from === person || t.to === person).flatMap((t) => [t.from, t.to]));
   }
 
+  /** Their teachers and students. */
+  taught(person: string) {
+    return this.ties.filter((t) => ['teacher', 'time'].includes(groupOf(t)) && (t.from === person || t.to === person)).map((t) => (t.from === person ? t.to : t.from));
+  }
+
   private goal(t: Tie) {
     if (this.hidden) return 0;
     const group = groupOf(t);
-    if (this.chosen) {
-      if (t.from !== this.chosen && t.to !== this.chosen) return 0;
-      return group === 'teacher' ? 0.75 : group === 'company' ? 0.22 : 0.45;
+    const who = this.chosen ?? this.pointed;
+    if (who) {
+      if (t.from !== who && t.to !== who) return 0;
+      return group === 'teacher' ? 1 : group === 'time' ? 0.8 : group === 'company' ? (this.chosen ? 0.1 : 0.6) : this.chosen ? 0.3 : 0.8;
     }
     if (!this.ambient) return 0;
-    return group === 'teacher' ? 0.3 : group === 'time' ? 0.17 : 0;
+    return group === 'teacher' ? 0.95 : group === 'time' ? 0.85 : 0;
   }
 
   update(dt: number, crowd: Crowd) {
@@ -83,14 +101,17 @@ export class Threads {
     const [a, c, b] = [new Vector3(), new Vector3(), new Vector3()];
     this.ties.forEach((t, i) => {
       this.glow[i] += (this.goal(t) - this.glow[i]) * (1 - Math.exp(-dt * 5));
-      iGlow.array.set([this.glow[i] * this.strength, chance(t.id), groupOf(t) === 'teacher' ? 1.25 : 0.8], i * 3);
+      const group = groupOf(t);
+      const taught = group === 'teacher' || group === 'time';
+      iGlow.array.set([this.glow[i] * (taught ? 1 : this.strength), chance(t.id), group === 'teacher' ? 1.3 : 0.75, Number(taught)], i * 4);
       if (this.glow[i] < 0.004) return;
       const teacher = crowd.figures[crowd.index.get(t.to)!];
       const student = crowd.figures[crowd.index.get(t.from)!];
       a.copy(teacher.at).setY(teacher.at.y + 1.1 * teacher.scale);
       c.copy(student.at).setY(student.at.y + 1.1 * student.scale);
       b.lerpVectors(a, c, 0.5);
-      b.y += 1.5 + Math.min(26, a.distanceTo(c) * 0.42);
+      // Low over the heads between neighbours, high from island to island.
+      b.y += 1 + Math.min(20, a.distanceTo(c) * 0.36);
       a.toArray(iA.array, i * 3);
       b.toArray(iB.array, i * 3);
       c.toArray(iC.array, i * 3);

@@ -392,7 +392,10 @@ export class Crowd {
       if (!this.chosen || f === this.chosen) return false;
       const along = p.subVectors(f.at, camera.position).dot(sight);
       if (along > reach - 0.4 || reach > 30) return false;
-      return p.addScaledVector(sight, -along).length() < 2.4 || along < reach * 0.62;
+      const off = p.addScaledVector(sight, -along).length();
+      // Their own circle stays, unless someone stands right in front of them.
+      if (this.focus?.has(f.person.id)) return off < 1.2;
+      return off < 2.4 || along < reach * 0.72;
     };
 
     this.figures.forEach((f, i) => {

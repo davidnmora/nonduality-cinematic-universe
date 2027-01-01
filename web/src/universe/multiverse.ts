@@ -1,9 +1,9 @@
-/** Where everyone stands: seven floating islands, placed as on the map's constellation, and the group pose around the light. */
+/** Where everyone stands: seven floating islands, with people beside those they are tied to, and the group pose around the light. */
 import { Vector3 } from 'three';
 import type { Dataset } from '../lib/data';
-import { constellation } from '../lib/layout';
 import { homeStream, STREAMS, type StreamId } from '../lib/streams';
 import { settle } from './arrangement';
+import { bonds } from './bonds';
 import { chance } from './look';
 
 export interface Island {
@@ -13,6 +13,8 @@ export interface Island {
   aside?: string;
   center: Vector3;
   radius: number;
+  /** How far round to the right its name hangs, as an angle; at the front if not given. */
+  sign?: number;
 }
 
 /** Height of the ground above an island's rim, so those at the back look over those in front. */
@@ -23,9 +25,10 @@ export const groundAt = (island: Island, x: number, z: number) => {
 };
 
 /** What this world calls them; the map keeps the plain names. */
-const NAMES: Partial<Record<StreamId, { name: string; aside?: string }>> = {
+const NAMES: Partial<Record<StreamId, { name?: string; aside?: string; sign?: number }>> = {
   mystics: { name: 'Making Abraham nonproud' },
   open: { name: 'Pathless path', aside: '(or whatever)' },
+  advaita: { sign: 1.05 }, // clear of the buttons
 };
 
 /** What visitors to an island hear: two lines each, picked by hand, by their ids in the quotes and the banter. */
@@ -39,46 +42,101 @@ export const WELCOME: Record<StreamId, [string, string]> = {
   advaita: ['ram-dass/1', 'ramana-maharshi/3'],
 };
 
-/** Island centres: the constellation's places, spread so that no two islands touch. Those further back float higher. */
+/** Island centres. Streams with many ties between them are neighbours, and those further back float higher. */
 const PLACES: Record<StreamId, [number, number, number]> = {
-  theravada: [-24, 7, -15],
-  tibetan: [-2, 11.5, -24],
-  mystics: [22, 8.5, -16],
-  zen: [-28, -3, 2],
+  theravada: [-16, 3.8, -15],
+  tibetan: [1, 3.5, -20.8],
+  mystics: [17.5, 3.4, -14.5],
+  zen: [-22, -2.5, 6.5],
   open: [0, 0, 0],
-  modern: [26, -2, 3],
-  advaita: [-9, -7, 14],
+  modern: [21.5, -1.5, 4.5],
+  advaita: [11, -4.5, 20.5],
 };
+
+/** People take this much more room than they need, so that the ties between them can be seen. */
+const ROOMY = 1.3;
+
+interface Member {
+  id: string;
+  island: Island;
+  x: number;
+  z: number;
+  gap: number;
+}
 
 export function multiverse(data: Dataset) {
   const home = new Map(data.people.map((p) => [p.id, homeStream(p, data.paths.filter((t) => t.person === p.id))]));
-  const flat = constellation(data.people, data.relations, home, new Set(data.faces.map((f) => f.person))).at;
-  const at = new Map<string, Vector3>();
+  const members = new Map<string, Member>();
   const islands = STREAMS.map((s): Island => {
-    const members = data.people.filter((p) => home.get(p.id) === s.id);
-    const island = { id: s.id, name: s.name, ...NAMES[s.id], center: new Vector3(...PLACES[s.id]), radius: 2.7 + 1.42 * Math.sqrt(members.length) };
-    const room = island.radius - 1.3;
-    const points = members.map((p) => flat.get(p.id)!);
-    const mid = { x: points.reduce((t, p) => t + p.x, 0) / points.length, y: points.reduce((t, p) => t + p.y, 0) / points.length };
-    const reach = { x: Math.max(1, ...points.map((p) => Math.abs(p.x - mid.x))), y: Math.max(1, ...points.map((p) => Math.abs(p.y - mid.y))) };
-    const spots = members.map((p, i) => ({
-      x: ((points[i].x - mid.x) / reach.x) * room + chance(p.id) * 0.1,
-      z: ((points[i].y - mid.y) / reach.y) * room,
-      gap: p.major ? 2.55 : 2,
-    }));
-    // Apart from each other, and further apart in depth, because the camera looks from the front.
-    settle(spots, (s) => {
-      const r = Math.hypot(s.x, s.z);
-      if (r > room) [s.x, s.z] = [(s.x / r) * room, (s.z / r) * room];
-      s.z = Math.max(s.z, -island.radius * 0.4); // the landmark stands behind them
-    });
-    members.forEach((p, i) => {
-      const [x, z] = [island.center.x + spots[i].x, island.center.z + spots[i].z];
-      at.set(p.id, new Vector3(x, island.center.y + groundAt(island, x, z), z));
+    const mine = data.people.filter((p) => home.get(p.id) === s.id);
+    const island = { id: s.id, name: s.name, ...NAMES[s.id], center: new Vector3(...PLACES[s.id]), radius: 2.7 + 1.42 * Math.sqrt(mine.length) };
+    mine.forEach((p, i) => {
+      // To begin with, like seeds in a sunflower.
+      const [r, angle] = [Math.sqrt((i + 0.5) / mine.length) * (island.radius - 1.3), i * 2.39996];
+      members.set(p.id, { id: p.id, island, x: Math.cos(angle) * r, z: Math.sin(angle) * r, gap: (p.major ? 2.55 : 2) * ROOMY });
     });
     return island;
   });
+  gather(data, members, islands);
+  const at = new Map([...members].map(([id, { island, ...m }]) => {
+    const [x, z] = [island.center.x + m.x, island.center.z + m.z];
+    return [id, new Vector3(x, island.center.y + groundAt(island, x, z), z)];
+  }));
   return { home, at, islands };
+}
+
+/** Draw people to those they are tied to, and nothing else: within an island to each other, and toward the shore that faces a tie on another. */
+function gather(data: Dataset, members: Map<string, Member>, islands: Island[]) {
+  const ties = new Map<string, { to: Member; pull: number }[]>([...members.keys()].map((id) => [id, []]));
+  for (const { a, b, pull } of bonds(data)) {
+    const [p, q] = [members.get(a)!, members.get(b)!];
+    const k = p.island === q.island ? pull : pull * 0.4;
+    ties.get(a)!.push({ to: q, pull: k });
+    ties.get(b)!.push({ to: p, pull: k });
+  }
+  const away = (m: Member, x: number, z: number, to: Member) => Math.hypot(to.island.center.x + to.x - m.island.center.x - x, to.island.center.z + to.z - m.island.center.z - z);
+  const strain = (m: Member, x: number, z: number, but: Member) => ties.get(m.id)!.reduce((sum, t) => (t.to === but ? sum : sum + t.pull * away(m, x, z, t.to)), 0);
+  const groups = islands.map((island) => [...members.values()].filter((m) => m.island === island));
+  const room = (rounds: number) => {
+    for (const group of groups) {
+      settle(group, (s, i) => {
+        const { radius } = group[i].island;
+        const k = (radius - 1.3) / Math.hypot(s.x, s.z);
+        if (k < 1) [s.x, s.z] = [s.x * k, s.z * k];
+        s.z = Math.max(s.z, -radius * 0.4); // the landmark stands behind them
+      }, rounds);
+    }
+  };
+  /** Any two on an island change places when that brings both closer to their own. */
+  const trade = () => {
+    for (const group of groups) {
+      for (const [i, a] of group.entries()) {
+        for (const b of group.slice(i + 1)) {
+          if (strain(a, b.x, b.z, b) + strain(b, a.x, a.z, a) < strain(a, a.x, a.z, b) + strain(b, b.x, b.z, a) - 0.01) [a.x, a.z, b.x, b.z] = [b.x, b.z, a.x, a.z];
+        }
+      }
+    }
+  };
+  const ROUNDS = 240;
+  for (let round = 0; round < ROUNDS; round++) {
+    if (round % 20 === 0) trade();
+    const step = 0.35 * (1 - round / ROUNDS) + 0.03;
+    for (const m of members.values()) {
+      let [x, z, sum] = [0, 0, 0.3];
+      for (const { to, pull } of ties.get(m.id)!) {
+        const k = pull * Math.min(1, 8 / (away(m, m.x, m.z, to) || 1));
+        x += k * (to.island.center.x + to.x - m.island.center.x - m.x);
+        z += k * (to.island.center.z + to.z - m.island.center.z - m.z);
+        sum += pull;
+      }
+      m.x += (step * x) / sum;
+      m.z += (step * z) / sum;
+    }
+    room(4);
+  }
+  room(300);
+  trade();
+  room(100);
 }
 
 /** Everyone in curved rows around the light, as on a film poster: the widely known in front, streams side by side. */
