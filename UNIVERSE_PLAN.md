@@ -166,7 +166,8 @@ all 607 lines have themes (`data/quote_themes.json`, brief in `pipeline/quote_th
 Phase 4 is built and live: bubbles and conversations, everyone's prop and a move, and works that float beside people.
 Phase 5 is built and live: the Convergence with its three questions, the paper cinema and the advert (*Why explore nonduality?*).
 Phase 6a is built and live: the Multiverse goes by ties (see *Who stands where* below).
-**Next: the origin story** (see *The origin story* below), in a fresh session. Then 6b and 6c, the move to `/`, and the rest of the intro. Measured at 60 frames a second in every arrangement on David's laptop; phone size checked in a desktop browser only, not yet on a real phone.
+The origin story is built and live (see *The origin story* below).
+**Next: David looks at the origin story, then 6b and 6c**, then the move to `/`, and the rest of the intro. Measured at 60 frames a second in every arrangement on David's laptop; phone size checked in a desktop browser only, not yet on a real phone.
 
 **Where things are** (`web/src/universe/`): `Universe.svelte` the page and card; `world.ts` camera, loop and pointer; `multiverse.ts` who stands where, and the group
 pose; `figures.ts` everyone's bodies, flight, names and pointing; `poses.ts` the poses; `ribbon.ts` the pen line that limbs and threads share; `atlas.ts` heads and
@@ -260,7 +261,7 @@ of it covers it, so places are chosen to keep all seven clear. Advaita's lies on
   teachers and students on the same island.
 - The card adds *Influenced by* and *Appeared with* to Teachers and Students.
 
-The first landing plays time out (David): people touch down from the oldest to the newest, nobody before their own teachers (`generations` in `bonds.ts`), over about 11 seconds, and each tie grows from teacher
+The first landing plays time out (David): people touch down from the oldest to the newest, nobody before their own teachers (`generations` in `bonds.ts`), over about 7.5 seconds (since the origin story, only on later visits), and each tie grows from teacher
 to student once both stand. Thich Nhat Hanh still walks, and is last. An address that names a person lands everyone in the old, quicker way.
 
 ### The origin story
@@ -268,7 +269,7 @@ to student once both stand. Thich Nhat Hanh still walks, and is last. An address
 Asked for by David on 2026-12-31, as a phase of its own. The landing is still too fast, and the islands should arrive too, each only when history has made it possible. The Buddha is the obvious first, and directly
 enables three islands. The Abrahamic one waits for Christianity and Islam. Modern nonduality and the Pathless path wait for the teachers from everywhere else who mentored the people on them.
 
-Proposed order, with the first person on the map for each (years as `placedAt` gives them):
+As built, in this order, with the first person on the map for each (years as `placedAt` gives them):
 
 | Island | Comes when | First here |
 |---|---|---|
@@ -280,15 +281,17 @@ Proposed order, with the first person on the map for each (years as `placedAt` g
 | Pathless path | When teachers of the older islands have students who settle nowhere | See Laozi, below |
 | Modern nonduality | Last, out of Advaita | 1953 |
 
-To settle:
-- **Laozi and Zhuangzi** live on the Pathless path and are as old as the Buddha. Proposal: they drift on a small scrap of ground from the start, unbothered, and the island grows around them much later.
-- **Ties that only carry descent** (*in the lineage of*) are hidden until someone is highlighted. Here they should show, since they are what joins the Buddha to Zen; then fade.
-- **Length:** proposal 20 to 25 seconds, with the year on screen, unhurried early on. Any click, key or scroll skips to the end. Later visits get the short landing, and a button replays the story. Links to a person skip it.
-- **Words:** whether the narrator speaks, and the music. Settle with the intro's script, since this may well be the intro, or its first act.
-- With reduced motion, everything is simply there.
+Built 2026-12-31, 25 seconds long. Where the proposal left things open, Claude decided; David has yet to look:
+- **The Buddha** stands alone in the dark at the start, close up. The sky and the sun brighten as the centuries pass, and the camera backs off to the whole.
+- **Laozi and Zhuangzi** drift on scraps of ground of their own. So does everyone else who settles nowhere before 1950 (Kabir, Jung, Krishnamurti, Watts), until the Pathless path rises under them (`SETTLING`).
+- **Strands of light** run from island to island, or from the Buddha, just before an island rises, and fade (`SOURCES`). They stand for a teaching that travels, not for ties between people: no link to the Buddha was added to the data.
+  The Pathless path gets one each from Zen, Tibetan Buddhism and Advaita, where the teachers of people on it come from; Modern nonduality gets one from Advaita.
+- **Descent** (*in the lineage of*) shows during the story, then fades.
+- **On screen** are the year and the name of the newest island. Nobody speaks and there is no sound: words and music are to be settled with the intro's script.
+- Any click, key or scroll skips to the end and does nothing else. It plays once per browser (`universe-story` in `localStorage`), on a first visit to the whole Multiverse; *Origin story* beside the advert's button replays it.
+  Links to a person or an island skip it. With reduced motion there is no story and no button.
 
-Where things are: `arrive`, `FIRST` and `UNFOLD` in `world.ts`; `generations` in `bonds.ts`; `flyTo` with `due` in `figures.ts`; the islands rise in the `scenery.show` of `World.load`, all at once for now, and need a time each;
-ties grow by `grown` in `threads.ts`.
+Where things are: `origin.ts` has the schedule (`schedule`), scraps and strands; `tell`, `narrate` and `endStory` in `world.ts` run it; `stand` in `islands.ts` raises one island; `veiled` in `figures.ts` hides those who have yet to set out.
 
 **6b. Assemble!** Who is on the stage, and on which layer, still follows the theme. Within a layer, people stand beside those they are tied to. At tea, the oldest are at the back of both wings
 and the newest at the front, with ties deciding the wing and the neighbours. Tea places stay the same for every theme, so that people can be found again.

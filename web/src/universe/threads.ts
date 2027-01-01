@@ -7,6 +7,55 @@ import type { Crowd } from './figures';
 import { chance, clock, PAINT, PAPER } from './look';
 import { ribbon, RIBBON } from './ribbon';
 
+/** Painted lines with light running along them, from the first of their three points to the last. */
+export function painted(count: number) {
+  const geometry = ribbon(count, { iA: 3, iB: 3, iC: 3, iPaint: 3, iGlow: 4, iGrown: 1 });
+  const mesh = new Mesh(
+    geometry,
+    new ShaderMaterial({
+      side: DoubleSide,
+      transparent: true,
+      depthWrite: false,
+      // Paint covers what is behind it and light adds to it, in one go.
+      blending: CustomBlending, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor,
+      uniforms: clock,
+      vertexShader: /* glsl */ `
+        attribute vec3 iA, iB, iC, iPaint; attribute vec4 iGlow; attribute float iGrown; varying float vGrown; varying vec3 vPaint; varying vec4 vGlow; varying vec2 vAt;
+        ${RIBBON}
+        void main() {
+          vPaint = iPaint; vGrown = iGrown; vGlow = iGlow; vAt = position.xz;
+          float far = -(viewMatrix * vec4(iB, 1.)).z;
+          // Thin at the teacher, thick at the student, and never thinner than the screen can show.
+          float width = max(mix(.045, iGlow.w > .5 ? .2 : .1, position.x) * iGlow.z, far * (iGlow.w > .5 ? .0016 * iGlow.z : .0011));
+          gl_Position = projectionMatrix * vec4(ribbonPoint(iA, iB, iC, width), 1.);
+          if (iGlow.x < .004) gl_Position = vec4(2., 2., 2., 1.);
+        }`,
+      fragmentShader: /* glsl */ `
+        uniform float uTime; varying float vGrown; varying vec3 vPaint; varying vec4 vGlow; varying vec2 vAt;
+        void main() {
+          if (vAt.x > vGrown) discard;
+          float core = 1. - vAt.y * vAt.y;
+          float run = fract(vAt.x - uTime * .22 - vGlow.y);
+          float pulse = pow(run, 14.) * 1.6;
+          vec3 color = mix(vPaint, vec3(1., .9, .7), .25 + pulse * .2) * (core * .75 + pulse * core) * vGlow.x;
+          float cover = 0.;
+          if (vGlow.w > .5) {
+            // Paint with an inked edge, so that it shows on pale ground as well as in the dark.
+            float edge = smoothstep(.62, .74, abs(vAt.y));
+            vec3 paint = mix(vPaint * 1.15 + .12, vec3(1., .95, .8), min(1., pulse * .6));
+            cover = min(1., vGlow.x);
+            color = mix(paint, vec3(.012, .009, .02), edge) * cover;
+          }
+          gl_FragColor = vec4(color, cover);
+          #include <colorspace_fragment>
+        }`,
+    }),
+  );
+  mesh.frustumCulled = false;
+  mesh.renderOrder = 2;
+  return { geometry, mesh };
+}
+
 export class Threads {
   readonly mesh: Mesh;
   readonly ties: Tie[];
@@ -19,6 +68,8 @@ export class Threads {
   pointed: string | null = null;
   /** Whether teaching ties show while nobody is chosen. */
   ambient = true;
+  /** During the origin story, descent shows as well: it is what joins the centuries. */
+  telling = false;
   hidden = false;
 
   /** `strength`: light adds up faster where the picture is not drawn in linear colour. */
@@ -27,52 +78,9 @@ export class Threads {
     const n = this.ties.length;
     this.glow = new Float32Array(n);
     this.grown = new Float32Array(n);
-    this.geometry = ribbon(n, { iA: 3, iB: 3, iC: 3, iPaint: 3, iGlow: 4, iGrown: 1 });
+    ({ geometry: this.geometry, mesh: this.mesh } = painted(n));
     // The green of the pathless is lost on its own ground, so there the ties are pale.
     this.ties.forEach((t, i) => PAINT[home.get(t.to)!].clone().lerp(PAPER, home.get(t.to) === 'open' ? 0.6 : 0).toArray(this.geometry.attributes.iPaint.array, i * 3));
-    this.mesh = new Mesh(
-      this.geometry,
-      new ShaderMaterial({
-        side: DoubleSide,
-        transparent: true,
-        depthWrite: false,
-        // Paint covers what is behind it and light adds to it, in one go.
-        blending: CustomBlending, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor,
-        uniforms: clock,
-        vertexShader: /* glsl */ `
-          attribute vec3 iA, iB, iC, iPaint; attribute vec4 iGlow; attribute float iGrown; varying float vGrown; varying vec3 vPaint; varying vec4 vGlow; varying vec2 vAt;
-          ${RIBBON}
-          void main() {
-            vPaint = iPaint; vGrown = iGrown; vGlow = iGlow; vAt = position.xz;
-            float far = -(viewMatrix * vec4(iB, 1.)).z;
-            // Thin at the teacher, thick at the student, and never thinner than the screen can show.
-            float width = max(mix(.045, iGlow.w > .5 ? .2 : .1, position.x) * iGlow.z, far * (iGlow.w > .5 ? .0016 * iGlow.z : .0011));
-            gl_Position = projectionMatrix * vec4(ribbonPoint(iA, iB, iC, width), 1.);
-            if (iGlow.x < .004) gl_Position = vec4(2., 2., 2., 1.);
-          }`,
-        fragmentShader: /* glsl */ `
-          uniform float uTime; varying float vGrown; varying vec3 vPaint; varying vec4 vGlow; varying vec2 vAt;
-          void main() {
-            if (vAt.x > vGrown) discard;
-            float core = 1. - vAt.y * vAt.y;
-            float run = fract(vAt.x - uTime * .22 - vGlow.y);
-            float pulse = pow(run, 14.) * 1.6;
-            vec3 color = mix(vPaint, vec3(1., .9, .7), .25 + pulse * .2) * (core * .75 + pulse * core) * vGlow.x;
-            float cover = 0.;
-            if (vGlow.w > .5) {
-              // Paint with an inked edge, so that it shows on pale ground as well as in the dark.
-              float edge = smoothstep(.62, .74, abs(vAt.y));
-              vec3 paint = mix(vPaint * 1.15 + .12, vec3(1., .95, .8), min(1., pulse * .6));
-              cover = min(1., vGlow.x);
-              color = mix(paint, vec3(.012, .009, .02), edge) * cover;
-            }
-            gl_FragColor = vec4(color, cover);
-            #include <colorspace_fragment>
-          }`,
-      }),
-    );
-    this.mesh.frustumCulled = false;
-    this.mesh.renderOrder = 2;
   }
 
   choose(person: string | null) {
@@ -119,7 +127,7 @@ export class Threads {
       return group === 'company' ? (this.chosen ? 0.1 : 0.6) : this.chosen ? 0.3 : 0.8;
     }
     if (!this.ambient) return 0;
-    return group === 'teacher' ? 0.95 : group === 'time' ? 0.85 : 0;
+    return group === 'teacher' ? 0.95 : group === 'time' ? 0.85 : group === 'lineage' && this.telling ? 0.7 : 0;
   }
 
   update(dt: number, crowd: Crowd) {
@@ -132,7 +140,7 @@ export class Threads {
       iGlow.array.set([this.glow[i] * (taught ? 1 : this.strength), chance(t.id), group === 'teacher' ? 1.3 : 0.75, Number(taught)], i * 4);
       const teacher = crowd.figures[crowd.index.get(t.to)!];
       const student = crowd.figures[crowd.index.get(t.from)!];
-      const away = [teacher, student].some((f) => f.trip && !f.walks);
+      const away = [teacher, student].some((f) => f.trip && (!f.walks || f.present < 0.5));
       this.grown[i] = away ? Math.max(0, this.grown[i] - dt * 4) : Math.min(1, this.grown[i] + dt / 0.9);
       iGrown.array[i] = this.grown[i] * this.grown[i] * (3 - 2 * this.grown[i]);
       if (this.glow[i] < 0.004) return;

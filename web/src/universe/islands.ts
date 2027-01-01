@@ -200,5 +200,12 @@ export async function buildIslands(islands: Island[]) {
   const point = (id: StreamId | null) => {
     for (const part of parts) for (const { mesh } of part.signs) mesh.scale.setScalar(mesh.userData.fit * (part.id === id ? 1.1 : 1));
   };
-  return { group, pick, point };
+  /** How far an island has come up out of the deep, from 0 to 1. */
+  const stand = (i: number, t: number) => {
+    const e = 1 - (1 - t) ** 3;
+    const island = group.children[i];
+    island.scale.setScalar(Math.max(0.001, e));
+    island.position.copy(islands[i].center).y -= (1 - e) * 30;
+  };
+  return { group, pick, point, stand };
 }

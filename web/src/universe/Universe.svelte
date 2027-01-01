@@ -24,7 +24,7 @@
   import { QUESTIONS, type QuestionId } from './questions';
   import type { Dwellers, QuoteTheme } from './stage';
   import type { Turn } from './voices';
-  import type { Journey, Murmur as Thought, Place, World } from './world';
+  import type { Journey, Murmur as Thought, Place, Tale, World } from './world';
 
   const PLACES: { id: Place; name: string; hint: string }[] = [
     { id: 'multiverse', name: 'The Multiverse', hint: 'Drag to travel, scroll or pinch to come closer, choose anyone to meet them' },
@@ -39,6 +39,8 @@
   /** On a first visit the joke on the loading screen gets at least this long, in milliseconds, however fast the page is. */
   const NOTHING_TO_LOAD = 2000;
   const JOKE_SEEN = 'universe-joke-seen';
+  /** Kept once someone has seen the origin story, or enough of it. */
+  const STORY = 'universe-story';
   /** How many works the card lists. */
   const LISTED = 12;
   const USUAL: Axes = { x: 'traditional-freeform', y: 'serious-playful', z: null };
@@ -100,11 +102,13 @@
   let murmurs = $state.raw<Thought[]>([]);
   let near = $state(false);
   let film = $state<HTMLElement>();
+  /** Where the origin story is, while it is told. */
+  let tale = $state.raw<Tale | null>(null);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /** Where the visitor was before the lights went down. */
   let before = '';
   /** Nothing but the show. */
-  const showtime = $derived(place === 'advert' || place === 'cinema' || !!ritual);
+  const showtime = $derived(!!tale || place === 'advert' || place === 'cinema' || !!ritual);
 
   function recall(): QuestionId[] {
     try {
@@ -270,6 +274,34 @@
     }
   }
 
+  /** Where nothing can be stored the story counts as told, so that nobody has to skip it every time. */
+  function storyTold() {
+    try {
+      return localStorage.getItem(STORY) !== null;
+    } catch {
+      return true;
+    }
+  }
+  function replay() {
+    bringBack();
+    area = null;
+    go({ place: 'multiverse', person: null, extra: '' });
+    world!.replay();
+  }
+  // Any click, key or scroll is enough of the story, and does nothing else.
+  const telling = $derived(!!tale);
+  $effect(() => {
+    if (!telling) return;
+    const enough = (e: Event) => {
+      if (e instanceof KeyboardEvent && (e.repeat || e.metaKey || e.ctrlKey || e.altKey || e.key === 'Shift')) return;
+      e.stopPropagation();
+      world?.endStory();
+    };
+    const kinds = ['pointerdown', 'keydown', 'wheel'];
+    for (const kind of kinds) addEventListener(kind, enough, { capture: true, passive: true });
+    return () => kinds.forEach((kind) => removeEventListener(kind, enough, { capture: true }));
+  });
+
   function bringBack() {
     selfless = false;
   }
@@ -335,6 +367,10 @@
         near: (is: boolean) => (near = is),
         murmur: (list: Thought[]) => (murmurs = list),
         film: () => film?.getBoundingClientRect() ?? null,
+        tell: (to: Tale | null) => {
+          if (to?.year !== tale?.year || to?.island !== tale?.island) tale = to;
+          if (!to) keep(STORY, '1');
+        },
         travel: (to: Journey) => {
           if (to.year !== journey.year || to.era !== journey.era || to.beyond !== journey.beyond || Math.abs(to.along - journey.along) > 0.0005) journey = to;
           if (to.along > 0.02) touched = true;
@@ -345,6 +381,7 @@
       if (firstVisit()) await new Promise((done) => setTimeout(done, NOTHING_TO_LOAD - (performance.now() - began)));
       if (gone) return made.dispose();
       if (import.meta.env.DEV) Object.assign(window, { world: made });
+      made.tells = !still && !storyTold();
       world = made;
       status = 'ready';
     })().catch((error) => {
@@ -412,6 +449,13 @@
         <div class="bubble" role="note" aria-label="Someone in the crowd, in awe" {@attach (el) => world!.hang(m.id, m.person, el)}><Murmur text={m.text} /></div>
       {/each}
     </div>
+
+    {#if tale}
+      <div class="tale">
+        <p aria-hidden="true">{tale.year < 0 ? `${-tale.year} BCE` : tale.year >= 2026 ? 'Today' : tale.year}<small>{tale.island}</small></p>
+        <button class="minor" onclick={() => world?.endStory()}>Skip</button>
+      </div>
+    {/if}
 
     {#if ritual}
       {#key ritual.id}
@@ -484,6 +528,7 @@
         {/each}
         <span></span>
         <button class="minor" onclick={() => go({ place: 'advert', person: null })}>Why explore nonduality?</button>
+        {#if !still}<button class="minor" onclick={replay}>Origin story</button>{/if}
       </nav>
     </div>{/if}
   {/if}
@@ -582,7 +627,11 @@
   .dock > :global(*) { pointer-events: auto; }
   nav { display: flex; flex-wrap: wrap; gap: 0.7rem; }
   nav span { width: 0.4rem; }
-  nav button, .nobody button, .areas button, .ask .minor {
+  .tale { position: absolute; z-index: 2; left: 1.4rem; right: 1.4rem; bottom: max(1.4rem, env(safe-area-inset-bottom)); display: flex; justify-content: space-between; align-items: end; pointer-events: none; }
+  .tale p { margin: 0; font: 900 clamp(2.6rem, 6vw, 4.6rem)/0.95 'Londrina Solid', sans-serif; font-variant-numeric: tabular-nums; color: var(--gold); text-shadow: 0 0 24px #05040f, 0 0 6px #05040f; }
+  .tale small { margin-top: 0.3rem; font: 1.3rem/1.1 'Patrick Hand', sans-serif; color: var(--paper); }
+  .tale button { pointer-events: auto; }
+  nav button, .nobody button, .areas button, .ask .minor, .tale button {
     padding: 0.55rem 1rem 0.6rem; font: 400 1.12rem/1 'Londrina Solid', sans-serif; letter-spacing: 0.03em; color: var(--ink); background: var(--paper); cursor: pointer; white-space: nowrap;
     border: 2.5px solid var(--ink); box-shadow: 0 0 0 3px var(--paper); border-radius: 9px 12px 8px 13px / 12px 8px 13px 9px;
   }

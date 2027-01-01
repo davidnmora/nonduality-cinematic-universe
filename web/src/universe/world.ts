@@ -24,6 +24,7 @@ import { LIGHT, light, paintSky, stars } from './sky';
 import { Stage, type Dwellers, type QuoteTheme } from './stage';
 import { PROPS } from './propArt';
 import { HUSHED, offered, QUESTIONS, type QuestionId } from './questions';
+import { Origin } from './origin';
 import { Relics } from './relics';
 import { Threads } from './threads';
 import { linesOf, Voices, type Turn } from './voices';
@@ -80,6 +81,13 @@ export interface Report {
   murmur(murmurs: Murmur[]): void;
   /** The film on the page, which nothing may cover. */
   film(): Box | null;
+  /** The origin story: the year it has come to and the island that came last. Null when it is over. */
+  tell(story: Tale | null): void;
+}
+
+export interface Tale {
+  year: number;
+  island: string;
 }
 
 export interface Murmur {
@@ -105,7 +113,7 @@ interface Bubble {
 
 /** When the oldest lands on the first visit to the islands, and how long until the newest does, in seconds. */
 const FIRST = 2.6;
-const UNFOLD = 11;
+const UNFOLD = 5;
 
 export type Place = 'multiverse' | 'timeline' | 'power' | 'assemble' | 'together' | 'convergence' | 'cinema' | 'advert';
 
@@ -169,6 +177,13 @@ export class World {
   private islands: Arrangement | null = null;
   private land: (Awaited<ReturnType<typeof buildIslands>> & { islands: Island[] }) | null = null;
   private island: StreamId | null = null;
+  private origin: Origin | null = null;
+  /** When the origin story began, while it is told. */
+  private began: number | null = null;
+  /** The moves the camera has yet to make in it. */
+  private shots: { at: number; view: View; seconds: number }[] = [];
+  /** Tell the origin story as soon as the islands are shown to someone who came for nobody in particular. */
+  tells = false;
   private poster: Arrangement | null = null;
   private river: River | null = null;
   private board: Board | null = null;
@@ -256,11 +271,7 @@ export class World {
       group: ground,
       show(t) {
         relics.group.scale.setScalar(Math.max(0.001, t));
-        land.group.children.forEach((island, i) => {
-          const e = 1 - (1 - MathUtils.clamp(t * 1.6 - i * 0.1, 0, 1)) ** 3;
-          island.scale.setScalar(Math.max(0.001, e));
-          island.position.copy(islands[i].center).y -= (1 - e) * 30;
-        });
+        islands.forEach((_, i) => land.stand(i, MathUtils.clamp(t * 1.6 - i * 0.1, 0, 1)));
       },
     };
     const manner = new Map();
@@ -270,6 +281,7 @@ export class World {
       bounds: { low: new Vector3(-34, -12, -33), high: new Vector3(34, 18, 33), far: 125 },
     };
     this.poster = { ...this.islands, manner: new Map(data.people.map((p) => [p.id, { bare: true }])), at: groupPose(data, home), view: { target: new Vector3(0, 10, 4), wide: 27, high: 14, rise: 0.02 } };
+    this.origin = new Origin(data, home, at, islands);
     this.river = water;
     this.board = new Board(data, home as Map<string, StreamId>);
     this.stage = new Stage(data, dwellers, this.small ? 0.4 : 1);
@@ -286,7 +298,7 @@ export class World {
     this.backdrop.sun.add(light(this.dark));
     this.backdrop.sun.position.copy(LIGHT);
     this.backdrop.stars.add(stars(this.small ? 1800 : 3600, this.ratio));
-    scene.add(this.backdrop.sun, this.backdrop.stars, this.crowd.group, this.threads.mesh, this.works.group, this.hall.afloat);
+    scene.add(this.backdrop.sun, this.backdrop.stars, this.crowd.group, this.threads.mesh, this.works.group, this.hall.afloat, this.origin.group);
     if (!this.small) {
       const target = new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: 4 });
       this.composer = new EffectComposer(renderer, target);
@@ -317,6 +329,7 @@ export class World {
     const key = [scene.place, scene.place === 'assemble' && scene.theme, scene.place === 'power' && Object.values(scene.axes), scene.place === 'convergence' && [scene.question, scene.again]].join();
     const first = !this.current;
     const moved = key !== this.key;
+    if (moved || scene.island !== this.island || scene.person !== this.chosen) this.endStory();
     if (moved) {
       this.key = key;
       const next = this.arrangement(scene);
@@ -362,7 +375,8 @@ export class World {
       this.light(null);
       if (person) this.vanish(false);
     } else if (!moved && !visits) return;
-    if (person) this.meet(person);
+    if (this.tells && scene.place === 'multiverse' && !person && !island) this.tell();
+    else if (person) this.meet(person);
     else if (island) this.approach(island, first ? 5.5 : 2);
     else if (moved && !first && scene.place !== 'convergence') this.aim(this.view(), 3.4);
     if (moved && scene.place === 'advert' && !this.still) this.sweep();
@@ -559,9 +573,80 @@ export class World {
     const order = inOrder ? generations(this.data!) : [];
     // The first few land one at a time, and the many of our own day close together.
     const due = new Map(order.map((id, i) => [id, FIRST + UNFOLD * (i / (order.length - 1)) ** 0.7]));
+    if (inOrder) due.set('thich-nhat-hanh', FIRST + UNFOLD + 8);
     this.crowd!.flyTo(at, this.now + 0.3, 3.2, undefined, due);
     this.cut({ target: view.target.clone().add(new Vector3(0, 7, 0)), offset: view.offset.clone().multiplyScalar(1.45).add(new Vector3(18, -8, 0)) });
     this.aim(view, inOrder ? 7 : 5.5);
+  }
+
+  /** Tell the origin story again, now or as soon as the islands are there. */
+  replay() {
+    this.tells = true;
+    if (this.current === this.islands && !this.chosen && !this.island) this.tell();
+  }
+
+  private tell() {
+    this.tells = false;
+    if (this.still) return;
+    const { at, scenery, view } = this.islands!;
+    const { due, rises } = this.origin!.plan;
+    this.quiet = true;
+    this.controls.enabled = false;
+    this.threads!.telling = true;
+    this.crowd!.veiled = true;
+    this.sets.get(scenery)!.t = 1;
+    this.raise(scenery, 1);
+    // They come from behind the islands; the one who walks sets out near his own.
+    this.crowd!.place(new Map([...at].map(([id, to]) => {
+      const angle = chance(id, 21) * Math.PI * 2;
+      if (id === 'thich-nhat-hanh') return [id, to.clone().add(new Vector3(-13, 0, 7))];
+      return [id, due.has(id) ? new Vector3(Math.cos(angle) * 60, 14 + chance(id, 22) * 40, -60 + Math.sin(angle) * 25) : to];
+    })));
+    this.crowd!.flyTo(at, this.now, undefined, undefined, due);
+    this.began = this.now;
+    this.dark.value = 0.05;
+    const buddha = at.get('buddha')!.clone();
+    this.cut(this.frameOf({ target: buddha.add(new Vector3(0, 1.3, 0)), wide: 5, high: 3.6, rise: 0.16 }));
+    const half: View = { target: new Vector3(this.narrow ? -10 : -3, -3, 1), wide: 31, high: 22, rise: 0.46 };
+    this.shots = [
+      { at: 1.6, view: half, seconds: rises.get('zen')! - 0.2 },
+      { at: rises.get('tibetan')! - 0.6, view, seconds: 7 },
+    ];
+    this.narrate();
+  }
+
+  /** One moment of the origin story. */
+  private narrate() {
+    if (this.began === null) return;
+    const [t, origin] = [this.now - this.began, this.origin!];
+    this.land!.islands.forEach(({ id }, i) => this.land!.stand(i, origin.risen(id, t)));
+    this.relics.group.scale.setScalar(MathUtils.clamp(t - origin.plan.end + 1.5, 0.001, 1));
+    origin.update(t, this.crowd!);
+    while (this.shots[0]?.at <= t) {
+      const { view, seconds } = this.shots.shift()!;
+      this.aim(this.frameOf(view), seconds);
+    }
+    if (t >= origin.plan.end) return this.endStory(false);
+    this.report.tell({ year: origin.year(t), island: origin.newest(t).name });
+  }
+
+  /** The story is over, or someone has seen enough: everything is where it belongs. */
+  endStory(early = true) {
+    if (this.began === null) return;
+    this.began = null;
+    this.shots = [];
+    this.origin!.hide();
+    this.raise(this.islands!.scenery, 1);
+    this.threads!.telling = false;
+    this.crowd!.veiled = false;
+    this.quiet = false;
+    this.controls.enabled = true;
+    this.nextAct = this.now + 1;
+    if (early) {
+      this.crowd!.place(this.islands!.at);
+      this.aim(this.view(), 1.4);
+    }
+    this.report.tell(null);
   }
 
   private get narrow() {
@@ -880,11 +965,13 @@ export class World {
       this.raise(scenery, set.t);
     }
     this.follow(dt);
+    this.narrate();
     if (this.crowd) this.hall?.update(dt, this.crowd, this.still);
     this.relics.update(this.now);
     if (this.current === this.cinema?.arrangement) this.cinema!.update(dt, this.showing, this.still);
     // The sky goes dark for the great question.
-    const dark = this.hall?.dim ? 0.16 : this.showing ? 0.35 : 1;
+    // And it is dark in the beginning.
+    const dark = this.began !== null ? MathUtils.clamp(((this.now - this.began) / this.origin!.plan.end) * 1.4, 0.05, 1) : this.hall?.dim ? 0.16 : this.showing ? 0.35 : 1;
     this.dark.value += (dark - this.dark.value) * (this.still ? 1 : 1 - Math.exp(-dt * 1.6));
     this.scene.backgroundIntensity = this.dark.value;
     const steady = this.camera.position.clone();
