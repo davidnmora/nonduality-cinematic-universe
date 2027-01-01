@@ -1,6 +1,10 @@
 /** How strongly people are tied to each other: what decides who stands beside whom. */
 import type { Dataset } from '../lib/data';
+import { placedAt } from '../lib/layout';
 import { drawn, groupOf } from '../lib/streams';
+
+/** The ties that make a lineage: teachers, time spent with them, and descent where those in between are not here. */
+export const TAUGHT = ['teacher', 'time', 'lineage'];
 
 export interface Bond {
   a: string;
@@ -31,4 +35,20 @@ export function bonds(data: Dataset): Bond[] {
       : 0.2;
     return { a: r.from, b: r.to, pull };
   });
+}
+
+/** Everyone from the oldest to the newest, and nobody before their own teachers. */
+export function generations(data: Dataset): string[] {
+  const teachers = Map.groupBy(drawn(data.relations).filter((r) => TAUGHT.includes(groupOf(r))), (r) => r.from);
+  const year = new Map(data.people.map((p) => [p.id, placedAt(p)]));
+  const order = new Set<string>();
+  const waiting = new Set<string>(); // should two ever be each other's teacher
+  const add = (id: string) => {
+    if (order.has(id) || waiting.has(id)) return;
+    waiting.add(id);
+    for (const t of (teachers.get(id) ?? []).toSorted((a, b) => year.get(a.to)! - year.get(b.to)!)) add(t.to);
+    order.add(id);
+  };
+  for (const p of data.people.toSorted((a, b) => year.get(a.id)! - year.get(b.id)! || a.id.localeCompare(b.id))) add(p.id);
+  return [...order];
 }

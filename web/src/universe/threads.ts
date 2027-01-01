@@ -2,18 +2,18 @@
 import { CustomBlending, DoubleSide, OneFactor, OneMinusSrcAlphaFactor, Mesh, ShaderMaterial, Vector3, type InstancedBufferGeometry } from 'three';
 import { drawn, groupOf, type StreamId, type Tie } from '../lib/streams';
 import type { Relation } from '../lib/data';
+import { TAUGHT } from './bonds';
 import type { Crowd } from './figures';
 import { chance, clock, PAINT, PAPER } from './look';
 import { ribbon, RIBBON } from './ribbon';
-
-/** The ties that make a lineage: teachers, time spent with them, and descent where those in between are not here. */
-const TAUGHT = ['teacher', 'time', 'lineage'];
 
 export class Threads {
   readonly mesh: Mesh;
   readonly ties: Tie[];
   private geometry: InstancedBufferGeometry;
   private glow: Float32Array;
+  /** How far each tie has grown from teacher to student: it waits until both stand. */
+  private grown: Float32Array;
   private chosen: string | null = null;
   /** Someone pointed at, whose circle shows while nobody is chosen. */
   pointed: string | null = null;
@@ -26,7 +26,8 @@ export class Threads {
     this.ties = drawn(relations);
     const n = this.ties.length;
     this.glow = new Float32Array(n);
-    this.geometry = ribbon(n, { iA: 3, iB: 3, iC: 3, iPaint: 3, iGlow: 4 });
+    this.grown = new Float32Array(n);
+    this.geometry = ribbon(n, { iA: 3, iB: 3, iC: 3, iPaint: 3, iGlow: 4, iGrown: 1 });
     // The green of the pathless is lost on its own ground, so there the ties are pale.
     this.ties.forEach((t, i) => PAINT[home.get(t.to)!].clone().lerp(PAPER, home.get(t.to) === 'open' ? 0.6 : 0).toArray(this.geometry.attributes.iPaint.array, i * 3));
     this.mesh = new Mesh(
@@ -39,10 +40,10 @@ export class Threads {
         blending: CustomBlending, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor,
         uniforms: clock,
         vertexShader: /* glsl */ `
-          attribute vec3 iA, iB, iC, iPaint; attribute vec4 iGlow; varying vec3 vPaint; varying vec4 vGlow; varying vec2 vAt;
+          attribute vec3 iA, iB, iC, iPaint; attribute vec4 iGlow; attribute float iGrown; varying float vGrown; varying vec3 vPaint; varying vec4 vGlow; varying vec2 vAt;
           ${RIBBON}
           void main() {
-            vPaint = iPaint; vGlow = iGlow; vAt = position.xz;
+            vPaint = iPaint; vGrown = iGrown; vGlow = iGlow; vAt = position.xz;
             float far = -(viewMatrix * vec4(iB, 1.)).z;
             // Thin at the teacher, thick at the student, and never thinner than the screen can show.
             float width = max(mix(.045, iGlow.w > .5 ? .2 : .1, position.x) * iGlow.z, far * (iGlow.w > .5 ? .0016 * iGlow.z : .0011));
@@ -50,8 +51,9 @@ export class Threads {
             if (iGlow.x < .004) gl_Position = vec4(2., 2., 2., 1.);
           }`,
         fragmentShader: /* glsl */ `
-          uniform float uTime; varying vec3 vPaint; varying vec4 vGlow; varying vec2 vAt;
+          uniform float uTime; varying float vGrown; varying vec3 vPaint; varying vec4 vGlow; varying vec2 vAt;
           void main() {
+            if (vAt.x > vGrown) discard;
             float core = 1. - vAt.y * vAt.y;
             float run = fract(vAt.x - uTime * .22 - vGlow.y);
             float pulse = pow(run, 14.) * 1.6;
@@ -121,16 +123,19 @@ export class Threads {
   }
 
   update(dt: number, crowd: Crowd) {
-    const { iA, iB, iC, iGlow } = this.geometry.attributes;
+    const { iA, iB, iC, iGlow, iGrown } = this.geometry.attributes;
     const [a, c, b] = [new Vector3(), new Vector3(), new Vector3()];
     this.ties.forEach((t, i) => {
       this.glow[i] += (this.goal(t) - this.glow[i]) * (1 - Math.exp(-dt * 5));
       const group = groupOf(t);
       const taught = TAUGHT.includes(group);
       iGlow.array.set([this.glow[i] * (taught ? 1 : this.strength), chance(t.id), group === 'teacher' ? 1.3 : 0.75, Number(taught)], i * 4);
-      if (this.glow[i] < 0.004) return;
       const teacher = crowd.figures[crowd.index.get(t.to)!];
       const student = crowd.figures[crowd.index.get(t.from)!];
+      const away = [teacher, student].some((f) => f.trip && !f.walks);
+      this.grown[i] = away ? Math.max(0, this.grown[i] - dt * 4) : Math.min(1, this.grown[i] + dt / 0.9);
+      iGrown.array[i] = this.grown[i] * this.grown[i] * (3 - 2 * this.grown[i]);
+      if (this.glow[i] < 0.004) return;
       a.copy(teacher.at).setY(teacher.at.y + 1.1 * teacher.scale);
       c.copy(student.at).setY(student.at.y + 1.1 * student.scale);
       b.lerpVectors(a, c, 0.5);
@@ -140,6 +145,6 @@ export class Threads {
       b.toArray(iB.array, i * 3);
       c.toArray(iC.array, i * 3);
     });
-    for (const x of [iA, iB, iC, iGlow]) x.needsUpdate = true;
+    for (const x of [iA, iB, iC, iGlow, iGrown]) x.needsUpdate = true;
   }
 }

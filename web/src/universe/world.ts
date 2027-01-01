@@ -17,6 +17,7 @@ import { Cinema } from './cinema';
 import { Convergence, type Phase } from './convergence';
 import { bar, NARROW } from './letterbox';
 import { chance, clock } from './look';
+import { generations } from './bonds';
 import { groupPose, multiverse, WELCOME, type Island } from './multiverse';
 import { ERAS, FUTURE, heading, overRiver, river, STOPS, type River } from './river';
 import { LIGHT, light, paintSky, stars } from './sky';
@@ -101,6 +102,10 @@ interface Bubble {
   at: { x: number; y: number } | null;
   goal: { x: number; y: number };
 }
+
+/** When the oldest lands on the first visit to the islands, and how long until the newest does, in seconds. */
+const FIRST = 2.6;
+const UNFOLD = 7.4;
 
 export type Place = 'multiverse' | 'timeline' | 'power' | 'assemble' | 'together' | 'convergence' | 'cinema' | 'advert';
 
@@ -326,7 +331,7 @@ export class World {
       if (next === this.river) this.rail = { s: STOPS[0], goal: STOPS[0], side: this.bank, sideGoal: this.bank };
       for (const [person, cell] of Object.entries(PUPPETS)) this.crowd.hand(person, scene.place === 'advert' ? { prop: PROPS[cell], cell } : null);
       const ritual = scene.place === 'convergence' && scene.question;
-      if (first) this.arrive();
+      if (first) this.arrive(scene.place === 'multiverse' && !scene.person);
       else if (this.still) this.crowd.place(next.at);
       else if (ritual) this.crowd.flyTo(next.at, this.now + (scene.again ? 0 : 1.6), 2.4, 9);
       else if (scene.place === 'cinema') this.crowd.flyTo(next.at, this.now, 1.3, 4);
@@ -532,8 +537,8 @@ export class World {
     if (t > 0) scenery.show(t);
   }
 
-  /** Everyone comes in from the deep; the one who walks starts near, and is still last. */
-  private arrive() {
+  /** Everyone comes in from the deep; the one who walks starts near, and is still last. `inOrder`: from the oldest to the newest, so that the lineages unfold. */
+  private arrive(inOrder: boolean) {
     const { at } = this.current!;
     const view = this.view();
     if (!this.frame) {
@@ -551,9 +556,12 @@ export class World {
       return [id, id === 'thich-nhat-hanh' ? to.clone().add(new Vector3(-13, 0, 7)) : start];
     }));
     this.crowd!.place(away);
-    this.crowd!.flyTo(at, this.now + 0.3, 3.2);
+    const order = inOrder ? generations(this.data!) : [];
+    // The first few land one at a time, and the many of our own day close together.
+    const due = new Map(order.map((id, i) => [id, FIRST + UNFOLD * (i / (order.length - 1)) ** 0.7]));
+    this.crowd!.flyTo(at, this.now + 0.3, 3.2, undefined, due);
     this.cut({ target: view.target.clone().add(new Vector3(0, 7, 0)), offset: view.offset.clone().multiplyScalar(1.45).add(new Vector3(18, -8, 0)) });
-    this.aim(view, 5.5);
+    this.aim(view, inOrder ? 7 : 5.5);
   }
 
   private get narrow() {

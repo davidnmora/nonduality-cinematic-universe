@@ -192,7 +192,8 @@ export class Crowd {
   }
 
   /** Send everyone to new places, one after another. One of them walks. */
-  flyTo(spots: Map<string, Vector3>, now: number, spread = 3, stroll = STROLL) {
+  /** `due`, in seconds from now, is when each should touch down; without it they come in no order. */
+  flyTo(spots: Map<string, Vector3>, now: number, spread = 3, stroll = STROLL, due?: Map<string, number>) {
     for (const f of this.figures) {
       const to = spots.get(f.person.id)!;
       if (f.walks && f.at.distanceTo(to) > stroll * 1.6) f.at.sub(to).setLength(stroll).setY(0).add(to);
@@ -203,12 +204,15 @@ export class Crowd {
       const bend = f.at.clone().lerp(to, 0.5);
       bend.y += f.walks ? 0 : 3 + far * (0.22 + luck * 0.2);
       if (!f.walks) bend.add(new Vector3((chance(f.person.id, 12) - 0.5) * far * 0.5, 0, 2 + luck * far * 0.22));
+      const flight = 1.5 + far * 0.026 + luck * 0.5;
+      const landing = f.walks ? undefined : due?.get(f.person.id);
+      const seconds = landing === undefined ? flight : Math.min(flight, Math.max(1, landing - CROUCH));
       f.trip = {
         from: f.at.clone(),
         bend,
         to: to.clone(),
-        start: now + luck * spread,
-        seconds: f.walks ? Math.min(24, 6 + far * 0.6) : 1.5 + far * 0.026 + luck * 0.5,
+        start: now + (landing === undefined ? luck * spread : Math.max(0, landing - CROUCH - seconds)),
+        seconds: f.walks ? Math.min(24, 6 + far * 0.6) : seconds,
       };
     }
   }

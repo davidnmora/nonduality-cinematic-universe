@@ -260,6 +260,9 @@ of it covers it, so places are chosen to keep all seven clear. Advaita's lies on
   teachers and students on the same island.
 - The card adds *Influenced by* and *Appeared with* to Teachers and Students.
 
+The first landing plays time out (David): people touch down from the oldest to the newest, nobody before their own teachers (`generations` in `bonds.ts`), over about 7.5 seconds, and each tie grows from teacher
+to student once both stand. Thich Nhat Hanh still walks, and is last. An address that names a person lands everyone in the old, quicker way.
+
 **6b. Assemble!** Who is on the stage, and on which layer, still follows the theme. Within a layer, people stand beside those they are tied to. At tea, the oldest are at the back of both wings
 and the newest at the front, with ties deciding the wing and the neighbours. Tea places stay the same for every theme, so that people can be found again.
 
