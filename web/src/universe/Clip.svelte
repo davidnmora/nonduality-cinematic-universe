@@ -43,6 +43,7 @@
 
   /** Starts the clip that is on the page, with sound. */
   let start = $state.raw<() => void>();
+  let pause = $state.raw<() => void>();
   $effect(() => {
     if (playing) start?.();
   });
@@ -123,14 +124,18 @@
     window.addEventListener('message', hear);
     frame.addEventListener('load', loaded);
     start = begin;
+    pause = () => command('pauseVideo');
     return () => {
-      start = undefined;
+      start = pause = undefined;
       clearInterval(timer);
       window.removeEventListener('message', hear);
       frame.removeEventListener('load', loaded);
     };
   }
 </script>
+
+<!-- Whoever opens the original on YouTube leaves for another tab, and YouTube would play on here. -->
+<svelte:document onvisibilitychange={() => document.hidden && playing && pause?.()} />
 
 {#if failed === src}
   <div class="card">

@@ -53,7 +53,8 @@ Changing arrangement never changes page. Figures crouch, leap and fly in curved 
    light. Choose someone and their teachers light up.
 2. **The Sacred Timeline** (timeline). A river running from the Buddha to today. Scroll to fly along it.
 3. **Power Levels** (vibes). The two chosen axes are the floor; there is no height axis any more (David, 2026-12-31). Playful people bounce.
-   **Vibe Tribes** is its sibling: 14 camps of like-minded people, related camps side by side. Who belongs where is set by hand in `tribes.ts`.
+   **Vibe Tribes** is its sibling: 14 camps of like-minded people, loosely strewn: the more two share, the closer they lie. Who belongs where, and where each camp lies, is in `tribes.ts`. Teaching ties show as in the Multiverse, and only Drunk on God now and then jump.
+   **Everywhere** (David, 2026-12-31): pointing at someone for a second makes them speak until the pointer leaves; their works appear only when they are chosen; zooming out or moving away from them lets them go.
 4. **Assemble!** (topics). Pick a theme. Those who dwell on it land at the centre, closest first; the rest loiter at
    the edges with tea.
 

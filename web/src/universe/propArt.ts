@@ -339,10 +339,14 @@ export const PROPS: Record<string, Prop> = {
     p('M29 56 l-8 -4 l1 9Z M29 56 l9 -3 l-2 9Z', BLUE, 2.5), p('M72 68 l-8 -4 l1 9Z M72 68 l9 -3 l-2 9Z', VIOLET, 2.5),
   ),
   'erik-ireland': hand(
-    1.6, [54, 44],
-    p('M66 9 L36 78 Q32 87 9 82 L8 91 Q38 97 46 82 L75 13Z', WOOD), p('M26 84 L24 93 L10 91 L11 83Z', INK, 2),
-    p('M66 9 L58 27 L67 31 L75 13Z', INK, 3), p('M61 26 l8 3 M63 20 l8 3', 'none', 2.5, GREY),
-    p('M54 8 Q46 15 48 25 M44 6 Q33 16 37 30 M83 17 Q87 27 80 35 M91 14 Q97 31 86 43', 'none', 3.5, GOLD),
+    // The blade points outward, well away from the body.
+    1.6, [42, 38],
+    g(
+      'translate(100 0) scale(-1 1)',
+      p('M66 9 L36 78 Q32 87 9 82 L8 91 Q38 97 46 82 L75 13Z', WOOD), p('M26 84 L24 93 L10 91 L11 83Z', INK, 2),
+      p('M66 9 L58 27 L67 31 L75 13Z', INK, 3), p('M61 26 l8 3 M63 20 l8 3', 'none', 2.5, GREY),
+      p('M54 8 Q46 15 48 25 M44 6 Q33 16 37 30 M83 17 Q87 27 80 35 M91 14 Q97 31 86 43', 'none', 3.5, GOLD),
+    ),
   ),
   eshwar: hand(
     0.95, [50, 80],

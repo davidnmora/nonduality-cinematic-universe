@@ -14,8 +14,8 @@ export interface Turn {
 
 interface Speech extends Turn {
   from: number;
-  /** When it goes by itself; Infinity for never. */
-  until: number;
+  /** Said to someone who pointed at them, and only for as long as they do. */
+  passing?: boolean;
 }
 
 /** Whom to hear: the chosen person, on the theme if they can, or the lines picked for a place. */
@@ -62,11 +62,16 @@ export class Voices {
     this.next = this.clock;
   }
 
-  /** Someone pointed at for a while says one thing, which goes again by itself. */
+  /** Someone pointed at for a while says one thing. */
   overhear(person: string) {
     if (this.silent || this.turns.some((t) => t.line.person === person)) return;
     const line = this.pick(person);
-    if (line) this.set([...this.turns.filter((t) => t.until === Infinity), this.speech(line, reading(line.text) * 1.5 + 2)]);
+    if (line) this.set([...this.turns.filter((t) => !t.passing), { ...this.speech(line), passing: true }]);
+  }
+
+  /** They are no longer pointed at. */
+  part() {
+    if (this.turns.some((t) => t.passing)) this.set(this.turns.filter((t) => !t.passing));
   }
 
   dismiss(id: number) {
@@ -90,8 +95,6 @@ export class Voices {
   update(dt: number, held: boolean) {
     if (held || this.silent) return;
     this.clock += dt;
-    const left = this.turns.filter((t) => this.clock < t.until);
-    if (left.length !== this.turns.length) this.set(left);
     if (this.clock < this.next) return;
     this.next = Infinity;
     const { person, lines } = this.subject;
@@ -100,9 +103,9 @@ export class Voices {
     if (said.length) this.set(said);
   }
 
-  private speech(line: Line, lasts = Infinity): Speech {
+  private speech(line: Line): Speech {
     this.heard.set(line.id, (this.heard.get(line.id) ?? 0) + 1);
-    return { id: ++this.count, line, from: this.clock, until: this.clock + lasts };
+    return { id: ++this.count, line, from: this.clock };
   }
 
   private set(turns: Speech[]) {

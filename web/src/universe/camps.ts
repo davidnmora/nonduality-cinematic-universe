@@ -1,6 +1,5 @@
 /** Vibe Tribes: everyone around the fires of their own kind, each fire on its own piece of torn paper, next to those most like it. */
 import { BufferAttribute, BufferGeometry, Color, CylinderGeometry, Group, IcosahedronGeometry, MathUtils, Mesh, PlaneGeometry, ShaderMaterial, Vector3 } from 'three';
-import { keyOf, loadDrafts, valueOf } from '../lib/character';
 import type { Dataset } from '../lib/data';
 import { settle, type Arrangement } from './arrangement';
 import { bonds } from './bonds';
@@ -22,9 +21,8 @@ const STONE = new Color('#8b7a8e');
 const SLOPE = 0.2;
 /** And it is less deep than wide, so that more rows fit. */
 const DEEP = 0.84;
-/** The height of each row of tribes, from the back. On a phone the rows are the columns, turned. */
-const WIDE = { z: [-14, -2, 10], y: [7.4, 1.6, -4.2] };
-const TALL = { x: 11.1, rise: 3.2 };
+/** How much higher a tribe floats for every step back. */
+const RISE = { wide: 0.48, tall: 0.29 };
 /** From the middle of a tribe to its fire. */
 const HEARTH = 0.6;
 
@@ -59,12 +57,8 @@ export class Camps {
     for (const camp of camps) {
       for (const { id, x, z } of seats(camp, major, pulls)) at.set(id, new Vector3(x, -z * SLOPE, z).add(camp.center));
     }
-    const values = new Map([...data.scores.map((s) => [keyOf(s.person, s.axis), s.value] as const), ...Object.entries(loadDrafts(data.scores))]);
-    // Playful people cannot keep still here either.
-    const manner = new Map(data.people.map((p) => {
-      const playful = valueOf(p, 'serious-playful', values) ?? 0;
-      return [p.id, { hop: playful > 0.15 ? 0.15 + playful * 0.6 : 0 }];
-    }));
+    // Only those who are drunk on God cannot always keep still.
+    const manner = new Map(TRIBES.find((tribe) => tribe.id === 'lovers')!.people.map((p) => [p, { hop: 0.55, seldom: true }]));
     const group = new Group();
     const fires = flames(camps);
     group.add(...parts.map((p) => p.body), fires.mesh);
@@ -83,8 +77,8 @@ export class Camps {
           fires.lit.value = MathUtils.smoothstep(t, 0.75, 1);
         },
       },
-      view: narrow ? { target: new Vector3(0, -7, 1), wide: 19.8, high: 30, rise: 0.9 } : { target: new Vector3(0, -2.9, 0), wide: 33, high: 22.5, rise: 0.62 },
-      bounds: narrow ? { low: new Vector3(-20, -10, -32), high: new Vector3(20, 14, 32), far: 150 } : { low: new Vector3(-34, -10, -24), high: new Vector3(34, 16, 24), far: 125 },
+      view: narrow ? { target: new Vector3(0, -6.4, 1), wide: 21.6, high: 32, rise: 0.9 } : { target: new Vector3(0.6, -5.2, 0), wide: 36.5, high: 23.8, rise: 0.62 },
+      bounds: narrow ? { low: new Vector3(-20, -10, -32), high: new Vector3(20, 14, 32), far: 166 } : { low: new Vector3(-34, -10, -24), high: new Vector3(34, 16, 24), far: 125 },
     };
   }
 
@@ -108,20 +102,10 @@ function pitch(data: Dataset, narrow: boolean): Camp[] {
     camps.find((c) => c.id === 'this')!.people.push(...here);
   }
   for (const camp of camps) camp.radius = 1.7 + 1.22 * Math.sqrt(camp.people.length);
-  for (const row of [0, 1, 2]) {
-    const line = TRIBES.flatMap((t, i) => (t.spot[1] === row ? [{ camp: camps[i], spot: t.spot[0] }] : [])).sort((a, b) => a.spot - b.spot).map((t) => t.camp);
-    const space = narrow ? 3 : 0.9;
-    // On a phone the next ones stand in front of a second line of the name.
-    const size = (c: Camp) => (narrow ? c.radius * 2 * DEEP + (linesOf(c, narrow).length - 1) * 2.4 : c.radius * 2);
-    const whole = line.reduce((sum, c) => sum + size(c) + space, -space);
-    let along = -whole / 2;
-    for (const camp of line) {
-      const middle = along + size(camp) / 2;
-      if (narrow) camp.center.set((row - 1) * TALL.x, (-middle / 11) * TALL.rise, middle);
-      else camp.center.set(middle, WIDE.y[row], WIDE.z[row]);
-      along += size(camp) + space;
-    }
-  }
+  TRIBES.forEach((tribe, i) => {
+    const [x, z] = narrow ? tribe.tall : tribe.wide;
+    camps[i].center.set(x, -z * (narrow ? RISE.tall : RISE.wide), z);
+  });
   return camps;
 }
 
@@ -163,6 +147,8 @@ function seats({ people, radius }: Camp, major: Set<string>, pulls: ReturnType<t
     const off = 2 / (Math.hypot(s.x, s.z - HEARTH) || 0.01);
     if (off > 1) [s.x, s.z] = [s.x * off, HEARTH + (s.z - HEARTH) * off];
     if (s.z > HEARTH && Math.abs(s.x) < 2) s.x = s.x < 0 ? -2 : 2;
+    // Nor right behind it, where its flames would hide them.
+    if (s.z > HEARTH - 3.4 && Math.abs(s.x) < 1.5) s.x = s.x < 0 ? -1.5 : 1.5;
     s.z = Math.min(s.z, radius * 0.5);
   }, 200);
   return all;

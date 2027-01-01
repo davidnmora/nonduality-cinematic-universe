@@ -33,13 +33,9 @@ import { linesOf, Voices, type Turn } from './voices';
 import { TITLED, Works, worksOf } from './works';
 
 const FOV = 35;
-/** Seconds of pointing at someone, or of being close to them, before their works appear; and before they go again. */
-const LINGER = 0.9;
-/** And how long before they say something. */
-const PONDER = 1.8;
-const LEAVE = 0.6;
-/** How close the camera is to someone when it counts as close. */
-const CLOSE = 17;
+/** Seconds of pointing at someone before they say something, and how long the pointer may take to get from them to their words. */
+const PONDER = 1.1;
+const PART = 0.35;
 /** The year shown is that of the water this far ahead of the camera's stop. */
 const AHEAD = 8;
 
@@ -216,6 +212,10 @@ export class World {
   private present = new Set<string>();
   private looked = -1;
   private theme: string | null = null;
+  /** Who is speaking because they were pointed at, and when they last were. */
+  private overheard: { person: string; last: number } | null = null;
+  /** How far the camera may go from the chosen person before they are let go, and whether they have been in the picture. */
+  private reach = { far: 0, met: false };
   /** Who has the visitor's attention without being chosen, and since when. */
   private attention: { person: string | null; since: number; heard: boolean } = { person: null, since: 0, heard: false };
   private under: string | null = null;
@@ -258,7 +258,11 @@ export class World {
       mouseButtons: { LEFT: MOUSE.PAN, MIDDLE: MOUSE.DOLLY, RIGHT: MOUSE.ROTATE },
       touches: { ONE: TOUCH.PAN, TWO: TOUCH.DOLLY_ROTATE },
     });
-    this.controls.addEventListener('start', () => (this.shot = null));
+    this.controls.addEventListener('start', () => {
+      // On the way to someone, whoever takes over starts from where they are.
+      if (this.shot && this.chosen) this.reach.far = Math.max(this.reach.far, this.current!.at.get(this.chosen)!.distanceTo(this.camera.position) * 1.3);
+      this.shot = null;
+    });
     this.listen();
   }
 
@@ -346,7 +350,7 @@ export class World {
       this.crowd.nameless = this.quiet;
       this.say([]);
       this.settle(next, first);
-      this.threads.ambient = scene.place === 'multiverse';
+      this.threads.ambient = ['multiverse', 'tribes'].includes(scene.place);
       this.crowd.clearance = next === this.river ? 14 : 0;
       this.crowd.within = scene.place === 'tribes' ? 54 : null;
       Object.assign(this.controls, { maxDistance: next.bounds.far, enabled: next !== this.river && !this.quiet });
@@ -754,10 +758,15 @@ export class World {
     this.crowd?.setFocus(people ?? circle, this.chosen);
   }
 
-  /** On the islands, pointing at someone for a moment lights everyone they are tied to. */
+  /** Among islands or tribes, where the teaching ties show. */
+  private get tied() {
+    return this.current === this.islands || this.current === this.camps?.arrangement;
+  }
+
+  /** There, pointing at someone for a moment lights everyone they are tied to. */
   private preview(dt: number) {
     if (!this.threads) return;
-    const who = this.current === this.islands && !this.chosen && !this.quiet && !this.searching && !this.shot ? this.under : null;
+    const who = this.tied && !this.chosen && !this.quiet && !this.searching && !this.shot ? this.under : null;
     this.wait = who === this.threads.pointed ? 0 : this.wait + dt;
     if (this.wait < 0.18) return;
     this.wait = 0;
@@ -784,12 +793,14 @@ export class World {
       Object.assign(this.rail, { goal: MathUtils.clamp(s - 6, ...STOPS), sideGoal: MathUtils.clamp(across * 0.6, -11, 11) });
       offset.copy(heading(s)).negate();
     }
-    // On the islands from higher up, and far enough away to hold their teachers and students there.
-    const landed = this.current === this.islands;
+    // Where the ties show, from higher up, and far enough away to hold their teachers and students there.
+    const landed = this.tied;
     offset.y = landed ? MathUtils.clamp(offset.y, 0.36, 0.5) : MathUtils.clamp(offset.y, 0.2, 0.34);
     const near = landed ? this.threads!.taught(person).map((id) => this.current!.at.get(id)!.distanceTo(this.current!.at.get(person)!)).filter((d) => d < 9) : [];
     const distance = (this.narrow ? 19 : this.small ? 15 : 13) + Math.max(0, ...near.map((d) => d - 2.5)) * 1.1;
     offset.normalize().multiplyScalar(distance);
+    // Their lineage may reach far: there is more room to look at it.
+    this.reach = { far: distance * (landed ? 2.6 : 2.2), met: false };
     const half = Math.tan(MathUtils.degToRad(FOV / 2)) * distance;
     const right = new Vector3(0, 1, 0).cross(offset).normalize();
     if (!this.narrow) target.addScaledVector(right, half * this.camera.aspect * 0.28);
@@ -801,34 +812,33 @@ export class World {
     this.works!.show(person ? this.crowd!.figures[this.crowd!.index.get(person)!] : null, person ? worksOf(this.data!, person, this.theme).slice(0, most) : []);
   }
 
-  /** With nobody chosen, a few works appear for whoever is pointed at, or stood close to, for a while. Only who is pointed at speaks. */
+  /** Whoever is pointed at for a while says something, until the pointer leaves them and their words. */
   private linger() {
-    if (!this.works || !this.crowd || this.chosen || this.quiet || this.works.pointed) return;
-    const person = this.shot || this.crowd.vanished ? null : (this.under ?? this.closest());
+    if (!this.works || !this.crowd) return;
+    const person = this.shot || this.quiet || this.crowd.vanished || this.works.pointed ? null : this.under;
     if (person !== this.attention.person) this.attention = { person, since: this.now, heard: false };
-    const waited = this.now - this.attention.since;
-    if (person && person === this.under && waited > PONDER && !this.attention.heard) {
-      this.attention.heard = true;
-      this.voices?.overhear(person);
+    if (this.overheard) {
+      if (person === this.overheard.person || this.held) this.overheard.last = this.now;
+      else if (this.now - this.overheard.last > PART) {
+        this.voices?.part();
+        this.overheard = null;
+      }
     }
-    if (person === this.works.owner) return;
-    // Seen from afar, the works of whoever is pointed at would cover their circle.
-    const afar = person !== null && this.current === this.islands && this.headOf(person).r < 30;
-    if (person && waited > LINGER && !afar) this.reveal(person, 4);
-    else if (this.works.owner && waited > LEAVE) this.reveal(null, 0);
+    if (!person || person === this.chosen || this.attention.heard || this.now - this.attention.since < PONDER) return;
+    this.attention.heard = true;
+    this.overheard = { person, last: this.now };
+    this.voices?.overhear(person);
   }
 
-  /** Whoever stands nearest to the middle of the picture, if the camera is close to them. */
-  private closest(): string | null {
-    let best: string | null = null;
-    let least = 0.45;
-    for (const f of this.crowd!.figures) {
-      if (f.trip || f.present < 0.6 || f.at.distanceTo(this.camera.position) > CLOSE) continue;
-      const v = f.head.clone().project(this.camera);
-      const off = Math.hypot(v.x, v.y);
-      if (v.z < 1 && off < least) [best, least] = [f.person.id, off];
-    }
-    return best;
+  /** Whoever travels far enough from the chosen person lets them go. On the river, every step does. */
+  private stray() {
+    if (!this.chosen || this.shot || this.quiet || !this.current || this.current === this.river) return;
+    const spot = this.current.at.get(this.chosen)!.clone().add(new Vector3(0, 1.15, 0));
+    const away = spot.distanceTo(this.camera.position);
+    const v = spot.project(this.camera);
+    const out = v.z > 1 || Math.abs(v.x) > 1.1 || Math.abs(v.y) > 1.15;
+    if (!out) this.reach.met = true;
+    if (away > this.reach.far || (out && this.reach.met)) this.report.choose(null);
   }
 
   /** Put a bubble of the page under the world's care, for as long as it exists. */
@@ -1004,6 +1014,7 @@ export class World {
     if (this.crowd) this.threads?.update(dt, this.crowd);
     this.preview(dt);
     this.linger();
+    this.stray();
     this.works?.update(this.now, dt, this.camera, this.size, this.still);
     if (this.crowd && this.works) this.crowd.covered = this.works.boxes;
     this.mind(dt);

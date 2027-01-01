@@ -336,9 +336,11 @@ export class Crowd {
       if (wanted === POSES.wave) pose[J.handR] += Math.sin(now * 5 + i) * 0.13 * clamp(Math.sin(now * 0.5 + i * 1.7) * 3);
     }
     if (!still && !f.trip && f.manner.hop) {
-      const u = (now * (1.25 - f.manner.hop * 0.28) + chance(f.person.id, 8) * 7) % 1;
+      const beat = now * (1.25 - f.manner.hop * 0.28) + chance(f.person.id, 8) * 7;
+      const u = beat % 1;
       const ground = 0.3;
-      if (u < ground) blend(pose, idle, POSES.crouch, Math.sin((u / ground) * Math.PI) * 0.75);
+      if (f.manner.seldom && chance(f.person.id, 100 + Math.floor(beat)) > 0.035) f.lift = 0;
+      else if (u < ground) blend(pose, idle, POSES.crouch, Math.sin((u / ground) * Math.PI) * 0.75);
       else {
         const air = (u - ground) / (1 - ground);
         f.lift = 4 * air * (1 - air) * f.manner.hop;

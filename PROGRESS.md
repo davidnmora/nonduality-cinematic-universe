@@ -130,7 +130,8 @@
    Thomas Metzinger. Greg Goode's site blocks even Chrome. Left out: Jeff Foster's membership (waiting list, perhaps dormant) and Mira Funk's psychedelic retreats. Many entries name dates in early 2027: reread the pages every few months.
 
 27. **Vibe Tribes, and the way to the deepest truths**, at David's request (2026-12-31): a new place with 14 tribes around campfires (who is where: `tribes.ts`, grouped by hand by Claude, for David to
-   correct; a person who is added later must be put in a tribe there). Power Levels lost its height axis. *Deepest truths ever* is under the topics, opens a warning sign, and the three questions are glowing doors.
+   correct; a person who is added later must be put in a tribe there). Power Levels lost its height axis. *Deepest truths ever* is under the topics, opens a warning sign, and the three questions are glowing doors. Second round, same day: camps placed by kinship and no longer in rows, teaching ties, speech on
+   pointing, works only for whoever is chosen, letting go by zooming out or moving away.
 
 **Next:** the Universe page; its plan and state are in `UNIVERSE_PLAN.md`.
 

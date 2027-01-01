@@ -693,6 +693,7 @@
   .axes p { font-size: 0.9rem; line-height: 1.25; color: #6b6170; }
   .tribe { display: flex; gap: 0.2rem 0.8rem; align-items: center; max-width: 100%; }
   .tribe p { margin: 0; }
+  .tribe:not(.open) { width: min(27rem, 100%); }
   .tribe .guess { font-size: 0.9rem; line-height: 1.25; color: #6b6170; }
   .open { display: grid; justify-items: start; width: min(24rem, 100%); }
   .open select { font: 900 1.45rem/1.1 'Londrina Solid', sans-serif; }

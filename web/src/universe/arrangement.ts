@@ -5,6 +5,8 @@ import type { Group, Vector3 } from 'three';
 export interface Manner {
   /** How high they bounce. */
   hop?: number;
+  /** They bounce only now and then. */
+  seldom?: boolean;
   /** Holding a cup of tea. */
   tea?: boolean;
   /** Sitting with popcorn. */
