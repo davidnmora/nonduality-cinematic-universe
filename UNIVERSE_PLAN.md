@@ -122,7 +122,7 @@ All allow embedding. Lines are from automatic captions, so check them by ear bef
 | Clip | Plays | The bit |
 |---|---|---|
 | [Where are All the Cool Things??](https://www.youtube.com/watch?v=NIWQAUP0G_A&t=20s), a guest at Angelo's retreat | 0:20 to about 1:40 | "It's so boring. All the cool things I expected, they aren't here." Someone on stage had just asked to use it as an advertisement (0:14), so we do |
-| [Zubin and Suzanne](https://www.youtube.com/watch?v=0-SagRrj-1U&t=4920s) | 1:22:01 to 1:22:15 | "we should have done this all with puppets", then helpless laughter. Their figures get sock puppets |
+| [Zubin and Suzanne](https://www.youtube.com/watch?v=0-SagRrj-1U&t=4920s) | 1:22:00 to 1:22:15 | "we should have done this all with puppets", then helpless laughter. Their figures get sock puppets |
 | [Chris Guimond and Angelo](https://www.youtube.com/watch?v=kuqmDYYnLSA&t=5376s) | 1:29:36 to 1:31:44 | After years of seeking exactly this: "I've taken this process too far." Angelo cannot stop giggling |
 
 **The advert.** The boring clip gets a glossy trailer inside the world: "Years of practice. Total dedication. And at the end
