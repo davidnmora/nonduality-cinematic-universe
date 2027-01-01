@@ -105,7 +105,7 @@ interface Bubble {
 
 /** When the oldest lands on the first visit to the islands, and how long until the newest does, in seconds. */
 const FIRST = 2.6;
-const UNFOLD = 7.4;
+const UNFOLD = 11;
 
 export type Place = 'multiverse' | 'timeline' | 'power' | 'assemble' | 'together' | 'convergence' | 'cinema' | 'advert';
 
