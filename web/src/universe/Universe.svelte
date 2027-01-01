@@ -451,7 +451,6 @@
       {:else if place === 'assemble'}
         <div class="beside">
         <button class="combine" onclick={() => { area = null; go({ place: 'convergence', person: null }); }}>Converge &amp; unlock the deepest truths</button>
-          {#if theme && !person}<p class="hint">Closest to the top: the largest part of their videos, books and posts, as tagged by an AI, Claude. Then those with few works on file, by their quotes.</p>{/if}
         </div>
       {/if}
       <nav aria-label="Arrangements" bind:this={nav}>
@@ -561,7 +560,6 @@
   header { transition: opacity 0.6s; }
   .beside { display: grid; justify-items: center; gap: 0.8rem; width: 100%; text-align: center; pointer-events: none; }
   .beside .combine { pointer-events: auto; }
-  .beside .hint { max-width: 38rem; font-size: 0.9rem; line-height: 1.25; text-wrap: balance; }
   /* Over the middle of the stage, where its sign would hang. */
   .teach { position: absolute; z-index: 2; top: clamp(1rem, 8dvh, 6rem); left: 50%; transform: translateX(-50%); width: min(46rem, 100vw - 2rem); display: grid; justify-items: center; gap: 0.5rem; text-align: center; pointer-events: none; }
   .teach p { margin: 0; text-wrap: balance; text-shadow: 0 0 8px #05040f, 0 0 3px #05040f; }
@@ -657,7 +655,6 @@
     .areas { gap: 0.6rem; }
     .areas button { padding: 0.4rem 0.7rem 0.45rem; font-size: 1rem; }
     .combine { font-size: 1.15rem; text-wrap: balance; }
-    .beside .hint { font-size: 0.82rem; }
     .films { gap: 0.35rem; width: 100%; font-size: 0.95rem; }
     .ask { gap: 0.8rem; }
     select { font-size: 16px; }
