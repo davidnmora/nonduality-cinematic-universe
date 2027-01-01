@@ -1,4 +1,4 @@
-/** Who says what. People speak only when asked: chosen, pointed at for a while, or at home on the island being visited. Every word is a line on file. */
+/** Who says what. People speak only when asked: chosen, or at home on the island being visited. Every word is a line on file. */
 import type { Quote } from '../lib/data';
 import type { QuoteTheme } from './stage';
 
@@ -14,8 +14,6 @@ export interface Turn {
 
 interface Speech extends Turn {
   from: number;
-  /** Said to someone who pointed at them, and only for as long as they do. */
-  passing?: boolean;
 }
 
 /** Whom to hear: the chosen person, on the theme if they can, or the lines picked for a place. */
@@ -62,16 +60,10 @@ export class Voices {
     this.next = this.clock;
   }
 
-  /** Someone pointed at for a while says one thing. */
-  overhear(person: string) {
-    if (this.silent || this.turns.some((t) => t.line.person === person)) return;
-    const line = this.pick(person);
-    if (line) this.set([...this.turns.filter((t) => !t.passing), { ...this.speech(line), passing: true }]);
-  }
-
-  /** They are no longer pointed at. */
-  part() {
-    if (this.turns.some((t) => t.passing)) this.set(this.turns.filter((t) => !t.passing));
+  /** Nothing more, until someone is asked again. */
+  stop() {
+    this.next = Infinity;
+    this.set([]);
   }
 
   dismiss(id: number) {

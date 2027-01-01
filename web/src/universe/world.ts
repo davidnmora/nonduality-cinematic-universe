@@ -33,9 +33,6 @@ import { linesOf, Voices, type Turn } from './voices';
 import { TITLED, Works, worksOf } from './works';
 
 const FOV = 35;
-/** Seconds of pointing at someone before they say something, and how long the pointer may take to get from them to their words. */
-const PONDER = 1.1;
-const PART = 0.35;
 /** The year shown is that of the water this far ahead of the camera's stop. */
 const AHEAD = 8;
 
@@ -212,12 +209,10 @@ export class World {
   private present = new Set<string>();
   private looked = -1;
   private theme: string | null = null;
-  /** Who is speaking because they were pointed at, and when they last were. */
-  private overheard: { person: string; last: number } | null = null;
-  /** How far the camera may go from the chosen person before they are let go, and whether they have been in the picture. */
+  /** How far the camera may go from the chosen person before their words and works go, and whether they have been in the picture. */
   private reach = { far: 0, met: false };
-  /** Who has the visitor's attention without being chosen, and since when. */
-  private attention: { person: string | null; since: number; heard: boolean } = { person: null, since: 0, heard: false };
+  /** The visitor has gone away from the chosen person. */
+  private astray = false;
   private under: string | null = null;
   /** How long the pointer has been on someone else than whose circle is lit. */
   private wait = 0;
@@ -377,7 +372,6 @@ export class World {
       this.voices!.turnTo({ person, theme, lines }, first ? 5 : 1.2);
       this.held = false;
       this.theme = theme;
-      this.attention = { person: null, since: this.now, heard: false };
       this.reveal(person, TITLED);
       this.report.hover(null);
       // Once there, they do their thing.
@@ -696,7 +690,7 @@ export class World {
     return { target, offset: back.normalize().multiplyScalar(this.narrow ? 36 : 25) };
   }
 
-  /** Move along the river. Whoever was being looked at is let go. */
+  /** Move along the river. Whoever was being looked at stays chosen, but is left behind. */
   private travel(by: number, side = 0) {
     this.shot = null;
     const [first, last] = STOPS;
@@ -704,7 +698,7 @@ export class World {
     this.push = over ? this.push + over : 0;
     this.rail.goal = MathUtils.clamp(this.rail.goal + by, first, last);
     this.rail.sideGoal = MathUtils.clamp(this.rail.sideGoal + side, -11, 11);
-    if (this.chosen) this.report.choose(null);
+    if (this.chosen && !this.astray) this.part();
   }
 
   /** Go to a place on the river, from 0 for its springs to 1 for today. */
@@ -800,6 +794,7 @@ export class World {
     const distance = (this.narrow ? 19 : this.small ? 15 : 13) + Math.max(0, ...near.map((d) => d - 2.5)) * 1.1;
     offset.normalize().multiplyScalar(distance);
     // Their lineage may reach far: there is more room to look at it.
+    this.astray = false;
     this.reach = { far: distance * (landed ? 2.6 : 2.2), met: false };
     const half = Math.tan(MathUtils.degToRad(FOV / 2)) * distance;
     const right = new Vector3(0, 1, 0).cross(offset).normalize();
@@ -812,39 +807,36 @@ export class World {
     this.works!.show(person ? this.crowd!.figures[this.crowd!.index.get(person)!] : null, person ? worksOf(this.data!, person, this.theme).slice(0, most) : []);
   }
 
-  /** Whoever is pointed at for a while says something, until the pointer leaves them and their words. */
-  private linger() {
-    if (!this.works || !this.crowd) return;
-    const person = this.shot || this.quiet || this.crowd.vanished || this.works.pointed ? null : this.under;
-    if (person !== this.attention.person) this.attention = { person, since: this.now, heard: false };
-    if (this.overheard) {
-      if (person === this.overheard.person || this.held) this.overheard.last = this.now;
-      else if (this.now - this.overheard.last > PART) {
-        this.voices?.part();
-        this.overheard = null;
-      }
-    }
-    if (!person || person === this.chosen || this.attention.heard || this.now - this.attention.since < PONDER) return;
-    this.attention.heard = true;
-    this.overheard = { person, last: this.now };
-    this.voices?.overhear(person);
-  }
-
-  /** Whoever travels far enough from the chosen person lets them go. On the river, every step does. */
+  /** Whoever travels far enough from the chosen person leaves their words and works behind; they stay chosen, with their circle lit. Back with them, the works return. */
   private stray() {
     if (!this.chosen || this.shot || this.quiet || !this.current || this.current === this.river) return;
     const spot = this.current.at.get(this.chosen)!.clone().add(new Vector3(0, 1.15, 0));
-    const away = spot.distanceTo(this.camera.position);
+    const away = spot.distanceTo(this.camera.position) / this.reach.far;
     const v = spot.project(this.camera);
-    const out = v.z > 1 || Math.abs(v.x) > 1.1 || Math.abs(v.y) > 1.15;
-    if (!out) this.reach.met = true;
-    if (away > this.reach.far || (out && this.reach.met)) this.report.choose(null);
+    const off = v.z > 1 ? Infinity : Math.max(Math.abs(v.x), Math.abs(v.y));
+    if (off < 1) this.reach.met = true;
+    if (!this.astray && (away > 1 || (off > 1.12 && this.reach.met))) this.part();
+    else if (this.astray && away < 0.85 && off < 0.85) {
+      this.astray = false;
+      this.reveal(this.chosen, TITLED);
+    }
+  }
+
+  private part() {
+    this.astray = true;
+    this.reveal(null, 0);
+    this.voices!.stop();
   }
 
   /** Put a bubble of the page under the world's care, for as long as it exists. */
   hang(id: number | string, person: string, el: HTMLElement) {
     this.bubbles.set(id, { el, person, at: null, goal: { x: 0, y: 0 } });
     this.looked = -1;
+    // Scrolling over someone's words still moves the world.
+    el.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      this.canvas.dispatchEvent(new WheelEvent(e.type, e));
+    }, { passive: false });
     return () => void this.bubbles.delete(id);
   }
 
@@ -1013,7 +1005,6 @@ export class World {
     this.crowd?.update(this.now, dt, this.camera, this.size, this.still);
     if (this.crowd) this.threads?.update(dt, this.crowd);
     this.preview(dt);
-    this.linger();
     this.stray();
     this.works?.update(this.now, dt, this.camera, this.size, this.still);
     if (this.crowd && this.works) this.crowd.covered = this.works.boxes;
@@ -1055,14 +1046,14 @@ export class World {
     rail.side += (rail.sideGoal - rail.side) * k;
     const [from, to] = STOPS;
     const { ages } = this.river!;
-    this.river!.pass(this.chosen ? null : rail.s, rail.side, this.still ? 1 : dt);
+    this.river!.pass(this.chosen && !this.astray ? null : rail.s, rail.side, this.still ? 1 : dt);
     this.report.travel({
       year: ages.year(rail.s + AHEAD),
       along: (rail.goal - from) / (to - from),
       era: rail.s > FUTURE ? null : (ages.era(rail.s + AHEAD)?.name ?? null),
       beyond: rail.s > FUTURE ? 1 : this.push < -8 ? -1 : 0,
     });
-    if (this.shot || this.chosen) return;
+    if (this.shot || (this.chosen && !this.astray)) return;
     const { target, offset } = this.railView(rail.s, rail.side);
     const near = this.camera.position.clone().sub(this.controls.target).lerp(offset, k);
     this.controls.target.lerp(target, k);
@@ -1178,7 +1169,13 @@ export class World {
           const person = under(e);
           const island = person ? null : landUnder(e);
           if (island) this.report.visit(island);
-          else this.report.choose(person);
+          else if (person && person === this.chosen) {
+            // Back to someone who was left behind.
+            if (!this.astray) return void (down = null);
+            this.meet(person);
+            this.reveal(person, TITLED);
+            this.more();
+          } else this.report.choose(person);
         }
       }
       down = null;
