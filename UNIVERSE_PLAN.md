@@ -36,7 +36,7 @@ Douglas Harding ("I found I had no head") has none on purpose; it floats along b
 | Kat van Oudheusden | Eating cake, always. The slice grows back | Quote on file |
 | Suzanne Chang | Title card "Spiritual Teacher" keeps falling off | Con-artist quote on file |
 | Ram Dass | Slips cookies into a bag; says "Boo!" when all turn to look | Both quotes on file |
-| Jiddu Krishnamurti | Walks away from his own followers | "Pathless land" quote on file |
+| J. Krishnamurti | Walks away from his own followers | "Pathless land" quote on file |
 | Thich Nhat Hanh | Everyone flies; he walks, and arrives last | Quote on file |
 | Neem Karoli Baba | The cape is a blanket | To source |
 | Teresa of Avila | Levitates and looks annoyed about it | To source |

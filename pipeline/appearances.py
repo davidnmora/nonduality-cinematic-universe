@@ -33,7 +33,7 @@ OWN_CHANNELS = {  # publisher of a playlist video: the person speaking
     "Simply Always Awake": "angelo-dilullo", "Suzanne Chang": "suzanne-chang", "Zubin": "zubin-damania",
 }
 ALIASES = {  # how titles name people, when not by the full name; first names alone only where unmistakable
-    "angelo-dilullo": r"\bangelo dil+ul+o\b", "alma-campiani": r"\balma\b", "eshwar": r"\beshwar\b", "kogen": r"\bkogen\b", "michael-taft": r"\bmichael (w\. )?taft\b",
+    "angelo-dilullo": r"\bangelo dil+ul+o\b", "alma-campiani": r"\balma\b", "eshwar": r"\beshwar\b", "jiddu-krishnamurti": r"\bjiddu krishnamurti\b", "kogen": r"\bkogen\b", "michael-taft": r"\bmichael (w\. )?taft\b",
     "michaela-carlin": r"\bmichaela\b", "violet-synergy": r"\bviolet synergy\b", "zubin-damania": r"\bzdogg(md)?\b|\bdr z\b",
 }
 SKIP = {
