@@ -7,6 +7,7 @@
   import Phone from './Phone.svelte';
   import Murmur from './Murmur.svelte';
   import Questions from './Questions.svelte';
+  import Warning from './Warning.svelte';
   import Ritual from './Ritual.svelte';
   import Screening from './Screening.svelte';
   import Search from '../Search.svelte';
@@ -23,6 +24,7 @@
   import { bar } from './letterbox';
   import { QUESTIONS, type QuestionId } from './questions';
   import type { Dwellers, QuoteTheme } from './stage';
+  import { tribeOf, TRIBES, type TribeId } from './tribes';
   import type { Turn } from './voices';
   import type { Journey, Murmur as Thought, Place, Tale, World } from './world';
 
@@ -30,6 +32,7 @@
     { id: 'multiverse', name: 'The Multiverse', hint: 'Drag to travel, scroll or pinch to come closer, choose anyone to meet them' },
     { id: 'timeline', name: 'The Illusion of Time(line)', hint: 'Scroll up or drag down to travel along the river, from the Buddha to today' },
     { id: 'power', name: 'Power Levels', hint: 'Choose what the axes stand for. The playful cannot keep still' },
+    { id: 'tribes', name: 'Vibe Tribes', hint: 'Choose a tribe, or anyone around its fire' },
     { id: 'assemble', name: '(There’s no one to) Assemble!', hint: 'Pick a topic, and those who dwell on it take the stage' },
   ];
   /** Places that are not arrangements of the map, and have a way in of their own. */
@@ -43,7 +46,7 @@
   const STORY = 'universe-story';
   /** How many works the card lists. */
   const LISTED = 12;
-  const USUAL: Axes = { x: 'traditional-freeform', y: 'serious-playful', z: null };
+  const USUAL: Axes = { x: 'traditional-freeform', y: 'serious-playful' };
 
   let canvas: HTMLCanvasElement;
   let nav = $state<HTMLElement>();
@@ -72,24 +75,27 @@
   let eras = $state.raw<{ name: string; from: number; to: number }[]>([]);
 
   // The address holds the arrangement, the person (- for none) and then the theme or the axes, so any view can be shared:
-  // #timeline/kabir, #assemble/-/death, #power/-/time.serious-playful, or the island: #multiverse/-/zen
+  // #timeline/kabir, #assemble/-/death, #power/-/time.serious-playful, the island: #multiverse/-/zen, or the tribe: #tribes/-/tender
   let hash = $state(location.hash);
   const parts = $derived(hash.slice(1).split('/'));
   const place = $derived<Place>(ELSEWHERE.find((p) => p === parts[0]) ?? PLACES.find((p) => p.id === parts[0])?.id ?? 'multiverse');
   const chosen = $derived(!['convergence', 'cinema', 'advert'].includes(place) && data?.people.some((p) => p.id === parts[1]) ? parts[1] : null);
   const theme = $derived(place === 'assemble' ? (data?.themes.find((t) => t.parent !== null && t.id === parts[2]) ?? null) : null);
   const island = $derived(place === 'multiverse' && !chosen ? (STREAMS.find((s) => s.id === parts[2])?.id ?? null) : null);
+  const tribe = $derived(place === 'tribes' && !chosen ? (TRIBES.find((t) => t.id === parts[2]) ?? null) : null);
   const axes = $derived.by((): Axes => {
-    const [x, y, z] = place === 'power' ? (parts[2] ?? '').split('.').map((id) => AXES.find((a) => a.id === id)?.id) : [];
-    return x && y && x !== y ? { x, y, z: z && z !== x && z !== y ? z : null } : USUAL;
+    const [x, y] = place === 'power' ? (parts[2] ?? '').split('.').map((id) => AXES.find((a) => a.id === id)?.id) : [];
+    return x && y && x !== y ? { x, y } : USUAL;
   });
-  const extra = $derived(place === 'power' ? (axes === USUAL ? '' : [axes.x, axes.y, axes.z].filter(Boolean).join('.')) : place === 'assemble' ? (theme?.id ?? '') : place === 'multiverse' ? (island ?? '') : (parts[2] ?? ''));
+  const extra = $derived(place === 'power' ? (axes === USUAL ? '' : `${axes.x}.${axes.y}`) : place === 'assemble' ? (theme?.id ?? '') : place === 'multiverse' ? (island ?? '') : place === 'tribes' ? (tribe?.id ?? '') : (parts[2] ?? ''));
 
   /** The great question, from #convergence/-/self; with `.again` its artefact is there at once. */
   const question = $derived(place === 'convergence' ? (QUESTIONS.find((q) => q.id === parts[2]?.split('.')[0]) ?? null) : null);
   const again = $derived(!!question && !!parts[2]?.endsWith('.again'));
   /** Someone has asked here, on this page. A link alone does not start the ritual: browsers allow no sound before a click. */
   let asked = $state(false);
+  /** They have been told what may become of them. */
+  let warned = $state(false);
   const ritual = $derived(question && (asked || again) ? question : null);
   let phase = $state<Phase>('question');
   let answered = $state.raw<QuestionId[]>(recall());
@@ -169,10 +175,10 @@
     touched = true;
   }
   const choose = (id: string | null) => {
-    if (id === chosen && !island) return;
+    if (id === chosen && !island && !tribe) return;
     if (id) bringBack();
     calling = null;
-    go({ person: id, extra: place === 'multiverse' ? '' : undefined });
+    go({ person: id, extra: ['multiverse', 'tribes'].includes(place) ? '' : undefined });
   };
 
   /** Go to an arrangement; from within it, back out to the whole of it, or to the start of the timeline. */
@@ -216,7 +222,7 @@
   const claim = $derived(chosen && theme ? dwellers?.claim(chosen, theme.id) : null);
   const works = $derived(chosen && data && worksOf ? worksOf(data, chosen, theme?.id ?? null) : []);
   /** The same person on the map, in the view that matches this one. */
-  const onMap = $derived(`../#${{ multiverse: 'constellation', together: 'constellation', convergence: 'constellation', cinema: 'constellation', advert: 'constellation', timeline: 'timeline', power: 'vibes', assemble: 'topics' }[place]}/${chosen}${theme ? `/${theme.id}` : ''}`);
+  const onMap = $derived(`../#${{ multiverse: 'constellation', together: 'constellation', convergence: 'constellation', cinema: 'constellation', advert: 'constellation', timeline: 'timeline', power: 'vibes', tribes: 'vibes', assemble: 'topics' }[place]}/${chosen}${theme ? `/${theme.id}` : ''}`);
   const yearName = $derived(
     journey.beyond < 0 ? 'Before the beginning' : journey.beyond > 0 ? 'The future' : journey.year >= 2026 ? 'Today' : journey.year < 0 ? `${-journey.year} BCE` : `${journey.year}`,
   );
@@ -225,10 +231,10 @@
   );
 
   // While the question is being chosen, everyone waits at the stage.
-  $effect(() => world?.show({ place: place === 'convergence' && !ritual ? 'assemble' : place, person: chosen, island, theme: theme?.id ?? null, axes, question: ritual?.id ?? null, again }));
+  $effect(() => world?.show({ place: place === 'convergence' && !ritual ? 'assemble' : place, person: chosen, island, tribe: tribe?.id ?? null, theme: theme?.id ?? null, axes, question: ritual?.id ?? null, again }));
   $effect(() => world?.found(answered));
   $effect(() => {
-    if (place !== 'convergence') asked = false;
+    if (place !== 'convergence') asked = warned = false;
   });
   // While a name is typed, those who match stay lit.
   $effect(() => world?.light(query.trim() && results.length ? new Set(results.map((r) => r.person.id)) : null));
@@ -310,15 +316,11 @@
     selfless = on;
     if (on) (document.activeElement as HTMLElement | null)?.blur();
   }
-  function pickAxis(which: keyof Axes, id: AxisId | null) {
-    // Choosing an axis already in use elsewhere swaps the two; the floor always has both of its own.
-    const next: Axes = { ...axes };
-    const other = (['x', 'y', 'z'] as const).find((k) => k !== which && id && next[k] === id);
-    if (other === 'z') next.z = next[which];
-    else if (other) next[other] = next[which] ?? AXES.find((a) => ![next.x, next.y, id].includes(a.id))!.id;
-    if (which === 'z') next.z = id;
-    else next[which] = id!;
-    go({ extra: [next.x, next.y, next.z].filter(Boolean).join('.') });
+  function pickAxis(which: keyof Axes, id: AxisId) {
+    // Choosing the axis that the other way has swaps the two.
+    const other = which === 'x' ? 'y' : 'x';
+    const next: Axes = { ...axes, [which]: id, [other]: axes[other] === id ? axes[which] : axes[other] };
+    go({ extra: `${next.x}.${next.y}` });
   }
   function key(e: KeyboardEvent) {
     if (e.key !== 'Escape' ) return;
@@ -327,7 +329,7 @@
     else if (place === 'cinema') backHome();
     else if (['convergence', 'advert'].includes(place)) go({ place: place === 'convergence' ? 'assemble' : 'multiverse' });
     else if (selfless) bringBack();
-    else if (chosen || island) choose(null);
+    else if (chosen || island || tribe) choose(null);
   }
 
   onMount(() => {
@@ -363,7 +365,7 @@
         },
         ritual: enter,
         touch: (id: QuestionId | null) => (id ? ask(id, true) : proceed('theatre')),
-        visit: (id: StreamId) => (id === island ? world?.approach(id) : go({ person: null, extra: id })),
+        visit: (id: StreamId | TribeId) => (id === island ? world?.approach(id) : id === tribe?.id ? world?.gather(id as TribeId) : go({ person: null, extra: id })),
         near: (is: boolean) => (near = is),
         murmur: (list: Thought[]) => (murmurs = list),
         film: () => film?.getBoundingClientRect() ?? null,
@@ -466,20 +468,24 @@
       {/key}
     {:else if place === 'convergence'}
       <div class="ask">
-        <h2>The Convergence</h2>
-        <p>Everyone combines everything they have seen into one artefact. It can answer one great question.</p>
-        <Questions {answered} {insight} name={(id) => people.get(id)?.name ?? ''} linked={question?.id} onask={ask} />
-        <button class="minor" onclick={() => go({ place: 'assemble' })}>Some other time</button>
+        {#if warned}
+          <p>You may ask one question.</p>
+          <Questions {answered} {insight} name={(id) => people.get(id)?.name ?? ''} linked={question?.id} onask={ask} />
+          <button class="minor" onclick={() => go({ place: 'assemble' })}>Some other time</button>
+        {:else}
+          <Warning onproceed={() => (warned = true)} onleave={() => go({ place: 'assemble' })} />
+        {/if}
       </div>
     {:else if place === 'assemble' && !person && !selfless}
       <section class="teach" aria-label="Topics">
         {#if !theme}<p>There’s no one to learn but..</p>{/if}
-        <h2>{theme?.name ?? 'Pick a topic to be taught'}</h2>
+        <h2>{theme?.name ?? 'Pick a topic to explore'}</h2>
         {#if theme}<p>{theme.description}</p>{/if}
         <div class="areas">
           {#each themes as g (g.id)}
             <button class={{ holds: theme?.parent === g.id }} aria-expanded={area === g.id} aria-controls="topics" onclick={() => (area = area === g.id ? null : g.id)}>{g.name}</button>
           {/each}
+          <button class="deepest" onclick={() => { area = null; go({ place: 'convergence', person: null }); }}>Deepest truths ever</button>
         </div>
         <div id="topics">
           {#if area}
@@ -498,7 +504,7 @@
     {/if}
 
     {#if !showtime && place !== 'convergence'}<div class="dock" bind:this={dock}>
-      {#if !touched && place !== 'assemble' && !person}<p class="hint">{PLACES.find((p) => p.id === place)?.hint}</p>{/if}
+      {#if !touched && place !== 'assemble' && !person && !tribe}<p class="hint">{PLACES.find((p) => p.id === place)?.hint}</p>{/if}
       {#if place === 'timeline'}
         <div class="panel river">
           <output>{yearName} <small>{aside}</small></output>
@@ -507,19 +513,26 @@
         </div>
       {:else if place === 'power'}
         <div class="panel axes">
-          {#each [['x', 'Across'], ['y', 'Back'], ['z', 'Height']] as const as [which, name] (which)}
+          {#each [['x', 'Across'], ['y', 'Back']] as const as [which, name] (which)}
             <label>{name}
-              <select value={axes[which] ?? ''} onchange={(e) => pickAxis(which, (e.currentTarget.value || null) as AxisId | null)}>
-                {#if which === 'z'}<option value="">None</option>{/if}
+              <select value={axes[which]} onchange={(e) => pickAxis(which, e.currentTarget.value as AxisId)}>
                 {#each AXES as a (a.id)}<option value={a.id}>{a.low} to {a.high.toLowerCase()}</option>{/each}
               </select>
             </label>
           {/each}
           <p>First guesses by an AI, Claude, at a manner of teaching. They say nothing about how deep or true it is.</p>
         </div>
-      {:else if place === 'assemble'}
-        <div class="beside">
-        <button class="combine" onclick={() => { area = null; go({ place: 'convergence', person: null }); }}>Converge &amp; unlock the deepest truths</button>
+      {:else if place === 'tribes'}
+        <div class={{ panel: true, tribe: true, open: tribe }}>
+          <select aria-label="Tribe" value={tribe?.id ?? ''} onchange={(e) => go({ person: null, extra: e.currentTarget.value })}>
+            <option value="">{tribe ? 'All tribes' : 'Find a tribe'}</option>
+            {#each TRIBES as t (t.id)}<option value={t.id}>{t.name}</option>{/each}
+          </select>
+          {#if tribe}
+            <p><b>{tribe.traits.join(' · ')}</b></p>
+            <p>{tribe.about}</p>
+          {/if}
+          <p class="guess">Grouped by an AI, Claude, by manner of teaching and lineage. Nobody was asked.</p>
         </div>
       {/if}
       <nav aria-label="Arrangements" bind:this={nav}>
@@ -557,6 +570,7 @@
         {/if}
         <button class="again" onclick={() => world?.more()}>Say something else</button>
         {#if GIGGLERS.includes(person.id)}<button class="again" onclick={giggle}>{Math.round((GIGGLES.to - GIGGLES.from) / 60)} minutes of Angelo and Christina laughing</button>{/if}
+        {#if place === 'tribes' && tribeOf.has(person.id)}<p><b>{tribeOf.get(person.id)!.name}</b> {tribeOf.get(person.id)!.traits.join(', ')}</p>{/if}
         {#if stats.length}
           <dl class="stats">
             {#each stats as a (a.id)}
@@ -627,6 +641,10 @@
   .dock > :global(*) { pointer-events: auto; }
   nav { display: flex; flex-wrap: wrap; gap: 0.7rem; }
   nav span { width: 0.4rem; }
+  /* The two that lead elsewhere keep to the right; the gap between is still the world's, to drag. */
+  .dock nav { width: 100%; pointer-events: none; }
+  nav button { pointer-events: auto; }
+  nav span + .minor { margin-left: auto; }
   .tale { position: absolute; z-index: 2; left: 1.4rem; right: 1.4rem; bottom: max(1.4rem, env(safe-area-inset-bottom)); display: flex; justify-content: space-between; align-items: end; pointer-events: none; }
   .tale p { margin: 0; font: 900 clamp(2.6rem, 6vw, 4.6rem)/0.95 'Londrina Solid', sans-serif; font-variant-numeric: tabular-nums; color: var(--gold); text-shadow: 0 0 24px #05040f, 0 0 6px #05040f; }
   .tale small { margin-top: 0.3rem; font: 1.3rem/1.1 'Patrick Hand', sans-serif; color: var(--paper); }
@@ -641,8 +659,6 @@
   .minor:hover { color: var(--ink); background: var(--gold); }
   .away { opacity: 0; }
   header { transition: opacity 0.6s; }
-  .beside { display: grid; justify-items: center; gap: 0.8rem; width: 100%; text-align: center; pointer-events: none; }
-  .beside .combine { pointer-events: auto; }
   /* Over the middle of the stage, where its sign would hang. */
   .teach { position: absolute; z-index: 2; top: clamp(1rem, 8dvh, 6rem); left: 50%; transform: translateX(-50%); width: min(46rem, 100vw - 2rem); display: grid; justify-items: center; gap: 0.5rem; text-align: center; pointer-events: none; }
   .teach p { margin: 0; text-wrap: balance; text-shadow: 0 0 8px #05040f, 0 0 3px #05040f; }
@@ -650,14 +666,12 @@
   .teach button { pointer-events: auto; }
   .areas { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; margin-top: 0.4rem; }
   #topics { margin-top: 0.4rem; }
-  .combine {
-    padding: 0.75rem 1.3rem 0.85rem; font: 900 1.45rem/1 'Londrina Solid', sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); cursor: pointer;
-    background: radial-gradient(circle at 50% 30%, #fff6d8, var(--gold) 70%); border: 2.5px solid var(--ink); border-radius: 13px 9px 14px 10px / 10px 14px 9px 13px; animation: glow 2.6s ease-in-out infinite;
-  }
-  @keyframes glow { 0%, 100% { box-shadow: 0 0 0 3px var(--gold), 0 0 18px 4px #ffb84d80; } 50% { box-shadow: 0 0 0 3px #fff6d8, 0 0 70px 16px #ffb84dcc; } }
-  .ask { position: absolute; z-index: 2; inset: 0; display: grid; align-content: center; justify-items: center; gap: 1.2rem; padding: 1rem; overflow: auto; text-align: center; background: radial-gradient(ellipse at 50% 50%, #05040fee, #05040fa0); }
-  .ask h2 { font-size: clamp(2.6rem, 7vw, 5.4rem); color: var(--gold); text-shadow: 0 0 50px #ff9c3a80; }
-  .ask p { margin: 0; max-width: 34rem; font-size: 1.3rem; text-wrap: balance; }
+  .areas .deepest { font-weight: 900; text-transform: uppercase; background: radial-gradient(circle at 50% 30%, #fff6d8, var(--gold) 70%); animation: glow 2.6s ease-in-out infinite; }
+  @keyframes glow { 0%, 100% { box-shadow: 0 0 0 3px var(--gold), 0 0 18px 4px #ffb84d80; } 50% { box-shadow: 0 0 0 3px #fff6d8, 0 0 46px 10px #ffb84dcc; } }
+  .ask { position: absolute; z-index: 2; inset: 0; display: grid; align-content: safe center; justify-items: center; gap: 1.4rem; padding: 1rem; overflow: auto; text-align: center; background: radial-gradient(ellipse at 50% 50%, #05040fe0, #05040ff5); }
+  .ask > p { margin: 0; font-size: 1.5rem; }
+  .ask .minor { color: var(--paper); background: none; border-color: transparent; box-shadow: none; }
+  .ask .minor:hover { color: var(--gold); }
   .hint { margin: 0; text-shadow: 0 0 8px #05040f, 0 0 3px #05040f; pointer-events: none; }
   .panel {
     box-sizing: border-box; padding: 0.7rem 0.9rem; color: var(--ink); background: var(--paper); border: 2.5px solid var(--ink); box-shadow: 0 0 0 3px var(--paper), 0 12px 40px #05040f99;
@@ -672,11 +686,16 @@
   .eras i { position: absolute; height: 100%; box-sizing: border-box; background: #e6d6b4; border: 1.5px solid var(--ink); border-radius: 3px; }
   .eras .on { background: var(--gold); }
   .river input { width: 100%; margin: 0; accent-color: #8a4d10; }
-  .axes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.2rem 0.8rem; width: min(42rem, 100%); }
+  .axes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.2rem 0.8rem; width: min(30rem, 100%); }
   .axes label { display: grid; gap: 0.15rem; }
   .axes p { grid-column: 1 / -1; }
   select { min-width: 0; padding: 0.3rem 0.4rem; font: inherit; color: inherit; background: #fffaf0; border: 1.5px solid var(--ink); border-radius: 6px; }
   .axes p { font-size: 0.9rem; line-height: 1.25; color: #6b6170; }
+  .tribe { display: flex; gap: 0.2rem 0.8rem; align-items: center; max-width: 100%; }
+  .tribe p { margin: 0; }
+  .tribe .guess { font-size: 0.9rem; line-height: 1.25; color: #6b6170; }
+  .open { display: grid; justify-items: start; width: min(24rem, 100%); }
+  .open select { font: 900 1.45rem/1.1 'Londrina Solid', sans-serif; }
   .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; pointer-events: auto; }
   .chips button { padding: 0.25rem 0.7rem; font: inherit; color: inherit; background: #fffaf0; border: 1.5px solid var(--ink); border-radius: 9px 12px 8px 13px / 12px 8px 13px 9px; cursor: pointer; }
   .chips button:hover, .chips [aria-pressed='true'] { background: var(--gold); }
@@ -730,13 +749,12 @@
     header p { display: none; }
     .find { top: 4.9rem; left: 1rem; right: 1rem; }
     .dock { left: 1rem; right: 1rem; }
-    nav { flex-wrap: nowrap; width: calc(100% + 2rem); box-sizing: border-box; margin: -5px -1rem; padding: 5px 1rem; overflow-x: auto; scrollbar-width: none; }
+    .dock nav { pointer-events: auto; flex-wrap: nowrap; width: calc(100% + 2rem); box-sizing: border-box; margin: -5px -1rem; padding: 5px 1rem; overflow-x: auto; scrollbar-width: none; }
     .axes { grid-template-columns: 1fr; gap: 0.4rem; }
     .axes label { grid-template-columns: 4rem 1fr; align-items: center; }
     .teach { top: 8.4rem; gap: 0.35rem; }
     .areas { gap: 0.6rem; }
     .areas button { padding: 0.4rem 0.7rem 0.45rem; font-size: 1rem; }
-    .combine { font-size: 1.15rem; text-wrap: balance; }
     .ask { gap: 0.8rem; }
     select { font-size: 16px; }
     article { inset: auto 0.8rem 0.9rem; top: auto; width: auto; max-height: 52%; transform: rotate(-0.4deg); padding: 1rem 1.1rem 0.9rem; }
@@ -745,5 +763,5 @@
     h2 { font-size: 1.45rem; }
     @keyframes in { from { opacity: 0; transform: translateY(2rem); } }
   }
-  @media (prefers-reduced-motion: reduce) { article, .nobody, .combine { animation: none; } .nothing span { opacity: 1; animation: none; } }
+  @media (prefers-reduced-motion: reduce) { article, .nobody, .areas .deepest { animation: none; } .nothing span { opacity: 1; animation: none; } }
 </style>

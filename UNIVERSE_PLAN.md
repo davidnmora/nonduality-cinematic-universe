@@ -52,7 +52,8 @@ Changing arrangement never changes page. Figures crouch, leap and fly in curved 
 1. **The Multiverse** (constellation). Each tradition is a floating island, and links between people are threads of
    light. Choose someone and their teachers light up.
 2. **The Sacred Timeline** (timeline). A river running from the Buddha to today. Scroll to fly along it.
-3. **Power Levels** (vibes). The two chosen axes are the floor, and an optional third is height. Playful people bounce.
+3. **Power Levels** (vibes). The two chosen axes are the floor; there is no height axis any more (David, 2026-12-31). Playful people bounce.
+   **Vibe Tribes** is its sibling: 14 camps of like-minded people, related camps side by side. Who belongs where is set by hand in `tribes.ts`.
 4. **Assemble!** (topics). Pick a theme. Those who dwell on it land at the centre, closest first; the rest loiter at
    the edges with tea.
 
@@ -72,7 +73,7 @@ view can be shared.
 ## The Convergence
 
 David's idea (2026-12-31): everyone combines their spiritual energy to distill all their insight into a single artefact, which answers one great question.
-It replaces the two hidden shrines. A button that glows a little too seriously, **"Converge & unlock the deepest truths"**, starts it. It lives in *(There's no one to) Assemble!*, under the stage (David, 2026-12-31).
+It replaces the two hidden shrines. A button that glows a little too seriously, **"Deepest truths ever"**, starts it. It is the last button under "Pick a topic to explore" in *(There's no one to) Assemble!*. First a warning sign asks whether to proceed (`Warning.svelte`), then come the three questions as glowing doors (`Questions.svelte`) (David, 2026-12-31).
 
 1. **The question.** The visitor picks one of the three great questions (table below). The sky dims and the question hangs
    there in huge letters. The narrator: "Twenty-five centuries of insight. One hundred and twenty masters. What if they
@@ -176,7 +177,7 @@ dwells on a theme; `voices.ts` who says what and who answers; `Bubble.svelte` on
 `convergence.ts` the ritual step by step, `questions.ts` the questions, films and murmurs, `artefact.ts` the artefacts, `relics.ts` their pedestals, `score.ts` its sound (all synthesized), `Ritual.svelte` its text and film;
 `cinema.ts` the cinema, `films.ts` what is shown and from when to when, `Screening.svelte` the laughing film, `Advert.svelte` the advert, `Clip.svelte` a YouTube player that stops where told. An arrangement (`arrangement.ts`) is places, manners (bouncing, tea), scenery that folds in and out, and a view; `World.show` moves between them.
 
-**Addresses:** `#multiverse/rumi`, `#timeline/kabir`, `#assemble/-/death`, `#multiverse/-/zen` (an island), `#power/-/time.serious-playful.structured-intuitive` (across, back, height), `#together`,
+**Addresses:** `#multiverse/rumi`, `#timeline/kabir`, `#assemble/-/death`, `#multiverse/-/zen` (an island), `#power/-/time.serious-playful` (across, back), `#tribes/-/tender` (a tribe), `#together`,
 `#convergence/-/self` (or `enlightenment`, `awake`; with `.again` the artefact is there at once), `#cinema` (the laughing film), `#advert`. The `-` stands for no person.
 
 **Decided in phase 3:** the river flows away from the camera toward the light, one current per stream, wider for more people. It comes in

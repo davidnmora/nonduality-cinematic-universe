@@ -261,6 +261,8 @@ export class Crowd {
 
   /** No names over anyone. */
   nameless = false;
+  /** How near the camera must be before anyone's name shows, where there are other names to read first. Those who are lit keep theirs. */
+  within: number | null = null;
 
   /** What everyone does together, whatever they would do alone. */
   mood: Mood | null = null;
@@ -567,9 +569,10 @@ export class Crowd {
       const size = f.person.major ? MAJOR_NAME : NAME;
       const half = ((this.widths[i] / LABEL.height) * size * 1.5) / 2;
       const box: [number, number, number, number] = [x - half, x + half, y, y + size * 1.3];
-      const near = f.at.distanceTo(camera.position) < 100 || f.person.major;
+      const away = f.at.distanceTo(camera.position);
       const lit = !this.focus || this.focus.has(f.person.id);
       const first = f.person.id === this.pointed || f === this.chosen;
+      const near = this.within ? first || !!this.focus || away < this.within : away < 100 || f.person.major;
       const clear = first || faces.every((o, k) => k === i || (f.person.major && !o.major) || box[1] < o.x - o.r || box[0] > o.x + o.r || box[3] < o.y - o.r * 1.1 || box[2] > o.y + o.r * 1.1);
       const free = v.z < 1 && f.present > 0.5 && clear && taken.every(([l, r, t, b]) => box[1] < l || box[0] > r || box[3] < t || box[2] > b);
       const show = free && lit && near && !(f.trip && f.velocity.lengthSq() > 4);

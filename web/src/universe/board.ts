@@ -1,31 +1,25 @@
-/** Power Levels: a great sheet of blue paper with two axes ruled on it, and a third, if asked for, as height. */
-import { BoxGeometry, CylinderGeometry, Group, MathUtils, Mesh, PlaneGeometry, ShaderMaterial, Vector3 } from 'three';
+/** Power Levels: a great sheet of blue paper with two axes ruled on it. */
+import { BoxGeometry, Group, MathUtils, Mesh, PlaneGeometry, ShaderMaterial, Vector3 } from 'three';
 import { AXES, keyOf, loadDrafts, valueOf, type AxisId } from '../lib/character';
 import type { Dataset } from '../lib/data';
-import type { StreamId } from '../lib/streams';
 import { settle, type Arrangement } from './arrangement';
 import { cutout, discard, plate, tint } from './cutout';
-import { clock, GOLD, HASH, PAINT, PAPER } from './look';
+import { clock, GOLD, HASH, PAPER } from './look';
 
 export interface Axes {
   x: AxisId;
   y: AxisId;
-  /** Height; null leaves everyone on the floor. */
-  z: AxisId | null;
 }
 
 const HALF = { x: 28, z: 20 };
-const RISE = 9;
 const LOW = -4;
 
 export class Board {
   private group = new Group();
   private changing = new Group();
   private values: Map<string, number>;
-  private stems: Group | null = null;
-  private shown = 0;
 
-  constructor(private data: Dataset, private home: Map<string, StreamId>) {
+  constructor(private data: Dataset) {
     this.values = new Map([...data.scores.map((s) => [keyOf(s.person, s.axis), s.value] as const), ...Object.entries(loadDrafts(data.scores))]);
     this.group.add(sheet(), this.changing);
   }
@@ -40,16 +34,13 @@ export class Board {
       s.x = MathUtils.clamp(s.x + (goal[i].x - s.x) * 0.02, -room.x, room.x);
       s.z = MathUtils.clamp(s.z + (goal[i].z - s.z) * 0.02, -room.z, room.z);
     });
-    const at = new Map(people.map((p, i) => {
-      const lift = axes.z ? 0.5 + ((value(i, axes.z) + 1) / 2) * RISE : 0;
-      return [p.id, new Vector3(spots[i].x, LOW + lift, spots[i].z)];
-    }));
+    const at = new Map(people.map((p, i) => [p.id, new Vector3(spots[i].x, LOW, spots[i].z)]));
     // Playful people cannot keep still.
     const manner = new Map(people.map((p, i) => {
       const playful = value(i, 'serious-playful');
       return [p.id, { hop: playful > 0.15 ? 0.25 + playful * 1.05 : 0 }];
     }));
-    this.furnish(axes, at);
+    this.furnish(axes);
     const { group } = this;
     return {
       at,
@@ -57,55 +48,30 @@ export class Board {
       scenery: {
         group,
         show: (t) => {
-          this.shown = t;
-          // The sheet unrolls from the middle; then the pillars grow.
+          // The sheet unrolls from the middle.
           const wide = MathUtils.smoothstep(t, 0, 0.7);
           group.children[0].scale.set(Math.max(0.001, wide), 1, Math.max(0.001, MathUtils.smoothstep(t, 0.15, 0.85)));
-          this.grow();
         },
       },
-      view: { target: new Vector3(0, axes.z ? -2 : -6.5, 0), wide: 40, high: axes.z ? 21 : 20, rise: axes.z ? 0.42 : 0.62 },
+      view: { target: new Vector3(0, -6.5, 0), wide: 40, high: 20, rise: 0.62 },
       bounds: { low: new Vector3(-34, -10, -26), high: new Vector3(34, 14, 28), far: 125 },
     };
   }
 
-  private grow() {
-    this.stems?.scale.setY(Math.max(0.001, MathUtils.smoothstep(this.shown, 0.4, 1)));
-  }
-
   private round = 0;
 
-  private furnish(axes: Axes, at: Map<string, Vector3>) {
+  private furnish(axes: Axes) {
     for (const old of [...this.changing.children]) discard(old);
-    this.stems = null;
-    if (axes.z) {
-      const parts = this.data.people.flatMap((p) => {
-        const { x, y, z } = at.get(p.id)!;
-        const color = PAINT[this.home.get(p.id)!];
-        const high = y - LOW;
-        return [
-          tint(new CylinderGeometry(0.09, 0.13, high, 6).translate(x, high / 2 - 0.1, z), color.clone().lerp(PAPER, 0.25), 0),
-          tint(new CylinderGeometry(0.78, 0.62, 0.2, 14).translate(x, high - 0.12, z), color.clone().lerp(PAPER, 0.35), 0),
-        ];
-      });
-      this.stems = cutout(parts);
-      this.stems.position.y = LOW;
-      this.changing.add(this.stems);
-      this.grow();
-    }
     const round = ++this.round;
     const axis = (id: AxisId) => AXES.find((a) => a.id === id)!;
     const signs: [string, Vector3][] = [
       [axis(axes.x).low, new Vector3(-HALF.x - 4.5, LOW + 1, -1)],
       [axis(axes.x).high, new Vector3(HALF.x + 4.5, LOW + 1, -1)],
-      [axis(axes.y).high, new Vector3(0, LOW + (axes.z ? RISE + 5 : 4.6), -HALF.z - 2)],
+      [axis(axes.y).high, new Vector3(0, LOW + 4.6, -HALF.z - 2)],
       [axis(axes.y).low, new Vector3(6, LOW - 0.9, HALF.z + 1.5)],
-      ...(axes.z
-        ? ([[`Up: ${axis(axes.z).high}`, new Vector3(-HALF.x - 3, LOW + RISE + 1, -HALF.z * 0.7)], [`Down: ${axis(axes.z).low}`, new Vector3(-HALF.x - 3, LOW + 1.4, -HALF.z * 0.7)]] as [string, Vector3][])
-        : []),
     ];
-    signs.forEach(async ([text, spot], i) => {
-      const sign = await plate(text, i < 4 ? PAPER : GOLD, i < 4 ? 2.3 : 1.7, [14, 24]);
+    signs.forEach(async ([text, spot]) => {
+      const sign = await plate(text, PAPER, 2.3, [14, 24]);
       if (round !== this.round) return discard(sign);
       sign.position.copy(spot);
       this.changing.add(sign);

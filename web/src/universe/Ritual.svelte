@@ -95,7 +95,7 @@
       <p style:--at="1.2s">Everyone goes home changed.</p>
       <p style:--at="3s">Nothing has changed.</p>
       <p class="remains" style:--at="4.8s">{left.length > 1 ? 'Two questions remain.' : left.length ? 'One question remains.' : 'No questions remain. Nor does anyone who was asking.'}</p>
-      <div class="cards" style:--at="5.4s"><Questions {answered} {insight} {name} {onask} /></div>
+      <div class="cards" style:--at="5.4s"><Questions {answered} {insight} {name} {onask} low /></div>
       <div class="ways" style:--at="5.4s">{@render sound()}<button onclick={onleave}>I’ve seen enough</button></div>
     </div>
   {/if}
@@ -166,7 +166,7 @@
   .film button { position: absolute; left: 50%; bottom: calc(var(--bar) / 2); transform: translate(-50%, 50%); }
   .frame { position: absolute; inset: 0; margin: auto; animation: arise 0.7s 0.5s backwards; }
   .tall { width: auto; height: 100%; aspect-ratio: 9 / 16; }
-  .after { background: radial-gradient(ellipse at 50% 50%, #05040fe8 30%, #05040f90 75%, transparent); position: absolute; inset: var(--bar) 0; display: grid; align-content: safe center; justify-items: center; gap: 0.35rem; padding: 0.6rem 1rem; overflow: auto; pointer-events: auto; font-size: 1.4rem; }
+  .after { background: radial-gradient(ellipse at 50% 50%, #05040ff2 35%, #05040fc0 80%, #05040f80); position: absolute; inset: var(--bar) 0; display: grid; align-content: safe center; justify-items: center; gap: 0.35rem; padding: 0.6rem 1rem; overflow: auto; pointer-events: auto; font-size: 1.4rem; }
   .after > * { margin: 0; animation: arise 0.9s var(--at) backwards; }
   .remains { font: 900 clamp(1.8rem, 4.4vw, 3.4rem)/1 'Londrina Solid', sans-serif; text-transform: uppercase; color: #ffcf6b; text-wrap: balance; }
   .ways { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; padding: 0.9rem 0 0.4rem; }

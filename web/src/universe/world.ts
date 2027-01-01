@@ -11,6 +11,7 @@ import type { StreamId } from '../lib/streams';
 import type { Arrangement, Scenery, View } from './arrangement';
 import { headAtlas, nameAtlas, propAtlas } from './atlas';
 import { Board, type Axes } from './board';
+import { Camps } from './camps';
 import { Crowd, type Persona } from './figures';
 import { buildIslands } from './islands';
 import { Cinema } from './cinema';
@@ -27,6 +28,7 @@ import { HUSHED, offered, QUESTIONS, type QuestionId } from './questions';
 import { Origin } from './origin';
 import { Relics } from './relics';
 import { Threads } from './threads';
+import type { TribeId } from './tribes';
 import { linesOf, Voices, type Turn } from './voices';
 import { TITLED, Works, worksOf } from './works';
 
@@ -73,9 +75,9 @@ export interface Report {
   ritual(phase: Phase): void;
   /** The visitor reaches for the artefact, or for one on its pedestal. */
   touch(question: QuestionId | null): void;
-  /** The visitor chooses an island. */
-  visit(island: StreamId): void;
-  /** An artefact or an island under the pointer. */
+  /** The visitor chooses an island, or a tribe. */
+  visit(land: StreamId | TribeId): void;
+  /** An artefact, an island or a tribe under the pointer. */
   near(is: boolean): void;
   /** What the crowd murmurs. Not anyone's words. */
   murmur(murmurs: Murmur[]): void;
@@ -115,7 +117,7 @@ interface Bubble {
 const FIRST = 2.6;
 const UNFOLD = 5;
 
-export type Place = 'multiverse' | 'timeline' | 'power' | 'assemble' | 'together' | 'convergence' | 'cinema' | 'advert';
+export type Place = 'multiverse' | 'timeline' | 'power' | 'tribes' | 'assemble' | 'together' | 'convergence' | 'cinema' | 'advert';
 
 /** What the address asks for. */
 export interface Scene {
@@ -123,6 +125,8 @@ export interface Scene {
   person: string | null;
   /** For the Multiverse: the island being visited. */
   island: StreamId | null;
+  /** For the Vibe Tribes: the tribe being visited. */
+  tribe: TribeId | null;
   theme: string | null;
   axes: Axes;
   /** For the Convergence: what is asked, and whether the answer is already known. */
@@ -177,6 +181,8 @@ export class World {
   private islands: Arrangement | null = null;
   private land: (Awaited<ReturnType<typeof buildIslands>> & { islands: Island[] }) | null = null;
   private island: StreamId | null = null;
+  private camps: Camps | null = null;
+  private tribe: TribeId | null = null;
   private origin: Origin | null = null;
   /** When the origin story began, while it is told. */
   private began: number | null = null;
@@ -261,8 +267,8 @@ export class World {
     this.data = data;
     this.tags = tags;
     const { home, at, islands } = multiverse(data);
-    const [heads, names, props, land, water] = await Promise.all([
-      headAtlas(data.people, data.faces), nameAtlas(data.people.map(shortName)), propAtlas(PROPS, this.small), buildIslands(islands), river(data, home, this.canvas.clientWidth < 720),
+    const [heads, names, props, land, water, camps] = await Promise.all([
+      headAtlas(data.people, data.faces), nameAtlas(data.people.map(shortName)), propAtlas(PROPS, this.small), buildIslands(islands), river(data, home, this.canvas.clientWidth < 720), Camps.build(data, this.canvas.clientWidth < NARROW),
     ]);
     const ground = new Group().add(land.group, this.relics.group);
     this.land = { ...land, islands };
@@ -283,7 +289,8 @@ export class World {
     this.poster = { ...this.islands, manner: new Map(data.people.map((p) => [p.id, { bare: true }])), at: groupPose(data, home), view: { target: new Vector3(0, 10, 4), wide: 27, high: 14, rise: 0.02 } };
     this.origin = new Origin(data, home, at, islands);
     this.river = water;
-    this.board = new Board(data, home as Map<string, StreamId>);
+    this.board = new Board(data);
+    this.camps = camps;
     this.stage = new Stage(data, dwellers, this.small ? 0.4 : 1);
     this.hall = new Convergence(data, home, this.small ? 0.5 : 1, this.small, (phase) => this.enter(phase));
     this.hall.names = new Map(data.people.map((p) => [p.id, p.name]));
@@ -319,6 +326,7 @@ export class World {
       case 'cinema': return this.cinema!.arrangement;
       case 'timeline': return this.river!;
       case 'power': return this.board!.arrange(axes);
+      case 'tribes': return this.camps!.arrangement;
       case 'assemble': return this.stage!.arrange(this.data!.themes.find((t) => t.id === theme) ?? null);
     }
   }
@@ -340,6 +348,7 @@ export class World {
       this.settle(next, first);
       this.threads.ambient = scene.place === 'multiverse';
       this.crowd.clearance = next === this.river ? 14 : 0;
+      this.crowd.within = scene.place === 'tribes' ? 54 : null;
       Object.assign(this.controls, { maxDistance: next.bounds.far, enabled: next !== this.river && !this.quiet });
       if (next === this.river) this.rail = { s: STOPS[0], goal: STOPS[0], side: this.bank, sideGoal: this.bank };
       for (const [person, cell] of Object.entries(PUPPETS)) this.crowd.hand(person, scene.place === 'advert' ? { prop: PROPS[cell], cell } : null);
@@ -353,9 +362,11 @@ export class World {
         this.ask(ritual, scene.again);
       }
     }
-    const { person, island } = scene;
-    const visits = island !== this.island;
+    const { person, island, tribe } = scene;
+    const visits = island !== this.island || tribe !== this.tribe;
+    const left = !moved && this.tribe !== null && !tribe;
     this.island = island;
+    this.tribe = tribe;
     const theme = scene.place === 'assemble' ? scene.theme : null;
     if (moved || visits || person !== this.chosen) {
       const lines = island && !person ? WELCOME[island].slice(0, this.narrow ? 1 : 2) : [];
@@ -378,7 +389,8 @@ export class World {
     if (this.tells && scene.place === 'multiverse' && !person && !island) this.tell();
     else if (person) this.meet(person);
     else if (island) this.approach(island, first ? 5.5 : 2);
-    else if (moved && !first && scene.place !== 'convergence') this.aim(this.view(), 3.4);
+    else if (tribe) this.gather(tribe, first ? 5.5 : 2);
+    else if ((moved || left) && !first && scene.place !== 'convergence') this.aim(this.view(), 3.4);
     if (moved && scene.place === 'advert' && !this.still) this.sweep();
   }
 
@@ -666,7 +678,7 @@ export class World {
 
   private frameOf({ target, wide, high, rise }: View) {
     const half = Math.tan(MathUtils.degToRad(FOV / 2));
-    const distance = Math.min(112, Math.max(wide / (half * this.camera.aspect), high / half));
+    const distance = Math.min(Math.max(112, this.current!.bounds.far - 13), Math.max(wide / (half * this.camera.aspect), high / half));
     return { target: target.clone(), offset: new Vector3(0, rise, 1).normalize().multiplyScalar(distance) };
   }
 
@@ -722,6 +734,16 @@ export class World {
   approach(id: StreamId, seconds = 2) {
     const { center, radius } = this.land!.islands.find((i) => i.id === id)!;
     this.aim(this.frameOf({ target: center.clone().add(new Vector3(0, radius * 0.12, 0)), wide: radius * 1.2, high: radius * 0.85, rise: 0.5 }), seconds);
+  }
+
+  /** Bring the camera to a tribe. */
+  gather(id: TribeId, seconds = 2) {
+    const { center, radius: own } = this.camps!.camps.find((c) => c.id === id)!;
+    // Not so close to a small tribe that their hats and their name are cut off.
+    const radius = Math.max(own, 5.8);
+    // Out of the way of the words about them: those are below, or at the left.
+    const [aside, low] = this.narrow ? [0, 0.75] : [0.42, 0.22];
+    this.aim(this.frameOf({ target: center.clone().add(new Vector3(-aside, -low, 0).multiplyScalar(radius)), wide: radius * 1.25, high: radius * 1.3, rise: 0.5 }), seconds);
   }
 
   /** Light some people and dim the rest; null goes back to the chosen person's circle, or everyone. */
@@ -1078,10 +1100,12 @@ export class World {
       const box = this.canvas.getBoundingClientRect();
       return this.works?.pick(e.clientX - box.left, e.clientY - box.top) ?? null;
     };
-    const landUnder = (e: PointerEvent) => {
-      if (this.current !== this.islands || !this.land) return null;
+    /** What there is to choose besides people. */
+    const lands = () => (this.current === this.islands ? this.land : this.current === this.camps?.arrangement ? this.camps : null);
+    const landUnder = (e: PointerEvent): StreamId | TribeId | null => {
+      const land = lands();
       const box = this.canvas.getBoundingClientRect();
-      return this.land.pick(e.clientX - box.left, e.clientY - box.top, this.camera, this.size);
+      return land && land.pick(e.clientX - box.left, e.clientY - box.top, this.camera, this.size);
     };
     const riding = () => this.current !== null && this.current === this.river;
     this.canvas.addEventListener('wheel', this.wheel, { passive: false });
@@ -1110,7 +1134,7 @@ export class World {
         const near = relic(e);
         const work = near || this.quiet ? null : workUnder(e);
         const island = near || work || this.quiet || under(e) ? null : landUnder(e);
-        this.land?.point(island);
+        lands()?.point(island as never);
         this.report.near(near !== null || island !== null);
         if (near || this.quiet) return;
         if (this.works) this.works.pointed = work;
@@ -1127,7 +1151,7 @@ export class World {
     on('pointerleave', () => {
       if (this.works) this.works.pointed = null;
       this.under = null;
-      this.land?.point(null);
+      lands()?.point(null);
       this.report.near(false);
       this.report.hover(null);
       this.report.point(null);

@@ -48,7 +48,7 @@ function ground(island: Island) {
 }
 
 /** Turn a grid inside out, so that its outside faces the light. */
-function flip(g: BufferGeometry) {
+export function flip(g: BufferGeometry) {
   const index = g.index!.array;
   for (let i = 0; i < index.length; i += 3) [index[i], index[i + 1]] = [index[i + 1], index[i]];
   return g;
@@ -142,16 +142,48 @@ const ornaments = (island: Island) => {
   return parts.length ? [cutout(parts)] : [];
 };
 
+/** A piece of land that can be chosen: its ground with all on it, and its name. */
+export interface Part<Id extends string> {
+  id: Id;
+  body: Group;
+  signs: { mesh: Mesh; half: { x: number; y: number } }[];
+}
+
+/** Which piece of land the pointer is on. */
+export function picking<Id extends string>(parts: Part<Id>[]) {
+  const ray = new Raycaster();
+  /** The one under a point on the screen: its ground, its landmark or its name. */
+  const pick = (x: number, y: number, camera: PerspectiveCamera, size: { width: number; height: number }): Id | null => {
+    const unit = size.height / 2 / Math.tan((camera.fov * Math.PI) / 360);
+    for (const { id, signs } of parts) {
+      for (const { mesh, half } of signs) {
+        const v = mesh.getWorldPosition(new Vector3());
+        const scale = unit / v.distanceTo(camera.position);
+        v.project(camera);
+        if (v.z < 1 && Math.abs((v.x * 0.5 + 0.5) * size.width - x) < half.x * scale && Math.abs((0.5 - v.y * 0.5) * size.height - y) < Math.max(12, half.y * scale)) return id;
+      }
+    }
+    ray.setFromCamera(new Vector2((x / size.width) * 2 - 1, 1 - (y / size.height) * 2), camera);
+    const hits = parts.flatMap(({ id, body }) => ray.intersectObject(body).slice(0, 1).map((hit) => ({ id, away: hit.distance })));
+    return hits.sort((a, b) => a.away - b.away)[0]?.id ?? null;
+  };
+  /** The one under the pointer: its name grows a little. */
+  const point = (id: Id | null) => {
+    for (const part of parts) for (const { mesh } of part.signs) mesh.scale.setScalar(mesh.userData.fit * (part.id === id ? 1.1 : 1));
+  };
+  return { pick, point };
+}
+
 export async function buildIslands(islands: Island[]) {
   const group = new Group();
-  const parts: { id: StreamId; body: Group; signs: { mesh: Mesh; half: { x: number; y: number } }[] }[] = [];
+  const parts: Part<StreamId>[] = [];
   for (const island of islands) {
     const g = new Group();
     g.position.copy(island.center);
     const body = new Group().add(ground(island), ...ornaments(island));
     g.add(body);
     const color = PAINT[island.id].clone().lerp(PAPER, 0.5);
-    const signs: (typeof parts)[number]['signs'] = [];
+    const signs: Part<StreamId>['signs'] = [];
     // The name hangs on the cliff at the front, turned up a little, where nobody stands.
     const board = new Group();
     if (island.id === GROUNDED) {
@@ -180,26 +212,6 @@ export async function buildIslands(islands: Island[]) {
     group.add(g);
   }
 
-  const ray = new Raycaster();
-  /** The island under a point on the screen: its ground, its landmark or its name. */
-  const pick = (x: number, y: number, camera: PerspectiveCamera, size: { width: number; height: number }): StreamId | null => {
-    const unit = size.height / 2 / Math.tan((camera.fov * Math.PI) / 360);
-    for (const { id, signs } of parts) {
-      for (const { mesh, half } of signs) {
-        const v = mesh.getWorldPosition(new Vector3());
-        const scale = unit / v.distanceTo(camera.position);
-        v.project(camera);
-        if (v.z < 1 && Math.abs((v.x * 0.5 + 0.5) * size.width - x) < half.x * scale && Math.abs((0.5 - v.y * 0.5) * size.height - y) < Math.max(12, half.y * scale)) return id;
-      }
-    }
-    ray.setFromCamera(new Vector2((x / size.width) * 2 - 1, 1 - (y / size.height) * 2), camera);
-    const hits = parts.flatMap(({ id, body }) => ray.intersectObject(body).slice(0, 1).map((hit) => ({ id, away: hit.distance })));
-    return hits.sort((a, b) => a.away - b.away)[0]?.id ?? null;
-  };
-  /** The island under the pointer: its name grows a little. */
-  const point = (id: StreamId | null) => {
-    for (const part of parts) for (const { mesh } of part.signs) mesh.scale.setScalar(mesh.userData.fit * (part.id === id ? 1.1 : 1));
-  };
   /** How far an island has come up out of the deep, from 0 to 1. */
   const stand = (i: number, t: number) => {
     const e = 1 - (1 - t) ** 3;
@@ -207,5 +219,5 @@ export async function buildIslands(islands: Island[]) {
     island.scale.setScalar(Math.max(0.001, e));
     island.position.copy(islands[i].center).y -= (1 - e) * 30;
   };
-  return { group, pick, point, stand };
+  return { group, ...picking(parts), stand };
 }
