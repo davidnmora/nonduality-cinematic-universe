@@ -992,6 +992,8 @@ export class World {
     this.narrate();
     if (this.crowd) this.hall?.update(dt, this.crowd, this.still);
     this.relics.update(this.now);
+    this.land?.ease(dt, this.still);
+    this.camps?.ease(dt, this.still);
     if (this.current === this.cinema?.arrangement) this.cinema!.update(dt, this.showing, this.still);
     // The sky goes dark for the great question.
     // And it is dark in the beginning.

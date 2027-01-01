@@ -47,10 +47,11 @@ export class Camps {
   /** The tribe under a point on the screen, and the one whose name grows under the pointer. */
   readonly pick: ReturnType<typeof picking<TribeId>>['pick'];
   readonly point: ReturnType<typeof picking<TribeId>>['point'];
+  readonly ease: ReturnType<typeof picking<TribeId>>['ease'];
 
   private constructor(data: Dataset, narrow: boolean, parts: Part<TribeId>[], camps: Camp[]) {
     this.camps = camps;
-    ({ pick: this.pick, point: this.point } = picking(parts));
+    ({ pick: this.pick, point: this.point, ease: this.ease } = picking(parts));
     const at = new Map<string, Vector3>();
     const pulls = bonds(data);
     const major = new Set(data.people.filter((p) => p.major).map((p) => p.id));

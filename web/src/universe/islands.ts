@@ -167,11 +167,22 @@ export function picking<Id extends string>(parts: Part<Id>[]) {
     const hits = parts.flatMap(({ id, body }) => ray.intersectObject(body).slice(0, 1).map((hit) => ({ id, away: hit.distance })));
     return hits.sort((a, b) => a.away - b.away)[0]?.id ?? null;
   };
-  /** The one under the pointer: its name grows a little. */
+  let pointed: Id | null = null;
+  const grown = new Map(parts.map((part) => [part, 0]));
+  /** The one under the pointer: its name grows a little, in its own time. */
   const point = (id: Id | null) => {
-    for (const part of parts) for (const { mesh } of part.signs) mesh.scale.setScalar(mesh.userData.fit * (part.id === id ? 1.1 : 1));
+    pointed = id;
   };
-  return { pick, point };
+  const ease = (dt: number, still: boolean) => {
+    for (const [part, was] of grown) {
+      const goal = Number(part.id === pointed);
+      if (was === goal) continue;
+      const next = still || Math.abs(goal - was) < 0.002 ? goal : was + (goal - was) * (1 - Math.exp(-dt * 7));
+      grown.set(part, next);
+      for (const { mesh } of part.signs) mesh.scale.setScalar(mesh.userData.fit * (1 + 0.03 * next));
+    }
+  };
+  return { pick, point, ease };
 }
 
 /** How far in front of a landmark's middle its island's name hangs. */

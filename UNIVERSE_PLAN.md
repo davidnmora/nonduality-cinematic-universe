@@ -214,7 +214,7 @@ lines rise (six, four on a phone) and they take turns with the four gifts, each 
 *I've seen enough*, beside the sound button under the cards, goes back to the stage and not to the Multiverse.
 
 **From David (2026-12-31, later):** less movement: works hold still, capes barely stir. the loading line "There is nothing to load... and no one to load it for..." shows for at least 2 seconds on a first visit, on purpose, and after that only while the page loads (a flag in `localStorage`). The search says "There is no one to
-search for". On this page only: Abrahamic is "Abrahamic traditions (barely)", Open water is "Pathless path (or whatever)" (`NAMES` in `multiverse.ts`); *Assemble!* is "(There's no one to) Assemble!",
+search for". On this page only: Abrahamic is "Abrahamic traditions (barely)", Modern nonduality is “Modern” nonduality, Open water is "Pathless path (or whatever)" (`NAMES` in `multiverse.ts`); *Assemble!* is "(There's no one to) Assemble!",
 *The Sacred Timeline* is "The Illusion of Time(line)". The widely known are a little larger still, with larger names that show first.
 
 Each ends in a commit and a deploy, and is recorded in `PROGRESS.md`. The page is linked from the current site only at the end.
