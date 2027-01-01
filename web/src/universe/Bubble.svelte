@@ -1,15 +1,13 @@
 <script lang="ts">
   import ExternalLink from '../ExternalLink.svelte';
-  import type { Turn } from './voices';
+  import type { Line, Turn } from './voices';
 
   /** One line of someone's own, over their head; the chosen person's can be leafed through. The world sets its place and draws its tail. */
   let { turn, name, onleaf, ondismiss }: { turn: Turn; name: string; onleaf: (by: number) => void; ondismiss: () => void } = $props();
-  const line = $derived(turn.line);
-  const deck = $derived(turn.deck && turn.deck.of > 1 ? turn.deck : null);
+  const deck = $derived(turn.deck && turn.deck.lines.length > 1 ? turn.deck : null);
 </script>
 
-<div class={['bubble', { deck }]}>
-  <div class="paper" aria-hidden="true"><i></i><svg><path class="tail" /></svg></div>
+{#snippet words(line: Line, at: number)}
   <blockquote>
     {#if line.context}<p class="context">{line.context}</p>{/if}
     <p>{line.text}</p>
@@ -19,11 +17,20 @@
     {#if deck}
       <div class="leaf">
         <button aria-label="Previous quote" onclick={() => onleaf(-1)}>‹</button>
-        <span>{deck.at + 1} of {deck.of}</span>
+        <span>{at + 1} of {deck.lines.length}</span>
         <button aria-label="Next quote" onclick={() => onleaf(1)}>›</button>
       </div>
     {/if}
   </blockquote>
+{/snippet}
+
+<div class={['bubble', { deck }]}>
+  <div class="paper" aria-hidden="true"><i></i><svg><path class="tail" /></svg></div>
+  {@render words(turn.line, deck?.at ?? 0)}
+  {#if deck}
+    <!-- Never seen: as tall as the tallest of their quotes, so that the world can find a place that suits them all. -->
+    <div class="tallest" aria-hidden="true" inert>{#each deck.lines as line, i (line.id)}{@render words(line, i)}{/each}</div>
+  {/if}
   <button class="close" aria-label="Dismiss this quote" onclick={ondismiss}>×</button>
 </div>
 
@@ -39,6 +46,9 @@
   b { font: 400 0.88rem 'Londrina Solid', sans-serif; letter-spacing: 0.03em; color: #1c1826; }
   /* As wide for every quote, and the arrows at the bottom, so that they stay under the finger. */
   .deck blockquote { width: min(15.5rem, 70vw); }
+  .tallest { position: absolute; top: 0; left: 0; display: grid; visibility: hidden; pointer-events: none; }
+  .tallest > * { grid-area: 1 / 1; align-self: start; }
+  @media (max-width: 45rem) { .deck blockquote { width: 86vw; max-width: none; } }
   .leaf { display: flex; align-items: center; justify-content: space-between; margin: 0.3rem -1rem 0 -0.2rem; padding-top: 0.25rem; border-top: 1.5px dashed #1c182655; font-size: 0.85rem; color: #574e5e; }
   .leaf button { width: 2.4rem; height: 1.9rem; padding: 0 0 0.2rem; font: 1.5rem/1 system-ui; color: #1c1826; background: #ffcf6b; border: 1.5px solid #1c1826; border-radius: 9px 12px 8px 13px / 12px 8px 13px 9px; cursor: pointer; }
   .leaf button:hover { color: #1c1826; background: #ffe0a0; }

@@ -434,6 +434,9 @@
 
     <div class="bubbles" aria-live={person || island ? 'polite' : 'off'}>
       {#each turns as turn (turn.id)}
+        <!-- On their own, so that another quote in the same bubble does not hang it anew, and lose its place. -->
+        {const id = $derived(turn.id)}
+        {const speaker = $derived(turn.line.person)}
         <!-- Pointing at a bubble only keeps it from leaving. -->
         <div
           class="bubble"
@@ -443,7 +446,7 @@
           onpointerleave={() => (world!.held = false)}
           onfocusin={() => (world!.held = true)}
           onfocusout={() => (world!.held = false)}
-          {@attach (el) => world!.hang(turn.id, turn.line.person, el)}
+          {@attach (el) => world!.hang(id, speaker, el)}
         >
           <Bubble {turn} name={people.get(turn.line.person)?.name ?? ''} onleaf={(by) => world!.leaf(by)} ondismiss={() => world!.dismiss(turn.id)} />
         </div>

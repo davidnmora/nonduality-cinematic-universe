@@ -10,8 +10,8 @@ export interface Line extends Quote {
 export interface Turn {
   id: number;
   line: Line;
-  /** For the chosen person: which of their lines this is, from 0, and how many there are to leaf through. */
-  deck?: { at: number; of: number };
+  /** For the chosen person: which of their lines this is, from 0, and all there are to leaf through. */
+  deck?: { at: number; lines: Line[] };
 }
 
 interface Speech extends Turn {
@@ -62,11 +62,6 @@ export class Voices {
     this.set([]);
   }
 
-  /** The chosen person says it again, if they are not saying anything. */
-  again() {
-    if (!this.turns.length) this.next = this.clock;
-  }
-
   /** On to another of the chosen person's lines, in the same bubble; after the last comes the first. */
   leaf(by: number) {
     const [turn] = this.turns;
@@ -112,7 +107,7 @@ export class Voices {
 
   private speech(line: Line): Speech {
     this.heard.set(line.id, (this.heard.get(line.id) ?? 0) + 1);
-    return { id: ++this.count, line, from: this.clock, ...(this.deck.length && { deck: { at: this.at, of: this.deck.length } }) };
+    return { id: ++this.count, line, from: this.clock, ...(this.deck.length && { deck: { at: this.at, lines: this.deck } }) };
   }
 
   private set(turns: Speech[]) {
