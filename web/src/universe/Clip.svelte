@@ -39,6 +39,8 @@
   const length = $derived(Math.max(0, (to ?? whole) - from));
   const gone = $derived(Math.min(length, Math.max(0, now - from)));
   const left = $derived(Math.ceil(length - gone));
+  /** The original, from where the film is now. */
+  const original = $derived(`https://www.youtube.com/watch?v=${encodeURIComponent(video)}&t=${Math.floor(from + gone)}s`);
   const clock = (s: number) => `${Math.floor(s / 60)}:${`${s % 60}`.padStart(2, '0')}`;
 
   /** Starts the clip that is on the page, with sound. */
@@ -150,6 +152,7 @@
         <div class="done" style:transform="scaleX({length ? gone / length : 0})"></div>
       </div>
       <span class={{ paused }}>{paused ? 'Paused' : length ? clock(left) : ''}</span>
+      <ExternalLink href={original} aria-label="Watch on YouTube from here" onclick={() => pause?.()}>YouTube ↗</ExternalLink>
     </div>
   </div>
 {/if}
@@ -162,6 +165,9 @@
   /* YouTube tells the time a few times a second. */
   .done { height: 100%; background: #ffcf6b; border-radius: inherit; transform-origin: left; transition: transform 0.3s linear; }
   .foot span { min-width: 2.2rem; text-align: right; font-variant-numeric: tabular-nums; }
+  .foot :global(a) { color: #f7efdd; white-space: nowrap; text-underline-offset: 0.15em; }
+  .foot :global(a:hover) { color: #ffcf6b; }
+  .foot :global(a:focus-visible) { outline: 3px solid #ffcf6b; outline-offset: 2px; border-radius: 3px; }
   /* Not at once: every clip that was waiting is paused for a moment. */
   .paused { animation: late 0.3s 0.8s backwards; }
   @keyframes late { from { opacity: 0; } }

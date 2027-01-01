@@ -113,7 +113,7 @@ the artefact reads "The secret has been removed. This is also the secret."
 the second half of *Why explore nonduality?*. The third is an easter egg: a button on Angelo's and Christina's cards, "2 minutes of Angelo and Christina laughing", sends everyone
 to the cinema to watch it, and then back. Films stop exactly where David says (`films.ts`): `Clip.svelte` watches the player's clock, because YouTube's own end holds only once.
 It leaves out YouTube's control bar, draws our own progress bar with the time left, and gets ready out of sight when mounted before it is `playing`: muted until there is a picture, then held at the start.
-YouTube still shows its title for about three seconds whenever a film starts; no setting stops that. Nothing may lie over the player: its title and logo, which come up on hover, lead to the original video (David), and an ad needs its skip button. On 2026-12-31 only Kat's film had ad slots, at 33:51, 1:12:38 and the end: none in the part shown.
+YouTube still shows its title for about three seconds whenever a film starts; no setting stops that. Nothing may lie over the player: its title and logo, which come up on hover, lead to the original video (David), though from its beginning; *YouTube ↗* beside our bar opens it where the film is. Leaving the tab pauses the film, and an ad needs its skip button. On 2026-12-31 only Kat's film had ad slots, at 33:51, 1:12:38 and the end: none in the part shown.
 
 Real footage of people cracking up, picked by David (2026-12-31). As in Marvel films, they come after the end: one plays
 after the intro's title card if you wait, and all of them live in a small paper cinema where the figures sit with popcorn.
