@@ -1,4 +1,4 @@
-/** The Convergence: a bowl of seats around an altar, light that rises from everyone, and the artefact it becomes. */
+/** The Convergence: a bowl of seats around an altar, light that rises from everyone, the artefact it becomes, and its way onto the cinema's screen. */
 import {
   AdditiveBlending, CanvasTexture, CylinderGeometry, DoubleSide, Group, InstancedBufferGeometry, LatheGeometry, LinearMipmapLinearFilter, MathUtils, Mesh, PlaneGeometry,
   ShaderMaterial, SRGBColorSpace, Vector2, Vector3, type BufferAttribute, type Color, type IUniform,
@@ -17,10 +17,11 @@ import type { QuestionId } from './questions';
 import { live, ribbon, RIBBON } from './ribbon';
 import { shaft } from './stage';
 
-/** The ritual, step by step. The last three wait for the visitor. */
-export const PHASES = ['question', 'gathering', 'offering', 'strain', 'silence', 'descent', 'ready', 'truth', 'after'] as const;
+/** The ritual, step by step. Those without a length in SECONDS wait for the visitor. In the last four everyone is in the cinema. */
+export const PHASES = ['question', 'gathering', 'offering', 'strain', 'silence', 'descent', 'ready', 'theatre', 'screening', 'truth', 'after'] as const;
+const HALL = PHASES.indexOf('ready');
 export type Phase = (typeof PHASES)[number];
-const SECONDS: Partial<Record<Phase, number>> = { question: 4, gathering: 6.5, strain: 5.5, silence: 2.5, descent: 5.5 };
+const SECONDS: Partial<Record<Phase, number>> = { question: 4, gathering: 6.5, strain: 5.5, silence: 2.5, descent: 5.5, theatre: 4.4, screening: 3.4 };
 
 const LOW = -5;
 const ROWS = [8.6, 11.1, 13.6, 16.1, 18.6];
@@ -33,13 +34,15 @@ const ROUND: StreamId[] = ['open', 'modern', 'mystics', 'tibetan', 'theravada', 
 /** Where all light meets, and where the artefact comes to rest. */
 const MEET = new Vector3(0, 16.5, 0);
 const REST = 5.1;
+/** Where it waits, in the world, while everyone finds a seat in the cinema. */
+const HOVER = new Vector3(0, 7.5, 0);
 
 /** Level ground at the opening, rising to the back. */
 const slope = (angle: number) => MathUtils.smoothstep(Math.abs(angle), DOOR * 0.55, DOOR * 1.9);
 /** The angle of a point around the altar, 0 toward the camera. */
 const angleOf = (x: number, z: number) => Math.atan2(x, z);
 
-const VIEWS: Record<Phase, View & { seconds: number }> = {
+const VIEWS: Partial<Record<Phase, View & { seconds: number }>> & Record<'question' | 'offering', View> = {
   question: { target: new Vector3(0, -1, 0), wide: 21, high: 13.5, rise: 0.4, seconds: 3.6 },
   gathering: { target: new Vector3(0, -0.5, 0), wide: 21, high: 13, rise: 0.4, seconds: 5 },
   offering: { target: new Vector3(0, 3.2, 0), wide: 18, high: 12, rise: 0.27, seconds: 9 },
@@ -47,10 +50,8 @@ const VIEWS: Record<Phase, View & { seconds: number }> = {
   silence: { target: new Vector3(0, 3, 0), wide: 12, high: 8.5, rise: 0.13, seconds: 0 },
   descent: { target: new Vector3(0, 0.6, 0), wide: 7.5, high: 6.2, rise: 0.13, seconds: 5.5 },
   ready: { target: new Vector3(0, 0.3, 0), wide: 6.5, high: 5.6, rise: 0.13, seconds: 3 },
-  truth: { target: new Vector3(0, 0.6, 0), wide: 9, high: 7, rise: 0.15, seconds: 2.5 },
-  after: { target: new Vector3(0, -0.5, 0), wide: 16, high: 10, rise: 0.3, seconds: 4 },
 };
-const MOOD: Partial<Record<Phase, Mood>> = { offering: 'offer', strain: 'strain', silence: 'strain', descent: 'kneel', ready: 'kneel', truth: 'kneel', after: 'nod' };
+const MOOD: Partial<Record<Phase, Mood>> = { offering: 'offer', strain: 'strain', silence: 'strain', descent: 'kneel', ready: 'kneel', after: 'nod' };
 
 const ease = (t: number) => t * t * (3 - 2 * t);
 const within = (t: number, a: number, b: number) => ease(MathUtils.clamp((t - a) / (b - a), 0, 1));
@@ -79,6 +80,11 @@ export class Convergence {
   private plan = programme(false);
   /** 1 in a narrow window. */
   private slim = { value: 0 };
+  /** Holds the artefact, in world coordinates, so that it can leave the hall. */
+  readonly afloat = new Group();
+  private carried = new Group();
+  /** The middle of the cinema's screen. */
+  readonly screen = new Vector3();
   private things = new Map<QuestionId, Artefact>();
   private thing: Artefact | null = null;
   private beam: Mesh;
@@ -165,6 +171,11 @@ export class Convergence {
     return this.phase === 'offering' ? { ...VIEWS.offering, seconds: this.offering } : VIEWS[this.phase];
   }
 
+  /** Everyone has left the hall for the cinema. */
+  get away() {
+    return PHASES.indexOf(this.phase) > HALL;
+  }
+
   /** Seconds the offering takes: long enough to read what rises. */
   private get offering() {
     return this.plan.whole;
@@ -192,7 +203,8 @@ export class Convergence {
     this.thing?.group.removeFromParent();
     if (!this.things.has(question)) this.things.set(question, artefact(question));
     this.thing = this.things.get(question)!;
-    this.group.add(this.thing.group);
+    this.carried.clear().add(this.thing.group);
+    this.afloat.add(this.carried);
     this.lines = lines;
     this.letter(lines);
     this.running = true;
@@ -207,6 +219,10 @@ export class Convergence {
     this.running = false;
     Object.assign(crowd, { mood: null, gale: 0 });
     crowd.offering.along.clear();
+    // Folded away with the hall, or left behind the curtains.
+    if (this.away) return void this.carried.removeFromParent();
+    this.group.add(this.carried);
+    this.carried.position.y -= LOW;
   }
 
   enter(phase: Phase) {
@@ -224,7 +240,7 @@ export class Convergence {
   update(dt: number, crowd: Crowd, still: boolean) {
     if (!this.running || !this.thing) return;
     this.t += dt;
-    const lamp = this.phase === 'after' ? 0.7 : ['descent', 'ready', 'truth'].includes(this.phase) ? 0.42 : 0.26;
+    const lamp = PHASES.indexOf(this.phase) >= PHASES.indexOf('descent') ? 0.42 : 0.26;
     this.dusk.value += (lamp - this.dusk.value) * (still ? 1 : 1 - Math.exp(-dt * 1.4));
     const lasts = this.phase === 'offering' ? this.offering : SECONDS[this.phase];
     if (!still && lasts && this.t >= lasts) this.next();
@@ -261,17 +277,29 @@ export class Convergence {
 
     // The artefact comes down slowly, turning, and waits.
     const here = risen >= PHASES.indexOf('descent');
-    thing.group.visible = this.beam.visible = here;
+    thing.group.visible = here;
+    this.beam.visible = here && !this.away;
     if (!here) return void (this.lit = 0);
     const down = phase === 'descent' ? 1 - (1 - MathUtils.clamp(t / 5.2, 0, 1)) ** 3 : 1;
     const bob = still ? 0 : Math.sin(clock.uTime.value * 1.1) * 0.14;
-    thing.group.position.y = MathUtils.lerp(MEET.y + 3, REST, down) + bob;
-    const open = phase === 'truth' || phase === 'after';
+    const { position, scale } = this.carried;
+    position.set(0, LOW + MathUtils.lerp(MEET.y + 3, REST, down), 0);
+    // To the cinema, up over their heads, and then into the screen, where it becomes a picture.
+    const up = this.away ? (phase === 'theatre' ? within(t, 0.6, 2.6) : 1) : 0;
+    const into = phase === 'screening' ? within(t, 0.8, 2.5) : risen > PHASES.indexOf('screening') ? 1 : 0;
+    const flat = phase === 'screening' ? within(t, 1.7, 2.5) : into;
+    position.lerp(HOVER, up).lerp(this.screen, into);
+    position.z += into * 0.4;
+    const size = (phase === 'ready' && this.again ? Math.max(0.001, within(t, 0.8, 2)) : 1) * (1 + into * 0.1);
+    scale.set(size, size, size * MathUtils.lerp(1, 0.04, flat));
+    thing.group.position.y = bob * (1 - flat);
+    const open = this.away;
     this.opened = still ? Number(open) : MathUtils.clamp(this.opened + (open ? dt / 1.6 : -dt), 0, 1);
     thing.open(this.opened);
     // It turns on its way down, and then only sways, so that its face can be seen.
     thing.group.rotation.y = still ? -0.4 : -0.4 + (1 - down) * 9 + Math.sin(clock.uTime.value * 0.5) * 0.28 * (1 - this.opened);
-    this.lit += ((phase === 'after' ? 0.25 : open ? 1.1 : phase === 'ready' ? 0.75 + 0.2 * Math.sin(clock.uTime.value * 2) : 0.6) - this.lit) * (1 - Math.exp(-dt * 3));
+    thing.group.rotation.y *= 1 - flat;
+    this.lit += ((phase === 'after' ? 0.25 : phase === 'theatre' ? 0.6 : phase === 'screening' ? (t > 2.6 ? 3 : 0.3) : open ? 1.1 : phase === 'ready' ? 0.75 + 0.2 * Math.sin(clock.uTime.value * 2) : 0.6) - this.lit) * (1 - Math.exp(-dt * 3));
     thing.glow(this.lit * this.strength);
   }
 

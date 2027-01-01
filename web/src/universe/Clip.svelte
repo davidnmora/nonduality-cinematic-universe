@@ -46,13 +46,14 @@
       call();
     };
     const end = () => {
-      if (!played || ended) return;
+      if (ended) return;
       ended = true;
+      send({ event: 'command', func: 'pauseVideo', args: [] });
       onend();
     };
     const state = (s: unknown) => {
       if (s === 1) played = true;
-      if (s === 0) end();
+      if (s === 0 && played) end();
     };
     const hear = (e: MessageEvent) => {
       if (e.source !== frame.contentWindow || !YOUTUBE.test(e.origin)) return;
@@ -66,10 +67,11 @@
       heard = true;
       if (said.event === 'onError' && ERRORS.includes(Number(said.info))) failed = clip;
       else if (said.event === 'onStateChange') state(said.info);
-      else if (said.event === 'infoDelivery' && said.info) {
+      else if ((said.event === 'infoDelivery' || said.event === 'initialDelivery') && said.info) {
         const info = said.info as { playerState?: number; currentTime?: number };
         state(info.playerState);
-        if (to !== undefined && (info.currentTime ?? 0) > to + 0.3) end();
+        // YouTube's own `end` holds only for the first time through, so the clock decides.
+        if (to !== undefined && (info.currentTime ?? 0) >= to) end();
       }
     };
 

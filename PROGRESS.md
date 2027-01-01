@@ -119,6 +119,10 @@
 24. **Universe page, phase 5 done** (2026-12-31): the Convergence with three questions, the paper cinema and the advert. To check by ear and eye in a normal browser: the ritual's sound, and that
    the two long cinema clips start (YouTube would not play deep into a video in headless Chrome, with or without our code). Phase 6, the intro, is next.
 
+25. **Universe page: *Post-credits* is gone, its parts redistributed**, at David's request (2026-12-31): the Convergence ends in the cinema, with the artefact flying into the screen; the puppets clip (to 1:22:31)
+   follows the boring one in *Why explore nonduality?*; "2 minutes of Angelo and Christina laughing" (to 1:31:44) is a button on both their cards that sends everyone to the cinema. The stops were tested with a stand-in
+   for YouTube's player, which does not play in headless Chrome.
+
 **Next:** the Universe page; its plan and state are in `UNIVERSE_PLAN.md`.
 
 ## Reviewed by David (2026-12-30)

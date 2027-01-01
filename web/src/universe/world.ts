@@ -77,7 +77,7 @@ export interface Report {
   near(is: boolean): void;
   /** What the crowd murmurs. Not anyone's words. */
   murmur(murmurs: Murmur[]): void;
-  /** Part of the screen that nothing may cover. */
+  /** The film on the page, which nothing may cover. */
   film(): Box | null;
 }
 
@@ -268,6 +268,7 @@ export class World {
     this.hall = new Convergence(data, home, this.small ? 0.5 : 1, this.small, (phase) => this.enter(phase));
     this.hall.names = new Map(data.people.map((p) => [p.id, p.name]));
     this.cinema = new Cinema(data);
+    this.hall.screen.copy(this.cinema.screen.center);
 
     scene.background = paintSky(renderer, this.small ? 768 : 1536);
     this.crowd = new Crowd(data, personas, home, heads, names, props, PROPS);
@@ -277,7 +278,7 @@ export class World {
     this.backdrop.sun.add(light(this.dark));
     this.backdrop.sun.position.copy(LIGHT);
     this.backdrop.stars.add(stars(this.small ? 1800 : 3600, this.ratio));
-    scene.add(this.backdrop.sun, this.backdrop.stars, this.crowd.group, this.threads.mesh, this.works.group);
+    scene.add(this.backdrop.sun, this.backdrop.stars, this.crowd.group, this.threads.mesh, this.works.group, this.hall.afloat);
     if (!this.small) {
       const target = new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: 4 });
       this.composer = new EffectComposer(renderer, target);
@@ -314,31 +315,18 @@ export class World {
       this.hall!.end(this.crowd);
       this.quiet = ['convergence', 'cinema', 'advert'].includes(scene.place);
       this.crowd.nameless = this.quiet;
-      this.showing = false;
       this.say([]);
-      this.current = next;
-      if (!this.sets.has(next.scenery)) {
-        // The board and the stage come back changed, as the same group of things: keep how far up they are.
-        const same = [...this.sets].find(([s]) => s.group === next.scenery.group);
-        if (same) this.sets.delete(same[0]);
-        this.sets.set(next.scenery, { t: same?.[1].t ?? 0, up: true });
-        this.scene.add(next.scenery.group);
-      }
-      for (const [scenery, set] of this.sets) {
-        set.up = scenery === next.scenery;
-        if (this.still || (first && set.up)) set.t = Number(set.up);
-        this.raise(scenery, set.t);
-      }
+      this.settle(next, first);
       this.threads.ambient = ['multiverse', 'together', 'advert'].includes(scene.place);
-      this.crowd.setManner(next.manner);
       this.crowd.clearance = next === this.river ? 14 : 0;
       Object.assign(this.controls, { maxDistance: next.bounds.far, enabled: next !== this.river && !this.quiet });
       if (next === this.river) this.rail = { s: STOPS[0], goal: STOPS[0], side: this.bank, sideGoal: this.bank };
-      for (const [person, cell] of Object.entries(PUPPETS)) this.crowd.hand(person, scene.place === 'cinema' ? { prop: PROPS[cell], cell } : null);
+      for (const [person, cell] of Object.entries(PUPPETS)) this.crowd.hand(person, scene.place === 'advert' ? { prop: PROPS[cell], cell } : null);
       const ritual = scene.place === 'convergence' && scene.question;
       if (first) this.arrive();
       else if (this.still) this.crowd.place(next.at);
       else if (ritual) this.crowd.flyTo(next.at, this.now + (scene.again ? 0 : 1.6), 2.4, 9);
+      else if (scene.place === 'cinema') this.crowd.flyTo(next.at, this.now, 1.3, 4);
       else this.crowd.flyTo(next.at, this.now, 2.2);
       if (ritual) {
         this.ask(ritual, scene.again);
@@ -372,6 +360,35 @@ export class World {
     if (moved && scene.place === 'advert' && !this.still) this.sweep();
   }
 
+  /** Put up everything around the people in an arrangement, and fold the rest away. */
+  private settle(next: Arrangement, atOnce = this.still) {
+    this.current = next;
+    this.showing = false;
+    if (next === this.cinema!.arrangement) this.cinema!.update(0, false, true);
+    if (!this.sets.has(next.scenery)) {
+      // The board and the stage come back changed, as the same group of things: keep how far up they are.
+      const same = [...this.sets].find(([s]) => s.group === next.scenery.group);
+      if (same) this.sets.delete(same[0]);
+      this.sets.set(next.scenery, { t: same?.[1].t ?? 0, up: true });
+      this.scene.add(next.scenery.group);
+    }
+    for (const [scenery, set] of this.sets) {
+      set.up = scenery === next.scenery;
+      if (this.still || (atOnce && set.up)) set.t = Number(set.up);
+      this.raise(scenery, set.t);
+    }
+    this.crowd!.setManner(next.manner);
+  }
+
+  /** From the hall to the cinema, in the middle of the ritual. */
+  private toCinema(atOnce: boolean) {
+    const next = this.cinema!.arrangement;
+    this.say([]);
+    this.settle(next);
+    if (atOnce) this.crowd!.place(next.at);
+    else this.crowd!.flyTo(next.at, this.now + 0.3, 1.3, 4);
+  }
+
   /** A trailer's slow push toward the light. */
   private sweep() {
     const { target, offset } = this.view();
@@ -392,11 +409,22 @@ export class World {
 
   /** The ritual moves on: the camera and the page go with it. */
   private enter(phase: Phase) {
-    const view = this.hall!.view;
-    if (view.seconds) this.aim(this.frameOf(view), view.seconds);
-    else this.cut(this.frameOf(view));
-    if (phase === 'descent' || phase === 'ready' || phase === 'truth') this.nextMurmur = this.now + (phase === 'truth' ? 6 : phase === 'descent' ? 3 : 1);
-    if (phase === 'silence' || phase === 'after' || phase === 'question') this.nextMurmur = Infinity;
+    const hall = this.hall!;
+    if (hall.away) {
+      if (this.current !== this.cinema!.arrangement) this.toCinema(this.still);
+      this.showing = phase === 'screening' || phase === 'truth';
+      const upright = !!QUESTIONS.find((q) => q.id === this.question)?.clip.tall;
+      // The film lies over the screen, and a player does not like to be moved: by then the camera is there.
+      const close = this.frameOf(this.cinema!.near(upright && this.narrow));
+      if (phase === 'truth') this.cut(close);
+      else if (phase === 'screening') this.aim(close, 3.2);
+      else this.aim(this.frameOf({ ...this.cinema!.arrangement.view, high: 26 }), phase === 'theatre' ? 3.8 : 4);
+    } else {
+      const view = hall.view!;
+      if (view.seconds) this.aim(this.frameOf(view), view.seconds);
+      else this.cut(this.frameOf(view));
+    }
+    this.nextMurmur = this.now + ({ descent: 3, ready: 1, truth: 6 }[phase as string] ?? Infinity);
     if (phase === 'after') this.say([]);
     this.report.ritual(phase);
   }
@@ -408,6 +436,11 @@ export class World {
 
   private ask(id: QuestionId, again: boolean) {
     this.question = id;
+    if (this.current !== this.hall!.arrangement) {
+      this.settle(this.hall!.arrangement);
+      if (this.still) this.crowd!.place(this.current!.at);
+      else this.crowd!.flyTo(this.current!.at, this.now, 1.6, 9);
+    }
     this.hall!.narrow = this.narrow;
     this.hall!.begin(id, offered(QUESTIONS.find((q) => q.id === id)!, this.data!.quotes, this.tags), again);
   }
@@ -422,7 +455,9 @@ export class World {
   /** The next step of the ritual, or the one given. */
   proceed(phase?: Phase) {
     if (!this.hall?.running) return;
-    if (phase) this.hall.enter(phase);
+    // Without movement there is nothing to see on the way to the cinema.
+    if (phase === 'theatre' && this.still) this.hall.enter('truth');
+    else if (phase) this.hall.enter(phase);
     else this.hall.next();
   }
 
@@ -436,9 +471,11 @@ export class World {
     this.relics.show(ids);
   }
 
-  /** Open or close the curtains of the cinema. */
-  screen(on: boolean) {
-    this.showing = on;
+  /** Everyone is seated: open the curtains of the cinema and come near. */
+  screen() {
+    if (this.current !== this.cinema?.arrangement) return;
+    this.showing = true;
+    this.aim(this.frameOf(this.cinema.near(false)), 2.6);
   }
 
   /** Keep a part of the page on the cinema's screen for as long as it exists. */

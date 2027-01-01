@@ -82,7 +82,7 @@ It replaces the two hidden shrines. A button that glows a little too seriously, 
    faster, until they blur. In between, four offer what they have: Kat cake, Harding his head, Ram Dass cookies (reluctantly), Zubin his medical degree.
 4. **The strain.** Capes whip, the ground shakes, the music climbs. The beams fuse, blinding white. Then one bell rings out through the white (David took full silence for a bug).
 5. **The artefact.** It descends slowly, turning, in a shaft of light. All kneel. "Touch it, if you are ready."
-6. **The truth.** The visitor touches it and it opens.
+6. **The truth.** The visitor touches it and it opens. Everyone flies to the paper cinema, the curtains part, and the artefact flies into the screen and becomes the film.
 
 | The question | The artefact | The answer |
 |---|---|---|
@@ -107,6 +107,10 @@ the artefact reads "The secret has been removed. This is also the secret."
 
 ## Post-credits scenes
 
+**Redistributed by David (2026-12-31); this holds over the text below.** There is no *Post-credits* button. The cinema is where the Convergence ends. The puppets clip is
+the second half of *Why explore nonduality?*. The third is an easter egg: a button on Angelo's and Christina's cards, "2 minutes of Angelo and Christina laughing", sends everyone
+to the cinema to watch it, and then back. Films stop exactly where David says (`films.ts`): `Clip.svelte` watches the player's clock, because YouTube's own end holds only once.
+
 Real footage of people cracking up, picked by David (2026-12-31). As in Marvel films, they come after the end: one plays
 after the intro's title card if you wait, and all of them live in a small paper cinema where the figures sit with popcorn.
 All allow embedding. Lines are from automatic captions, so check them by ear before they go on screen.
@@ -114,8 +118,8 @@ All allow embedding. Lines are from automatic captions, so check them by ear bef
 | Clip | Plays | The bit |
 |---|---|---|
 | [Where are All the Cool Things??](https://www.youtube.com/watch?v=NIWQAUP0G_A&t=20s), a guest at Angelo's retreat | 0:20 to about 1:40 | "It's so boring. All the cool things I expected, they aren't here." Someone on stage had just asked to use it as an advertisement (0:14), so we do |
-| [Zubin and Suzanne](https://www.youtube.com/watch?v=0-SagRrj-1U&t=4920s) | 1:22:00 to about 1:23:55 | "we should have done this all with puppets", then helpless laughter. Their figures get sock puppets |
-| [Chris Guimond and Angelo](https://www.youtube.com/watch?v=kuqmDYYnLSA&t=5376s) | 1:29:36 to 1:31:50 | After years of seeking exactly this: "I've taken this process too far." Angelo cannot stop giggling |
+| [Zubin and Suzanne](https://www.youtube.com/watch?v=0-SagRrj-1U&t=4920s) | 1:21:59 to 1:22:31 | "we should have done this all with puppets", then helpless laughter. Their figures get sock puppets |
+| [Chris Guimond and Angelo](https://www.youtube.com/watch?v=kuqmDYYnLSA&t=5376s) | 1:29:36 to 1:31:44 | After years of seeking exactly this: "I've taken this process too far." Angelo cannot stop giggling |
 
 **The advert.** The boring clip gets a glossy trailer inside the world: "Years of practice. Total dedication. And at the end
 of it all..." "It's so boring." Then the stamp: *Nonduality. All the cool things you expected aren't here.*
@@ -160,7 +164,7 @@ Now: phase 1 is done. David approved the personas and the 207 funny lines on 202
 all 607 lines have themes (`data/quote_themes.json`, brief in `pipeline/quote_themes_brief.md`). Phase 2 is built and live at `/universe/`, unlinked and hidden from search engines. David approved the look on
 2026-12-31. Phase 3 is built and live: all four arrangements, search, shareable addresses and "Show only separate selves" (at the foot of the search menu).
 Phase 4 is built and live: bubbles and conversations, everyone's prop and a move, and works that float beside people.
-Phase 5 is built and live: the Convergence with its three questions, the paper cinema (*Post-credits*) and the advert (*Why explore nonduality?*).
+Phase 5 is built and live: the Convergence with its three questions, the paper cinema and the advert (*Why explore nonduality?*).
 **Next: phase 6, the intro.** Measured at 60 frames a second in every arrangement on David's laptop; phone size checked in a desktop browser only, not yet on a real phone.
 
 **Where things are** (`web/src/universe/`): `Universe.svelte` the page and card; `world.ts` camera, loop and pointer; `multiverse.ts` who stands where, and the group
@@ -168,10 +172,10 @@ pose; `figures.ts` everyone's bodies, flight, names and pointing; `poses.ts` the
 lettering; `islands.ts`, `sky.ts`, `threads.ts`, `look.ts` colours; `cutout.ts` painted paper and signs; `river.ts` the timeline; `board.ts` Power Levels; `stage.ts` Assemble and who
 dwells on a theme; `voices.ts` who says what and who answers; `Bubble.svelte` one bubble; `propArt.ts` the props as SVG; `moves.ts` the moves and who does which; `works.ts` the floating works;
 `convergence.ts` the ritual step by step, `questions.ts` the questions, films and murmurs, `artefact.ts` the artefacts, `relics.ts` their pedestals, `score.ts` its sound (all synthesized), `Ritual.svelte` its text and film;
-`cinema.ts` and `films.ts` the cinema, `Advert.svelte` the advert, `Clip.svelte` a YouTube player that stops where told. An arrangement (`arrangement.ts`) is places, manners (bouncing, tea), scenery that folds in and out, and a view; `World.show` moves between them.
+`cinema.ts` the cinema, `films.ts` what is shown and from when to when, `Screening.svelte` the laughing film, `Advert.svelte` the advert, `Clip.svelte` a YouTube player that stops where told. An arrangement (`arrangement.ts`) is places, manners (bouncing, tea), scenery that folds in and out, and a view; `World.show` moves between them.
 
 **Addresses:** `#multiverse/rumi`, `#timeline/kabir`, `#assemble/-/death`, `#multiverse/-/zen` (an island), `#power/-/time.serious-playful.structured-intuitive` (across, back, height), `#together`,
-`#convergence/-/self` (or `enlightenment`, `awake`; with `.again` the artefact is there at once), `#cinema/-/puppets`, `#advert`. The `-` stands for no person.
+`#convergence/-/self` (or `enlightenment`, `awake`; with `.again` the artefact is there at once), `#cinema` (the laughing film), `#advert`. The `-` stands for no person.
 
 **Decided in phase 3:** the river flows away from the camera toward the light, one current per stream, wider for more people. It comes in
 eight eras (`ERAS` in `river.ts`), each with an even scale of its own, a title, and a line across the water every 10, 50 or 100 years; where nobody on the map lived, the river is torn and a

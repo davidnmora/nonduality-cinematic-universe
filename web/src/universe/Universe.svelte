@@ -7,6 +7,7 @@
   import Murmur from './Murmur.svelte';
   import Questions from './Questions.svelte';
   import Ritual from './Ritual.svelte';
+  import Screening from './Screening.svelte';
   import Search from '../Search.svelte';
   import { AXES, keyOf, loadDrafts, type AxisId } from '../lib/character';
   import { faceUrl, lifespan, loadDataset, table, type Dataset, type Media, type Quote } from '../lib/data';
@@ -16,7 +17,7 @@
   import type { Axes } from './board';
   import type { Phase } from './convergence';
   import type { Persona } from './figures';
-  import { FILMS } from './films';
+  import { GIGGLES, GIGGLERS } from './films';
   import { bar } from './letterbox';
   import { QUESTIONS, type QuestionId } from './questions';
   import type { Dwellers, QuoteTheme } from './stage';
@@ -95,9 +96,10 @@
   let near = $state(false);
   let film = $state<HTMLElement>();
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const reel = $derived(place === 'cinema' ? (FILMS.find((f) => f.id === parts[2]) ?? null) : null);
+  /** Where the visitor was before the lights went down. */
+  let before = '';
   /** Nothing but the show. */
-  const showtime = $derived(place === 'advert' || !!ritual);
+  const showtime = $derived(place === 'advert' || place === 'cinema' || !!ritual);
 
   function recall(): QuestionId[] {
     try {
@@ -125,6 +127,15 @@
     if (ritual?.id === id && again === once) return world?.repeat();
     asked = true;
     go({ place: 'convergence', person: null, extra: once ? `${id}.again` : id });
+  }
+  /** Everyone to the cinema, and back to whoever's card it began on. */
+  function giggle() {
+    before = location.hash;
+    go({ place: 'cinema', person: chosen, extra: '' });
+  }
+  function backHome() {
+    if (before) location.hash = before;
+    else go({ place: 'multiverse', person: GIGGLERS.includes(parts[1]) ? parts[1] : null });
   }
   function proceed(to?: Phase) {
     world?.proceed(to);
@@ -191,7 +202,6 @@
 
   // While the question is being chosen, everyone waits at the stage.
   $effect(() => world?.show({ place: place === 'convergence' && !ritual ? 'assemble' : place, person: chosen, island, theme: theme?.id ?? null, axes, question: ritual?.id ?? null, again }));
-  $effect(() => world?.screen(!!reel));
   $effect(() => world?.found(answered));
   $effect(() => {
     if (place !== 'convergence') asked = false;
@@ -255,9 +265,10 @@
     go({ extra: [next.x, next.y, next.z].filter(Boolean).join('.') });
   }
   function key(e: KeyboardEvent) {
-    if (e.key !== 'Escape') return;
+    if (e.key !== 'Escape' ) return;
     if (area) area = null;
-    else if (['convergence', 'cinema', 'advert'].includes(place)) go({ place: place === 'convergence' ? 'assemble' : 'multiverse' });
+    else if (place === 'cinema') backHome();
+    else if (['convergence', 'advert'].includes(place)) go({ place: place === 'convergence' ? 'assemble' : 'multiverse' });
     else if (selfless) bringBack();
     else if (chosen || island) choose(null);
   }
@@ -294,7 +305,7 @@
           if (!said.length && made) made.held = false;
         },
         ritual: enter,
-        touch: (id: QuestionId | null) => (id ? ask(id, true) : proceed('truth')),
+        touch: (id: QuestionId | null) => (id ? ask(id, true) : proceed('theatre')),
         visit: (id: StreamId) => (id === island ? world?.approach(id) : go({ person: null, extra: id })),
         near: (is: boolean) => (near = is),
         murmur: (list: Thought[]) => (murmurs = list),
@@ -381,7 +392,7 @@
       {#key ritual.id}
         <Ritual
           question={ritual} {phase} {still} {answered} count={people.size} {insight} name={(id) => people.get(id)?.name ?? ''}
-          bind:silent={muted} bind:film onnext={proceed} onskip={() => world?.skip()} onask={ask} onleave={() => go({ place: 'assemble' })}
+          bind:silent={muted} bind:film pin={(el) => world!.pin(el)} onnext={proceed} onskip={() => world?.skip()} onask={ask} onleave={() => go({ place: 'assemble' })}
         />
       {/key}
     {:else if place === 'convergence'}
@@ -411,14 +422,10 @@
           {/if}
         </div>
       </section>
-    {:else if place === 'advert'}
-      <Advert oncinema={() => go({ place: 'cinema' })} onleave={() => go({ place: 'multiverse' })} />
     {:else if place === 'cinema'}
-      <div class="screen" bind:this={film} {@attach (el) => world!.pin(el)}>
-        {#if reel}
-          {#key reel.id}<Clip video={reel.video} title={reel.title} from={reel.from} to={reel.to} onend={() => go({ extra: '' })} />{/key}
-        {/if}
-      </div>
+      <Screening {still} bind:film pin={(el) => world!.pin(el)} onopen={() => world?.screen()} onleave={backHome} />
+    {:else if place === 'advert'}
+      <Advert onleave={() => go({ place: 'multiverse' })} />
     {/if}
 
     {#if !showtime && place !== 'convergence'}<div class="dock" bind:this={dock}>
@@ -441,13 +448,6 @@
           {/each}
           <p>First guesses by an AI, Claude, at a manner of teaching. They say nothing about how deep or true it is.</p>
         </div>
-      {:else if place === 'cinema'}
-        <div class="panel films">
-          {#each FILMS as f (f.id)}
-            <button aria-pressed={reel?.id === f.id} onclick={() => go({ extra: f.id })}><b>{f.title}</b> {f.note}</button>
-          {/each}
-          <p class="fine">{#if reel}From <ExternalLink href="https://www.youtube.com/watch?v={reel.video}&t={reel.from}s">{reel.credit} on YouTube</ExternalLink>.{:else}Everyone faces the wrong way. They say the show is whoever is watching.{/if}</p>
-        </div>
       {:else if place === 'assemble'}
         <div class="beside">
         <button class="combine" onclick={() => { area = null; go({ place: 'convergence', person: null }); }}>Converge &amp; unlock the deepest truths</button>
@@ -458,7 +458,6 @@
           <button aria-current={place === p.id ? 'page' : undefined} title={place === p.id ? (p.id === 'timeline' ? 'Back to the start' : 'See it all') : undefined} onclick={() => visit(p.id)}>{p.name}</button>
         {/each}
         <span></span>
-        <button class="minor" aria-current={place === 'cinema' ? 'page' : undefined} onclick={() => go({ place: 'cinema', person: null })}>Post-credits</button>
         <button class="minor" onclick={() => go({ place: 'advert', person: null })}>Why explore nonduality?</button>
       </nav>
     </div>{/if}
@@ -481,6 +480,7 @@
         <p class="power"><b>Never without</b> {persona.prop}</p>
         <p class="narrator">{persona.narrator}</p>
         <button class="again" onclick={() => world?.more()}>Say something else</button>
+        {#if GIGGLERS.includes(person.id)}<button class="again" onclick={giggle}>{Math.round((GIGGLES.to - GIGGLES.from) / 60)} minutes of Angelo and Christina laughing</button>{/if}
         {#if stats.length}
           <dl class="stats">
             {#each stats as a (a.id)}
@@ -555,7 +555,7 @@
   nav button:hover, .nobody button:hover, .areas button:hover, .areas [aria-expanded='true'], .areas .holds, nav button[aria-current] { background: var(--gold); }
   nav button[aria-current] { box-shadow: 0 0 0 3px var(--gold); }
   .minor { color: var(--paper); background: #1c1826cc; border-color: var(--paper); box-shadow: none; }
-  .minor:hover, nav .minor[aria-current] { color: var(--ink); background: var(--gold); }
+  .minor:hover { color: var(--ink); background: var(--gold); }
   .away { opacity: 0; }
   header { transition: opacity 0.6s; }
   .beside { display: grid; justify-items: center; gap: 0.8rem; width: 100%; text-align: center; pointer-events: none; }
@@ -575,13 +575,6 @@
   .ask { position: absolute; z-index: 2; inset: 0; display: grid; align-content: center; justify-items: center; gap: 1.2rem; padding: 1rem; overflow: auto; text-align: center; background: radial-gradient(ellipse at 50% 50%, #05040fee, #05040fa0); }
   .ask h2 { font-size: clamp(2.6rem, 7vw, 5.4rem); color: var(--gold); text-shadow: 0 0 50px #ff9c3a80; }
   .ask p { margin: 0; max-width: 34rem; font-size: 1.3rem; text-wrap: balance; }
-  .screen { position: absolute; z-index: 1; }
-  .films { display: grid; gap: 0.5rem; width: min(16.5rem, 100%); font-size: 1rem; line-height: 1.25; }
-  .films button { padding: 0.5rem 0.7rem; font: inherit; line-height: 1.2; text-align: left; color: inherit; background: #fffaf0; border: 1.5px dashed var(--ink); border-radius: 6px; cursor: pointer; }
-  .films button:hover, .films [aria-pressed='true'] { background: var(--gold); }
-  .films b { display: block; margin: 0; font-size: 1.1rem; color: inherit; }
-  .films p { margin: 0; }
-  .films :global(a) { color: #8a4d10; }
   .hint { margin: 0; text-shadow: 0 0 8px #05040f, 0 0 3px #05040f; pointer-events: none; }
   .panel {
     box-sizing: border-box; padding: 0.7rem 0.9rem; color: var(--ink); background: var(--paper); border: 2.5px solid var(--ink); box-shadow: 0 0 0 3px var(--paper), 0 12px 40px #05040f99;
@@ -600,7 +593,7 @@
   .axes label { display: grid; gap: 0.15rem; }
   .axes p { grid-column: 1 / -1; }
   select { min-width: 0; padding: 0.3rem 0.4rem; font: inherit; color: inherit; background: #fffaf0; border: 1.5px solid var(--ink); border-radius: 6px; }
-  .axes p, .fine { font-size: 0.9rem; line-height: 1.25; color: #6b6170; }
+  .axes p { font-size: 0.9rem; line-height: 1.25; color: #6b6170; }
   .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; pointer-events: auto; }
   .chips button { padding: 0.25rem 0.7rem; font: inherit; color: inherit; background: #fffaf0; border: 1.5px solid var(--ink); border-radius: 9px 12px 8px 13px / 12px 8px 13px 9px; cursor: pointer; }
   .chips button:hover, .chips [aria-pressed='true'] { background: var(--gold); }
@@ -655,7 +648,6 @@
     .areas { gap: 0.6rem; }
     .areas button { padding: 0.4rem 0.7rem 0.45rem; font-size: 1rem; }
     .combine { font-size: 1.15rem; text-wrap: balance; }
-    .films { gap: 0.35rem; width: 100%; font-size: 0.95rem; }
     .ask { gap: 0.8rem; }
     select { font-size: 16px; }
     article { inset: auto 0.8rem 0.9rem; top: auto; width: auto; max-height: 52%; transform: rotate(-0.4deg); padding: 1rem 1.1rem 0.9rem; }

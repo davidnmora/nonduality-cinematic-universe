@@ -1,4 +1,4 @@
-/** Post-credits: a small paper cinema. Everyone has a seat, and everyone sits the wrong way round, to watch whoever is watching. */
+/** The small paper cinema where the Convergence ends, and where Angelo and Christina laugh. Everyone has a seat, and everyone sits the wrong way round, to watch whoever is watching. */
 import { BoxGeometry, BufferGeometry, Color, CylinderGeometry, ExtrudeGeometry, Group, MathUtils, Mesh, PlaneGeometry, Shape, SphereGeometry, Vector3 } from 'three';
 import type { Dataset } from '../lib/data';
 import type { Arrangement, Manner, View } from './arrangement';
@@ -110,8 +110,8 @@ export class Cinema {
     for (const c of this.curtains) c.hang(0);
     this.group.add(this.house(z, middle, high, back * STEP - 0.6), this.floor(seats), ...this.curtains.map((c) => c.group));
     this.group.position.y = LOW;
-    void plate('Post-credits', GOLD, 3.7, [14, 26]).then((sign) => {
-      sign.position.set(0, high + 3.1, z + 2);
+    void plate('Now showing: the truth', GOLD, 2.2, [14, 26]).then((sign) => {
+      sign.position.set(0, high + 2.8, z + 2);
       this.group.add(sign);
     });
 
@@ -129,7 +129,7 @@ export class Cinema {
       [...hosts, ...sitting.filter((id) => !hosts.includes(id))].forEach((id, i) => at.set(id, new Vector3(places[i], LOW + r * STEP + CUSHION, FRONT - r * ROW)));
     });
     const manner = new Map<string, Manner>(data.people.map((p) => [p.id, { popcorn: true, bare: true }]));
-    const view: View = { target: new Vector3(0, LOW + 8, z), wide: WIDE + 1.1, high: 19, rise: 0.12 };
+    const view: View = { target: new Vector3(0, LOW + 10, z), wide: WIDE + 1.1, high: 22, rise: 0.12 };
     this.arrangement = {
       at,
       manner,
@@ -144,6 +144,12 @@ export class Cinema {
       view,
       bounds: { low: new Vector3(-16, LOW, z - 2), high: new Vector3(16, LOW + high + 5, FRONT + 3), far: 125 },
     };
+  }
+
+  /** Near the screen, clear of the black bars. In a narrow window an upright film fills the picture, and the sides of the screen fall outside it. */
+  near(upright: boolean): View {
+    const { center, wide, high } = this.screen;
+    return { target: center.clone().add(new Vector3(0, -1, 0)), wide: upright ? high * (9 / 16) + 0.8 : wide + 0.5, high: 9.6, rise: 0.04 };
   }
 
   /** Draw the curtains: 0 closed over the screen, 1 open. Call it every frame with where they should be; it eases toward it. */

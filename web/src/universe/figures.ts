@@ -83,7 +83,7 @@ const STROLL = 26;
 
 /** What a crowd can do as one. */
 export type Mood = 'offer' | 'strain' | 'kneel' | 'nod';
-const MOODS: Record<Mood, Pose> = { offer: POSES.offer, strain: POSES.strain, kneel: POSES.kneel, nod: POSES.stand };
+const MOODS: Record<Mood, Pose> = { offer: POSES.offer, strain: POSES.strain, kneel: POSES.kneel, nod: POSES.sitHold };
 
 const ease = (t: number) => t * t * (3 - 2 * t);
 const clamp = (t: number) => Math.min(1, Math.max(0, t));

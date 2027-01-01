@@ -1,29 +1,18 @@
-/** What the paper cinema shows: real people, laughing. Picked by David; the times are checked against the captions. */
+/** Real people, and the exact part of each film that is shown. Picked by David, who also set where they stop. */
 export interface Film {
-  id: string;
   title: string;
-  /** Ours, about what is seen. */
-  note: string;
-  credit: string;
   video: string;
+  /** In seconds. */
   from: number;
   to: number;
 }
 
-export const FILMS: Film[] = [
-  {
-    id: 'cool-things', title: 'Where Are All the Cool Things?', note: 'A guest at a retreat reports back from ordinary experience.',
-    credit: 'Simply Always Awake', video: 'NIWQAUP0G_A', from: 20, to: 100,
-  },
-  {
-    id: 'puppets', title: 'Should Have Been Puppets', note: 'Zubin and Suzanne, at the end of a serious conversation.',
-    credit: 'Zubin', video: '0-SagRrj-1U', from: 4919, to: 5035,
-  },
-  {
-    id: 'too-far', title: 'I’ve Taken This Process Too Far', note: 'An awakening story: Chris Guimond tells Angelo how it went. It touches on thoughts of death.',
-    credit: 'Simply Always Awake', video: 'kuqmDYYnLSA', from: 5376, to: 5510,
-  },
-];
+/** Why explore nonduality? Ordinary experience, reported by a guest at a retreat. */
+export const BORING: Film = { video: 'NIWQAUP0G_A', title: 'Where are All the Cool Things??, Simply Always Awake', from: 20, to: 37 };
 
-/** The part that makes the case for all this. */
-export const ADVERT = { video: 'NIWQAUP0G_A', title: 'Where are All the Cool Things??, Simply Always Awake', from: 20, to: 37 };
+/** Zubin and Suzanne, at the end of a serious conversation: 1:21:59 to 1:22:31. */
+export const PUPPETS: Film = { video: '0-SagRrj-1U', title: 'It should have been puppets, Zubin and Suzanne Chang', from: 4919, to: 4951 };
+
+/** Behind a button on both their cards, and shown in the cinema: 1:29:36 to 1:31:44. */
+export const GIGGLES: Film = { video: 'kuqmDYYnLSA', title: 'I’ve taken this process too far, Simply Always Awake', from: 5376, to: 5504 };
+export const GIGGLERS = ['angelo-dilullo', 'christina-guimond'];

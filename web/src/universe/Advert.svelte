@@ -1,27 +1,40 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
   import Clip from './Clip.svelte';
-  import { ADVERT } from './films';
+  import { BORING, PUPPETS, type Film } from './films';
 
-  /** Why explore nonduality? A trailer, and then somebody who did. */
-  let { oncinema, onleave }: { oncinema: () => void; onleave: () => void } = $props();
+  /** Why explore nonduality? A trailer, with people who did. */
+  let { onleave }: { onleave: () => void } = $props();
 
-  const CARDS = ['Years of practice.', 'Total dedication.', 'And at the end of it all...'];
-  const HOLD = 2700;
+  /** Words, each for some milliseconds, and films. */
+  const SCENES: ([string, number] | Film)[] = [
+    ['Years of practice.', 2700], ['Total dedication.', 2700], ['And at the end of it all...', 2700], BORING,
+    ['But you won’t be bored alone.', 3000], ['Meet teachers finding brilliant ways to convey the Ultimate Truth.', 4400], PUPPETS,
+  ];
+  const films = SCENES.flatMap((s, i) => (Array.isArray(s) ? [] : [i]));
   let step = $state(0);
-  onMount(() => {
-    const timer = setInterval(() => (step < CARDS.length ? step++ : clearInterval(timer)), HOLD);
-    return () => clearInterval(timer);
+  const scene = $derived(SCENES[step]);
+  const next = () => step++;
+  /** On to the next film, or past the one that is on. */
+  const skip = () => (step = Array.isArray(scene) ? films.find((i) => i > step)! : step + 1);
+  $effect(() => {
+    if (!Array.isArray(scene)) return;
+    const timer = setTimeout(next, scene[1]);
+    return () => clearTimeout(timer);
   });
 </script>
 
 <div class="advert">
   <div class="bar"></div>
   <div class="bar low"></div>
-  {#if step < CARDS.length}
-    {#key step}<p class="card" role="status">{CARDS[step]}</p>{/key}
-  {:else if step === CARDS.length}
-    <div class="frame"><Clip {...ADVERT} onend={() => (step = CARDS.length + 1)} /></div>
+  {#key step}
+    {#if Array.isArray(scene)}
+      <p class="card" role="status" style:--hold="{scene[1]}ms">{scene[0]}</p>
+    {:else if scene}
+      <div class="frame"><Clip {...scene} onend={next} /></div>
+    {/if}
+  {/key}
+  {#if scene}
+    <button class="skip" onclick={skip}>Skip</button>
   {:else}
     <div class="stamp" role="status">
       <p>Nonduality</p>
@@ -29,11 +42,9 @@
     </div>
     <div class="buttons">
       <button class="gold" onclick={onleave}>Explore it anyway</button>
-      <button onclick={oncinema}>See the rest at the cinema</button>
-      <button onclick={() => (step = CARDS.length)}>Say that again</button>
+      <button onclick={() => (step = films[0])}>Say that again</button>
     </div>
   {/if}
-  {#if step <= CARDS.length}<button class="skip" onclick={() => (step < CARDS.length ? (step = CARDS.length) : (step = CARDS.length + 1))}>Skip</button>{/if}
 </div>
 
 <style>
@@ -41,7 +52,7 @@
   .bar { position: absolute; inset: 0 0 auto; height: clamp(6.5dvh, calc((100dvh - 100vw / 2.39) / 2), 17dvh); background: #000; animation: close 1s backwards; }
   .low { inset: auto 0 0; }
   @keyframes close { from { height: 0; } }
-  .card { margin: 0; font: 900 clamp(2.2rem, 6.4vw, 5.6rem)/1 'Londrina Solid', sans-serif; letter-spacing: 0.05em; text-transform: uppercase; text-wrap: balance; text-shadow: 0 0 50px #ffb84d90, 0 0 10px #05040f; animation: card 2.7s both; }
+  .card { margin: 0; font: 900 clamp(2.2rem, 6.4vw, 5.6rem)/1 'Londrina Solid', sans-serif; letter-spacing: 0.05em; text-transform: uppercase; text-wrap: balance; text-shadow: 0 0 50px #ffb84d90, 0 0 10px #05040f; animation: card var(--hold) both; }
   @keyframes card { from { opacity: 0; transform: scale(0.94); } 18%, 82% { opacity: 1; } to { opacity: 0; transform: scale(1.05); } }
   .frame { width: min(56rem, 94vw, 112dvh); aspect-ratio: 16 / 9; background: #000; box-shadow: 0 0 0 5px #f7efdd, 0 20px 80px #000; }
   .stamp { padding: 1.2rem 2rem 1.3rem; color: #ffcf6b; background: #1c1826e6; border: 5px solid #ffcf6b; border-radius: 12px 18px 10px 16px; transform: rotate(-4deg); animation: stamp 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }

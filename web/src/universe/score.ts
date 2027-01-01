@@ -2,7 +2,7 @@
 
 import { GIFT } from './letterbox';
 
-export type Moment = 'question' | 'gathering' | 'offering' | 'strain' | 'silence' | 'descent' | 'ready' | 'truth' | 'after' | 'off';
+export type Moment = 'question' | 'gathering' | 'offering' | 'strain' | 'silence' | 'descent' | 'ready' | 'theatre' | 'screening' | 'truth' | 'after' | 'off';
 
 /** The seven voices of the offering, D minor from the bottom up, as MIDI notes. */
 const CHOIR = [50, 57, 62, 65, 69, 74, 77];
@@ -157,7 +157,7 @@ export class Score {
     const t = at ?? ctx.currentTime + 0.01;
     this.ring?.end(t, 0.05);
     this.ring = undefined;
-    if (!['descent', 'ready'].includes(moment)) {
+    if (!['descent', 'ready', 'theatre', 'screening'].includes(moment)) {
       this.echo?.end(t, 0.5);
       this.echo = undefined;
     }
@@ -173,9 +173,11 @@ export class Score {
       this.cut(t, 0.3);
       this.ring = new Part(ctx, this.master, this.room, 0.5);
       this.ring.sample(this.bowl, t + 0.35, 0.16, hz(81) / 220);
-    } else if (moment === 'descent' || moment === 'ready') {
+    } else if (['descent', 'ready', 'theatre', 'screening'].includes(moment)) {
       if (this.dark) this.cut(t, 0.8);
       this.light ??= this.heaven(t, moment === 'descent' ? 2 : 0.8);
+      // The artefact strikes the screen.
+      if (moment === 'screening') this.light.sample(this.temple, t + 2.4, 0.3, hz(50) / 220);
     } else {
       if (this.light || this.dark?.risen) this.cut(t, 0.3);
       const dark = (this.dark ??= this.abyss(t));
