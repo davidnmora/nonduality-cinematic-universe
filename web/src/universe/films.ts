@@ -10,8 +10,8 @@ export interface Film {
 /** Why explore nonduality? Ordinary experience, reported by a guest at a retreat. */
 export const BORING: Film = { video: 'NIWQAUP0G_A', title: 'Where are All the Cool Things??, Simply Always Awake', from: 21, to: 37 };
 
-/** Zubin and Suzanne, at the end of a serious conversation: 1:21:59 to 1:22:31. */
-export const PUPPETS: Film = { video: '0-SagRrj-1U', title: 'It should have been puppets, Zubin and Suzanne Chang', from: 4919, to: 4951 };
+/** Zubin and Suzanne, at the end of a serious conversation: 1:22:01 to 1:22:15. */
+export const PUPPETS: Film = { video: '0-SagRrj-1U', title: 'It should have been puppets, Zubin and Suzanne Chang', from: 4921, to: 4935 };
 
 /** Chris West announces a powerful method: 0:02 to 0:09. */
 export const NOTHING: Film = { video: 'nOoFJTDvfj4', title: 'Heal Your Nervous System By Doing Nothing, Chris West', from: 2, to: 9 };
