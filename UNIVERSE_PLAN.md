@@ -15,7 +15,7 @@ It is never on someone's pain, and there is still room for a line that lands.
 | Address | `/universe`, a second page in the same Vite project | Shares data, types and deploy; the current site's code and download do not grow |
 | 3D | Three.js for the world, Svelte for the text and controls over it | Real 3D flight, with text that stays sharp, selectable and readable by screen readers |
 | Current tabs covered | Constellation, Timeline, Vibes and Topics; no Suzanne tab | Topics is needed for the quote conversations |
-| Positions | Start from the existing layout code, then add depth | The two pages agree on who sits where |
+| Positions | Ties and age decide (phase 6); until then, the map's layout with depth added | The past is further away, and related people stand together |
 | New jokes and quotes | New files, not added to `quotes.json` | The current person cards show every row of `quotes.json`, so they would change |
 | Look | Paper and ink in space: hand-drawn bodies, props and lettering in a deep, cinematic cosmos (David, 2026-12-31) | Epic light on silly drawings is the joke |
 | Real words | A speech bubble holds only sourced words, one click from the source | Many of these people are alive; the real lines are funnier anyway. Invented jokes belong to the narrator and the crowd's awe only (David, 2026-12-31) |
@@ -165,7 +165,7 @@ all 607 lines have themes (`data/quote_themes.json`, brief in `pipeline/quote_th
 2026-12-31. Phase 3 is built and live: all four arrangements, search, shareable addresses and "Show only separate selves" (at the foot of the search menu).
 Phase 4 is built and live: bubbles and conversations, everyone's prop and a move, and works that float beside people.
 Phase 5 is built and live: the Convergence with its three questions, the paper cinema and the advert (*Why explore nonduality?*).
-**Next: phase 6, the intro.** Measured at 60 frames a second in every arrangement on David's laptop; phone size checked in a desktop browser only, not yet on a real phone.
+**Next: phase 6, who stands where** (see *Who stands where* below), then the move to `/`, then the intro. Measured at 60 frames a second in every arrangement on David's laptop; phone size checked in a desktop browser only, not yet on a real phone.
 
 **Where things are** (`web/src/universe/`): `Universe.svelte` the page and card; `world.ts` camera, loop and pointer; `multiverse.ts` who stands where, and the group
 pose; `figures.ts` everyone's bodies, flight, names and pointing; `poses.ts` the poses; `ribbon.ts` the pen line that limbs and threads share; `atlas.ts` heads and
@@ -220,10 +220,65 @@ Each ends in a commit and a deploy, and is recorded in `PROGRESS.md`. The page i
 3. **Arrangements.** Timeline, Power Levels, Assemble, search, shareable addresses.
 4. **Voices and things.** Bubbles, conversations, media, props and special moves.
 5. **The Convergence.** The ritual, both artefacts and the awe; then the paper cinema and the advert.
-6. **Intro.** Last, because it films the finished world. Includes the music.
-7. **Finish.** Phones, reduced motion, keyboard, speed, and the link between the pages.
+6. **Who stands where.** Ties and age decide every arrangement: 6a the Multiverse, 6b Assemble, 6c the cinema. David looks after 6a, before the rest.
+7. **One site.** The Universe moves to `/`, and the old tabs retire.
+8. **Intro.** Last of the big pieces, because it films the finished world. Includes the music.
+9. **Finish.** Phones, reduced motion, keyboard and speed.
+
+## Who stands where
+
+Planned 2026-12-31 with David. **One rule for every arrangement: the past is further away, and people stand near those they are tied to.** Teaching counts
+most, then time spent together, then shared appearances (more for more of them: Angelo and Zubin have 21), then influence.
+
+**The Multiverse is the constellation** (David: no separate button). It already starts from the map's positions; what got lost is the *links*. Teaching
+threads are faint, the low camera hides them behind heads, and influences and appearances show only for someone chosen, when the camera is too close to see where they lead.
+
+A prototype of the new placing, on the ground plane, with the islands where they are now:
+
+| | Now | New |
+|---|---|---|
+| Typical distance, teacher to student | 4.5 | 2.4 |
+| Teacher stands behind the student (29 pairs on one island) | 13 | 25 |
+| Older is further back, per island (1 is perfect) | -0.8 to 0.2 | 0.8 to 1.0 |
+| Typical distance, people who appeared together | 11.9 | 9.7 |
+
+Age and ties hardly compete, because teachers are mostly older: a lineage becomes a line that runs from the back of an island to its front.
+
+**6a. The Multiverse**
+- Placing (`multiverse.ts`): depth follows the order of age within the island (`placedAt`), loosely, so that one generation can stand side by side. Ties decide
+  left and right, and ties to other islands pull people toward that shore. The prototype gave age 0.3 of the pull in depth.
+- Islands closer together, with less difference in height. Modern nonduality, the Pathless path and Advaita share the most ties (33, 20 and 10), so they stay neighbours.
+- Camera higher: `rise` from 0.2 to about 0.5. This shows depth, and so age, and threads over the ground instead of behind heads. Judge it by eye: faces must stay large.
+- Ground a little higher at the back of each island, so that the old masters look over the young.
+- Teaching threads much stronger: thicker, brighter, always on, a lower arc within an island, light running from teacher to student. Everything else stays off until asked for.
+- Pointing at someone lights their whole circle, each kind of tie in its own way, and dims everyone else, without moving the camera. Choosing someone backs the camera off enough to hold their
+  teachers and students on the same island.
+- The card adds *Influenced by* and *Appeared with* to Teachers and Students.
+
+**6b. Assemble!** Who is on the stage, and on which layer, still follows the theme. Within a layer, people stand beside those they are tied to. At tea, the oldest are at the back of both wings
+and the newest at the front, with ties deciding the wing and the neighbours. Tea places stay the same for every theme, so that people can be found again.
+
+**6c. The cinema.** The oldest sit nearest the screen (David), the newest nearest the visitor, loosely by row; tied people sit side by side. The four hosts keep the front row. While a film plays, zoom out from about three
+rows to about five, which makes the film about a fifth smaller on a desktop; phones stay as they are. The caption and button move off the faces.
+
+*Done when* the numbers above hold in the real layout, no face is covered more than now in the opening view, and it still runs at 60 frames a second.
+
+## One site
+
+The Universe becomes `/` (David). Before the old tabs go, what only they have must move:
+- **To the card**, behind *More about them*: bio, dates, path, links, all quotes, every tie with its source, controversy notes, all works, and the face credits (their licences ask for them).
+- **To the page**: "one fan's map, not an authority", the GitHub link, and how to ask for a correction or removal.
+- **To Suzanne's card**: a link to *Suzanne over time*, which becomes a page of its own at `/suzanne`.
+- **Without 3D**: a plain list of people with the same cards, since the page now sends such visitors to the map.
+- **Old addresses** keep working: `/universe/#…` goes to `/#…`; `#constellation` to `#multiverse`, `#vibes` and `#character` to `#power`, `#topics` to `#assemble`, `#leaving` to `#timeline`,
+  `#suzanne` to `/suzanne`. Person and theme are kept.
+- **Dropped** unless David objects: the men and women filter, the topics table of everyone by every theme, and the box for those who left a tradition (each person's path still says so).
+
+Then delete the old views, and the parts of `layout.ts` that only they use.
 
 ## Risks
+
+- **39 humor lines cite scans that may be in copyright** (see `PROGRESS.md`). Decide before the Universe is the front page.
 
 - **120 animated figures on a phone.** Bodies are drawn in batches and all faces share one image; phones get fewer effects. Tested in phase 2.
 - **Faces are 256 px**, soft in the intro's close-ups. Suzanne and Kat may need larger cutouts from better photos.
