@@ -283,7 +283,7 @@ export class World {
     const manner = new Map();
     this.islands = {
       at, manner, scenery,
-      view: { target: new Vector3(0, -3.5, 1), wide: 33, high: 23.5, rise: 0.55 },
+      view: { target: new Vector3(0, -3.5, 1.6), wide: 33, high: 25.6, rise: 0.69 },
       bounds: { low: new Vector3(-34, -12, -33), high: new Vector3(34, 18, 33), far: 125 },
     };
     this.poster = { ...this.islands, manner: new Map(data.people.map((p) => [p.id, { bare: true }])), at: groupPose(data, home), view: { target: new Vector3(0, 10, 4), wide: 27, high: 14, rise: 0.02 } };
@@ -620,7 +620,7 @@ export class World {
     this.dark.value = 0.05;
     const buddha = at.get('buddha')!.clone();
     this.cut(this.frameOf({ target: buddha.add(new Vector3(0, 1.3, 0)), wide: 5, high: 3.6, rise: 0.16 }));
-    const half: View = { target: new Vector3(this.narrow ? -10 : -3, -3, 1), wide: 31, high: 22, rise: 0.46 };
+    const half: View = { target: new Vector3(this.narrow ? -10 : -3, -3, 1), wide: 31, high: 22, rise: 0.6 };
     this.shots = [
       { at: 1.6, view: half, seconds: rises.get('zen')! - 0.2 },
       { at: rises.get('tibetan')! - 0.6, view, seconds: 7 },
