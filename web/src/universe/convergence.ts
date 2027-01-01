@@ -76,8 +76,6 @@ export class Convergence {
   private words: Mesh<InstancedBufferGeometry, ShaderMaterial> | null = null;
   /** What each giver has to give, as one large picture. */
   private gifts = new Map<string, Mesh<PlaneGeometry, ShaderMaterial>>();
-  /** 1 while a gift has the picture to itself and the lines wait. */
-  private hushed = { value: 0 };
   private plan = programme(false);
   private things = new Map<QuestionId, Artefact>();
   private thing: Artefact | null = null;
@@ -242,7 +240,6 @@ export class Convergence {
     this.pull.value = phase === 'strain' && !still ? t : 0;
     if (this.words) this.words.visible = phase === 'offering' || (phase === 'strain' && !still);
     crowd.offering.to.copy(MEET).setY(MEET.y + LOW);
-    let hushed = 0;
     GIFTS.forEach(({ person }, i) => {
       const since = phase === 'offering' && !still ? t - this.plan.gifts[i] : -1;
       const on = since > 0 && since < GIFT;
@@ -252,14 +249,12 @@ export class Convergence {
         const { out, up } = given(person, since);
         Object.assign(gift.material.uniforms.uWay, { value: new Vector2(out, up) });
       }
-      if (since > -0.5 && since < GIFT - 0.4) hushed = 1;
       // The picture of it goes up, so it is no longer in their hand. The degree never was.
       if (person === 'zubin-damania') return;
       const now = phase === 'offering' ? Number(since > 0) : phase === 'strain' || (phase === 'silence' && !still) ? 1 : phase === 'descent' ? 1 - within(t, 1, 3) : 0;
       if (now > 0) crowd.offering.along.set(person, now);
       else crowd.offering.along.delete(person);
     });
-    this.hushed.value += (hushed - this.hushed.value) * (1 - Math.exp(-dt * 5));
 
     // The artefact comes down slowly, turning, and waits.
     const here = risen >= PHASES.indexOf('descent');
@@ -376,11 +371,12 @@ export class Convergence {
             vUv = uv;
             vec3 from = (modelViewMatrix * vec4(uFrom, 1.)).xyz;
             vec3 meet = (modelViewMatrix * vec4(0., ${MEET.y.toFixed(1)}, 0., 1.)).xyz;
-            // The middle of the picture, as near as the lines are.
+            // Clear of the lines: between them, or below them where the window is narrow. As near as they are.
             const float deep = 12.;
             vec2 half_ = deep / vec2(projectionMatrix[0][0], projectionMatrix[1][1]);
-            vec3 middle = vec3(0., sin(uTime * 1.6) * .01 * half_.y, -deep);
-            float large = min(half_.x * 1.7, half_.y * 2. * (1. - 2. * uBar) * .78);
+            float narrow = step(half_.x, half_.y);
+            vec3 middle = vec3(0., (1. - 2. * mix(uBar, 1. - uBar, mix(.5, .72, narrow)) + sin(uTime * 1.6) * .01) * half_.y, -deep);
+            float large = min(half_.x * mix(1.7, 1.4, narrow), half_.y * 2. * (1. - 2. * uBar) * .78);
             vec3 view = mix(mix(from, middle, uWay.x), meet, uWay.y);
             float size = mix(mix(1.6, large, uWay.x), large * .2, uWay.y);
             float a = sin(uTime * 1.3) * .06 + uWay.y * 5.;
@@ -473,10 +469,10 @@ export class Convergence {
     for (const [name, attribute] of Object.entries({ iFrom, iTime, iSlot, iCell })) geometry.setAttribute(name, attribute);
     const material = new ShaderMaterial({
       transparent: true, depthWrite: false, depthTest: false,
-      uniforms: { ...clock, uMap: { value: texture }, uRead: this.reading, uPull: this.pull, uBar: this.bar, uHushed: this.hushed },
+      uniforms: { ...clock, uMap: { value: texture }, uRead: this.reading, uPull: this.pull, uBar: this.bar },
       vertexShader: /* glsl */ `
         attribute vec3 iFrom, iSlot; attribute vec2 iTime; attribute float iCell;
-        uniform float uRead, uPull, uBar, uTime, uHushed; varying vec2 vUv; varying float vShown, vFast;
+        uniform float uRead, uPull, uBar, uTime; varying vec2 vUv; varying float vShown, vFast;
         void main() {
           float stays = iSlot.z;
           vec3 from = (modelViewMatrix * vec4(iFrom, 1.)).xyz;
@@ -496,7 +492,7 @@ export class Convergence {
             // Scales with its distance on the way, so that it seems to grow as it comes near.
             view = mix(mix(from, slot, rise), meet, pull);
             size = mix(mix(wide * .5, wide, rise), wide * .25, pull);
-            vShown = smoothstep(0., .25, u) * (1. - smoothstep(.75, 1., pull)) * (1. - .8 * uHushed);
+            vShown = smoothstep(0., .25, u) * (1. - smoothstep(.75, 1., pull));
             vFast = pull;
           } else {
             float e = pow(clamp(u, 0., 1.), 1.6);
