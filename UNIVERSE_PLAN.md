@@ -256,7 +256,7 @@ of it covers it, so places are chosen to keep all seven clear. Advaita's lies on
 - Islands closer together, with less difference in height. Modern nonduality, the Pathless path and Advaita share the most ties (33, 20 and 10), so they stay neighbours.
 - Camera higher: `rise` from 0.2 to about 0.5. This shows who stands near whom in depth too, and threads over the ground instead of behind heads. Judge it by eye: faces must stay large.
 - Teaching threads much stronger: thicker, brighter, always on, a lower arc within an island, light running from teacher to student. Everything else stays off until asked for.
-- Pointing at someone lights their whole circle, each kind of tie in its own way, and dims everyone else, without moving the camera. Choosing someone backs the camera off enough to hold their
+- Pointing at or choosing someone lights their teaching lineage as far back and forward as it goes (David), including *in the lineage of*. It also lights the rest of their circle, each kind of tie in its own way, and dims everyone else, without moving the camera. Choosing someone backs the camera off enough to hold their
   teachers and students on the same island.
 - The card adds *Influenced by* and *Appeared with* to Teachers and Students.
 

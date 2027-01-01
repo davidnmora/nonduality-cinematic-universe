@@ -1610,6 +1610,16 @@
   "note": "A chapter of Zubin's own talk. Close friends, according to David, who runs this map."
  },
  {
+  "id": "suzanne-chang--close_friend--zubin-damania",
+  "from": "suzanne-chang",
+  "to": "zubin-damania",
+  "type": "close_friend",
+  "confidence": "high",
+  "source": "https://www.youtube.com/watch?v=0-SagRrj-1U",
+  "evidence": "A conversation with Suzanne Chang",
+  "note": "One of their talks together. Close friends, according to David, who runs this map."
+ },
+ {
   "id": "mira-funk--influenced_by--seung-sahn",
   "from": "mira-funk",
   "to": "seung-sahn",

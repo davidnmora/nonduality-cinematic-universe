@@ -6,6 +6,9 @@ import type { Crowd } from './figures';
 import { chance, clock, PAINT, PAPER } from './look';
 import { ribbon, RIBBON } from './ribbon';
 
+/** The ties that make a lineage: teachers, time spent with them, and descent where those in between are not here. */
+const TAUGHT = ['teacher', 'time', 'lineage'];
+
 export class Threads {
   readonly mesh: Mesh;
   readonly ties: Tie[];
@@ -74,9 +77,29 @@ export class Threads {
     this.chosen = person;
   }
 
-  /** The people a person has a link with. */
+  private lines = new Map<string, Set<Tie>>();
+  /** Every tie on the way up through their teachers' teachers and down through their students' students, as far as it goes. */
+  private lineage(person: string) {
+    const known = this.lines.get(person);
+    if (known) return known;
+    const line = new Set<Tie>();
+    for (const [near, far] of [['from', 'to'], ['to', 'from']] as const) {
+      const seen = new Set([person]);
+      for (const who of seen) {
+        for (const t of this.ties) {
+          if (t[near] !== who || !TAUGHT.includes(groupOf(t))) continue;
+          line.add(t);
+          seen.add(t[far]); // a set that grows is walked to its new end
+        }
+      }
+    }
+    this.lines.set(person, line);
+    return line;
+  }
+
+  /** Those a person has a link with, and their whole lineage in both directions. */
   around(person: string) {
-    return new Set(this.ties.filter((t) => t.from === person || t.to === person).flatMap((t) => [t.from, t.to]));
+    return new Set([...this.ties.filter((t) => t.from === person || t.to === person), ...this.lineage(person)].flatMap((t) => [t.from, t.to]));
   }
 
   /** Their teachers and students. */
@@ -89,8 +112,9 @@ export class Threads {
     const group = groupOf(t);
     const who = this.chosen ?? this.pointed;
     if (who) {
+      if (this.lineage(who).has(t)) return group === 'teacher' ? 1 : 0.85;
       if (t.from !== who && t.to !== who) return 0;
-      return group === 'teacher' ? 1 : group === 'time' ? 0.8 : group === 'company' ? (this.chosen ? 0.1 : 0.6) : this.chosen ? 0.3 : 0.8;
+      return group === 'company' ? (this.chosen ? 0.1 : 0.6) : this.chosen ? 0.3 : 0.8;
     }
     if (!this.ambient) return 0;
     return group === 'teacher' ? 0.95 : group === 'time' ? 0.85 : 0;
@@ -102,7 +126,7 @@ export class Threads {
     this.ties.forEach((t, i) => {
       this.glow[i] += (this.goal(t) - this.glow[i]) * (1 - Math.exp(-dt * 5));
       const group = groupOf(t);
-      const taught = group === 'teacher' || group === 'time';
+      const taught = TAUGHT.includes(group);
       iGlow.array.set([this.glow[i] * (taught ? 1 : this.strength), chance(t.id), group === 'teacher' ? 1.3 : 0.75, Number(taught)], i * 4);
       if (this.glow[i] < 0.004) return;
       const teacher = crowd.figures[crowd.index.get(t.to)!];
