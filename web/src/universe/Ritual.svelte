@@ -34,7 +34,7 @@
   /** The narrator, by phase: what is said, and from when to when in seconds. */
   const lines = $derived<Partial<Record<Phase, [string, number, number?][]>>>({
     gathering: [[`Twenty-five centuries of insight. ${count} masters.`, 0, 3], ['What if they combined it all... into a single answer?', 3, 3.5]],
-    offering: GIFTS.map(({ text }, i) => [text, plan.gifts[i], GIFT]),
+    offering: still ? GIFTS.map(({ text }) => [text, 0]) : [],
     strain: still ? [['The beams meet. It is very bright.', 0]] : [],
     silence: still ? [['Then silence.', 0]] : [],
     descent: [[`${question.artefact}.`, 1.6]],
@@ -69,6 +69,12 @@
       {/each}
     {/key}
   </div>
+
+  {#if phase === 'offering' && !still}
+    {#each GIFTS as { person, text }, i (person)}
+      <p class="gift" role="status" style:--at="{plan.gifts[i] + 0.8}s" style:--lasts="{GIFT - 1.8}s"><span>{text}</span></p>
+    {/each}
+  {/if}
 
   {#if phase === 'ready'}
     <div class="ready">
@@ -130,6 +136,9 @@
   }
   .narrator { position: absolute; left: 0; right: 0; bottom: 0; height: var(--bar); display: grid; align-items: center; font-size: clamp(1.3rem, min(2.4vw, 4dvh), 1.9rem); line-height: 1.2; }
   .narrator p { grid-area: 1 / 1; margin: 0; padding: 0 1.2rem; text-wrap: balance; animation: say var(--lasts) var(--at) both; }
+  /* Right under the gift, which convergence.ts draws: its lower edge is this far down the picture, in every window. */
+  .gift { position: absolute; left: 0; right: 0; top: calc(var(--bar) + 0.775 * (100dvh - 2 * var(--bar)) + 0.5rem); margin: 0; padding: 0 1rem; font-size: clamp(1.25rem, min(2.4vw, 4dvh), 1.9rem); line-height: 1.2; text-wrap: balance; animation: say var(--lasts) var(--at) both; }
+  .gift span { padding: 0.1em 0.6em; background: #0b0a18c0; border-radius: 0.5em; box-decoration-break: clone; }
   .narrator .stays { animation: arise 0.8s var(--at) both; }
   .in-descent .narrator p { font: 900 clamp(2rem, 4.6vw, 3.6rem)/1 'Londrina Solid', sans-serif; text-transform: uppercase; color: #ffcf6b; }
   @keyframes say { 0%, 100% { opacity: 0; } 12%, 88% { opacity: 1; } }

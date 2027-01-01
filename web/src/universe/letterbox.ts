@@ -12,7 +12,7 @@ export const READING = { first: 1, every: 3, rise: 2.6, rest: 1.5 };
 /** Where they stay, across (-1 to 1) and down the picture (0 to 1), in the order they come. On a wide screen the middle is left to the gifts. */
 export const SKY = {
   wide: { size: 0.335, at: [[-0.65, 0.16], [0.65, 0.16], [-0.65, 0.44], [0.65, 0.44], [-0.65, 0.72], [0.65, 0.72]] },
-  narrow: { size: 0.95, at: [[0, 0.17], [0, 0.3], [0, 0.43], [0, 0.56]] },
+  narrow: { size: 0.95, at: [[0, 0.16], [0, 0.27], [0, 0.38], [0, 0.49]] },
 };
 
 /** Four have something of their own to give. Ours, not theirs, and the narrator says so as it happens. */
@@ -24,7 +24,7 @@ export const GIFTS = [
 ] as const;
 /** Seconds to finish reading before a gift, and seconds that a gift has to itself. */
 const PAUSE = 1.6;
-export const GIFT = 4.6;
+export const GIFT = 5;
 /** After how many lines each gift comes. */
 const AFTER = { wide: [2, 4, 5, 6], narrow: [1, 2, 3, 4] };
 

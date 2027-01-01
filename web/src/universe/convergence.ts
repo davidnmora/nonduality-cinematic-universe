@@ -77,6 +77,8 @@ export class Convergence {
   /** What each giver has to give, as one large picture. */
   private gifts = new Map<string, Mesh<PlaneGeometry, ShaderMaterial>>();
   private plan = programme(false);
+  /** 1 in a narrow window. */
+  private slim = { value: 0 };
   private things = new Map<QuestionId, Artefact>();
   private thing: Artefact | null = null;
   private beam: Mesh;
@@ -185,6 +187,7 @@ export class Convergence {
   begin(question: QuestionId, lines: Quote[], again: boolean) {
     this.again = again;
     this.plan = programme(this.narrow);
+    this.slim.value = Number(this.narrow);
     if (!this.gifts.size) this.wrap();
     this.thing?.group.removeFromParent();
     if (!this.things.has(question)) this.things.set(question, artefact(question));
@@ -364,19 +367,18 @@ export class Convergence {
       const from = this.arrangement.at.get(person)!;
       const mesh = new Mesh(new PlaneGeometry(1, 1), new ShaderMaterial({
         transparent: true, depthWrite: false, depthTest: false,
-        uniforms: { ...clock, uMap: { value: null }, uFrom: { value: new Vector3(from.x, from.y - LOW + 1.6, from.z) }, uWay: { value: new Vector2() }, uBar: this.bar },
+        uniforms: { ...clock, uMap: { value: null }, uFrom: { value: new Vector3(from.x, from.y - LOW + 1.6, from.z) }, uWay: { value: new Vector2() }, uBar: this.bar, uSlim: this.slim },
         vertexShader: /* glsl */ `
-          uniform vec3 uFrom; uniform vec2 uWay; uniform float uBar, uTime; varying vec2 vUv; varying float vShown;
+          uniform vec3 uFrom; uniform vec2 uWay; uniform float uBar, uTime, uSlim; varying vec2 vUv; varying float vShown;
           void main() {
             vUv = uv;
             vec3 from = (modelViewMatrix * vec4(uFrom, 1.)).xyz;
             vec3 meet = (modelViewMatrix * vec4(0., ${MEET.y.toFixed(1)}, 0., 1.)).xyz;
-            // Clear of the lines: between them, or below them where the window is narrow. As near as they are.
+            // Clear of the lines: between them, or below them where the window is narrow. As near as they are. Ritual.svelte puts the words right under it.
             const float deep = 12.;
             vec2 half_ = deep / vec2(projectionMatrix[0][0], projectionMatrix[1][1]);
-            float narrow = step(half_.x, half_.y);
-            vec3 middle = vec3(0., (1. - 2. * mix(uBar, 1. - uBar, mix(.5, .72, narrow)) + sin(uTime * 1.6) * .01) * half_.y, -deep);
-            float large = min(half_.x * mix(1.7, 1.4, narrow), half_.y * 2. * (1. - 2. * uBar) * .78);
+            vec3 middle = vec3(0., (1. - 2. * mix(uBar, 1. - uBar, mix(.5, .66, uSlim)) + sin(uTime * 1.6) * .01) * half_.y, -deep);
+            float large = min(half_.x * mix(1.7, 1.4, uSlim), half_.y * 2. * (1. - 2. * uBar) * mix(.78, .33, uSlim));
             vec3 view = mix(mix(from, middle, uWay.x), meet, uWay.y);
             float size = mix(mix(1.6, large, uWay.x), large * .2, uWay.y);
             float a = sin(uTime * 1.3) * .06 + uWay.y * 5.;
