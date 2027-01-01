@@ -660,7 +660,7 @@ export class World {
     return () => void this.bubbles.delete(id);
   }
 
-  /** Noble silence, or not. */
+  /** Nobody says anything, or they may again. */
   hush(on: boolean) {
     this.silent = on;
     this.voices?.hush(on || this.quiet);

@@ -199,7 +199,7 @@ with its source (`universe-insight`). The sound is to be holy, choir, organ and 
 The advert plays only 0:20 to 0:37 of the boring clip. There is no *See it all* button (David): choosing the current arrangement again goes back to the whole of it, or to the start of the timeline.
 
 **Changed after David's second look (2026-12-31); where this differs from the decisions above, this holds:** the crowd no longer talks by itself and nobody answers anybody, which was too chaotic. Bubbles are smaller, opaque (see-through was
-hard to read), and have an × to dismiss them. In Assemble the title and the areas of topics are page elements over the stage ("There's no one to learn but.. Pick a topic to be taught"). In the Convergence fewer
+hard to read), and have an × to dismiss them, so there is no *Noble silence* button any more. In Assemble the title and the areas of topics are page elements over the stage ("There's no one to learn but.. Pick a topic to be taught"). In the Convergence fewer
 lines rise (six, four on a phone) and they take turns with the four gifts, each of which flies up large and rises while no line does; the lines stay fully lit with its words right under it; the narrator speaks in the middle of the picture, not in the lower bar (`GIFTS` and `programme` in `letterbox.ts`). At the end
 *I've seen enough*, beside the sound button under the cards, goes back to the stage and not to the Multiverse.
 

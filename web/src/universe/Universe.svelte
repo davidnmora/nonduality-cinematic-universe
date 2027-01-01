@@ -55,7 +55,8 @@
   let selfless = $state(false);
   let turns = $state.raw<Turn[]>([]);
   let hovered = $state.raw<Media | null>(null);
-  let silent = $state(false);
+  /** The sound of the Convergence is off. */
+  let muted = $state(false);
   let worksOf = $state.raw<((data: Dataset, person: string, theme: string | null) => Media[]) | null>(null);
   let card = $state<HTMLElement>();
   let dock = $state<HTMLElement>();
@@ -199,7 +200,7 @@
   $effect(() => world?.light(query.trim() && results.length ? new Set(results.map((r) => r.person.id)) : null));
   $effect(() => world?.point(pointed));
   $effect(() => world?.vanish(selfless));
-  $effect(() => world?.hush(silent || (place === 'convergence' && !ritual)));
+  $effect(() => world?.hush(place === 'convergence' && !ritual));
 
   // On a phone the row of arrangements scrolls sideways: keep the current one in view.
   $effect(() => {
@@ -380,7 +381,7 @@
       {#key ritual.id}
         <Ritual
           question={ritual} {phase} {still} {answered} count={people.size} {insight} name={(id) => people.get(id)?.name ?? ''}
-          bind:silent bind:film onnext={proceed} onskip={() => world?.skip()} onask={ask} onleave={() => go({ place: 'assemble' })}
+          bind:silent={muted} bind:film onnext={proceed} onskip={() => world?.skip()} onask={ask} onleave={() => go({ place: 'assemble' })}
         />
       {/key}
     {:else if place === 'convergence'}
@@ -458,9 +459,6 @@
           <button aria-current={place === p.id ? 'page' : undefined} title={place === p.id ? (p.id === 'timeline' ? 'Back to the start' : 'See it all') : undefined} onclick={() => visit(p.id)}>{p.name}</button>
         {/each}
         <span></span>
-        <button class="minor" aria-pressed={silent} title="Nobody says anything" onclick={() => (silent = !silent)}>
-          <svg viewBox="0 0 24 22" aria-hidden="true"><path d="M4 2.5h16q2 0 2 2v8.5q0 2-2 2h-8l-5 5v-5H4q-2 0-2-2V4.5q0-2 2-2z" />{#if silent}<path d="M2 21 22 1" />{:else}<path d="M7.5 8.8h.01M12 8.8h.01M16.5 8.8h.01" />{/if}</svg>
-          Noble silence</button>
         <button class="minor" aria-current={place === 'cinema' ? 'page' : undefined} onclick={() => go({ place: 'cinema', person: null })}>Post-credits</button>
         <button class="minor" onclick={() => go({ place: 'advert', person: null })}>Why explore nonduality?</button>
       </nav>
@@ -483,7 +481,7 @@
         <p class="power"><b>Power</b> {persona.power}</p>
         <p class="power"><b>Never without</b> {persona.prop}</p>
         <p class="narrator">{persona.narrator}</p>
-        {#if !silent}<button class="again" onclick={() => world?.more()}>Say something else</button>{/if}
+        <button class="again" onclick={() => world?.more()}>Say something else</button>
         {#if stats.length}
           <dl class="stats">
             {#each stats as a (a.id)}
@@ -558,8 +556,7 @@
   nav button:hover, .nobody button:hover, .areas button:hover, .areas [aria-expanded='true'], .areas .holds, nav button[aria-current] { background: var(--gold); }
   nav button[aria-current] { box-shadow: 0 0 0 3px var(--gold); }
   .minor { color: var(--paper); background: #1c1826cc; border-color: var(--paper); box-shadow: none; }
-  .minor:hover, .minor[aria-pressed='true'], nav .minor[aria-current] { color: var(--ink); background: var(--gold); }
-  nav svg { width: 1.2em; height: 1.1em; margin: -0.2em 0.3em -0.2em -0.1em; vertical-align: baseline; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .minor:hover, nav .minor[aria-current] { color: var(--ink); background: var(--gold); }
   .away { opacity: 0; }
   header { transition: opacity 0.6s; }
   .beside { display: grid; justify-items: center; gap: 0.8rem; width: 100%; text-align: center; pointer-events: none; }
