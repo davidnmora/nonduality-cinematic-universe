@@ -17,6 +17,12 @@ export const PAINT: Record<StreamId, Color> = {
   advaita: new Color('#dd5f98'),
 };
 
+/** The islands of the Multiverse: one for each stream, and one for the Buddha alone, whom several of them grow out of. */
+export type IslandId = StreamId | 'source';
+
+/** What the islands are painted in. */
+export const GROUND: Record<IslandId, Color> = { ...PAINT, source: new Color('#86a84a') };
+
 /** Shared by every material. `uBoil` steps a few times a second, so lines shift as if redrawn by hand. */
 export const clock: Record<'uTime' | 'uBoil', IUniform<number>> = { uTime: { value: 0 }, uBoil: { value: 0 } };
 

@@ -7,7 +7,6 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import type { Dataset, Media, Quote } from '../lib/data';
 import { shortName } from '../lib/layout';
-import type { StreamId } from '../lib/streams';
 import type { Arrangement, Scenery, View } from './arrangement';
 import { headAtlas, nameAtlas, propAtlas } from './atlas';
 import { Board, type Axes } from './board';
@@ -17,7 +16,7 @@ import { buildIslands } from './islands';
 import { Cinema } from './cinema';
 import { Convergence, type Phase } from './convergence';
 import { bar, NARROW } from './letterbox';
-import { chance, clock } from './look';
+import { chance, clock, type IslandId } from './look';
 import { generations } from './bonds';
 import { groupPose, multiverse, WELCOME, type Island } from './multiverse';
 import { ERAS, FUTURE, heading, overRiver, river, STOPS, type River } from './river';
@@ -69,7 +68,7 @@ export interface Report {
   /** The visitor reaches for the artefact, or for one on its pedestal. */
   touch(question: QuestionId | null): void;
   /** The visitor chooses an island, or a tribe. */
-  visit(land: StreamId | TribeId): void;
+  visit(land: IslandId | TribeId): void;
   /** An artefact, an island or a tribe under the pointer. */
   near(is: boolean): void;
   /** What the crowd murmurs. Not anyone's words. */
@@ -117,7 +116,7 @@ export interface Scene {
   place: Place;
   person: string | null;
   /** For the Multiverse: the island being visited. */
-  island: StreamId | null;
+  island: IslandId | null;
   /** For the Vibe Tribes: the tribe being visited. */
   tribe: TribeId | null;
   theme: string | null;
@@ -173,7 +172,7 @@ export class World {
   private data: Dataset | null = null;
   private islands: Arrangement | null = null;
   private land: (Awaited<ReturnType<typeof buildIslands>> & { islands: Island[] }) | null = null;
-  private island: StreamId | null = null;
+  private island: IslandId | null = null;
   private camps: Camps | null = null;
   private tribe: TribeId | null = null;
   private origin: Origin | null = null;
@@ -729,8 +728,10 @@ export class World {
   }
 
   /** Bring the camera to an island. */
-  approach(id: StreamId, seconds = 2) {
-    const { center, radius } = this.land!.islands.find((i) => i.id === id)!;
+  approach(id: IslandId, seconds = 2) {
+    const { center, radius: own } = this.land!.islands.find((i) => i.id === id)!;
+    // Not so close to the tiniest that its tree and its name are cut off.
+    const radius = Math.max(own, 6.4);
     this.aim(this.frameOf({ target: center.clone().add(new Vector3(0, radius * 0.12, 0)), wide: radius * 1.2, high: radius * 0.85, rise: 0.5 }), seconds);
   }
 
@@ -1106,7 +1107,7 @@ export class World {
     };
     /** What there is to choose besides people. */
     const lands = () => (this.current === this.islands ? this.land : this.current === this.camps?.arrangement ? this.camps : null);
-    const landUnder = (e: PointerEvent): StreamId | TribeId | null => {
+    const landUnder = (e: PointerEvent): IslandId | TribeId | null => {
       const land = lands();
       const box = this.canvas.getBoundingClientRect();
       return land && land.pick(e.clientX - box.left, e.clientY - box.top, this.camera, this.size);

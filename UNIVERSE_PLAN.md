@@ -256,7 +256,7 @@ People stand 1.3 times further apart than they need to (`ROOMY`), so that the ti
 teaching, only thinner, since the card calls them teachers and students as well. Advaita moved to the front right, and the artefacts' pedestals to the front left. Painted ties show by themselves
 only here: in the advert they were a tangle.
 From David after a first look: no mountain on Advaita and no boats on the Pathless path, which hid what was behind them. An island's name is part of the scene: it hangs on the front cliff, and whatever is in front
-of it covers it, so places are chosen to keep all seven clear. Advaita's lies on the ground at the front, because the buttons cover its cliff. People keep off the back edges, where their heads would hide a name.
+of it covers it, so places are chosen to keep all eight clear. Advaita's lies on the ground at the front, because the buttons cover its cliff. People keep off the back edges, where their heads would hide a name.
 - Placing (`multiverse.ts`): ties alone decide, in both directions, and ties to other islands pull people toward that shore. Age plays no part.
 - Islands closer together, with less difference in height. Modern nonduality, the Pathless path and Advaita share the most ties (33, 20 and 10), so they stay neighbours.
 - Camera higher: `rise` from 0.2 to about 0.5. This shows who stands near whom in depth too, and threads over the ground instead of behind heads. Judge it by eye: faces must stay large.
@@ -277,7 +277,8 @@ As built, in this order, with the first person on the map for each (years as `pl
 
 | Island | Comes when | First here |
 |---|---|---|
-| Theravada and insight | The start: the Buddha, alone in the dark | The Buddha |
+| The O.G. (Original Gautama) | The start: the Buddha, alone in the dark on a tiny island of his own (David: he is the source, not a member of any tradition) | The Buddha |
+| Theravada and insight | Moments later, from the Buddha, before anyone on it has landed | Ajahn Mun's generation |
 | Zen and Mahayana | The Buddha's teaching travels: a tie grows to where it rises | Nagarjuna, 185, then Bodhidharma, about 500 |
 | Advaita and Hindu | By itself: its roots are older than the Buddha, so no tie from the Buddha | Gaudapada, about 550 |
 | Tibetan Buddhism | The Buddha's teaching travels again | Padmasambhava, about 780 |

@@ -1,13 +1,13 @@
-/** Where everyone stands: seven floating islands, with people beside those they are tied to, and the group pose around the light. */
+/** Where everyone stands: eight floating islands, with people beside those they are tied to, and the group pose around the light. */
 import { MathUtils, Vector3 } from 'three';
 import type { Dataset } from '../lib/data';
 import { homeStream, STREAMS, type StreamId } from '../lib/streams';
 import { settle } from './arrangement';
 import { bonds } from './bonds';
-import { chance } from './look';
+import { chance, type IslandId } from './look';
 
 export interface Island {
-  id: StreamId;
+  id: IslandId;
   name: string;
   /** Smaller, under the name. */
   aside?: string;
@@ -23,9 +23,10 @@ export const groundAt = (island: Island, x: number, z: number) => {
 };
 
 /** What this world calls them; the map keeps the plain names. */
-const NAMES: Partial<Record<StreamId, { name?: string; aside?: string }>> = {
+const NAMES: Partial<Record<IslandId, { name?: string; aside?: string }>> = {
   mystics: { name: 'Abrahamic traditions', aside: '(barely)' },
   modern: { name: '“Modern” nonduality' },
+  source: { name: 'The O.G.', aside: '(Original Gautama)' },
   open: { name: 'Pathless path', aside: '(or whatever)' },
 };
 
@@ -33,11 +34,15 @@ const NAMES: Partial<Record<StreamId, { name?: string; aside?: string }>> = {
 export const GROUNDED: StreamId = 'advaita';
 
 /** Those whose cliffs are behind the islands in front: their names hang before their landmarks, this far right and up. */
-export const RAISED: Partial<Record<StreamId, [number, number]>> = { theravada: [0, 4.6], tibetan: [0.4, 5.1], mystics: [0, 5.5], modern: [0, 5] };
+export const RAISED: Partial<Record<IslandId, [number, number]>> = { theravada: [0, 4.6], tibetan: [0.4, 5.1], mystics: [0, 5.5], modern: [0, 5] };
 
-/** What visitors to an island hear: two lines each, picked by hand, by their ids in the quotes and the banter. */
-export const WELCOME: Record<StreamId, [string, string]> = {
-  theravada: ['buddha/2', 'ajahn-brahm/b3'],
+/** He came before the traditions that claim him, so he has a tiny island to himself. */
+const ALONE = { id: 'source', person: 'buddha', radius: 2.5 } as const;
+
+/** What visitors to an island hear: two lines each (the Buddha has nobody to talk to), picked by hand, by their ids in the quotes and the banter. */
+export const WELCOME: Record<IslandId, string[]> = {
+  source: ['buddha/2'],
+  theravada: ['ajahn-chah/1', 'ajahn-brahm/b3'],
   tibetan: ['pema-chodron/3', 'tulku-urgyen/2'],
   mystics: ['rumi/4', 'teresa-of-avila/b2'],
   zen: ['shunryu-suzuki/1', 'thich-nhat-hanh/b2'],
@@ -47,7 +52,8 @@ export const WELCOME: Record<StreamId, [string, string]> = {
 };
 
 /** Island centres. Streams with many ties between them are neighbours, and those further back float higher. */
-const PLACES: Record<StreamId, [number, number, number]> = {
+const PLACES: Record<IslandId, [number, number, number]> = {
+  source: [-25.2, 5, -9.5],
   theravada: [-15.5, 4, -15],
   tibetan: [0.5, 2.8, -20.8],
   mystics: [15.5, 4.4, -14.5],
@@ -71,9 +77,9 @@ interface Member {
 export function multiverse(data: Dataset) {
   const home = new Map(data.people.map((p) => [p.id, homeStream(p, data.paths.filter((t) => t.person === p.id))]));
   const members = new Map<string, Member>();
-  const islands = STREAMS.map((s): Island => {
-    const mine = data.people.filter((p) => home.get(p.id) === s.id);
-    const island = { id: s.id, name: s.name, ...NAMES[s.id], center: new Vector3(...PLACES[s.id]), radius: 2.7 + 1.42 * Math.sqrt(mine.length) };
+  const islands = [...STREAMS, { id: ALONE.id, name: '' }].map((s): Island => {
+    const mine = data.people.filter((p) => (p.id === ALONE.person ? ALONE.id : home.get(p.id)) === s.id);
+    const island = { id: s.id, name: s.name, ...NAMES[s.id], center: new Vector3(...PLACES[s.id]), radius: s.id === ALONE.id ? ALONE.radius : 2.7 + 1.42 * Math.sqrt(mine.length) };
     mine.forEach((p, i) => {
       // To begin with, like seeds in a sunflower.
       const [r, angle] = [Math.sqrt((i + 0.5) / mine.length) * (island.radius - 1.3), i * 2.39996];

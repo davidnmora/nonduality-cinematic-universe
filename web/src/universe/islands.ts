@@ -1,11 +1,10 @@
-/** The seven islands: painted paper ground, hatched rock below, and one landmark each. */
+/** The eight islands: painted paper ground, hatched rock below, and one landmark each. */
 import {
   BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, Group, IcosahedronGeometry, LatheGeometry, PlaneGeometry, Raycaster, SphereGeometry, TorusGeometry, Vector2,
   Vector3, type Mesh, type PerspectiveCamera,
 } from 'three';
-import type { StreamId } from '../lib/streams';
 import { cutout, plate, tint } from './cutout';
-import { chance, INK, PAINT, PAPER } from './look';
+import { chance, GROUND, INK, PAPER, type IslandId } from './look';
 import { GROUNDED, RAISED, groundAt, type Island } from './multiverse';
 
 const at = (g: BufferGeometry, x: number, y: number, z: number, turn = 0) => g.rotateY(turn).translate(x, y, z);
@@ -16,7 +15,7 @@ const SNOW = new Color('#fbf6ea');
 const WOOD = new Color('#9a6238');
 
 function ground(island: Island) {
-  const paintColor = PAINT[island.id];
+  const paintColor = GROUND[island.id];
   const [rings, around] = [9, 56];
   const water = island.id === 'open';
   const rim = (a: number) => island.radius * (1.06 + 0.05 * Math.sin(a * 3 + chance(island.id) * 9) + 0.035 * Math.sin(a * 7 + 2));
@@ -77,10 +76,18 @@ function peak(x: number, z: number, high: number, wide: number, color: Color, sn
 }
 
 /** One landmark each, near the back so that it rises over the crowd. Positions are from the island's centre. */
-function landmark(id: StreamId, r: number): BufferGeometry[] {
-  const color = PAINT[id];
+function landmark(id: IslandId, r: number): BufferGeometry[] {
+  const color = GROUND[id];
   const back = -r * 0.86;
   switch (id) {
+    case 'source': {
+      // The tree he sat down under.
+      const crown = [[0, 4.3, 1.25], [-1.1, 3.6, 0.95], [1.15, 3.7, 1], [-0.5, 5.1, 0.85], [0.7, 4.9, 0.8]];
+      return [
+        tint(new CylinderGeometry(0.26, 0.5, 3.2, 8).translate(0, 1.6, back), WOOD),
+        ...crown.map(([x, y, size], i) => boulder(x, back, size, `${id}${i}`, color.clone().multiplyScalar(i % 2 ? 0.78 : 0.92), y - size * 0.4)),
+      ];
+    }
     case 'theravada': {
       const bell = [[2.6, 0], [2.6, 0.5], [2.3, 0.55], [2.3, 1], [2, 1.05], [1.95, 1.9], [1.6, 2.7], [0.95, 3.2], [0.6, 3.3], [0.6, 3.8], [0.42, 3.9], [0.22, 5], [0.05, 6.4]];
       return [tint(at(new LatheGeometry(bell.map(([x, y]) => new Vector2(x, y)), 18), 0, 0.2, back), color.clone().lerp(PAPER, 0.25)), boulder(-r * 0.75, back * 0.5, 0.7, id), boulder(3.8, back, 0.6, id + 2)];
@@ -190,14 +197,14 @@ const LANDMARK_FRONT = 1.7;
 
 export async function buildIslands(islands: Island[]) {
   const group = new Group();
-  const parts: Part<StreamId>[] = [];
+  const parts: Part<IslandId>[] = [];
   for (const island of islands) {
     const g = new Group();
     g.position.copy(island.center);
     const body = new Group().add(ground(island), ...ornaments(island));
     g.add(body);
-    const color = PAINT[island.id].clone().lerp(PAPER, 0.5);
-    const signs: Part<StreamId>['signs'] = [];
+    const color = GROUND[island.id].clone().lerp(PAPER, 0.5);
+    const signs: Part<IslandId>['signs'] = [];
     // The name hangs on the cliff at the front, turned up a little, where nobody stands.
     const board = new Group();
     const raised = RAISED[island.id];
@@ -219,7 +226,8 @@ export async function buildIslands(islands: Island[]) {
       mesh.geometry.computeBoundingBox();
       const { x } = mesh.geometry.boundingBox!.max;
       // No wider than the cliff, or up in the air than the island.
-      const fit = Math.min(1, (island.radius * (raised ? 1.05 : 0.8)) / x);
+      // The tiniest island could not hold a name that anyone can read, and there is room around it.
+      const fit = island.id === 'source' ? 1 : Math.min(1, (island.radius * (raised ? 1.05 : 0.8)) / x);
       mesh.userData.fit = fit;
       mesh.scale.setScalar(fit);
       // The lettering fills about two thirds of its plate's height.

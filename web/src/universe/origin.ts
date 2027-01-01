@@ -6,7 +6,7 @@ import type { StreamId } from '../lib/streams';
 import { generations } from './bonds';
 import { cutout, tint } from './cutout';
 import type { Crowd } from './figures';
-import { chance, PAINT, PAPER } from './look';
+import { chance, PAINT, PAPER, type IslandId } from './look';
 import type { Island } from './multiverse';
 import { painted } from './threads';
 
@@ -20,6 +20,7 @@ const SETTLING = 1950;
 
 /** What an island grows out of: the Buddha himself, or other islands. Advaita is older than the Buddha, and the Abrahamic one is a story of its own. */
 const SOURCES: Partial<Record<StreamId, (StreamId | typeof BUDDHA)[]>> = {
+  theravada: [BUDDHA],
   zen: [BUDDHA],
   tibetan: [BUDDHA],
   open: ['zen', 'tibetan', 'advaita'],
@@ -29,6 +30,8 @@ const SOURCES: Partial<Record<StreamId, (StreamId | typeof BUDDHA)[]>> = {
 /** In seconds: the Buddha alone; how long an island takes to rise; how long before its first person lands it starts; how long its strand grows before that. */
 const ALONE = 2.7;
 const RISE = 1.8;
+/** His first students come to him, long before anyone else on the map: their island waits for nobody. */
+const FIRST = 2.2;
 const BEFORE = 1.5;
 const TRAVEL = 1.1;
 /** A strand of light is gone this long after its island began to rise. */
@@ -43,7 +46,7 @@ const ease = (t: number) => t * t * (3 - 2 * t);
 export function schedule(data: Dataset, home: Map<string, StreamId>) {
   const year = new Map(data.people.map((p) => [p.id, placedAt(p)]));
   const due = new Map<string, number>();
-  const rises = new Map<StreamId, number>([[home.get(BUDDHA)!, -RISE]]);
+  const rises = new Map<IslandId, number>([['source', -RISE], ['theravada', FIRST]]);
   const years: [number, number][] = [[0, year.get('laozi')!]];
   let t = ALONE;
   let latest = -Infinity;
@@ -71,7 +74,7 @@ export class Origin {
   private strands: { from: StreamId | typeof BUDDHA; to: StreamId }[];
   private light: ReturnType<typeof painted>;
   private scraps: { id: string; thing: Group; from: number }[];
-  private centers: Map<StreamId, Vector3>;
+  private centers: Map<IslandId, Vector3>;
 
   constructor(data: Dataset, home: Map<string, StreamId>, private at: Map<string, Vector3>, private islands: Island[]) {
     this.plan = schedule(data, home);
@@ -94,7 +97,7 @@ export class Origin {
   }
 
   /** How far an island has risen, from 0 to 1. */
-  risen(id: StreamId, t: number) {
+  risen(id: IslandId, t: number) {
     return clamp((t - this.plan.rises.get(id)!) / RISE);
   }
 

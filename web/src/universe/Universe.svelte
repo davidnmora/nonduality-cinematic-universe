@@ -15,7 +15,8 @@
   import { AXES, keyOf, loadDrafts, type AxisId } from '../lib/character';
   import { faceUrl, lifespan, loadDataset, offersOf, table, type Dataset, type Media, type Quote } from '../lib/data';
   import { search } from '../lib/search';
-  import { drawn, groupOf, homeStream, STREAMS, type StreamId } from '../lib/streams';
+  import { drawn, groupOf, homeStream, STREAMS } from '../lib/streams';
+  import type { IslandId } from './look';
   import { groups } from '../lib/topics';
   import type { Axes } from './board';
   import type { Phase } from './convergence';
@@ -36,6 +37,7 @@
     { id: 'assemble', name: '(There’s no one to) Assemble!', hint: 'Pick a topic, and those who dwell on it take the stage' },
   ];
   /** Places that are not arrangements of the map, and have a way in of their own. */
+  const ISLANDS: IslandId[] = [...STREAMS.map((s) => s.id), 'source'];
   const ELSEWHERE: Place[] = ['together', 'convergence', 'cinema', 'advert'];
   const ANSWERS = 'universe-answers';
   const INSIGHT = 'universe-insight';
@@ -81,7 +83,7 @@
   const place = $derived<Place>(ELSEWHERE.find((p) => p === parts[0]) ?? PLACES.find((p) => p.id === parts[0])?.id ?? 'multiverse');
   const chosen = $derived(!['convergence', 'cinema', 'advert'].includes(place) && data?.people.some((p) => p.id === parts[1]) ? parts[1] : null);
   const theme = $derived(place === 'assemble' ? (data?.themes.find((t) => t.parent !== null && t.id === parts[2]) ?? null) : null);
-  const island = $derived(place === 'multiverse' && !chosen ? (STREAMS.find((s) => s.id === parts[2])?.id ?? null) : null);
+  const island = $derived(place === 'multiverse' && !chosen ? (ISLANDS.find((id) => id === parts[2]) ?? null) : null);
   const tribe = $derived(place === 'tribes' && !chosen ? (TRIBES.find((t) => t.id === parts[2]) ?? null) : null);
   const axes = $derived.by((): Axes => {
     const [x, y] = place === 'power' ? (parts[2] ?? '').split('.').map((id) => AXES.find((a) => a.id === id)?.id) : [];
@@ -365,7 +367,7 @@
         },
         ritual: enter,
         touch: (id: QuestionId | null) => (id ? ask(id, true) : proceed('theatre')),
-        visit: (id: StreamId | TribeId) => (id === island ? world?.approach(id) : id === tribe?.id ? world?.gather(id as TribeId) : go({ person: null, extra: id })),
+        visit: (id: IslandId | TribeId) => (id === island ? world?.approach(id) : id === tribe?.id ? world?.gather(id as TribeId) : go({ person: null, extra: id })),
         near: (is: boolean) => (near = is),
         murmur: (list: Thought[]) => (murmurs = list),
         film: () => film?.getBoundingClientRect() ?? null,
