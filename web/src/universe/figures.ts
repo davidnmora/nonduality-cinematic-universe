@@ -7,7 +7,7 @@ import type { StreamId } from '../lib/streams';
 import type { Manner } from './arrangement';
 import { LABEL, type Atlas } from './atlas';
 import { chance, clock, HASH, INK, PAINT, PAPER } from './look';
-import { moveOf, perform, plain, reset, type Effects } from './moves';
+import { moveOf, perform, plain, reset, SHOW, type Effects } from './moves';
 import type { Prop } from './propArt';
 import { blend, CLOTH, J, POSES, SIZE, stride, type Pose } from './poses';
 import { live, ribbon, RIBBON } from './ribbon';
@@ -55,6 +55,8 @@ export interface Figure {
   carries: Prop | null;
   /** Something else in the hand for now, and its place on the sheet. */
   swap: { prop: Prop; cell: string } | null;
+  /** They hold up their phone. */
+  calling: boolean;
   /** The pose they are easing toward or resting in. */
   stance: Pose;
   /** How much of what they carry is out, from 0 to 1 or a little more. */
@@ -143,6 +145,7 @@ export class Crowd {
         away: person.id === 'bodhidharma',
         carries,
         swap: null,
+        calling: false,
         stance: POSES.stand.slice(),
         shown: 0,
         act: null,
@@ -234,7 +237,19 @@ export class Crowd {
   /** Have someone do their thing, unless they are in the air or at it already. */
   perform(person: string, now: number) {
     const f = this.figures[this.index.get(person)!];
-    if (!f.trip && !f.act) f.act = { move: moveOf(person), start: now };
+    if (!f.trip && !f.act) f.act = { move: f.calling ? SHOW : moveOf(person), start: now };
+  }
+
+  /** Have one person take out their phone, and everyone else put theirs away. */
+  call(person: string | null, phone: NonNullable<Figure['swap']>, now: number) {
+    for (const f of this.figures) {
+      const calling = f.person.id === person;
+      if (f.calling === calling) continue;
+      f.calling = calling;
+      f.swap = calling ? phone : null;
+      f.shown = 0;
+      f.act = calling && !f.trip ? { move: SHOW, start: now } : null;
+    }
   }
 
   /** No names over anyone. */
@@ -274,7 +289,7 @@ export class Crowd {
     const t = trip ? now - trip.start : 0;
     f.velocity.set(0, 0, 0);
     let flat = 0;
-    const wanted = this.mood ? MOODS[this.mood] : f.manner.tea ? POSES.tea : f.manner.popcorn ? POSES.sitHold : f.idle;
+    const wanted = this.mood ? MOODS[this.mood] : f.manner.tea ? POSES.tea : f.manner.popcorn ? POSES.sitHold : f.calling ? (f.idle === POSES.sit || f.idle === POSES.sitHold ? POSES.sitHold : POSES.hold) : f.idle;
     const idle = blend(f.stance, f.stance, wanted, still ? 1 : 1 - Math.exp(-dt * (3 + chance(f.person.id, 14) * 4)));
     f.lift = 0;
     if (!trip || t < 0) pose.set(idle);

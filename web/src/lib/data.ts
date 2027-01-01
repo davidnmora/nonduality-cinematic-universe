@@ -108,6 +108,22 @@ export interface Face {
   source: string | null;
 }
 
+/** A way to meet or work with someone: a session, a class, a retreat. */
+export interface Offering {
+  id: string;
+  person: string;
+  kind: 'one_on_one' | 'group' | 'class' | 'retreat' | 'community';
+  title: string;
+  /** As the page states it; null when it states none. */
+  price: string | null;
+  /** Costs nothing; a requested donation is not free. */
+  free: boolean;
+  url: string;
+  note: string | null;
+  /** The day the page was read. */
+  checked: string;
+}
+
 export type ScoreAxis = 'serious-playful' | 'intellectual-visceral' | 'structured-intuitive' | 'traditional-freeform';
 
 /** A person on one axis of character: -1 is its first pole, 1 its second. */
@@ -125,6 +141,7 @@ export interface Dataset {
   paths: Path[];
   quotes: Quote[];
   faces: Face[];
+  offerings: Offering[];
   scores: Score[];
   themes: Theme[];
   playlists: { playlist: string; position: number; media: string }[];
@@ -142,9 +159,27 @@ export async function table(name: string) {
 }
 
 export async function loadDataset(): Promise<Dataset> {
-  const names = ['people', 'relations', 'media', 'paths', 'quotes', 'faces', 'scores', 'themes', 'playlists'];
+  const names = ['people', 'relations', 'media', 'paths', 'quotes', 'faces', 'offerings', 'scores', 'themes', 'playlists'];
   return Object.fromEntries(await Promise.all(names.map(async (name) => [name, await table(name)])));
 }
+
+export const KINDS: Record<Offering['kind'], string> = {
+  one_on_one: 'One to one',
+  group: 'Open meeting',
+  class: 'Class',
+  retreat: 'Retreat or event',
+  community: 'Community',
+};
+
+/** How to meet or work with someone: one to one first, then whatever is free. */
+export const offersOf = (data: Dataset, person: string) =>
+  data.offerings
+    .filter((x) => x.person === person)
+    .sort((a, b) => Number(b.kind === 'one_on_one') - Number(a.kind === 'one_on_one') || Number(b.free) - Number(a.free));
+
+/** "31 December 2026", for the day the oldest of these pages was read. */
+export const checkedOn = (offers: Offering[]) =>
+  new Date(`${offers.map((x) => x.checked).sort()[0]}T12:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
 const year = (y: number) => (y < 0 ? `${-y} BCE` : `${y}`);
 

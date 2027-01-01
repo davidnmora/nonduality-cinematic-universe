@@ -1,7 +1,7 @@
 <script lang="ts">
   import ExternalLink from './ExternalLink.svelte';
   import Face from './Face.svelte';
-  import { lifespan, type Dataset, type Path, type Person, type Relation, type RelationType } from './lib/data';
+  import { checkedOn, KINDS, lifespan, offersOf, type Dataset, type Path, type Person, type Relation, type RelationType } from './lib/data';
   import { traditionName } from './lib/streams';
   import { ENOUGH, watchFirst } from './lib/topics';
 
@@ -70,6 +70,7 @@
   const FEW = 6;
   const SHARED = 3;
 
+  const offers = $derived(offersOf(data, p.id));
   const face = $derived(data.faces.find((f) => f.person === p.id));
   const quotes = $derived(data.quotes.filter((q) => q.person === p.id).sort((a, b) => a.id.localeCompare(b.id)));
   const books = $derived(media.filter((m) => m.type === 'book').sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '')));
@@ -107,6 +108,19 @@
   <p>{p.bio} <ExternalLink quiet href={p.bio_source}>source</ExternalLink></p>
   {#if p.controversy}<p>{p.controversy.note} <ExternalLink quiet href={p.controversy.source}>source</ExternalLink></p>{/if}
   <p class="links">{#each p.links as l (l.url)}<ExternalLink href={l.url}>{l.label === 'other' ? new URL(l.url).hostname.replace(/^www\./, '') : l.label}</ExternalLink>{/each}</p>
+
+  {#if offers.length}
+    <h3>Meet or work with them</h3>
+    <ul>
+      {#each offers as x (x.id)}
+        <li>
+          <ExternalLink href={x.url}>{x.title}</ExternalLink>
+          <span class="note">{[KINDS[x.kind], x.price, x.note].filter(Boolean).join(' · ')}</span>
+        </li>
+      {/each}
+    </ul>
+    <p class="note">As their pages said on {checkedOn(offers)}.</p>
+  {/if}
 
   {#if quotes.length}
     <h3>In their words</h3>

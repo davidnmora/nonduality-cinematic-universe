@@ -4,13 +4,14 @@
   import Advert from './Advert.svelte';
   import Bubble from './Bubble.svelte';
   import Clip from './Clip.svelte';
+  import Phone from './Phone.svelte';
   import Murmur from './Murmur.svelte';
   import Questions from './Questions.svelte';
   import Ritual from './Ritual.svelte';
   import Screening from './Screening.svelte';
   import Search from '../Search.svelte';
   import { AXES, keyOf, loadDrafts, type AxisId } from '../lib/character';
-  import { faceUrl, lifespan, loadDataset, table, type Dataset, type Media, type Quote } from '../lib/data';
+  import { faceUrl, lifespan, loadDataset, offersOf, table, type Dataset, type Media, type Quote } from '../lib/data';
   import { search } from '../lib/search';
   import { drawn, groupOf, homeStream, STREAMS, type StreamId } from '../lib/streams';
   import { groups } from '../lib/topics';
@@ -61,6 +62,9 @@
   let worksOf = $state.raw<((data: Dataset, person: string, theme: string | null) => Media[]) | null>(null);
   let card = $state<HTMLElement>();
   let dock = $state<HTMLElement>();
+  let phone = $state<HTMLElement>();
+  /** Whose phone is out. */
+  let calling = $state<string | null>(null);
   let journey = $state.raw<Journey>({ year: -500, along: 0, era: null, beyond: 0 });
   let eras = $state.raw<{ name: string; from: number; to: number }[]>([]);
 
@@ -162,6 +166,7 @@
   const choose = (id: string | null) => {
     if (id === chosen && !island) return;
     if (id) bringBack();
+    calling = null;
     go({ person: id, extra: place === 'multiverse' ? '' : undefined });
   };
 
@@ -177,6 +182,7 @@
   const person = $derived(chosen ? people.get(chosen) : null);
   const persona = $derived(chosen ? personas.get(chosen) : null);
   const face = $derived(data?.faces.find((f) => f.person === chosen));
+  const offers = $derived(chosen && data ? offersOf(data, chosen) : []);
   const ties = $derived(data ? drawn(data.relations) : []);
   const teachers = $derived(ties.filter((t) => t.from === chosen && ['teacher', 'time'].includes(groupOf(t))).map((t) => people.get(t.to)!));
   const students = $derived(ties.filter((t) => t.to === chosen && ['teacher', 'time'].includes(groupOf(t))).map((t) => people.get(t.from)!));
@@ -209,6 +215,10 @@
   // While a name is typed, those who match stay lit.
   $effect(() => world?.light(query.trim() && results.length ? new Set(results.map((r) => r.person.id)) : null));
   $effect(() => world?.point(pointed));
+  $effect(() => {
+    void place; // A new scene puts away whatever was in their hands.
+    world?.call(calling === chosen && offers.length ? chosen : null);
+  });
   $effect(() => world?.vanish(selfless));
   $effect(() => world?.hush(place === 'convergence' && !ritual));
 
@@ -225,7 +235,7 @@
       const edge = bar(innerWidth, innerHeight) * innerHeight + 10;
       return { left: 12, top: edge + (narrow ? 62 : 0), right: innerWidth - 12, bottom: innerHeight - edge };
     }
-    const panel = card?.getBoundingClientRect();
+    const panel = (narrow ? card : (phone ?? card))?.getBoundingClientRect();
     const floor = dock?.getBoundingClientRect().top ?? innerHeight;
     return {
       left: 12,
@@ -267,6 +277,7 @@
   function key(e: KeyboardEvent) {
     if (e.key !== 'Escape' ) return;
     if (area) area = null;
+    else if (calling && calling === chosen) calling = null;
     else if (place === 'cinema') backHome();
     else if (['convergence', 'advert'].includes(place)) go({ place: place === 'convergence' ? 'assemble' : 'multiverse' });
     else if (selfless) bringBack();
@@ -479,6 +490,12 @@
         <p class="power"><b>Power</b> {persona.power}</p>
         <p class="power"><b>Never without</b> {persona.prop}</p>
         <p class="narrator">{persona.narrator}</p>
+        {#if offers.length}
+          <button class="ring" aria-expanded={calling === person.id} onclick={() => (calling = calling === person.id ? null : person.id)}>
+            <svg viewBox="0 0 20 32" width="17" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="29" rx="3.5" /><path d="M4.5 6.5h11v17h-11zM8.5 27h3" /></svg>
+            <span>Work with {person.name}<small>{offers.length === 1 ? 'One way' : `${offers.length} ways`}{offers.some((x) => x.free) ? (offers.every((x) => x.free) ? ', free' : ', some free') : ''}</small></span>
+          </button>
+        {/if}
         <button class="again" onclick={() => world?.more()}>Say something else</button>
         {#if GIGGLERS.includes(person.id)}<button class="again" onclick={giggle}>{Math.round((GIGGLES.to - GIGGLES.from) / 60)} minutes of Angelo and Christina laughing</button>{/if}
         {#if stats.length}
@@ -508,6 +525,9 @@
         {/if}
         <p class="more"><a href={onMap}>Bio, quotes and works on the map</a> · <ExternalLink href={person.bio_source}>Source</ExternalLink></p>
       </article>
+      {#if calling === person.id && offers.length}
+        <Phone {offers} name={person.name} face={face ? faceUrl(face) : null} bind:el={phone} onclose={() => (calling = null)} />
+      {/if}
     {/key}
   {/if}
 </main>
@@ -628,6 +648,12 @@
   .ties button:hover { color: #8a4d10; }
   .again { margin-top: 0.7rem; padding: 0.3rem 0.8rem; font: inherit; color: inherit; background: #fffaf0; border: 1.5px solid var(--ink); border-radius: 9px 12px 8px 13px / 12px 8px 13px 9px; cursor: pointer; }
   .again:hover { background: var(--gold); }
+  .ring { display: flex; gap: 0.8rem; align-items: center; width: 100%; margin-top: 0.8rem; padding: 0.45rem 0.9rem; font: 400 1.2rem/1.1 'Londrina Solid', sans-serif; letter-spacing: 0.02em; text-align: left; color: var(--paper); background: var(--ink); border: 2px solid var(--ink); border-radius: 11px 14px 10px 15px / 14px 10px 15px 11px; cursor: pointer; }
+  .ring svg { flex: none; fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; transform: rotate(-8deg); }
+  .ring small { margin-top: 0.15rem; font: 0.95rem/1.1 'Patrick Hand', sans-serif; letter-spacing: 0; color: var(--gold); }
+  .ring:hover, .ring[aria-expanded='true'] { color: var(--ink); background: var(--gold); }
+  .ring:hover svg, .ring[aria-expanded='true'] svg { stroke: var(--ink); }
+  .ring:hover small, .ring[aria-expanded='true'] small { color: var(--ink); }
   details { margin-top: 0.7rem; }
   summary { cursor: pointer; }
   details ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }

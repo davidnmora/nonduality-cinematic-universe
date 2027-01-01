@@ -466,6 +466,11 @@ export class World {
     return this.hall?.lines ?? [];
   }
 
+  /** Someone takes out their phone, or with null everyone puts it away. */
+  call(person: string | null) {
+    this.crowd?.call(person, { prop: PROPS._phone, cell: '_phone' }, this.now);
+  }
+
   /** Put the artefacts found so far on their pedestals. */
   found(ids: QuestionId[]) {
     this.relics.show(ids);

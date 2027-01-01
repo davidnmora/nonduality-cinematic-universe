@@ -89,6 +89,12 @@ export const PROPS: Record<string, Prop> = {
     p('M36 96 L34 56 Q14 52 12 34 Q12 12 38 12 Q66 10 70 30 L70 96Z', PINK), p('M14 38 Q30 50 50 36', 'none', 4), p('M35 72 H70 M35 84 H70', 'none', 6, GOLD), c(30, 14, 8, CREAM, 3.5), c(48, 12, 8, CREAM, 3.5), dot(31, 14, 3.4), dot(49, 12, 3.4),
     p('M58 12 Q80 8 80 40 M62 20 Q74 24 72 46', 'none', 5, INK),
   ),
+  /** Pulled out to say how to work with them. */
+  _phone: hand(
+    0.95, [50, 84],
+    p('M27 6 H73 Q80 6 80 13 V87 Q80 94 73 94 H27 Q20 94 20 87 V13 Q20 6 27 6Z', SLATE), p('M28 16 H72 V80 H28Z', CREAM, 3), p('M44 11 H56', 'none', 2.5, GREY), c(50, 87, 2.6, GREY, 0),
+    c(50, 32, 9, GOLD, 3), p('M34 50 H66 V58 H34Z', GREEN, 2.5), p('M34 65 H66 V73 H34Z', SKY, 2.5),
+  ),
   _butterfly: hand(
     1, [50, 60],
     p('M48 48 Q30 8 12 12 Q3 20 10 42 Q14 56 34 57 Q14 62 17 78 Q24 93 36 87 Q47 78 49 60Z', ORANGE), p('M52 48 Q70 8 88 12 Q97 20 90 42 Q86 56 66 57 Q86 62 83 78 Q76 93 64 87 Q53 78 51 60Z', ORANGE),

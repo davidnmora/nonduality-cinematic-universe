@@ -33,6 +33,15 @@ OPENED_BY_HAND = {
     "https://www.simplyalwaysawake.com": "2026-12-30",
     "https://www.shambhala.com/throw-yourself-into-house-of-buddha.html": "2026-12-30",
     "https://www.samyeinstitute.org/wiki/tulku-urgyen-rinpoche/": "2026-12-30",
+    "https://simplyalwaysawake.com/personal-inquiries/": "2026-12-31",
+    "https://simplyalwaysawake.com/winter-online-retreat-2027/": "2026-12-31",
+    "https://simplyalwaysawake.com/retreats/": "2026-12-31",
+    "https://hubfortheheart.com/services/": "2026-12-31",
+    "https://francislucille.com/all-events/": "2026-12-31",
+    "https://gangaji.org/upcoming-events": "2026-12-31",
+    "https://gangaji.org/online-events": "2026-12-31",
+    "https://calendly.com/soawake/satsang": "2026-12-31",
+    "https://calendly.com/soawake/stillawake": "2026-12-31",
     "https://www.youtube.com/watch?v=HENI80P_Of0&t=154s": "2026-12-31",  # compared with the captions by eye: David tidied the wording
 }
 AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/140 Safari/537.36"
@@ -151,7 +160,9 @@ def main():
             relations += [as_evidence(q) for q in json.loads((ROOT / f"data/{name}.json").read_text())]
         for x in json.loads((ROOT / "data/personas.json").read_text()):
             relations += [{**f, "id": f"{x['person']} persona, fact {n}"} for n, f in enumerate(x["facts"], 1)]
-    urls = [
+    offerings = [] if files else json.loads((ROOT / "data/offerings.json").read_text())
+    relations += [{**x, "source": x["source"] or x["url"]} for x in offerings]
+    urls = [(x["id"], x["url"]) for x in offerings] + [
         (p["id"], u)
         for p in people
         for u in [

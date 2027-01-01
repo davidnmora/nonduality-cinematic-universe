@@ -264,6 +264,9 @@ const WHO: Partial<Record<MoveName, string>> = {
 };
 const BY_PERSON = new Map(Object.entries(WHO).flatMap(([name, who]) => who.split(' ').map((id) => [id, name as MoveName] as const)));
 
+/** Holding up whatever is in the hand. */
+export const SHOW: Move = MOVES.show;
+
 export const moveOf = (person: string): Move => MOVES[BY_PERSON.get(person) ?? 'laugh'];
 
 /** Play one act on top of a pose. */

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Ways to meet or work with someone living: sessions, open meetings, classes, retreats and communities one can sign up for.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "person", "kind", "title", "price", "free", "url", "evidence", "source", "note", "checked"],
+    "properties": {
+      "id": { "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9]+(-[a-z0-9]+)*$", "description": "person/short-slug" },
+      "person": { "type": "string" },
+      "kind": { "enum": ["one_on_one", "group", "class", "retreat", "community"] },
+      "title": { "type": "string", "minLength": 1, "maxLength": 60 },
+      "price": { "type": ["string", "null"], "minLength": 1, "maxLength": 60, "description": "As the page states it; null when it states none" },
+      "free": { "type": "boolean", "description": "Costs nothing, as the page says; a requested donation is not free" },
+      "url": { "type": "string", "pattern": "^https?://\\S+$", "description": "Where one signs up" },
+      "evidence": { "type": "string", "minLength": 1, "maxLength": 300, "description": "An exact quote showing that it is offered" },
+      "source": { "type": ["string", "null"], "pattern": "^https?://\\S+$", "description": "The page quoted, when it is not url" },
+      "note": { "type": ["string", "null"], "minLength": 1, "maxLength": 100 },
+      "checked": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "The day the page was read" }
+    }
+  }
+}

@@ -123,6 +123,12 @@
    follows the boring one in *Why explore nonduality?*; "2 minutes of Angelo and Christina laughing" (to 1:31:44) is a button on both their cards that sends everyone to the cinema. The stops were tested with a stand-in
    for YouTube's player, which does not play in headless Chrome.
 
+26. **Ways to work with people**, at David's request (2026-12-31): `data/offerings.json` has 89 sessions, open meetings, classes, retreats and communities from 44 living people, each with a quote
+   and the day its page was read (brief: `pipeline/offerings_brief.md`; `make sources` checks them, so a failing quote means an offer changed). They show in the map's panel and, on the Universe page, on a phone
+   the person pulls out (`Phone.svelte`, `call` in `world.ts`). `free` means it costs nothing; a requested donation does not count. Nothing current was found for Adyashanti (only prerecorded broadcasts),
+   Arvis Joen Justi, Donald Hoffman, Eshwar, Geshe Dorji Damdul, Jill Bolte Taylor, Kevin Schanilec (takes no one on), Lisette Larkins, Pamela Olson, Rick Archer, Sam Harris, Shinzen Young (site was down), Sri Vasudeva and
+   Thomas Metzinger. Greg Goode's site blocks even Chrome. Left out: Jeff Foster's membership (waiting list, perhaps dormant) and Mira Funk's psychedelic retreats. Many entries name dates in early 2027: reread the pages every few months.
+
 **Next:** the Universe page; its plan and state are in `UNIVERSE_PLAN.md`.
 
 ## Reviewed by David (2026-12-30)

@@ -25,6 +25,7 @@ KEYS = {
     "personas": lambda r: r["person"],
     "paths": lambda r: r["id"],
     "faces": lambda r: r["person"],
+    "offerings": lambda r: r["id"],
     "scores": lambda r: f"{r['person']}/{r['axis']}",
     "playlists": lambda r: f"{r['playlist']}/{r['position']}",
 }
@@ -55,7 +56,7 @@ def apply_overrides(tables, overrides):
     # Removing a person removes every trace of them.
     gone = {k for k, v in overrides.get("people", {}).items() if v is None}
     out["relations"] = [r for r in out["relations"] if not gone & {r.get("from"), r.get("to")}]
-    for name in ("scores", "quotes", "banter", "personas", "paths", "faces"):
+    for name in ("scores", "quotes", "banter", "personas", "paths", "faces", "offerings"):
         out[name] = [row for row in out[name] if row.get("person") not in gone]
     out["quote_themes"] = [x for x in out["quote_themes"] if x["quote"].split("/")[0] not in gone]
     out["media"] = [
@@ -165,6 +166,10 @@ def check_references(t):
         need(x["person"] in people, f"paths[{x['id']}]: unknown person {x['person']}")
         need(x["id"] == f"{x['person']}/{x['tie']}/{x['tradition']}", f"paths[{x['id']}]: id does not match its fields")
         need(x["tradition"] != "any" or x["tie"] == "teaches_outside", f"paths[{x['id']}]: 'any' needs teaches_outside")
+    for x in t["offerings"]:
+        need(x["person"] in people, f"offerings[{x['id']}]: unknown person {x['person']}")
+        need(x["id"].startswith(x["person"] + "/"), f"offerings[{x['id']}]: id does not match its person")
+        need(people.get(x["person"], {}).get("living") is not False, f"offerings[{x['id']}]: no longer living")
     for p in t["playlists"]:
         need(p["media"] in media, f"playlists: unknown media {p['media']}")
     return problems
